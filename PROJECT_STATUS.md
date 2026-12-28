@@ -17,7 +17,7 @@ Read this first; update it after each completed task. Planning notes are in the 
 3. Homework: rename files to match their numbers, add 2027 due dates.
 
 ## Session log
-- 2026-12-28: syllabus rewritten as a web page for 2027.
+- 2026-12-28: syllabus rewritten as a web page for 2027; draft published with the PI's OK.
 - 2026-12-28: factorial and resampling homeworks added to the homework page.
 - 2026-12-28: homework checked against the new decks; public repo and Pages site created.
 - 2026-12-28: all decks rewritten around simulations, lecture order changed, site rendered.
