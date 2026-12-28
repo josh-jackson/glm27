@@ -1,12 +1,12 @@
 ---
-title: "homework 8"
+title: "Homework 8: SEM"
 ---
 
 ## Instructions
 
 Please complete this assignment by creating a new RMarkdown (or Quarto) file. Be sure to include your name in the preamble. Please submit both your .Rmd (or .qmd) and your .html files to Canvas.
 
-**Data:** [`hw-8-data.csv`](https://raw.githubusercontent.com/josh-jackson/GLM_3890/main/hw-8-data.csv)
+**Data:** [`hw-9-data.csv`](hw-9-data.csv)
 
 # Question 1
 

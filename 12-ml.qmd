@@ -1,14 +1,13 @@
 ---
-title: ML-1 
-format: revealjs
-slide-number: true
-editor: visual
+title: "Machine learning"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
 execute:
   echo: true
-html:
-  code-fold: true
-  code-summary: Show the code
-  scrollable: true
+editor: source
 ---
 
 ## Today 
@@ -21,7 +20,7 @@ html:
 
 *Prediction*: Accurately forecast behaviors/outcomes
 
-Similarities.
+Similarities:
 
 -   Both are goals of science.
 
@@ -41,7 +40,9 @@ Statistical Tensions
 
 -   What about regression?
 
-Point of Yarkoni & Westfall (2017) - How far have we really come in the past 10 years? 20 years? 30 years? ...not as far as we'd like
+Point of Yarkoni & Westfall (2017):
+
+-   How far have we really come in the past 10 years? 20 years? 30 years? ...not as far as we'd like
 
 -   *We should spend more time and resources developing predictive models than we currently do*
 
@@ -99,7 +100,7 @@ Point of Yarkoni & Westfall (2017) - How far have we really come in the past 10 
 
 -   Poli Sci department for dealing with categorical outcomes
 
-## Machine Learning Algorithms
+## Machine Learning Algorithms {.smaller}
 
 ::::: columns
 ::: {.column width="50%"}
@@ -119,7 +120,7 @@ Point of Yarkoni & Westfall (2017) - How far have we really come in the past 10 
 -   multilayer perceptron (deep net)
 -   convolutional network
 -   recurrent network
--   generalized adversarial network
+-   generative adversarial network
 :::
 :::::
 
@@ -148,15 +149,21 @@ Point of Yarkoni & Westfall (2017) - How far have we really come in the past 10 
 
 ### You should be afraid...very afraid
 
-------------------------------------------------------------------------
+## {.smaller}
 
 How do we take what we know from overfitting & the bias-variance tradeoff and incorporate it? What can we learn from the ML world?
 
-**Big Data** \* Reduce the likelihood of overfitting -- more data means less error
+**Big Data**
 
-**Cross-validation** \* Is my model overfit?
+-   Reduce the likelihood of overfitting -- more data means less error
 
-**Regularization** \* Constrain the model to be less overfit
+**Cross-validation**
+
+-   Is my model overfit?
+
+**Regularization**
+
+-   Constrain the model to be less overfit
 
 ------------------------------------------------------------------------
 
@@ -164,15 +171,13 @@ How do we take what we know from overfitting & the bias-variance tradeoff and in
 
 Error is random, so it cannot correlate with anything; as we aggregate many pieces of information together, we reduce error.
 
-<center>
-
 ![](snr.jpeg)
 
 ## Cross-validation
 
 **Cross-validation** is a family of techniques that involve testing and training a model on different samples of data.
 
-## Cross-validation: Hold-out Samples
+## Cross-validation: Hold-out Samples {.smaller}
 
 ::::: columns
 ::: {.column width="50%"}
@@ -248,7 +253,7 @@ summary(model.lm)$r.squared
 
 Newer package called `tidymodels` is better for machine learning, but requires many more steps. For now, this is the simpler method.
 
-`R` vs. `Python` `r emo::ji("snake")` . `R` is excellent for statistics and visualizing data. Most of what we do in Psychology. `Python` is better for machine learning and is more of a full suite language.
+`R` vs. `Python` 🐍: `R` is excellent for statistics and visualizing data, which is most of what we do in Psychology. `Python` is better for machine learning and is more of a full suite language.
 
 If you're going hard with ML, use `tidymodels` or Python.
 
@@ -257,6 +262,7 @@ If you're going hard with ML, use `tidymodels` or Python.
 ```{r, message = F}
 #| code-fold: true
 library(caret)
+set.seed(3890) # folds are random
 # set control parameters
 ctrl <- trainControl(method="cv", number=10)
 # use train() instead of lm()
@@ -281,13 +287,13 @@ Penalizing a model as it grows more complex.
 
 -   Usually involves ***shrinking*** coefficient estimates -- the model will fit less well in-sample but may be more predictive
 
-------------------------------------------------------------------------
+## {.smaller}
 
-**LASSO regression**: balance minimizing sum of squared residuals (OLS) and minimizing smallest sum of absolute values of coefficients.
+**LASSO regression**: balance minimizing sum of squared residuals (OLS) and minimizing the sum of absolute values of coefficients.
 
 -   Penalize the size of the coefficients
 
--   The larger the penalty applied, the more estimates are go towards zero (or "shrink" -- the first "S")
+-   The larger the penalty applied, the more estimates go towards zero (or "shrink" -- the first "S")
 
 -   Coefficients are more biased (tend to underestimate coefficients) but produce less variability in results
 
@@ -309,7 +315,6 @@ Least Absolute Shrinkage and Selection Operator
 
 ```{r, message = F, warning = F}
 #| code-fold: true
-#| 
 # provide your original lm model to get matrix of predictors
 X.matrix <- model.matrix.lm(model.lm) 
 head(X.matrix)
@@ -337,7 +342,7 @@ lasso.mod
 -   dev = $R^2$
 -   lambda = complexity parameter
     -   how much to down-weight
-    -   between 0 & 1
+    -   0 = no penalty (OLS); no upper limit
 :::
 :::::
 
@@ -347,7 +352,7 @@ Looks like coefficients 1, 2, and 3 have high values even with shrinkage.
 
 ```{r}
 #| code-fold: true
-plot(lasso.mod, xvar = "dev", label = T, )
+plot(lasso.mod, xvar = "dev", label = T)
 ```
 
 ## What value of $\lambda$ to choose?
@@ -397,6 +402,7 @@ $\lambda = 1$ is a huge penalty
 Choosing a lambda based on eyeballing can be hard. We can use cross-validation instead to help us choose!
 
 ```{r}
+set.seed(3890)
 cvfit <- cv.glmnet(x = X.matrix[,-1], y = stress.data$Stress, type.measure = "deviance")
 cvfit
 ```
@@ -415,12 +421,18 @@ In general, you'll find that very few ML techniques are compatible with probabil
 
 Instead of asking, "how does random chance factor into my result?", machine learning optimizes (out of sample) prediction. Both methods explicitly deal with random variability.
 
-Rather than estimating degree of randomness; in machine learning, we're trying to remove it.
+Rather than estimating degree of randomness, in machine learning, we're trying to remove it.
 
 ## Summary: Yarkoni and Westfall (2017)
 
-**Big Data** \* Reduce the likelihood of overfitting -- more data means less error
+**Big Data**
 
-**Cross-validation** \* Is my model overfit?
+-   Reduce the likelihood of overfitting -- more data means less error
 
-**Regularization** \* Constrain the model to be less overfit
+**Cross-validation**
+
+-   Is my model overfit?
+
+**Regularization**
+
+-   Constrain the model to be less overfit

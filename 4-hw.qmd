@@ -2,7 +2,7 @@
 title: "Homework 4"
 ---
 
-**Data:** You will use the same Human Connectome Project dataset you worked with in the `R` class and this semester's `R` refresher. It is available [here](https://raw.githubusercontent.com/josh-jackson/GLM_3890/main/hcp-data.csv)
+**Data:** You will use the same Human Connectome Project dataset you worked with in the `R` class and this semester's `R` refresher. It is available [here](hcp-data.csv)
 
 Remember that if you work with a peer or use AI tools like Chat-GPT, you must cite them in your code.
 
@@ -17,7 +17,7 @@ Run a univariate regression model where Mean Purpose in Life is predicted by Lif
 -   Interpret the coefficients
 -   Describe what $R^2$ means, and interpret this model's $R^2$
 -   Describe what $\sigma$ means, and interpret this model's $\sigma$. Overall, is this a "good" model?
--   Is Life Satisfaction a good predictor of Mean Purpose in Life? How do you know
+-   Is Life Satisfaction a good predictor of Mean Purpose in Life? How do you know?
 
 ## Question 2
 
@@ -34,17 +34,17 @@ Run a third model where Mean Purpose in Life is predicted by both Life Satisfact
 
 Given your model from Question 3, please do the following (note, you might need to create some more univariate models)
 
--   Create a measure of Mean Purpose that is *independent* of Life Satisfaction. Store this as an object. This will be your **Y** axis.
+-   Create a measure of Mean Purpose that is *independent* of Agreeableness. Store this as an object. This will be your **Y** axis.
 -   Create a measure of Life Satisfaction that is *independent* of Agreeableness. This will be your **X** axis.
--   Now plot the above 2. Store this plot as it's own object. Make sure to include a best fit line in your figure.
+-   Now plot the above 2. Store this plot as its own object. Make sure to include a best fit line in your figure.
 
 ## Question 5
 
 Given your model from Question 3, please do the following (note, you might need to create some more univariate models)
 
--   Create a measure of Mean Purpose that is *independent* of Agreeableness. Store this as an object. This will be your **Y** axis.
--   Create a measure of Agreeableness that is *independent* of Life Satisfaction This will be your **X** axis.
--   Now plot the above 2. Store this plot as it's own object. Make sure to include a best fit line in your figure.
+-   Create a measure of Mean Purpose that is *independent* of Life Satisfaction. Store this as an object. This will be your **Y** axis.
+-   Create a measure of Agreeableness that is *independent* of Life Satisfaction. This will be your **X** axis.
+-   Now plot the above 2. Store this plot as its own object. Make sure to include a best fit line in your figure.
 
 ## Question 6
 

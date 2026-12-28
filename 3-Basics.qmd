@@ -1,14 +1,13 @@
 ---
-title: GLM basics II 
-format: revealjs
-slide-number: true
-editor: visual
+title: "GLM basics II"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
 execute:
   echo: true
-html:
-  code-fold: true
-  code-summary: Show the code
-  scrollable: true
+editor: source
 ---
 
 ## This time
@@ -28,19 +27,19 @@ library(broom)
 
     -   Interpretation
 
-## Regression
+## Regression {.smaller}
 
 Regression is a general data analytic system, meaning lots of things fall under the umbrella of regression. This system can handle a variety of forms of relations, although all forms have to be specified in a linear way. Usefully, we can incorporate IVs of all nature -- continuous, categorical, nominal, ordinal....
 
 The output of regression includes both effect sizes and, if using frequentist or Bayesian software, statistical significance. We can also incorporate multiple influences (IVs) and account for their intercorrelations.
 
-## Regression
+## Regression {.smaller}
 
 -   **Scientific** use: explaining the influence of one or more variables on some outcome.
 
     -   Does this intervention affect reaction time? Does self-esteem predict relationship quality?
 
--   **Prediction** use: We can develop models based on what's happened in the past to predict what will happen in the figure.
+-   **Prediction** use: We can develop models based on what's happened in the past to predict what will happen in the future.
 
     -   Insurance premiums? Graduate school... success?
 
@@ -54,7 +53,7 @@ What is a regression equation?
 
 -   Functional relationship
 
-    -   Ideally like a physical law $(E = MC^2)$
+    -   Ideally like a physical law $(E = mc^2)$
 
     -   In practice, it's never as robust as that
 
@@ -84,7 +83,7 @@ The difference between the predicted and observed score is the residual ( $e_i$ 
 -   Ordinary Least Squares (OLS) estimation
 -   Minimizes deviations
 
-$$ min\sum(Y_{i}-\widehat{Y})^{2} $$
+$$ min\sum(Y_{i}-\widehat{Y}_i)^{2} $$
 
 -   Other estimation procedures possible (and necessary in some cases)
 
@@ -142,7 +141,7 @@ ggplot(d1.f , aes(x=x.1, y=y.1)) +
   theme_bw(base_size = 20)
 ```
 
-## compare with bad fit
+## Compare with a bad fit
 
 ```{r}
 #| code-fold: true
@@ -186,7 +185,7 @@ $$\large r_{xy} = \frac{s_{xy}}{s_xs_y}$$
 
 -   The regression coefficient (slope) equals the estimated change in Y for a 1-unit change in X
 
-## Standardized regression
+## Standardized regression {.smaller}
 
 -   Regression using z-scores for Y and X
 -   Correlation equals standardized regression coefficient
@@ -199,7 +198,7 @@ If the variance of both X and Y is equal to 1 (as in z-scores):
 
 $$\large \beta_{1} = b_{1}^* = r_{xy}$$
 
-## Standardized regression equation
+## Standardized regression equation {.smaller}
 
 $$\large Y = b_{1}^*X+e$$
 
@@ -207,15 +206,17 @@ $$\large b_{1}^* = b_{1}\frac{s_x}{s_y}$$
 
 When $X = 0, Y = 0$. A one-standard deviation increase in X is associated with a $b_{1}^*$ standard deviation increase in Y. Our regression coefficient is equivalent to the correlation coefficient *when we have only one predictor in our model.*
 
-## Estimating the intercept, $b_0$
+## Estimating the intercept, $b_0$ {.smaller}
 
 -   Re-write equation to include the means of Y and X ( $\bar{X}$ & $\bar{Y}$ )
 -   Intercept serves to adjust for differences in means between X and Y
 
-$$\Large \hat{Y} = \bar{Y} + r_{xy} \frac{s_{y}}{s_{x}}(X-\bar{X})$$ - If standardized, intercept drops out. Otherwise, intercept is where regression line crosses the y-axis at X = 0\
-- Notice that when $X = \bar{X}$ the regression line goes through $\bar{Y}$. This is true for all regressions such that the regression line must pass through $\bar{X}$ and $\bar{Y}$
+$$\Large \hat{Y} = \bar{Y} + r_{xy} \frac{s_{y}}{s_{x}}(X-\bar{X})$$
 
-## Example
+-   If standardized, intercept drops out. Otherwise, intercept is where the regression line crosses the y-axis at X = 0
+-   Notice that when $X = \bar{X}$ the regression line goes through $\bar{Y}$. This is true for all regressions such that the regression line must pass through ( $\bar{X}$, $\bar{Y}$ )
+
+## Example {.smaller}
 
 ```{r}
 #| code-fold: true
@@ -302,7 +303,7 @@ describe(model_info)
 
 -   Dispersion of residuals can be thought of as what is left over in Y that is *not* explained by our model. As residuals get smaller on average, so will the SD of the residuals.
 
--   Sigma ( $\sigma$ ) is the SD of residuals. It can be thought of as how much left over in Y that we cannot explain by our model.
+-   Sigma ( $\sigma$ ) is the SD of residuals. It can be thought of as how much is left over in Y that we cannot explain by our model.
 
 ------------------------------------------------------------------------
 
@@ -336,7 +337,7 @@ model_info %>% ggplot(aes(x = child, y = .fitted)) +
 ```{r}
 #| code-fold: true
 model_info %>% ggplot(aes(x = child, y = .resid)) +
-  geom_point() + geom_smooth(se = F, method = "lm") + ggtitle("Y is sometimes related to e")+
+  geom_point() + geom_smooth(se = F, method = "lm") + ggtitle("Y is related to e (unless the fit is perfect)")+
   scale_x_continuous("Y") + scale_y_continuous("e") + theme_bw(base_size = 25)
 ```
 
@@ -353,16 +354,16 @@ model_info %>% ggplot(aes(x = .fitted, y = .resid)) +
 
 ```{r}
 #| code-fold: true
-model_info %>% rename(y = child, x = parent) %>% select(x,y,.fitted,.resid) %>% gather("key", "value") %>%
-  ggplot(aes(value, fill = key)) + geom_histogram(bins = 25) + guides(fill = F)+
+model_info %>% rename(y = child, x = parent) %>% select(x,y,.fitted,.resid) %>% pivot_longer(everything(), names_to = "key", values_to = "value") %>%
+  ggplot(aes(value, fill = key)) + geom_histogram(bins = 25) + guides(fill = "none")+
   facet_wrap(~key, scales = "free") + theme_bw(base_size = 20)
 ```
 
 ------------------------------------------------------------------------
 
-## Residuals Summary
+## Residuals Summary {.smaller}
 
--   Residuals are not correlated with $X$ and $\hat{Y}$ because those two are perfectly correlated with one another (that is, $r_{\text{fitted,x}} = 1$ )
+-   Residuals are not correlated with $X$ and $\hat{Y}$ because those two are perfectly correlated with one another (that is, $|r_{\text{fitted,x}}| = 1$ )
 -   $X$ and $\hat{Y}$ represent the *same* information. We use our model ( $X$ ) to make a prediction ( $\hat{Y}$ ). These predictions are entirely based on the model.
 -   There is no correlation between residuals with $X$ and $\hat{Y}$ because they are created by subtracting them out of $Y$. That is, ( $\epsilon = Y - \hat{Y}$ )
--   Sigma ( $\sigma$ ; the SD of residuals) can be thought of as how much left over in $Y$ after we take out all of the information our model provides.
+-   Sigma ( $\sigma$ ; the SD of residuals) can be thought of as how much is left over in $Y$ after we take out all of the information our model provides.

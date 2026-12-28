@@ -1,14 +1,13 @@
 ---
-title: Interactions II 
-format: revealjs
-slide-number: true
-editor: visual
+title: "Interactions II"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
 execute:
   echo: true
-html:
-  code-fold: true
-  code-summary: Show the code
-  scrollable: true
+editor: source
 ---
 
 ## Mixing categorical and continuous
@@ -28,7 +27,7 @@ Extending this to the multivariate case, where X is continuous and D is a dummy 
 
 $$\hat{Y} = b_{0} + b_{1}D + b_2X$$
 
-How do we interpret $b_1?$
+How do we interpret $b_1$?
 
 ## Visualizing
 
@@ -79,7 +78,7 @@ ggplot(df, aes(X,Y, color = as.factor(D))) +
   geom_smooth(aes(y = pmod), method = "lm", se = F)+
   labs(color = "D") +
   geom_segment(aes(x = x1, y = y1, xend = x2, yend = y2), data = predict.2, 
-               inherit.aes = F, size = 1.5)+
+               inherit.aes = F, linewidth = 1.5)+
   cowplot::theme_cowplot()
 ```
 
@@ -87,7 +86,6 @@ ggplot(df, aes(X,Y, color = as.factor(D))) +
 
 ```{r, echo = F, warning=FALSE, message=FALSE}
 #| code-fold: true
-#| 
 mod = lm(Y ~ X + D, data = df)
 df$pmod = predict(mod)
 
@@ -101,9 +99,9 @@ ggplot(df, aes(X,Y, color = as.factor(D))) +
   geom_smooth(aes(y = pmod), method = "lm", se = F)+
   labs(color = "D") +
   geom_segment(aes(x = x1, y = y1, xend = x2, yend = y2), data = predict.1, 
-               inherit.aes = F, size = 1.5)+
+               inherit.aes = F, linewidth = 1.5)+
   geom_segment(aes(x = x1, y = y1, xend = x2, yend = y2), data = predict.2, 
-               inherit.aes = F, size = 1.5)+
+               inherit.aes = F, linewidth = 1.5)+
   cowplot::theme_cowplot()
 ```
 
@@ -113,7 +111,7 @@ Now extend this example to include joint effects, not just additive effects:
 
 $$\hat{Y} = b_{0} + b_{1}D + b_2X + b_3DX$$
 
-How do we interpret $b_1?$, $b_2$, $b_3?$?
+How do we interpret $b_1$, $b_2$, and $b_3$?
 
 ## Visualizing
 
@@ -130,11 +128,11 @@ ggplot(df, aes(X,Y, color = as.factor(D))) +
 
 Where should we draw the segment to compare means?
 
-???
-
+::: notes
 Where you draw the segment changes the difference in means. That's why $b_1$ can only be interpreted as the difference in means when X = 0.
+:::
 
-## Example
+## Example {.smaller}
 
 ```{r, echo = F}
 #| code-fold: true
@@ -154,7 +152,7 @@ inc_data$income[inc_data$income < 21] = rnorm(n = length(which(inc_data$income <
                                               m = 55, sd = 10)
 ```
 
-Wash U is interested in understanding how undergraduates' academic performance and choice of major impacts their career success. They contact 150 alumni between the ages of 25 and 35 and collect their current salary (in thousands of dollars), their primary undergraduate major, and their GPA upon graduating.
+Wash U is interested in understanding how undergraduates' academic performance and choice of major impact their career success. They contact 150 alumni between the ages of 25 and 35 and collect their current salary (in thousands of dollars), their primary undergraduate major, and their GPA upon graduating.
 
 ```{r}
 #| code-fold: true
@@ -191,7 +189,6 @@ summary(career.mod_c)
 
 ```{r}
 #| code-fold: true
-#| 
 library(ggeffects)
 predictedvals = ggpredict(model = career.mod_c, terms = c("gpa_c", "major"))
 
@@ -202,7 +199,7 @@ ggplot(data = predictedvals, aes(x = x, y = predicted, group = group)) +
                   fill = group),
               stat = "identity",
               alpha = .2) +
-  labs(x = "GPA",
+  labs(x = "GPA (centered)",
        y = "Income (in thousands of dollars)",
        title = "I am in the wrong profession",
        color = "Undergraduate Major",
@@ -215,7 +212,6 @@ ggplot(data = predictedvals, aes(x = x, y = predicted, group = group)) +
 
 ```{r}
 #| code-fold: true
-#| 
 library(ggeffects)
 predictedvals = ggpredict(model = career.mod, terms = c("gpa", "major"))
 
@@ -245,7 +241,7 @@ A factorial design is used when there is an interest in how two or more variable
 
 -   The unique and important advantage to a factorial ANOVA over separate one-way ANOVAs is the ability to examine interactions.
 
-------------------------------------------------------------------------
+## {.smaller}
 
 ```{r}
 #| code-fold: true
@@ -316,7 +312,7 @@ In this case, we have a 3 x 3 ANOVA ("three by three"), because our first factor
 mean.summary = Data %>%
   group_by(Noise, Speed) %>%
   summarize(Time = mean(Time)) %>%
-  spread("Speed", "Time")
+  pivot_wider(names_from = Speed, values_from = Time)
 mean.summary$Noise = as.character(mean.summary$Noise)
 mean.summary$Marginal = rowMeans(mean.summary[2:4])
 mean.summary[4,1] = "Marginal"
@@ -339,7 +335,7 @@ ggbarplot(data = Data, x = "Speed", y = "Time", add = c("mean_ci"), fill = "#562
 
 Looks like the mean differences are substantial. The ANOVA will be able to tell us if the means are significantly different and the magnitude of those differences in terms of variance accounted for.
 
-## Marginal means
+## Marginal means {.smaller}
 
 ```{r, echo = F, results = 'asis', message = F, warning = F}
 kable(mean.summary, digits = 2) %>% 
@@ -350,7 +346,7 @@ kable(mean.summary, digits = 2) %>%
 
 Regardless of dot speed, does noise condition affect performance? Performance declines in the presence of noise, especially if the noise is uncontrollable.
 
-Here, too adding information about variability allows us a sense of whether these are significant and meaningful differences...
+Here too, adding information about variability allows us a sense of whether these are significant and meaningful differences...
 
 ------------------------------------------------------------------------
 
@@ -361,7 +357,7 @@ ggbarplot(data = Data, x = "Noise", y = "Time", add = c("mean_ci"), fill = "#562
 
 The mean differences are not as apparent for this factor
 
-## Marginal means
+## Marginal means {.smaller}
 
 ```{r, echo = F, results = 'asis', message = F, warning = F}
 kable(mean.summary, digits = 2) %>% 
@@ -371,7 +367,7 @@ kable(mean.summary, digits = 2) %>%
 
 The **marginal mean differences** correspond to main effects. They tell us what impact a particular factor has, ignoring the impact of the other factor.
 
-The remaining effect in a factorial design, and it primary advantage over separate one-way ANOVAs, is the ability to examine **conditional mean differences**.
+The remaining effect in a factorial design, and its primary advantage over separate one-way ANOVAs, is the ability to examine **conditional mean differences**.
 
 ## The Linear Model Way
 
@@ -379,7 +375,7 @@ The remaining effect in a factorial design, and it primary advantage over separa
 summary(lm(Time ~ Noise*Speed, data = Data))
 ```
 
-## Mean differences
+## Mean differences {.smaller}
 
 ```{r, echo = F, results = 'asis', message = F, warning = F}
 kable(mean.summary, digits = 2) %>% 
@@ -422,7 +418,7 @@ fit = lm(Time ~ Speed*Noise, data = Data)
 anova(fit)
 ```
 
-All three null hypotheses are rejected. This only tells us that systemic differences among the means are present; follow-up comparisons are necessary to determine the nature of the differences.
+All three null hypotheses are rejected. This only tells us that systematic differences among the means are present; follow-up comparisons are necessary to determine the nature of the differences.
 
 ------------------------------------------------------------------------
 
@@ -450,7 +446,7 @@ pairs(em)
 emmeans(fit, pairwise ~ Speed)
 ```
 
-## effect sizes
+## Effect sizes
 
 ```{r}
 em.ef <- emmeans(fit, pairwise ~ Speed)

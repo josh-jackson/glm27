@@ -1,14 +1,13 @@
 ---
-title: review 
-format: revealjs
-slide-number: true
-editor: visual
+title: "Review"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
 execute:
   echo: true
-html:
-  code-fold: true
-  code-summary: Show the code
-  scrollable: true
+editor: source
 ---
 
 ```{r, echo = F, warning = F, message = F}
@@ -128,7 +127,7 @@ tibble(output.cont.inter)
 
 ```{r}
 #| code-fold: true
-plot(output.cont.inter,show_data = TRUE)
+plot(output.cont.inter, show_data = TRUE)
 ```
 
 ------------------------------------------------------------------------
@@ -159,7 +158,7 @@ tibble(output.mixed.inter)
 
 ```{r}
 #| code-fold: true
-plot(output.mixed.inter,show_data = TRUE)
+plot(output.mixed.inter, show_data = TRUE)
 ```
 
 ------------------------------------------------------------------------

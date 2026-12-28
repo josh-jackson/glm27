@@ -1,14 +1,13 @@
 ---
-title: Bayes 
-format: revealjs
-slide-number: true
-editor: visual
+title: "Bayes"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
 execute:
   echo: true
-html:
-  code-fold: true
-  code-summary: Show the code
-  scrollable: true
+editor: source
 ---
 
 ## Reassurance, before we get to the three steps
@@ -21,7 +20,9 @@ html:
 
 -   Our good friend that gives us 99% of the models psychologists use (general(ized) linear model), is exactly the same
 
-$$\Large Y = b_{0} + b_{1}X +e$$ - No need to think about setting up new t-test, ANOVAS, regressions, etc. ALL THE SAME.
+$$\Large Y = b_{0} + b_{1}X +e$$
+
+-   No need to think about setting up new t-tests, ANOVAs, regressions, etc. ALL THE SAME.
 
 ## A working mental model
 
@@ -39,8 +40,8 @@ What are Bayesian models?
 
 ::: incremental
 -   OLS i.e. $min\sum(Y_{i}-\hat{Y})^{2}$
--   Fun fact, R uses QR decomposition, Newton Raphson, Fisher Scoring, SVR, etc -- not this equation.
--   Another fun fact, more advanced stats use an even different algorithm (e.g., maximum likelihood)
+-   Fun fact, R uses QR decomposition, Newton Raphson, Fisher Scoring, SVD, etc -- not this equation.
+-   Another fun fact, more advanced stats use yet another algorithm (e.g., maximum likelihood)
 :::
 
 ## Standard way
@@ -112,7 +113,7 @@ plot(conditional_effects(fit.1.bayesian), points = TRUE)
 -   So why use it? Many reasons, but the most direct is manipulating, visualizing, and extrapolating from results
 :::
 
-## 2. Think of results in terms of distributions
+## 2. Think of results in terms of distributions {.smaller}
 
 -   What are results?
 
@@ -135,8 +136,8 @@ fit.1.bayesian %>%
 spread_draws(b_Intercept, b_parent) %>% 
 select(b_parent) %>% 
   mode_hdi(.width = c(.95)) %>%  
-ggplot(aes(y = as.factor(.width), x = b_parent, xmin = .lower, xmax = .upper)) 
-#+ geom_pointinterval() + ylab("")
+ggplot(aes(y = as.factor(.width), x = b_parent, xmin = .lower, xmax = .upper)) +
+  geom_pointinterval() + ylab("")
 
 ```
 
@@ -146,7 +147,6 @@ ggplot(aes(y = as.factor(.width), x = b_parent, xmin = .lower, xmax = .upper))
 
 ```{r}
 #| code-fold: true
-#| 
 fit.1.bayesian %>% 
 spread_draws(b_Intercept, b_parent) %>% 
 ggplot(aes(x = b_parent)) +
@@ -163,7 +163,7 @@ ggplot(aes(x = b_parent)) +
 
 ## Posterior distribution (ie results)
 
-Is made of up of a series of educated guesses. Each dot represents a particular guess. Guesses that occur more often are considered more likely.
+Is made up of a series of educated guesses. Each dot represents a particular guess. Guesses that occur more often are considered more likely.
 
 ```{r}
 #| code-fold: true
@@ -177,11 +177,11 @@ ggplot(aes(x = b_parent)) +
 
 -   Played a role in developing the thermonuclear bomb with one of the earliest computers. Published in 1953 but ignored within stats b/c it was published within a physics/chemistry journal. Took about until 1990 for desktop computers to run fast enough to do at home.
 
--   Many variants, but the general idea is a) propose an estimate value + noise N(0, $\sigma$ ) then b) see how "likely" the data is given the estimate, c) based on some criteria (better than worse that some value) either accept or reject the estimate and d) repeat
+-   Many variants, but the general idea is a) propose an estimate value + noise N(0, $\sigma$ ) then b) see how "likely" the data is given the estimate, c) based on some criteria (better or worse than some value) either accept or reject the estimate and d) repeat
 
 ## What do you mean by likely?
 
-You've done this before last semester. Three parameters in a binomial distribution (# successes, \# of trials, probability of success). Often you would fix #trials and probability of success to see what \# successes are most/least likely.
+You've done this before. Three parameters in a binomial distribution (# successes, \# of trials, probability of success). Often you would fix #trials and probability of success to see what \# successes are most/least likely.
 
 ```{r}
 #| code-fold: true
@@ -195,7 +195,7 @@ data.frame(heads = 0:10, prob = dbinom(x = 0:10, size = 10, prob = .5)) %>%
   labs(title = "Binomial Distribution of Coin Flips",
        subtitle = "n = 10, p = .5",
        x = "Number of Successes (Heads)",
-       y = "Density") +
+       y = "Probability") +
   theme_classic(base_size = 16)
 ```
 
@@ -207,15 +207,15 @@ data.frame(heads = 0:10, prob = dbinom(x = 0:10, size = 10, prob = .5)) %>%
 ```{r}
 #| code-fold: true
 p <- seq(0.01, 0.99, by = 0.01)
-loglike <- dbinom(2, size = 10, prob = p)
-plot(loglike)
+likelihood <- dbinom(2, size = 10, prob = p)
+plot(p, likelihood)
 
 ```
 
 ------------------------------------------------------------------------
 
--   The Bayesian (MCMC) algorithm tries out a bunch of parameter values. The one's that are *more likely* will appear more often.
--   What do I mean "appear" more often. The algorithm lands on that just as our coin flipping example finds .2 to be most likely.
+-   The Bayesian (MCMC) algorithm tries out a bunch of parameter values. The ones that are *more likely* will appear more often.
+-   What do I mean by "appear" more often? The algorithm lands on that just as our coin flipping example finds .2 to be most likely.
 
 ```{r}
 #| code-fold: true
@@ -235,7 +235,7 @@ Our posterior is literally made up of educated guesses by the algorithm
 tidy_draws(fit.1.bayesian)
 ```
 
-## More intuituion
+## More intuition
 
 -   Think of the algorithm as picking out marbles from a sack, with replacement, to figure out the distribution of colors.
 
@@ -251,17 +251,17 @@ ggplot(sack, aes(x=value)) +
   geom_density()
 ```
 
-## Bayesian analysis is just counting
+## Bayesian analysis is just counting {.smaller}
 
 -   Bayesian analysis counts all ways that something can happen (according to assumptions/model). Assumptions with more ways that are consistent with data are more plausible.
 
--   This method is not demonstrably different than standard approaches. Standard likelihood approaches use the values that are most consistent with the data as an estimate. Try out all possible numbers and then tells you which *one* is most likely.
+-   This method is not demonstrably different than standard approaches. Standard likelihood approaches use the values that are most consistent with the data as an estimate. They try out all possible numbers and then tell you which *one* is most likely.
 
--   Where Bayes differs, is we will focus beyond just a "best estimate"
+-   Where Bayes differs is that we will focus beyond just a "best estimate"
 
 ## Visualizing uncertainty
 
-Our posterior (ie different educated guesses at a the correct parameters; distribution of plausible values) is highlighting: that there is no ONE result, that there are many possible results that are consistent with the data.
+Our posterior (ie different educated guesses at the correct parameters; distribution of plausible values) is highlighting that there is no ONE result, that there are many possible results that are consistent with the data.
 
 ```{r}
 #| code-fold: true
@@ -273,15 +273,15 @@ ggplot(aes(x = b_parent)) +
 
 ## Some positives of focusing on uncertainty
 
-1.  Do not need to assume normal or multivariate normal. Uncertainty does not need to be even tailed.
+1.  Do not need to assume normal or multivariate normal. Uncertainty does not need to be symmetric.
 
-2.  Differences (say across groups) in uncertainty is allowed. Do not need to assume groups have same standard errors. One can better account for and/or probe situations where a certain group has a lot or little variability.
+2.  Differences (say across groups) in uncertainty are allowed. Do not need to assume groups have same standard errors. One can better account for and/or probe situations where a certain group has a lot or little variability.
 
 3.  Easy to calculate uncertainty
 
 ## CIs around a particular value
 
-With your current knowledge, calculate a 95% CI around parent = 72 inches, to tell you what is possible for the sample mean at that hight.
+With your current knowledge, calculate a 95% CI around parent = 72 inches, to tell you what is possible for the sample mean at that height.
 
 $$  \hat{Y}\pm t_{critical} * se_{residual}*\sqrt{\frac {1}{n}+\frac{(X-\bar{X})^2}{(n-1)s_{X}^2}}  $$
 
@@ -298,7 +298,7 @@ spread_draws(b_Intercept, b_parent) %>%
 
 ```
 
-## 3. Be comfortable integrating prior knowledge
+## 3. Be comfortable integrating prior knowledge {.smaller}
 
 -   Priors insert knowledge you have outside of your data into your model
 
@@ -316,9 +316,9 @@ spread_draws(b_Intercept, b_parent) %>%
 
 -   We need to put priors on each parameter we want to estimate, here $b_{0}$ & $b_{1}$ (and e).
 
--   $b_{0}$ is the intercept and reflect average child height when parent height is centered.
+-   $b_{0}$ is the intercept and reflects average child height when parent height is centered.
 
--   We know, roughly, what average height of adults are so we can create a distribution, say \~N(66 (5.5 ft), 5). That means we are pretty sure (95%) the average height is between \~4'8 and 6\`4
+-   We know, roughly, what the average height of adults is, so we can create a distribution, say \~N(66 (5.5 ft), 5). That means we are pretty sure (95%) the average height is between \~4'8 and 6'4
 
 ------------------------------------------------------------------------
 
@@ -330,7 +330,7 @@ p.0 <-
   ggplot(aes(x = x, y = dnorm(x, mean = 66, sd = 5))) +
   geom_line() +
   scale_x_continuous(breaks = seq(from = 40, to = 100, by = 10)) +
-  labs(title = "mu ~ dnorm(66, 5)",
+  labs(title = "b0 ~ dnorm(66, 5)",
        y = "density")
 
 p.0
@@ -352,7 +352,7 @@ p.1 <-
   ggplot(aes(x = x, y = dnorm(x, mean = 0, sd = 5))) +
   geom_line() +
   scale_x_continuous(breaks = seq(from = -15, to = 15, by = 3)) +
-  labs(title = "mu ~ dnorm(0, 5)",
+  labs(title = "b1 ~ dnorm(0, 5)",
        y = "density")
 
 p.1
@@ -387,21 +387,23 @@ g.pp
 
 -   This is exactly what we do with standard "frequentist" methods. They have implicit priors such that all values, from negative infinity to positive infinity are equally likely.
 
--   If we use priors from a uniform distribution we will get the EXACT same results as a frequentist method.
+-   If we use priors from a uniform distribution we will get essentially the same results as a frequentist method.
 
-## Tying it together
+## Tying it together {.smaller}
 
 1.  Be comfortable with a different estimation algorithm
 2.  Think of results in terms of distributions
 3.  Be comfortable integrating prior knowledge
 
-$$p(\theta | data) \propto \frac{p(data | \theta) \times p(\theta )}{p(data)}$$ P(θ\|data) is the posterior probability.
+$$p(\theta | data) = \frac{p(data | \theta) \times p(\theta )}{p(data)}$$
+
+P(θ\|data) is the posterior probability.
 
 P(θ) is the prior probability.
 
 p(data\| $\theta$ ) is the likelihood.
 
-p(data) can be ignored, it is just a normalized coefficient
+p(data) can be ignored, it is just a normalizing constant
 
 ## Combining the three components
 
@@ -422,7 +424,7 @@ d <-
          likelihood = dbinom(x = 6, size = 9, prob = probability)) %>% 
   group_by(row) %>% 
   mutate(posterior = prior * likelihood / sum(prior * likelihood)) %>% 
-  gather(key, value, -probability, -row) %>% 
+  pivot_longer(c(prior, likelihood, posterior), names_to = "key", values_to = "value") %>% 
   ungroup() %>% 
   mutate(key = factor(key, levels = c("prior", "likelihood", "posterior")),
          row = factor(row, levels = c("flat", "stepped", "Laplace"))) 
@@ -471,7 +473,7 @@ library(gridExtra)
 grid.arrange(p1, p2, p3, ncol = 3)
 ```
 
-## sample size influence
+## Sample size influence
 
 ```{r, echo = FALSE}
 
@@ -493,7 +495,7 @@ s <- tibble(theta =   seq(from = 0,     to = 1, by = .001),
   mutate(marginal_likelihood = sum(Prior * Likelihood)) %>% 
   mutate(Posterior           = (Prior * Likelihood) / marginal_likelihood) %>% 
   select(theta, Prior, Likelihood, Posterior) %>% 
-  gather(key, value, -theta) %>% 
+  pivot_longer(-theta, names_to = "key", values_to = "value") %>% 
   mutate(key = factor(key, levels = c("Prior", "Likelihood", "Posterior")))  
 
 small <- ggplot(s, aes(x = theta, ymin = 0, ymax = value)) +
@@ -516,7 +518,7 @@ l <- tibble(theta =   seq(from = 0,     to = 1, by = .001),
   mutate(marginal_likelihood = sum(Prior * Likelihood)) %>% 
   mutate(Posterior           = (Prior * Likelihood) / marginal_likelihood) %>% 
   select(theta, Prior, Likelihood, Posterior) %>% 
-  gather(key, value, -theta) %>% 
+  pivot_longer(-theta, names_to = "key", values_to = "value") %>% 
   mutate(key = factor(key, levels = c("Prior", "Likelihood", "Posterior"))) 
   
  large <- ggplot(l, aes(x = theta, ymin = 0, ymax = value)) +
@@ -544,7 +546,7 @@ select(b_parent) %>%
 
 ## Going from prior to posterior
 
-With a prior for b0 of N(0, .5)
+With a prior for b1 of N(0, .5)
 
 ```{r}
 #| code-fold: true
@@ -557,7 +559,7 @@ spread_draws(b_Intercept, b_parent) %>%
 
 ## Going from prior to posterior
 
--   plusible lines prior to data --\> plausible lines after data
+-   plausible lines prior to data --\> plausible lines after data
 
 ```{r, echo = FALSE}
 library(modelr)
@@ -588,16 +590,16 @@ data_grid(parent = seq_range(parent, n = 101)) %>%
 (g.pp | g.pp2)
 ```
 
-## What is confusing:
+## What is confusing: {.smaller}
 
 ::: incremental
--   Is it a philosophical different frame work? We can talk about how it is p(H0\|d) vs p(d\|H0) but it really doesn't matter. Become a Bayesian just means using the algorithm, and again, most of us don't have strong algo preferences
+-   Is it a philosophically different framework? We can talk about how it is p(H0\|d) vs p(d\|H0) but it really doesn't matter. Becoming a Bayesian just means using the algorithm, and again, most of us don't have strong algo preferences
 -   Technically we don't have P-values, but Bayesian has analogues. Technically there isn't NHST (because no null distribution to create sampling distribution) but you can easily do it.\
 -   Why don't we do this already? Isn't frequentist better? Historical accident due to computation limitations
 -   Bayes Factors. Mostly garbage (imho) as they can be easily manipulated. But they have their place. BFs =/= Bayesian.
 :::
 
-## First bayes example
+## First Bayes example
 
 ```{r}
 #| code-fold: true
@@ -613,13 +615,13 @@ galton.data %>%
 
 ```
 
-## model we want to fit
+## Model we want to fit
 
 $$ child_i \sim Normal( \mu_i , \sigma )\ $$
 
 $$\mu_i = \beta_0 + \beta_1  parent_i $$
 
-## regression with brms
+## Regression with brms
 
 ```{r}
 #| code-fold: true
@@ -657,12 +659,12 @@ ggplot(aes(x = b_parent)) +
   ggplot(aes(x = x, y = dnorm(x, mean = 68, sd = 5))) +
   geom_line() +
   scale_x_continuous(breaks = seq(from = 0, to = 100, by = 10)) +
-  labs(title = "mu ~ dnorm(68, 5)",
+  labs(title = "b0 ~ dnorm(68, 5)",
        y = "density")
 
 ```
 
-## Prior for regression coefficent
+## Prior for regression coefficient
 
 ```{r}
 #| code-fold: true
@@ -670,7 +672,7 @@ ggplot(aes(x = b_parent)) +
   ggplot(aes(x = x, y = dnorm(x, mean = 0, sd = 5))) +
   geom_line() +
   scale_x_continuous(breaks = seq(from = -15, to = 15, by = 3)) +
-  labs(title = "mu ~ dnorm(0, 5)",
+  labs(title = "b1 ~ dnorm(0, 5)",
        y = "density")
 ```
 
@@ -773,7 +775,7 @@ spread_draws(b_Intercept, b_parent.c) %>%
 ggplot(aes(y = as.factor(.width), x = b_parent.c, xmin = .lower, xmax = .upper)) + geom_pointinterval() 
 ```
 
-## prior and posterior plotted together
+## Prior and posterior plotted together
 
 ```{r}
 #| code-fold: true
@@ -788,7 +790,7 @@ fit.2 %>%
 
 ::::: columns
 ::: {.column width="50%"}
-If we examine a expected/predicted mean at a certain value across all of our samples we directly compute our uncertainty. In contrast to frequentist where we have to use an ugly equation, which has big assumptions.
+If we examine an expected/predicted mean at a certain value across all of our samples we directly compute our uncertainty. In contrast to frequentist where we have to use an ugly equation, which has big assumptions.
 :::
 
 ::: {.column width="50%"}
@@ -821,8 +823,8 @@ fit.2 %>%
 
 ## Predicted/fitted values
 
--   What did we do? We calculated the value of our DV when our predictor = -4.3 units under the mean (64 inches). (Basically a slice of the regression band from a few slides ago)
+-   What did we do? We calculated the value of our DV when our predictor = 4.3 units under the mean (64 inches). (Basically a slice of the regression band from a few slides ago)
 
 -   How did we do it? We fed our model an X that we were interested in to calculate a Y-hat.
 
--   We will be using this idea A. LOT. This isn't Bayesian specific. Instead it is a way you should think about all models. It is often VERY useful to use (e.g., getting group values when using dummy's, testing contrasts, etc).
+-   We will be using this idea A. LOT. This isn't Bayesian specific. Instead it is a way you should think about all models. It is often VERY useful to use (e.g., getting group values when using dummies, testing contrasts, etc).

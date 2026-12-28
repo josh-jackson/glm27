@@ -1,5 +1,5 @@
 ---
-title: "Untitled"
+title: "Homework 4.5"
 ---
 
 
@@ -7,7 +7,7 @@ title: "Untitled"
 
 The variables include:
 
--   **Happiness**: "“Please imagine a ladder, with steps numbered from 0 at the bottom to 10 at the top. The top of the ladder represents the best possible life for you and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?”
+-   **Happiness**: “Please imagine a ladder, with steps numbered from 0 at the bottom to 10 at the top. The top of the ladder represents the best possible life for you and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?”
 
 -   **GDP**: Log gross domestic product per capita
 
@@ -36,7 +36,7 @@ Run a 1-predictor regression on any 2 variables of your choice, excluding Countr
 -   Interpret all significance tests of the coefficients
 -   Interpret the omnibus test
 -   Interpret the Residual Standard Error and $R^2$
--   Make an appropriate figure. Do not use the defualts (aka change the background, the colors used, etc.). You must have meaningful labels for your axes.
+-   Make an appropriate figure. Do not use the defaults (aka change the background, the colors used, etc.). You must have meaningful labels for your axes.
 
 ## Question 2
 
@@ -44,7 +44,7 @@ Run a 2-predictor regression. Use the same outcome variable as above. Use the sa
 
 -   Write the equation
 -   Interpret all coefficients
--   Interpret all significance tests around the coefficients. Did the inference you make about predictor 1 in Question 1 change here in Question 2?
+-   Interpret all significance tests around the coefficients. Did the inference you made about predictor 1 in Question 1 change here in Question 2?
 -   Interpret the omnibus test
 -   Interpret the model fit
 -   Directly compare these 2 models (hint: it's a single function, you might need to use Google). Which model is preferable?
@@ -52,12 +52,12 @@ Run a 2-predictor regression. Use the same outcome variable as above. Use the sa
 
 ## Question 3
 
-Run a 3-predictor regression. Use the same outcome variable as above. Use the same predictor 1 & predictor 2 as you did in Quesiton 2. You are now adding an additional predictor.
+Run a 3-predictor regression. Use the same outcome variable as above. Use the same predictor 1 & predictor 2 as you did in Question 2. You are now adding an additional predictor.
 
 -   Write the equation
 -   Interpret all coefficients
--   Interpret all significance tests around the coefficients. Did the inference you make about predictor 1 and predcitor 2 change here?
+-   Interpret all significance tests around the coefficients. Did the inference you made about predictor 1 and predictor 2 change here?
 -   Interpret the omnibus test
 -   Interpret the model fit
--   Directly compare this model to the one you ran in question 2. Which model is preferable?
--   Make an appropriate figure of this 2 predictor model
+-   Directly compare this model to the one you ran in Question 2. Which model is preferable?
+-   Make an appropriate figure of this 3 predictor model

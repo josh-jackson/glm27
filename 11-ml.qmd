@@ -1,14 +1,13 @@
 ---
-title: bootstrapping 
-format: revealjs
-slide-number: true
-editor: visual
+title: "Resampling: bootstrapping and permutation"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
 execute:
   echo: true
-html:
-  code-fold: true
-  code-summary: Show the code
-  scrollable: true
+editor: source
 ---
 
 ## Today
@@ -30,7 +29,7 @@ Single Estimate of the Population Parameter
 
 -   Sampling distribution of mean derived from sample statistics
 
--   Built a 95% confidence interval around the sample mean
+-   Build a 95% confidence interval around the sample mean
 
 -   We've been **relying on a single estimate** of the population parameter (except for with Bayesian methods).
 
@@ -152,10 +151,10 @@ heights <- c(165, 165, 178, 170, 172, 173)
 sample_means <- NULL # Initialize list to store sample means
 
 # Append the mean of bootstrap sample heights to *sample_means*
-for(i in 1:boot){ #<<
-  this_sample <- sample(heights, size = length(heights), replace = T) #<<
-  sample_means <- c(sample_means, mean(this_sample)) #<<
-} #<<
+for(i in 1:boot){
+  this_sample <- sample(heights, size = length(heights), replace = T)
+  sample_means <- c(sample_means, mean(this_sample))
+}
 ```
 
 ## Comparison
@@ -237,7 +236,7 @@ mean_res = mean(response)
 
 data.frame(x = response) %>%
   ggplot(aes(x)) +
-  geom_histogram(aes(y = ..density..), 
+  geom_histogram(aes(y = after_stat(density)), 
                  binwidth = 150, 
                  fill = "lightgrey",
                  color = "black")+
@@ -250,7 +249,7 @@ data.frame(x = response) %>%
              linewidth = 2)+
   geom_vline(aes(xintercept = mean_res, color = "Mean"), 
              linewidth = 2)+
-  labs(x = "Reponse time (ms)", title = "Response Time Distribution") + cowplot::theme_cowplot(font_size = 20)
+  labs(x = "Response time (ms)", title = "Response Time Distribution") + cowplot::theme_cowplot(font_size = 20)
 ```
 
 ------------------------------------------------------------------------
@@ -280,7 +279,6 @@ quantile(response_means, probs = c(.025, .975))
 
 ```{r}
 #| code-fold: true
-#| 
 data.frame(means = response_means) %>%
   ggplot(aes(x = means)) + 
   geom_histogram(color = "white") +
@@ -314,7 +312,7 @@ for(i in 1:boot){
 #| code-fold: true
 data.frame(medians = response_med) %>%
   ggplot(aes(x = medians)) + 
-  geom_histogram(aes(y = ..density..),
+  geom_histogram(aes(y = after_stat(density)),
                  color = "white", fill = "grey") +
   geom_density() +
   geom_vline(aes(xintercept = mean(response_med), color = "mean"), 
@@ -353,7 +351,7 @@ for(i in 1:boot){
 #| code-fold: true
 data.frame(sds = response_sd) %>%
   ggplot(aes(x = sds)) + 
-  geom_histogram(aes(y = ..density..),color = "white", fill = "grey") +
+  geom_histogram(aes(y = after_stat(density)),color = "white", fill = "grey") +
   geom_density() +
   geom_vline(aes(xintercept = mean(response_sd), color = "mean"), 
              linewidth = 2) +
@@ -378,7 +376,7 @@ quantile(response_sd,
 
 ## Other Estimators?
 
-You can bootstrap estimates and 95% confidence intervals for *any* statistics you'll need to estimate.
+You can bootstrap estimates and 95% confidence intervals for *any* statistic you'll need to estimate.
 
 Things you should learn how to do in `R`:
 
@@ -388,7 +386,7 @@ Things you should learn how to do in `R`:
 
 ------------------------------------------------------------------------
 
-The `boot` package and function provides some help to speed this process along. Things you should learn how to do in R:
+The `boot` package and function provides some help to speed this process along.
 
 ```{r}
 library(boot)
@@ -397,7 +395,7 @@ library(boot)
 rsq <- function(data, indices) {
   d <- data[indices,] # allows boot to select sample
   fit <- lm(mpg ~ wt + disp, data = d) # this is the code you would have run
-  return(summary(fit)$r.square)
+  return(summary(fit)$r.squared)
 }
 
 results <- boot(data = mtcars, statistic = rsq, R = 10000)
@@ -426,7 +424,7 @@ In this district, Verizon provides line service to both Verizon and non-Verizon 
 
 ```{r}
 #| code-fold: true
-Verizon = read.csv("https://raw.githubusercontent.com/shellyc26/psy5067/master/data/Verizon.csv")
+Verizon = read.csv("Verizon.csv")
 ```
 
 ```{r}
@@ -502,8 +500,8 @@ set.seed(5067)
 boot <- 10000
 difference <- NULL
 
-subsample_CLEC = Verizon %>% filter(Group == "CLEC") #<<
-subsample_ILEC = Verizon %>% filter(Group == "ILEC") #<<
+subsample_CLEC = Verizon %>% filter(Group == "CLEC")
+subsample_ILEC = Verizon %>% filter(Group == "ILEC")
 ```
 
 ## One Solution
@@ -518,14 +516,14 @@ subsample_CLEC = Verizon %>% filter(Group == "CLEC")
 subsample_ILEC = Verizon %>% filter(Group == "ILEC")
 
 for(i in 1:boot){
+  # Sample (with replacement) non-Verizon group (CLEC) customers
+  sample_CLEC = sample(subsample_CLEC$Time,
+                       size = nrow(subsample_CLEC),
+                       replace = T)
   # Sample (with replacement) Verizon group (ILEC) customers
-  sample_CLEC = sample(subsample_CLEC$Time, #<<
-                       size = nrow(subsample_CLEC), #<<
-                       replace = T) #<<
-  # Sample (with replacement) Non-Verizon group (CLEC) customers
-  sample_ILEC = sample(subsample_ILEC$Time, #<<
-                       size = nrow(subsample_ILEC), #<<
-                       replace = T) #<<
+  sample_ILEC = sample(subsample_ILEC$Time,
+                       size = nrow(subsample_ILEC),
+                       replace = T)
 }
 ```
 
@@ -541,18 +539,18 @@ subsample_CLEC = Verizon %>% filter(Group == "CLEC")
 subsample_ILEC = Verizon %>% filter(Group == "ILEC")
 
 for(i in 1:boot){
-  # Sample (with replacement) Verizon group (ILEC) customers
+  # Sample (with replacement) non-Verizon group (CLEC) customers
   sample_CLEC = sample(subsample_CLEC$Time, 
                        size = nrow(subsample_CLEC), 
                        replace = T)
-  # Sample (with replacement) Non-Verizon group (CLEC) customers
+  # Sample (with replacement) Verizon group (ILEC) customers
   sample_ILEC = sample(subsample_ILEC$Time, 
                        size = nrow(subsample_ILEC), 
                        replace = T)
   
   # Calculate the difference in means between the two groups
   # Append the difference value to a list
-  difference <- c(difference, mean(sample_CLEC) - mean(sample_ILEC)) #<<
+  difference <- c(difference, mean(sample_CLEC) - mean(sample_ILEC))
 }
 ```
 
@@ -562,7 +560,7 @@ for(i in 1:boot){
 #| code-fold: true
 data.frame(differences = difference) %>%
   ggplot(aes(x = differences)) + 
-  geom_histogram(aes(y = ..density..),color = "white", fill = "grey") +
+  geom_histogram(aes(y = after_stat(density)),color = "white", fill = "grey") +
   geom_density() +
   geom_vline(aes(xintercept = mean(differences), color = "mean"), 
              linewidth = 2) +
@@ -605,7 +603,7 @@ Bootstrapping will **NOT** help you deal with:
 
 **Jackknife Resampling** is a method where researchers generate n sub-samples, each leaving out one observation. The method is very similar to bootstrapping except **the way that we create the sub-samples**.
 
-------------------------------------------------------------------------
+## {.smaller}
 
 Friends Example. If you decide to jackknife their heights, you would draw six sub-samples and calculate their respective mean height.
 
@@ -626,7 +624,7 @@ paste("First Sub-sample: ", toString(friends[-1]))
 paste("Second Sub-sample: ", toString(friends[-2]))
 ```
 
-```{r, , echo = F}
+```{r, echo = F}
 paste("Third Sub-sample: ", toString(friends[-3]))
 ```
 
@@ -727,7 +725,7 @@ random_A %>% pull(rating) %>% mean() - random_B %>% pull(rating) %>% mean()
 
 ------------------------------------------------------------------------
 
-Repeat the previous step numerous times to impose a null distribution of mean differences
+Repeat the previous step numerous times to build a null distribution of mean differences
 
 ```{r}
 observed_diff <- perm_df %>% filter(group == 'A') %>% pull(rating) %>% mean() - perm_df %>% filter(group == 'B') %>% pull(rating) %>% mean()
@@ -805,11 +803,7 @@ random_ILEC <- Verizon[-random_indices,]
 
 1.  Put this in a for loop
 
---
-
 2.  Construct a list of mean differences
-
---
 
 3.  Determine the number of (random) mean differences greater than the observed difference in means (8.10).
 
@@ -823,7 +817,7 @@ observed_diff <- mean(subsample_CLEC$Time) - mean(subsample_ILEC$Time)
 set.seed(1048596) # Set random seed
 perm = 1000 # Set number of permutations
 
-differences <- NULL #<<
+differences <- NULL
 ```
 
 ## One Way to do this
@@ -843,8 +837,8 @@ for (i in 1:perm){
   random_CLEC <- Verizon[random_indices,]
   random_ILEC <- Verizon[-random_indices,]
   
-  differences <- c(differences, #<<
-                   mean(random_CLEC$Time) - mean(random_ILEC$Time)) #<<
+  differences <- c(differences,
+                   mean(random_CLEC$Time) - mean(random_ILEC$Time))
 }
 
 ```
@@ -870,8 +864,8 @@ for (i in 1:perm){
                    mean(random_CLEC$Time) - mean(random_ILEC$Time))
 }
 
-paste("Number of mean differences greater than observed difference: ", sum(differences > observed_diff)) #<<
-paste("p-value: ", sum(differences > observed_diff)/length(differences)) #<<
+paste("Number of mean differences greater than observed difference: ", sum(differences > observed_diff))
+paste("p-value: ", sum(differences > observed_diff)/length(differences))
 ```
 
 ## Visualization
@@ -897,4 +891,4 @@ ggplot(perm_df, aes(x = diff)) +
 -   Permutation testing is useful for hypothesis testing because we can easily derive a $p$-value
 -   Can be used when data violates common assumptions about the data (i.e., homogeneity of variance and normality)
 -   Assumption that the observations need to be exchangeable. Some observations may not be exchangeable (e.g., time series data - data collected at different time points)
--   Sample size needs to be large. No point randomly shuffling 1,000 times when the possible permutation is less than 1000.
+-   Sample size needs to be large. No point randomly shuffling 1,000 times when the number of possible permutations is less than 1,000.

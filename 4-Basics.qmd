@@ -1,13 +1,13 @@
 ---
-title: GLM basics III 
-format: revealjs
-slide-number: true
+title: "GLM basics III"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
 execute:
   echo: true
-html:
-  code-fold: true
-  code-summary: Show the code
-  scrollable: true
+editor: source
 ---
 
 ## Statistical Inference
@@ -24,11 +24,11 @@ library(broom)
 
 -   To assess how well our model fits the data, we simply take all the variability in our outcome and partition it into different categories. For now, we will partition it into two categories: the variability that is predicted by (explained by) our model, and variability that is not.
 
-## Partitioning variation
+## Partitioning variation {.smaller}
 
 -   We formally test how well we are doing with our guesses by partitioning variation
 
--   To the extent that we can generate different predicted values of Y, based on the values of the predicors, we are doing well in our prediction
+-   To the extent that we can generate different predicted values of Y, based on the values of the predictors, we are doing well in our prediction
 
 $$\sum (Y - \bar{Y})^2 = \sum (\hat{Y} -\bar{Y})^2 + \sum(Y - \hat{Y})^2$$
 
@@ -44,11 +44,11 @@ The relative magnitude of sums of squares, especially in more complex designs, p
 
 $$\Large s^2_Y = s^2_{\hat{Y}} + s^2_{e}$$
 
-## Partitioning variance in Y
+## Partitioning variance in Y {.smaller}
 
 Consider the case with no correlation between X and Y
 
-## $$\Large \hat{Y} = \bar{Y} + r_{xy} \frac{s_{y}}{s_{x}}(X-\bar{X})$$
+$$\Large \hat{Y} = \bar{Y} + r_{xy} \frac{s_{y}}{s_{x}}(X-\bar{X})$$
 
 $$\Large \hat{Y} = \bar{Y}$$
 
@@ -100,7 +100,7 @@ d1.f %>%
   theme_bw(base_size = 35)
 ```
 
-## Example
+## Example {.smaller}
 
 ```{r}
 #| code-fold: true
@@ -110,7 +110,7 @@ summary(fit.1)
 summary(fit.1)$r.squared
 ```
 
-## Example
+## Example {.smaller}
 
 ```{r}
 #| code-fold: true
@@ -129,7 +129,7 @@ galton.fits = augment(fit.1)
 cor(galton.fits$child, galton.fits$.fitted)
 ```
 
-## Computing Sum of Squares
+## Computing Sum of Squares {.smaller}
 
 $$\Large \frac{SS_{Model}}{SS_{Y}} = R^2$$ $$\Large SS_{Model} = R^2({SS_{Y})}$$
 
@@ -139,7 +139,7 @@ $$\Large SS_{residual} = SS_{Y} - R^2({SS_{Y})}$$
 
 $$\Large  SS_{residual} = (1- R^2){SS_{Y}}$$
 
-## Using `R` To Check Yourself
+## Using `R` To Check Yourself {.smaller}
 
 $$SS_{residual} = (1- R^2){SS_{Y}}$$
 
@@ -159,7 +159,7 @@ ssResidual
 
 ```
 
-???
+## Partitioning one point
 
 ```{r,echo=FALSE, message=FALSE, warning = F}
 #| code-fold: true
@@ -185,22 +185,22 @@ ggplot(d1.f , aes(x=x.1, y=y.1)) +
   geom_segment(aes( xend = x.1, yend = .fitted, color = color))+
   geom_hline(aes(yintercept = mean(y.1)))+
   scale_color_manual(values = newcolors)+
-  guides(color = F)+
+  guides(color = "none")+
   theme_bw(base_size = 20)
 ```
 
-## Mean Square Error (MSE) (msw/msr)
+## Mean Square Error (MSE) {.smaller}
 
 -   AKA square of residual standard error/deviation (sigma)
 -   *Unbiased* estimate of error variance
 -   Measure of discrepancy between the data and the model
 -   The MSE is the variance of data around the fitted regression line
 -   Just like with MSwithin, which was variance around predicted group means
--   It is the mean of the square of the residuals
+-   It is (almost) the mean of the squared residuals: divide by the residual *df* ($n - 2$ here), not $n$, to make it unbiased
 
 ```{r}
 head(fit.1$residuals)
-mse = round(mean(fit.1$residuals ^ 2), digits = 2)
+mse = round(sum(fit.1$residuals ^ 2) / fit.1$df.residual, digits = 2)
 mse
 ```
 
@@ -228,7 +228,7 @@ $$\hat{\sigma} = \sqrt{\frac{SS_{\text{Residual}}}{df_{\text{Residual}}}} = s_{Y
 
 -   interpreted in original units (unlike $R^2$)
 
--   standard deviation of Y not accounted by model
+-   standard deviation of Y not accounted for by the model
 
 ## Residual standard error/deviation or standard error of the estimate
 
@@ -257,9 +257,9 @@ sqrt(mse)
 -   Standard deviation of the residual, standard error of the estimate, MSE...
 -   We will refer to this as sigma, and use estimated sigma, as we do not know the population value ( $\hat{\sigma}$ )
 -   It is interpreted in original units (unlike $R^2$ )
--   It is the standard deviation of Y not accounted by the model (i.e., residuals)
+-   It is the standard deviation of Y not accounted for by the model (i.e., residuals)
 
-## Why do we care about sigma?
+## Why do we care about sigma? {.smaller}
 
 -   Let's simulate!
 -   Data generating process:
@@ -268,7 +268,7 @@ $$Y_{i} \sim\mathcal{N}(\mu,\,\sigma)\ $$
 
 -   In English: our DV for individual $i$ is distributed normally with a mean of $\mu$ and a standard deviation of $\sigma$
 
--   This describes how we think our DVs are generated, and the paramters of interest A a standard regression model assumes this, but we will see other DGPs such as binomial or poisson that do not
+-   This describes how we think our DVs are generated, and the parameters of interest. A standard regression model assumes this, but we will see other DGPs such as binomial or poisson that do not
 
 -   For normal, $\mu$ gets all the focus but $\sigma$ is just as important
 
@@ -386,7 +386,7 @@ In regression, there are several inferential tests being conducted at once. The 
 
 $$\Large H_{0}: \rho_{XY}^2= 0$$
 
-$$\Large H_{0}: \rho_{XY}^2 \neq 0$$
+$$\Large H_{1}: \rho_{XY}^2 \neq 0$$
 
 It is possible to calculate the significance of your regression with a correlation test. In fact, it would seem quite practical and logical to do so.
 
@@ -394,7 +394,7 @@ It is possible to calculate the significance of your regression with a correlati
 
 However, historically we use a different probability distribution -- **the *F* distribution** to estimate the significance of our model. It's important to know that these methods are mathematically equivalent. But the *F* distribution is useful here, because it works with our ability to partition variance.
 
-## Model Comparisons
+## Model Comparisons {.smaller}
 
 -   So the omnibus $F$-statistic is the ratio of MSregression to MSresidual
 -   Test of overall significance. Does your model give a better fit to the data than a model that contains no independent variables?
@@ -439,9 +439,9 @@ anova(fit.1)
 anova(fit.1, fit.0)
 ```
 
-## Model Comparisons
+## Model Comparisons {.smaller}
 
--   Model comparisons are redundant with nil/null hypotheses and coefficient tests right now, be they'll be more flexible down the road
+-   Model comparisons are redundant with nil/null hypotheses and coefficient tests right now, but they'll be more flexible down the road
 -   Key is to start thinking about your implicit alternative models
 -   The ultimate goal would be to create two models that represent two equally plausible theories
 -   Theory A is made up of components XYZ, whereas theory B has QRS components. You can then ask which theory (model) is better.
@@ -457,7 +457,7 @@ $$\Large H_{0}: \beta_{1}= 0$$ $$\Large H_{1}: \beta_{1} \neq 0$$
 
 -   Does X provide any explanatory power regarding the variability of Y?
 
--   Is the the average value the best guess (i.e., is Y bar equal to the predicted value of Y?)
+-   Is the average value the best guess (i.e., is Y bar equal to the predicted value of Y?)
 
 -   Is the regression line flat?
 
@@ -465,7 +465,7 @@ $$\Large H_{0}: \beta_{1}= 0$$ $$\Large H_{1}: \beta_{1} \neq 0$$
 
 ## Regression coefficient
 
-$$\Large se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-r_{xy}^2}{n-2}}}$$ $$\Large t(n-2) = \frac{b_{1}}{se_{b}}$$
+$$se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-r_{xy}^2}{n-2}}}$$ $$\Large t(n-2) = \frac{b_{1}}{se_{b}}$$
 
 ## SE_b
 
@@ -483,10 +483,10 @@ $$\Large se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-r_{xy}^2}{n-2}}}$$ $$\Large
 
     -   farther from the mean, less information, thus more uncertainty
 
-## Confidence interval for coefficents
+## Confidence interval for coefficients
 
 -   Same equation as we've been working with
--   Estimate plus minus 1.96\*se
+-   Estimate plus or minus $t_{critical}$ \* se (about 1.96\*se in large samples)
 
 ## Confidence bands for regression line
 
@@ -519,11 +519,11 @@ plot_grid(p1, p2, ncol=2, labels = c("N = 1000", "N = 100"))
 
 $$\hat{Y}\pm t_{critical} * se_{residual}*\sqrt{\frac {1}{n}+\frac{(X-\bar{X})^2}{(n-1)s_{X}^2}}$$
 
-## Prediction band
+## Prediction band {.smaller}
 
--   We are predicting and individual *i*'s score, not the $\hat{Y}$ for a particular level of $X$. (A new $Y_i$ given $X$, rather than $\bar{Y}$ given $X$ )
+-   We are predicting an individual *i*'s score, not the $\hat{Y}$ for a particular level of $X$. (A new $Y_i$ given $X$, rather than $\bar{Y}$ given $X$ )
 -   Because there is greater variation in predicting an individual value rather than a collection of individual values (i.e., the mean) the prediction band is greater
--   Combines unknown variability in 1) the estimated mean (as reflected in se of b) 2) peoples scores around mean (residual standard error)
+-   Combines unknown variability in 1) the estimated mean (as reflected in se of b) 2) people's scores around the mean (residual standard error)
 
 $$\hat{Y}\pm t_{critical} * se_{residual}*\sqrt{1+ \frac {1}{n}+\frac{(X-\bar{X})^2}{(n-1)s_{X}^2}}$$
 
@@ -548,6 +548,8 @@ pred
 ```
 
 ------------------------------------------------------------------------
+
+## Can you... {.smaller}
 
 -   Can you get an individual's predicted score & residual from an equation?
 -   Can you calculate b0 & b1?
@@ -592,7 +594,7 @@ $$\large \hat{Y} = b_0 + b_1X_1 + b_2X_2 + \dots+b_kX_k$$
 
     -   similar to semi-partial correlation -- represents part of each $X$
 
-## Interpretting multiple regression model
+## Interpreting a multiple regression model
 
 $$\large \hat{Y} = b_0 + b_1X_1 + b_2X_2 + \dots+b_kX_k$$
 
@@ -601,7 +603,7 @@ $$\large \hat{Y} = b_0 + b_1X_1 + b_2X_2 + \dots+b_kX_k$$
 
 ------------------------------------------------------------------------
 
--   Residual in simple regression can be thought of as a measure of $Y$ that is left over after accounting for your DV
+-   Residual in simple regression can be thought of as a measure of $Y$ that is left over after accounting for your IV
 
 -   Partial correlation can be created by:
 
@@ -609,7 +611,7 @@ $$\large \hat{Y} = b_0 + b_1X_1 + b_2X_2 + \dots+b_kX_k$$
     2.  create a measure of $Y$ that is independent of $X_2$
     3.  correlate the new measures
 
-## Example
+## Example {.smaller}
 
 ```{r, message=FALSE}
 #| code-fold: true
@@ -619,7 +621,7 @@ library(psych)
 describe(stress.data$Stress)
 ```
 
-## Example
+## Example {.smaller}
 
 ```{r}
 #| code-fold: true
@@ -627,9 +629,9 @@ mr.model <- lm(Stress ~ Support + Anxiety, data = stress.data)
 tidy(mr.model)
 ```
 
-???
-
+::: notes
 If a univariate regression is estimating the best-fit line, what is this estimating?
+:::
 
 ## Visualizing multiple regression
 
@@ -645,7 +647,7 @@ visreg2d(mr.model,"Support", "Anxiety", plot.type = "persp")
 
 Just like with univariate regression, we calculate the OLS solution. As a reminder, this calculation will yield the estimate that reduces the sum of the squared deviations from the line:
 
-$$\large \hat{Y} = b_0 + b_{1}X1 + b_{2}X_2$$ $$\large \text{minimize} \sum (Y-\hat{Y})^2 $$
+$$\large \hat{Y} = b_0 + b_{1}X_1 + b_{2}X_2$$ $$\large \text{minimize} \sum (Y-\hat{Y})^2 $$
 
 ## Calculating the standardized partial regression coefficient
 
@@ -710,7 +712,7 @@ $$\large \hat{Y} = b_{0} + b_{1}X_{1} + b_{2}X_{2}$$
 -   $\hat{Y}$ is a linear combination of Xs
 -   $r_{Y\hat{Y}}$ = multiple correlation = R
 
---
+. . .
 
 $$\large R = \sqrt{b_{1}^*r_{Y1} + b_{2}^*r_{Y2}}$$ $$\large R^2 = {b_{1}^*r_{Y1} + b_{2}^*r_{Y2}}$$
 
@@ -722,13 +724,13 @@ $$\large R = \sqrt{b_{1}^*r_{Y1} + b_{2}^*r_{Y2}}$$ $$\large R^2 = {b_{1}^*r_{Y1
 
 ![](Slide8.jpeg)
 
-## significance tests
+## Significance tests
 
--   $R^2$ (omnibus)\
--   Regression Coefficients\
+-   $R^2$ (omnibus)
+-   Regression coefficients
 -   Increments to $R^2$
 
-## R-squared, $R^2$
+## R-squared ($R^2$)
 
 -   Same interpretation as before
 
@@ -736,15 +738,17 @@ $$\large R = \sqrt{b_{1}^*r_{Y1} + b_{2}^*r_{Y2}}$$ $$\large R^2 = {b_{1}^*r_{Y1
 
 -   Adjusted/Shrunken $R^2$ takes into account the number of predictors in your model
 
-## Adjusted R-squared, $\text{Adj} R^2$
+## Adjusted R-squared {.smaller}
 
 $$\large R_{A}^2 = 1 - \frac{Var_{res}}{Var_{total}}$$
 
 $$\large R_{A}^2 = 1 - \frac{\frac{SS_{res}}{n-p-1}}{\frac{SS_{total}}{n-1}}$$ $$\large R_{A}^2 = 1 - (1 -R^2)\frac{n-1}{n-p-1}$$
 
-## Adjusted R-squared, $\text{Adj} R^2$
+## Adjusted R-squared {.smaller}
 
-$$\large R_{A}^2 = 1 - (1 -R^2)\frac{n-1}{n-p-1}$$ - What happens if you add many IV's to your model that are uncorrelated with your DV?
+$$\large R_{A}^2 = 1 - (1 -R^2)\frac{n-1}{n-p-1}$$
+
+-   What happens if you add many IVs to your model that are uncorrelated with your DV?
 
 -   What happens as you add more covariates to your model that are highly correlated with your key predictor, X?
 
@@ -764,24 +768,24 @@ summary(mr.model)
 anova(mr.model)
 ```
 
-## Test of individual regression coefficients
+## Test of individual regression coefficients {.smaller}
 
 $$\Large H_{0}: \beta_{X}= 0$$ $$\Large H_{1}: \beta_{X} \neq 0$$
 
-## Test of individual regression coefficients
+## Test of individual regression coefficients {.smaller}
 
 In the case of univariate regression:
 
-$$\Large se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-r_{xy}^2}{n-2}}}$$
+$$se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-r_{xy}^2}{n-2}}}$$
 
 In the case of multiple regression:
 
-$$\Large se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-R_{Y\hat{Y}}^2}{n-p-1}}} \sqrt{\frac {1}{1-R_{i.jkl...p}^2}}$$
+$$se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-R_{Y\hat{Y}}^2}{n-p-1}}} \sqrt{\frac {1}{1-R_{i.jkl...p}^2}}$$
 
 -   As N increases...
 -   As variance explained increases...
 
-## Can you...
+## Can you... {.smaller}
 
 -   write out standardized and unstandardized regression equations?
 -   interpret the coefficients of a multiple regression?
@@ -793,7 +797,7 @@ $$\Large se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-R_{Y\hat{Y}}^2}{n-p-1}}} \s
 library(tidyverse)
 ```
 
-## Warm Up
+## Warm Up {.smaller}
 
 ```{r, echo = FALSE, message=FALSE}
 #| code-fold: true
@@ -822,17 +826,15 @@ mr.model <- lm(Stress ~ Support + Anxiety, data = stress.data)
 summary(mr.model)
 ```
 
-???
-
-## Which variables to include
+## Which variables to include {.smaller}
 
 -   Your goal should be to match the population model (theoretically)
 
--   Including many variables will not bias parameter estimates but will potentially increase degrees of freedom and standard errors; in other words, putting too many variables in your model may make it *more difficult* to find a statistically significant result
+-   Including many variables will not bias parameter estimates but will use up residual degrees of freedom and can increase standard errors; in other words, putting too many variables in your model may make it *more difficult* to find a statistically significant result
 
--   But that's only the case if you add variables unrelated to Y or X; there are some cases in which adding the wrong variables can lead to spurious results. \[Stay tuned for the lecture on causal models.\]
+-   But that's only the case if you add variables unrelated to Y or X; there are some cases in which adding the wrong variables can lead to spurious results. \[More on this in the diagnostics lecture: over control, under control, and colliders.\]
 
-## Hierarchical regression / Model Comparison
+## Hierarchical regression / Model Comparison {.smaller}
 
 **Model comparison:** Comparing how well two (or more) models fit the data in order to determine which model is better.
 
@@ -850,7 +852,9 @@ If we're comparing nested models by incrementally adding or subtracting variable
 
 ## R-square change
 
--   distributed as an F $$F(p.new, N - 1 - p.all) = \frac {R_{m.2}^2- R_{m.1}^2} {1-R_{m.2}^2} (\frac {N-1-p.all}{p.new})$$
+-   distributed as an F
+
+$$F(p.new, N - 1 - p.all) = \frac {R_{m.2}^2- R_{m.1}^2} {1-R_{m.2}^2} (\frac {N-1-p.all}{p.new})$$
 
 -   can also be written in terms of SSresiduals
 
@@ -863,26 +867,26 @@ m.2 <- lm(Stress ~ Support + Anxiety, data = stress.data)
 anova(m.1, m.2)
 ```
 
-## model comparisons
+## Model comparisons
 
 ```{r}
 anova(m.1)
 ```
 
-## model comparisons
+## Model comparisons
 
 ```{r}
 anova(m.2)
 ```
 
-## model comparisons
+## Model comparisons
 
 ```{r}
 #| code-fold: true
 summary(m.2)
 ```
 
-## model comparisons
+## Model comparisons
 
 ```{r, echo = FALSE}
 summary(m.1)

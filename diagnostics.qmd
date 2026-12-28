@@ -1,14 +1,13 @@
 ---
-title: Diagnostics 
-format: revealjs
-slide-number: true
-editor: visual
+title: "Diagnostics"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
 execute:
   echo: true
-html:
-  code-fold: true
-  code-summary: Show the code
-  scrollable: true
+editor: source
 ---
 
 ## Today
@@ -111,13 +110,17 @@ Assumption 1: No measurement error in our independent variables
 
 -   How does measurement error affect our coefficient estimates?
 
--   How does measurement error affect our the standard errors of the coefficients?
+-   How does measurement error affect the standard errors of the coefficients?
 
 -   How can we check this assumption?
 
 ## Reliability Can Help!
 
-If there is measurement error, our coefficient estimates will always *UNDER*-estimate the true parameter. This is because $$r_{xy} = \rho\sqrt{r_{xx}r_{yy}}$$ Measurement error inflates our standard errors, because they add...error
+With one predictor, measurement error makes our estimate *UNDER*-estimate the true association, on average. (With several predictors, the bias can go in either direction.) This is because
+
+$$r_{xy} = \rho\sqrt{r_{xx}r_{yy}}$$
+
+Measurement error inflates our standard errors, because they add...error
 
 There is ALWAYS measurement error. What do we do about this?
 
@@ -137,7 +140,9 @@ Don't use linear models on non-linear data! This will underestimate $R^2$
 
 ## 3. Model
 
-Assumption 3: Correctly specified model - This is especially important for multiple regression.
+Assumption 3: Correctly specified model
+
+-   This is especially important for multiple regression.
 
 -   Two problems:
 
@@ -175,11 +180,11 @@ If your two independent predictors are highly correlated, tolerance gets smaller
 
 $$\text{VIF} = \frac{1}{\text{Tolerance}} = \frac{1}{1-R^2_{12}}$$
 
--   As the standard error becomes larger, the CIs around coefficients becomes larger. When CIs around estimates are large, then we say the coefficients are *unstable.*
+-   As the standard error becomes larger, the CIs around coefficients become larger. When CIs around estimates are large, then we say the coefficients are *unstable.*
 
 ------------------------------------------------------------------------
 
-VIF is not bounded, but generally large numbers (greater than 5 or 10, based on who's giving you the heuristic) indicates a problem.
+VIF is not bounded, but generally large numbers (greater than 5 or 10, depending on who's giving you the heuristic) indicate a problem.
 
 ```{r, message = F}
 #| code-fold: true
@@ -200,15 +205,15 @@ What about interpretation?
 
 -   Partialling only takes variance away from the reliable $(r_{xx})$ part of a measurement.
 
-    -   If a scale has reliability .7 and correlates with another variable at .3, the partialling out the covariate removes .3 of the valid .7 variance or 9% out of 49%
+    -   If a scale has reliability .7 and correlates with another variable at .3, then partialling out the covariate removes .3 of the valid .7 variance or 9% out of 49%
 
-\[[Lynam et al., 2016](../readings/Lynam-2006-Assessment.pdf)\]
+\[[Lynam et al., 2006](https://doi.org/10.1177/1073191106290562)\]
 
 ## Lessons from \[Lynam et al., 2006\]
 
 -   Heterogeneous measures run the risk of greater dissimilarity following partialling. They showed this empirically.
 
--   partialling out sub-scales -- some correlations are even negative
+-   Partialling out sub-scales -- some correlations are even negative
 
 -   **Nothing is a good substitute for good theory and reliable measurement.**
 
@@ -216,7 +221,9 @@ What about interpretation?
 
 ## 3. Model
 
-Assumption 3: Correctly specified model - This is especially important for multiple regression.
+Assumption 3: Correctly specified model
+
+-   This is especially important for multiple regression.
 
 -   Two problems:
 
@@ -224,29 +231,31 @@ Assumption 3: Correctly specified model - This is especially important for multi
 
 > **"Under control" and your coefficient is no longer interpretable**
 
-## Endogeniety
+## Endogeneity
 
 > "Under control" and your coefficient is no longer interpretable
 
-**Endogeniety** is when your your error term is associated with a predictor.
+**Endogeneity** is when your error term is associated with a predictor.
 
 -   Typically when you leave out an important predictor.
 
-------------------------------------------------------------------------
+## {.smaller}
 
 If this is the true model:
 
-$$Y_i = b_0 + b_{1}X_{1} + b_{2}X_{2} + \epsilon_{i}$$ But you only model this:
+$$Y_i = b_0 + b_{1}X_{1} + b_{2}X_{2} + \epsilon_{i}$$
+
+But you only model this:
 
 $$Y_i = b_0 + b_{1}X_{1} + \epsilon_{i}$$
 
 The extra term is absorbed into the error so that
 
-$$Y_i = b_0 + b_{1}X_{1} + (\epsilon_{i} + X_2)$$
+$$Y_i = b_0 + b_{1}X_{1} + (\epsilon_{i} + b_{2}X_{2})$$
 
 If $X_1$ and $X_2$ are correlated, and $X_2$ is associated with $Y_i$ above and beyond $X_1$, then the residual and predictor in the model you ran will be correlated! ( $r_{x_1,\epsilon} \neq 0$ )
 
-## Condition on a collider
+## Conditioning on a collider
 
 Many ways this can happen but one common one is selecting a sample (clinical students, college students) that is associated with your variables of interest (e.g., emotion regulation, memory ability)
 
@@ -377,12 +386,12 @@ library(broom)
 
 -   Check correlation heat maps for expected and unexpected patterns in items
 
-## Screening your data
+## Screening your data {.smaller}
 
 3)  Test assumptions of your model(s)
 
 -   Calculate the VIF of each term
--   Graph residuals by predictors to check for endogeneity.
+-   Graph residuals by predictors to check for non-linearity. (This can't reveal endogeneity: OLS residuals are always uncorrelated with the predictors.)
 -   Graph residuals by fitted values to check for homoscedasticity.
 -   Graph residuals by ID number (or date, or another variable not in your model) to check for independence.
 -   Graph the distribution of residuals or the Q-Q plot to check for normality.
@@ -399,7 +408,7 @@ library(broom)
 
 How do we typically describe or identify outliers?
 
-------------------------------------------------------------------------
+## {.smaller}
 
 Outliers can be described in terms of three different metrics. Each conveys a sense of the magnitude of outliery-ness the case exhibits. However, some metrics also describe the degree to which your inferences will change:
 
@@ -408,7 +417,7 @@ Outliers can be described in terms of three different metrics. Each conveys a se
 2.  Distance
     -   How distant is the observed case from the predicted value?
 3.  Influence
-    -   How much the does regression coefficient change if case were removed?
+    -   How much does the regression coefficient change if the case is removed?
 
 ## Outliers
 
@@ -447,10 +456,10 @@ m = colMeans(a_data[c("Stress", "Support")], na.rm = T)
 cov = cov(a_data[c("Stress", "Support")])
 MD = mahalanobis(x = a_data[,c("Stress", "Support")], center = m, cov = cov)
 
-cutoff <- qchisq(p = 0.95 , df = ncol(a_data))
+cutoff <- qchisq(p = 0.95, df = 2) # df = number of variables in MD
 cutoff
 
-## Display observation whose distance greater than cutoff value
+## Display observations whose distance greater than cutoff value
 a_data[MD > cutoff ,]
 ```
 
@@ -475,13 +484,13 @@ data.frame(x = 1:length(MD), MD = MD) %>%
 
     -   In units of Y.
 
-What might be problematic at looking at residuals in order to identify outliers?
+What might be problematic about looking at residuals in order to identify outliers?
 
 ## Distance
 
 Raw residuals come from a model that is influenced by the outliers, making it harder to detect the outliers in the first place. To avoid this issue, it is advisable to examine the **deleted residuals.**
 
--   This value represents the distance between the observed value from a predicted value *that is calculated from a regression model based on all data except the case at hand*
+-   This value represents the distance between the observed value and a predicted value *that is calculated from a regression model based on all data except the case at hand*
 
 -   The leave-one-out procedure is often referred to as a "jack-knife" procedure.
 
@@ -501,7 +510,7 @@ The most common are:
 
 **Cook’s Distance** is calculated by removing the $i$th data point from the model and recalculating the regression. It summarizes how much all the values in the regression model change when the $i$th observation is removed.
 
-$$CD_i = \frac{\sum_{j=1}^n(\hat{Y}_j-\hat{Y}_{j(1)})^2}{(p+1)MSE}$$
+$$CD_i = \frac{\sum_{j=1}^n(\hat{Y}_j-\hat{Y}_{j(i)})^2}{(p+1)MSE}$$
 
 ## Cook's Distance
 
@@ -539,28 +548,32 @@ geom_text(aes(label = rownames(aug_2), vjust = -1)) + cowplot::theme_cowplot(fon
 
 -   Analyze data with/without outliers and see how results change
 
--   If you throw out cases you must believe it is not representative of population of interest or have appropriate explanation. You need to be able to **defend your decision** to the readers, your colleagues, and yourself. You also need to tell people what the hell you did
+-   If you throw out cases you must believe it is not representative of the population of interest or have an appropriate explanation. You need to be able to **defend your decision** to the readers, your colleagues, and yourself. You also need to tell people what the hell you did
 
 -   Don't throw out data just to be "safe". Data are hard to collect and outliers are expected!
 
 ## Multicollinearity
 
-**Multicollinearity** occurs when predictor variables are highly related to each other. - This can be a simple relationship, such as when X1 is strongly correlated with X2. This is easy to recognize, interpret, and correct for.
+**Multicollinearity** occurs when predictor variables are highly related to each other.
+
+-   This can be a simple relationship, such as when X1 is strongly correlated with X2. This is easy to recognize, interpret, and correct for.
 
 -   Sometimes multicollinearity is difficult to detect, such as when X1 is not strongly correlated with X2, X3, or X4, but the combination of the latter three is a strong predictor of X1.
 
 ## Addressing Multicollinearity
 
-Increase sample size
+-   Increase sample size
 
-Remove a variable from your model.
+-   Remove a variable from your model
 
-Composite or factor scores - If variables are highly correlated because they index the same underlying construct, why not just use them to create a more precise measure of that construct?
+-   Composite or factor scores: if variables are highly correlated because they index the same underlying construct, why not just use them to create a more precise measure of that construct?
 
--   Centering (esp important if your model includes interaction terms)
+-   Centering (only helps when your model includes interaction or polynomial terms)
 
 ## Suppression
 
-Multicollinearity is related to suppression. Normally our standardized partial regression coefficients fall between 0 and $r_{Y1}$. However, it is possible for $b_{Y1}$ to be larger than $r_{Y1}$. We refer to this phenomenon as **suppression.** \* A non-significant $r_{Y1}$ can become a significant $b_{Y1}$ when additional variables are added to the model.
+Multicollinearity is related to suppression. Normally our standardized partial regression coefficients fall between 0 and $r_{Y1}$. However, it is possible for $b_{Y1}$ to be larger than $r_{Y1}$. We refer to this phenomenon as **suppression.**
+
+-   A non-significant $r_{Y1}$ can become a significant $b_{Y1}$ when additional variables are added to the model.
 
 -   A *positive* $r_{Y1}$ can become a *negative* and significant $b_{Y1}$.

@@ -1,14 +1,13 @@
 ---
-title: Logistic 
-format: revealjs
-slide-number: true
-editor: visual
+title: "Logistic regression"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
 execute:
   echo: true
-html:
-  code-fold: true
-  code-summary: Show the code
-  scrollable: true
+editor: source
 ---
 
 ## This whole semester has been linear regression (on steroids)
@@ -23,7 +22,9 @@ html:
 
 ## Linear Regression
 
-When we have a continuous DV, we can... - Calculate the $R^2$ and determine if our IVs & DV are correlated (large value implying = large effect)
+When we have a continuous DV, we can...
+
+-   Calculate the $R^2$ and determine if our IVs & DV are correlated (large value = large effect)
 
 -   Calculate a $p$-value to determine if $R^2$ (or our model) is statistically significant
 
@@ -35,7 +36,7 @@ When we have a continuous DV, we can... - Calculate the $R^2$ and determine if o
 
 ## Logistic Regression
 
-What is the goal of prediction when you have a categorial (dichotomous) outcome?
+What is the goal of prediction when you have a categorical (dichotomous) outcome?
 
 We are trying to see if something is ***TRUE*** or ***FALSE***
 
@@ -50,18 +51,28 @@ We are trying to see if something is ***TRUE*** or ***FALSE***
 
 ## Learning Goals
 
-Learning goals today are *not*: - know every little thing about odds/probabilities/weird things I'm going to introduce - know every element of the output - memorize anything
+Learning goals today are *not*:
+
+-   know every little thing about odds/probabilities/weird things I'm going to introduce
+-   know every element of the output
+-   memorize anything
 
 ## Logistic Regression
 
-Used when your DV is binary (0,1)\
-- Clinical diagnosis\
-- Disease prevalence\
-- Experiences (Yes/No) - Correct/Incorrect
+Used when your DV is binary (0,1)
+
+-   Clinical diagnosis
+-   Disease prevalence
+-   Experiences (Yes/No)
+-   Correct/Incorrect
 
 ------------------------------------------------------------------------
 
-The mean of the distribution is the same as the proportion of 1's in the distribution. - Out of 100 people, 27 have PTSD (1) and 73 do not have PTSD (0) - The mean of the distribution is .27 - Probability of getting a 1 is .27
+The mean of the distribution is the same as the proportion of 1's in the distribution.
+
+-   Out of 100 people, 27 have PTSD (1) and 73 do not have PTSD (0)
+-   The mean of the distribution is .27
+-   Probability of getting a 1 is .27
 
 ------------------------------------------------------------------------
 
@@ -71,18 +82,18 @@ If we plotted these points, they are either 1's or 0's
 
 ------------------------------------------------------------------------
 
-If we plotted our OLS regression line. It doesn't make sense! Predicted values can go above 1 or below 0...yikes
+If we plot our OLS regression line, it doesn't make sense! Predicted values can go above 1 or below 0...yikes
 
 ![](Log.2.png)
 
-------------------------------------------------------------------------
+## {.smaller}
 
 Instead, we fit this non-linear function. None of our data fall on the line!\
-![](Log.3.png)
+![](Log.3.png){height="560"}
 
 ## Where is the line??
 
-Logistic Regression, rather than a straight, fitted line like linear regression, logistic regression fits an S-shaped logistic function.
+Rather than a straight, fitted line like linear regression, logistic regression fits an S-shaped logistic function.
 
 This curved line can tell us the **probability that something will be "1" given *X***
 
@@ -110,7 +121,7 @@ Violates:
 
 -   How does the predicted probability of getting a 0 or a 1 relate to our predictors?
 
-$$\hat{p}_{i} \leftrightsquigarrow b_{0} + b_{1}X_{1} + b_{2}X_{2}... b_{3}X_{p}$$
+$$\hat{p}_{i} \leftrightsquigarrow b_{0} + b_{1}X_{1} + b_{2}X_{2} + \dots + b_{p}X_{p}$$
 
 ## Generalized linear models
 
@@ -126,13 +137,18 @@ $$\hat{p}_{i} \leftrightsquigarrow b_{0} + b_{1}X_{1} + b_{2}X_{2}... b_{3}X_{p}
 
 -   Gaussian model is $$y_i \sim  N(\mu_i, \sigma)$$
 
-$$\mu_i = \alpha + \beta x_i$$ - The parameters of the normal distribution are the mean μ and the standard deviation σ (or the variance $\sigma^2$)\]
+$$\mu_i = \alpha + \beta x_i$$
+
+-   The parameters of the normal distribution are the mean μ and the standard deviation σ (or the variance $\sigma^2$)
 
 -----------
 
 -   Binomial outcome is $$y_i \sim  Binomial(n, p_i)$$
 
-$$f(p_i) = \alpha + \beta x_i$$ - **n** stands for the number of times the experiment runs. - ***p*** represents the probability of one specific outcome.\]
+$$f(p_i) = \alpha + \beta x_i$$
+
+-   **n** stands for the number of times the experiment runs.
+-   ***p*** represents the probability of one specific outcome.
 
 ## GLM components
 
@@ -148,23 +164,23 @@ $$y_i \sim  Binomial(n, p_i)$$
 
 $$f(p_i) = \alpha + \beta x_i$$
 
-Our number of trials is $N$, so we are predicting the probability of $y$. Probabilities are bounded between zero and one.
+Our number of trials is $n$, so we are predicting the probability of $y$. Probabilities are bounded between zero and one.
 
 Because our variables are not in probability units we need to "link" them via a function. The linear right side of the equation is not in the same units as the non-linear left side.
 
-Two most popular are logit and log. Others are available too, such as probit.
+The two most popular are logit and log. Others are available too, such as probit.
 
 ## Link function for logistic
 
 -   We need to map (0,1) to $(-\infty, \infty)$
 
--   Logistic regression uses the logistic function to link the predicted probabilities to the predictors
+-   Logistic regression uses the logit link to connect the predicted probabilities to the predictors; its inverse is the logistic (sigmoid) function
 
 -   Think of it as a transformation of $\hat{Y}$s
 
 ## Sigmoid function
 
-$$f(x) = \frac{1}{1+e^{-X}}$$
+$$f(x) = \frac{1}{1+e^{-x}}$$
 
 ... where $e$ is Euler's number
 
@@ -188,7 +204,9 @@ This all keeps the limits within the 0, 1 range.
 
 ------------------------------------------------------------------------
 
-$$f(x) = \frac{1}{1+e^{-X}}$$ $$\hat{p} = \frac{1}{1+e^{-b_{0}+b_{1}X}}$$ - The form of the logistic function is still nonlinear (because probabilities can only range from 0 to 1)
+$$f(x) = \frac{1}{1+e^{-x}}$$ $$\hat{p} = \frac{1}{1+e^{-(b_{0}+b_{1}X)}}$$
+
+-   The form of the logistic function is still nonlinear (because probabilities can only range from 0 to 1)
 
 -   Since it's nonlinear, $b$ can't be interpreted as easily as we've been doing with OLS regression.
 
@@ -196,16 +214,18 @@ $$f(x) = \frac{1}{1+e^{-X}}$$ $$\hat{p} = \frac{1}{1+e^{-b_{0}+b_{1}X}}$$ - The 
 
 ------------------------------------------------------------------------
 
-where P is the probability of a 1 (the proportion of 1s, the mean of Y), e is the base of the natural logarithm (about 2.718) and a and b are the parameters of the model. The value of a yields P when X is zero, and b adjusts how quickly the probability changes with changing X a single unit (we can have standardized and unstandardized b weights in logistic regression, just as in ordinary linear regression). Because the relation between X and P is nonlinear, b does not have a straightforward interpretation in this model as it does in ordinary linear regression
+Here, $\hat{p}$ is the probability of a 1 (the proportion of 1s, the mean of Y), $e$ is the base of the natural logarithm (about 2.718), and $b_0$ and $b_1$ are the parameters of the model. The value of $b_0$ sets $\hat{p}$ when X is zero, and $b_1$ adjusts how quickly the probability changes as X changes (we can have standardized and unstandardized b weights in logistic regression, just as in ordinary linear regression). Because the relation between X and $\hat{p}$ is nonlinear, $b_1$ is not as straightforward to interpret as it is in ordinary linear regression.
 
-## Odds
+## Odds {.smaller}
 
 -   Odds are defined as the probability of being a case divided by the probability of being a noncase
 -   Not bound between 0 and 1
 -   Range from 0 to infinity
--   Less than one is less than 50% probability $$odds = \frac {\hat{p}}{1-\hat{p}}$$
+-   Less than one is less than 50% probability
 
-$$probability= \frac{\hat{odds}}{1+\hat{odds}}$$
+$$odds = \frac {\hat{p}}{1-\hat{p}}$$
+
+$$probability= \frac{odds}{1+odds}$$
 
 ## Odds versus Probability
 
@@ -218,7 +238,7 @@ The odds being so asymmetrical (unlike probability) make it difficult to compare
 
 ## Log Odds
 
-Taking the log of the odds solves this problem by making everything symetrical!
+Taking the log of the odds solves this problem by making everything symmetrical!
 
 Odds are 1 to 6:
 
@@ -228,15 +248,17 @@ Odds are 6 to 1:
 
 -   log(6/1) = log(6) = 1.79
 
-## Linear Probability Model
+## From probability to logit
 
-$$f(x) = \frac{1}{1+e^{-X}}$$ $$\hat{p} = \frac{1}{1+e^{-b_{0}+b_{1}X}}$$
+$$f(x) = \frac{1}{1+e^{-x}}$$ $$\hat{p} = \frac{1}{1+e^{-(b_{0}+b_{1}X)}}$$
 
 $$odds = \frac {\hat{p}}{1-\hat{p}}=e^{b_{0}+b_{1}X}$$ $$logit= Log(odds)=ln(\frac{\hat{p}}{1-\hat{p}}) = b_{0}+b_{1}X$$
 
 ## Logit
 
-$$logit= Log(odds)=ln(\frac{\hat{p}}{1-\hat{p}}) = b_{0}+b_{1}X$$ - DV is a logit, the natural log of odds
+$$logit= Log(odds)=ln(\frac{\hat{p}}{1-\hat{p}}) = b_{0}+b_{1}X$$
+
+-   DV is a logit, the natural log of odds
 
 -   Predicted scores are not dichotomous
 
@@ -246,7 +268,7 @@ $$logit= Log(odds)=ln(\frac{\hat{p}}{1-\hat{p}}) = b_{0}+b_{1}X$$ - DV is a logi
 
 ## Now what?
 
--   In order to get the probability of a value of X being 1 or 0 based on some model parameters ( $b_0$, $b_1$ etc. ), we rearrange our equation so that we actually get the predicted logit (log of odds) given our model parameters.
+-   In order to get the probability of Y being 1, at some value of X, based on some model parameters ( $b_0$, $b_1$ etc. ), we rearrange our equation so that we actually get the predicted logit (log of odds) given our model parameters.
 
 -   How the hell do you interpret a logit? Not easily...
 
@@ -264,7 +286,7 @@ How do we get these numbers in the first place? Can we use OLS?
 
 ## Estimation with Maximum Likelihood
 
--   OLS minimizes the errors ( $SS_{res}$), which maximizes ( $SS_{reg}$)\
+-   OLS minimizes the errors ( $SS_{res}$), which maximizes ( $SS_{reg}$)
 
 -   In logistic regression we are not so lucky
 
@@ -272,13 +294,13 @@ How do we get these numbers in the first place? Can we use OLS?
 
     -   Pick parameters of your model ( $b_0$, $b_1$ etc. ), and calculate the *likelihood* of the data, given those parameters. We do this iteratively until we find the best parameters -- the ones that *maximize* the *likelihood* of your data.
 
-## Estimation with Maximium Likelihood
+## Estimation with Maximum Likelihood
 
 Do any of you hike? Know how to read a topographic map?
 
 ML Estimation is sort of like going hiking with your data to find the highest point. And most of the time you can!
 
-But if if you take a wrong turn, you might get screwed. It's the risk we take when using ML Estimation!
+But if you take a wrong turn, you might get screwed. It's the risk we take when using ML Estimation!
 
 ## Estimation with Maximum Likelihood
 
@@ -300,9 +322,9 @@ We are talking here about the mean of the distribution, not the mean of the data
 
     -   No $t$-tests; instead a Wald test = $\chi^2$ test with 1 df = $(\frac{coef}{se})^2$
 
-asymptotic se's are just approximations since we finite-sample dist of the estimator isn't known
+Asymptotic SEs are just approximations, since the finite-sample distribution of the estimator isn't known
 
-## All Together Now
+## All Together Now {.smaller}
 
 -   We try to predict binary outcomes. Our DV is dichotomous.
 -   We can use categorical or continuous predictors (IVs) to do so
@@ -314,9 +336,9 @@ asymptotic se's are just approximations since we finite-sample dist of the estim
 ## GLM in R
 
 ```{r, eval=FALSE}
-
+#| code-line-numbers: "2"
 glm(formula,
-    family = gaussian(link="identity"), #<<
+    family = gaussian(link="identity"),
     data,
     weights,
     subset,
@@ -327,7 +349,7 @@ glm(formula,
     offset, 
     control = glm.control(...),
     model = TRUE,
-    method = ”glm.fit”,
+    method = "glm.fit",
     x = FALSE, 
     y = TRUE,
     contrasts = NULL, ...)
@@ -342,8 +364,8 @@ The `family` argument specifies the distribution. In R, families have default li
 ## GLM in R
 
 ```{r, eval=FALSE}
-
-glm(y ~ X1+ X2 + X3 , #<<
+#| code-line-numbers: "1"
+glm(y ~ X1 + X2 + X3,
     family = binomial,
     data = dataset)
 
@@ -354,22 +376,22 @@ Specify the model like you would with `lm`
 ## GLM in R
 
 ```{r, eval=FALSE}
-
-glm(y ~ X1+ X2 + X3 , 
-    family = binomial, #<<
+#| code-line-numbers: "2"
+glm(y ~ X1 + X2 + X3,
+    family = binomial,
     data = dataset)
 
 ```
 
-Specify the distribution you're working with. When binary outcomes, we'll use the binomial.
+Specify the distribution you're working with. With binary outcomes, we'll use the binomial.
 
 ## GLM in R
 
 ```{r, eval=FALSE}
-
-glm(y ~ X1+ X2 + X3 , 
-    family = binomial, 
-    data = dataset) #<<
+#| code-line-numbers: "3"
+glm(y ~ X1 + X2 + X3,
+    family = binomial,
+    data = dataset)
 
 ```
 
@@ -379,11 +401,11 @@ Specify your dataset.
 
 -   $b_1$ is the predicted change in the logit for a 1-unit change in X, holding the other predictors constant
 
--   For a 1-unit change in X, holding other predictors constant, the odds that Y = 1 changes by $e^{b_{1}}$
+-   For a 1-unit change in X, holding other predictors constant, the odds that Y = 1 are multiplied by $e^{b_{1}}$
 
-    -   e.g,. $b_{1}$ = .4, $e^{.4}$ = 1.49
+    -   e.g., $b_{1}$ = .4, $e^{.4}$ = 1.49
 
--   For fitted values, need to use entire equation $\hat{Y} = e^{b_{0}+b_{1}X_{1}}$
+-   For fitted values, need to use the entire equation: $\text{odds} = e^{b_{0}+b_{1}X_{1}}$
 
 -   Turn to probabilities by: $\frac{\text{odds}}{(1 + \text{odds})}$
 
@@ -391,7 +413,7 @@ Specify your dataset.
 
 ```{r, echo = FALSE, warning=FALSE, message=FALSE}
 library(readr)
-Personality_longevity <- read_csv("https://raw.githubusercontent.com/josh-jackson/5067-Spring-2020/master/static/Lectures/Personality_longevity.csv")
+Personality_longevity <- read_csv("longevity.csv")
 
 library(dplyr)
 mortality <- Personality_longevity %>% 
@@ -439,25 +461,25 @@ summary(death.3)
 
 ## Interpretation
 
-For a 1-unit change in X, holding other predictors constant, the odds that Y = 1 changes by $e^{b_{1}}$
+For a 1-unit change in X, holding other predictors constant, the odds that Y = 1 are multiplied by $e^{b_{1}}$
 
 ```{r}
-exp(1)^.08012
+exp(.08012)
 ```
 
-*For every 1-unit increase in Intelligence, the odds of not having a premature death 8%*
+*For every 1-unit increase in Intelligence, the odds of not having a premature death increase by 8%*
 
 ## Specific Values?
 
-What if you want the probability of being a premature death for a given level of Intelligence? (Now that we've run our model and have parameters...)
+What if you want the probability of *not* dying prematurely for a given level of Intelligence? (Now that we've run our model and have parameters...)
 
-For fitted values, need to use entire equation $\hat{Y} = e^{b_{0}+b_{1}X_{1}}$
+For fitted values, need to use the entire equation: $\text{odds} = e^{b_{0}+b_{1}X_{1}}$
 
 ```{r}
-# get fitted value with a given value of X (here 20)
-exp(1)^(0.28695 + (.08012*20))
+# get the odds at a given value of X (here 20)
+exp(0.28695 + (.08012*20))
  
-# now get odds
+# now get the probability
 6.615067 / (1+6.615067)
 ```
 

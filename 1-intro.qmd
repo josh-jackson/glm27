@@ -1,13 +1,13 @@
 ---
-title: What are models? 
-format: revealjs
-slide-number: true
-editor: visual
+title: "What are models?"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
 execute:
   echo: true
-html:
-  code-fold: true
-  code-summary: Show the code
+editor: source
 ---
 
 ## GLM
@@ -18,13 +18,13 @@ html:
 
 ## What do we mean by General(ized)?
 
--   It is *general* in that it refers to a broad set of similar models that can applied to almost any context
+-   It is *general* in that it refers to a broad set of similar models that can be applied to almost any context
 
 ## What do we mean by linear?
 
--   We try to understand our dependent variable (DV) via a linear combination predictor variables.
+-   We try to understand our dependent variable (DV) via a linear combination of predictor variables.
 
--   A linear combination a way of combining things (variables) using scalar multiplication and addition
+-   A linear combination is a way of combining things (variables) using scalar multiplication and addition
 
 ## What is a model?
 
@@ -39,7 +39,9 @@ html:
 
 ## Middle School Math
 
-$$ y = mx + b $$ - what is $y$?
+$$ y = mx + b $$
+
+-   what is $y$?
 
 -   what is $m$?
 

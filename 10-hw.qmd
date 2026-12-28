@@ -1,5 +1,5 @@
 ---
-title: "HW-9"
+title: "Homework: Resampling"
 ---
 
 
@@ -7,7 +7,7 @@ title: "HW-9"
 
 Please complete this assignment by creating a new RMarkdown (or Quarto) file. Be sure to include your name in the preamble. Please submit both your .Rmd (or .qmd) and your .html files to Canvas.
 
-Data: You will use the same Human Connectome Project dataset you worked with in the R class and this semester’s R refresher. It is available  [`here`](https://raw.githubusercontent.com/josh-jackson/GLM_3890/main/hcp-data.csv)
+Data: You will use the same Human Connectome Project dataset you worked with in the R class and this semester’s R refresher. It is available  [`here`](hcp-data.csv)
 
 ## Questions
 

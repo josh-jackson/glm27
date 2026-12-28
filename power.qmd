@@ -1,14 +1,13 @@
 ---
-title: Power 
-format: revealjs
-slide-number: true
-editor: visual
+title: "Power"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
 execute:
   echo: true
-html:
-  code-fold: true
-  code-summary: Show the code
-  scrollable: true
+editor: source
 ---
 
 
@@ -102,7 +101,7 @@ What factors make it relatively easier to find interactions in experimental work
 
 
 
-## Influencing power in experimental studies
+## Influencing power in experimental studies {.smaller}
 
 - No measurement error of IV 
     * don't have to guess what condition a participant is in
@@ -113,13 +112,13 @@ What factors make it relatively easier to find interactions in experimental work
     
 
 
-## Influencing power in experimental studies
+## Influencing power in experimental studies {.smaller}
 
 - Experimentalists can concentrate scores on extreme ends on both X and Z
-    * in observational studies, data tends to cluster around the mean 
+    * in observational studies, data tend to cluster around the mean 
     * increases variability in both X and Z, and in XZ
 
-- Experimentalists can also force orthognality in X and Z
+- Experimentalists can also force orthogonality in X and Z
 
 - Experimentalists can study the full range of X in an experiment
 
@@ -127,7 +126,7 @@ What factors make it relatively easier to find interactions in experimental work
 
 ## McClelland and Judd's simulation
 
-For the experiment simulations, we used 2 X 2 factorial designs, with values of X and Z equal to +1 and —1 and an equal number of observations at each of the four combinations of X and Z values.
+For the experiment simulations, we used 2 X 2 factorial designs, with values of X and Z equal to +1 and -1 and an equal number of observations at each of the four combinations of X and Z values.
 
 ```{r}
 X = rep(c(-1,1), each = 50)
@@ -139,7 +138,7 @@ table(X,Z)
 
 ## McClelland and Judd's simulation
 
-For the field study simulations, they used values of X and Z that varied between the extreme values of +1 and —1. More specifically, in the field study simulations, values of X and Z were each sampled independently from a normal distribution with a mean of 0 and a standard deviation of 0.5. Values of X and Z were rounded to create equally spaced 9-point scales ranging from -1 to +1 because ranges in field studies are always finite and because ratings are often on scales with discrete intervals.
+For the field study simulations, they used values of X and Z that varied between the extreme values of +1 and -1. More specifically, in the field study simulations, values of X and Z were each sampled independently from a normal distribution with a mean of 0 and a standard deviation of 0.5. Values of X and Z were rounded to create equally spaced 9-point scales ranging from -1 to +1 because ranges in field studies are always finite and because ratings are often on scales with discrete intervals.
 
 
 ## McClelland and Judd's simulation
@@ -354,7 +353,7 @@ Ignore power when comparing interaction between covariate and experimental predi
 
 Non-linear relationships
 
-Linear lines often make bad predictions -- very few processes that we study actually have linear relationships. For example, effort had diminishing returns (e.g., log functions), or small advantages early in life can have significant effects on mid-life outcones (e.g., exponentional functions). In cases where the direction of the effect is constant but changing in magnitude, the best way to handle the data is to transform a variable (usually the outcome) and run linear analyses.
+Linear lines often make bad predictions -- very few processes that we study actually have linear relationships. For example, effort has diminishing returns (e.g., log functions), or small advantages early in life can have significant effects on mid-life outcomes (e.g., exponential functions). In cases where the direction of the effect is constant but changing in magnitude, the best way to handle the data is to transform a variable (usually the outcome) and run linear analyses.
 
 ```{r, eval = F}
 
@@ -373,12 +372,12 @@ Polynomials are often a poor approx. for a non-linear effect. Correctly testing 
 
 ## Polynomial regression 
  
-Polynomial regression is most often a form of hierarchical regressoin that systematically tests a series of higher order functions for a single variable.
+Polynomial regression is most often a form of hierarchical regression that systematically tests a series of higher order functions for a single variable.
 
 $$
 \begin{aligned}
 \large \textbf{Linear: } \hat{Y} &= b_0 + b_1X \\
-\large \textbf{Quadtratic: } \hat{Y} &= b_0 + b_1X + b_2X^2 \\
+\large \textbf{Quadratic: } \hat{Y} &= b_0 + b_1X + b_2X^2 \\
 \large \textbf{Cubic: } \hat{Y} &= b_0 + b_1X + b_2X^2 + b_3X^3\\
 \end{aligned}
 $$
@@ -399,7 +398,7 @@ How do you know if something is up?
 https://online.stat.psu.edu/stat501/book/export/html/962
 
 
-## Can a team have too much talent?
+## Can a team have too much talent? {.smaller}
 
 Researchers hypothesized that teams with too many talented players have poor intra-team coordination and perform worse than teams with a moderate amount of talent. They looked at 208 international football teams. Talent was the percentage of players during the 2010 and 2014 World Cup Qualifications phases who also had contracts with elite club teams. Performance was the number of points the team earned during these same qualification phases.
 
@@ -409,7 +408,7 @@ football = read.csv(here("swaab.csv"))
 ```
 
 Swaab, R.I., Schaerer, M, Anicich, E.M., Ronay, R., and Galinsky, A.D. (2014). [The too-much-talent effect: Team
-interdependence determines when more talent is too much or not enough.](https://www8.gsb.columbia.edu/cbs-directory/sites/cbs-directory/files/publications/Too%20much%20talent%20PS.pdf _Psychological Science 25_(8), 1581-1591.
+interdependence determines when more talent is too much or not enough.](https://doi.org/10.1177/0956797614537280) _Psychological Science, 25_(8), 1581-1591.
 
 -------
 
@@ -548,7 +547,7 @@ tidy(mod2)
 
 ## Polynomials are interactions
 
-An term for $X^2$ is a term for $X \times X$ or the multiplication of two independent variables holding the same values. 
+A term for $X^2$ is a term for $X \times X$ or the multiplication of two independent variables holding the same values. 
 
 ```{r}
 
@@ -598,7 +597,7 @@ A three-way interaction means that the *magnitude of one two-way interaction (e.
 
 A three-way interaction means that the *magnitude of one two-way interaction (e.g., A x B) __depends__ on the levels of the remaining variable (C).*
 
-It is equally correct to say that the magnitude of the A x C interaction depend on levels of B. Or, that the magnitude of the B x C interaction depends on levels of A. These are known as **simple interaction effects**.
+It is equally correct to say that the magnitude of the A x C interaction depends on levels of B. Or, that the magnitude of the B x C interaction depends on levels of A. These are known as **simple interaction effects**.
 
 -----------
 
@@ -646,7 +645,7 @@ simple_slopes(mod_stress)
 
 ```{r}
 #| code-fold: true
-plot_model(mod_stress, type = "int", mdrt.values = "meansd")
+patchwork::wrap_plots(plot_model(mod_stress, type = "int", mdrt.values = "meansd"), ncol = 2)
 ```
 
 ------------
@@ -689,7 +688,7 @@ $$
 $$
 
 
-3-way (and higher) interactions are incredibly difficult to interpret, in part because they represent incredibly complicated processes. If you have a solid theoretical rationale for conducting a 3-day interaction, be sure you've collected enough subjects to power your test.
+3-way (and higher) interactions are incredibly difficult to interpret, in part because they represent incredibly complicated processes. If you have a solid theoretical rationale for conducting a 3-way interaction, be sure you've collected enough subjects to power your test.
 
 ---
 
