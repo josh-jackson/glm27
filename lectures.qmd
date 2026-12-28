@@ -19,16 +19,20 @@ editor: source
 
 8.  [Diagnostics](diagnostics.qmd)
 
-9.  [p-values](pvalues.qmd)
+9.  [Causal models](causal.qmd)
 
-10. [Structural equation modeling](8-sem.qmd)
+10. [p-values](pvalues.qmd)
 
-11. [Multilevel models](7-mlm.qmd)
+11. [Resampling: bootstrapping and permutation](resampling.qmd)
 
-12. [Logistic regression](9-logistic.qmd)
+12. [Power and polynomials](power.qmd)
 
-13. [Bayes](10-bayes.qmd)
+13. [Structural equation modeling](8-sem.qmd)
 
-14. [Machine learning](12-ml.qmd)
+14. [Multilevel models](7-mlm.qmd)
 
-15. [Bootstrapping and permutation](11-ml.qmd)
+15. [Logistic regression](9-logistic.qmd)
+
+16. [Bayes](10-bayes.qmd)
+
+17. [Machine learning](12-ml.qmd)

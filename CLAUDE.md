@@ -6,7 +6,7 @@ Quarto website: lectures are revealjs decks with live R code, homework are Quart
 
 ## Layout
 - `_quarto.yml` (navbar: Home, Lectures, Homework, Syllabus; lux theme). `index.qmd`, `lectures.qmd`, `homework.qmd`, `syllabus.qmd` (embeds a PDF).
-- Lectures: file numbers do NOT match teaching order; `lectures.qmd` has the order. `power.qmd` exists but isn't linked.
+- Lectures: file numbers do NOT match teaching order; `lectures.qmd` has the order. Every deck is linked.
 - Homework: `homework.qmd` has the order. `5-hw.qmd`, `7-hw.qmd` and `10-hw.qmd` exist but aren't linked.
 - `pvalues.qmd` and `8-sem.qmd` were rebuilt in Dec 2026 from Keynote PDFs; figures in `img/`.
 - Data: CSVs in the top folder, served on the site; decks and homework use local copies, never links to old repos.
@@ -14,6 +14,7 @@ Quarto website: lectures are revealjs decks with live R code, homework are Quart
 - `_site/` is rendered locally and committed; `.github/workflows/publish.yml` uploads it to GitHub Pages on push to main (no build on GitHub).
 
 ## Conventions
+- **Decks teach by simulation.** Pattern: build a world where we choose the truth → fit the model and compare with the truth → repeat it 1,000 times → break it. Simulation code is short and visible; plot code is folded (`#| code-fold: true` on that chunk); each deck ends with "Your turn". Set a seed, and re-check the text against the output after changing a simulation.
 - tidyverse, broom, lavaan, lme4, brms; avoid deprecated functions.
 - Deck front matter: `scrollable: true`; long slides get `{.smaller}`. Don't turn on global `code-fold`.
 - Tone: conversational, a bit irreverent. Keep it.
