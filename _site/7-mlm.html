@@ -205,286 +205,363 @@
 </div>
 
 </section>
-<section class="slide level2">
-
-
-<img data-src="chelsea.jpeg" class="r-stretch"></section>
+<section id="section" class="slide level2">
+<h2></h2>
+<img data-src="chelsea.jpeg" class="r-stretch">
+</section>
 <section id="mlm" class="slide level2">
 <h2>MLM</h2>
 <ul>
-<li><p>We will use MLM anytime we have more than one observation of the DV per group (e.g., per person), because observations from the same group are dependent.</p></li>
-<li><p>Observations nested within people; dyads within a relationship; children in classrooms; members within family; …</p></li>
-<li><p>When we have such designs we violate standard assumptions in regression</p></li>
+<li>We use MLM anytime we have more than one observation of the DV per group (e.g., per person), because observations from the same group are dependent</li>
+<li>Observations nested within people; people within a relationship; children in classrooms; members within a family; …</li>
+<li>When we have such designs we violate the independence assumption. (Remember the crash test? That one was <em>bad</em>.)</li>
 </ul>
+<p>Two options: (1) collapse and average, or (2) model every observation, nested in its person. Let’s see what (1) can hide.</p>
 </section>
-<section id="handling-multiple-dvs" class="slide level2">
-<h2>Handling multiple DVs?</h2>
-<p>What if people had more than 1 DV, like we do with time? What do you do with multiple items, multiple trials, multiple _____?</p>
-<p>Two options: (1) collapse and average across them, or (2) model every observation, nested in its person (MLM). The next slides show what (1) can hide.</p>
+<section id="build-it-does-studying-help" class="slide level2">
+<h2>Build it: does studying help?</h2>
+<p>5 students, tested several times. The truth: <strong>studying helps</strong> (+1 point per hour). But students who find the class hard study more.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">77</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>students <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">ID =</span> <span class="fu">factor</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>), <span class="at">usual_study =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">6</span>,</span>
+<span id="cb1-3"><a aria-label="3"></a>                   <span class="at">ability =</span> <span class="dv">10</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> usual_study)</span>
+<span id="cb1-4"><a aria-label="4"></a>simp <span class="ot">&lt;-</span> students <span class="sc">%&gt;%</span> <span class="fu">uncount</span>(<span class="dv">12</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="fu">mutate</span>(<span class="at">study =</span> usual_study <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="dv">0</span>, .<span class="dv">6</span>),</span>
+<span id="cb1-6"><a aria-label="6"></a>         <span class="at">score =</span> ability <span class="sc">+</span> <span class="dv">1</span> <span class="sc">*</span> study <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="dv">0</span>, .<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>What will the plot look like?</p>
 </section>
-<section id="example" class="slide level2">
-<h2>Example</h2>
+<section id="what-do-you-see" class="slide level2">
+<h2>What do you see?</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a aria-label="2"></a><span class="fu">library</span>(broom)</span>
-<span id="cb1-3"><a aria-label="3"></a></span>
-<span id="cb1-4"><a aria-label="4"></a>simp<span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
-<span id="cb1-5"><a aria-label="5"></a>  <span class="sc">~</span>ID, <span class="sc">~</span>group,  <span class="sc">~</span>test.score, <span class="sc">~</span>study,</span>
-<span id="cb1-6"><a aria-label="6"></a><span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">5</span>,<span class="dv">1</span>,</span>
-<span id="cb1-7"><a aria-label="7"></a><span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">7</span>,<span class="dv">3</span>,</span>
-<span id="cb1-8"><a aria-label="8"></a><span class="dv">3</span>,<span class="dv">2</span>,<span class="dv">4</span>,<span class="dv">2</span>,</span>
-<span id="cb1-9"><a aria-label="9"></a><span class="dv">4</span>,<span class="dv">2</span>,<span class="dv">6</span>,<span class="dv">4</span>,</span>
-<span id="cb1-10"><a aria-label="10"></a><span class="dv">5</span>,<span class="dv">3</span>,<span class="dv">3</span>,<span class="dv">3</span>,</span>
-<span id="cb1-11"><a aria-label="11"></a><span class="dv">6</span>,<span class="dv">3</span>,<span class="dv">5</span>,<span class="dv">5</span>,</span>
-<span id="cb1-12"><a aria-label="12"></a><span class="dv">7</span>,<span class="dv">4</span>,<span class="dv">2</span>,<span class="dv">4</span>,</span>
-<span id="cb1-13"><a aria-label="13"></a><span class="dv">8</span>,<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">6</span>,</span>
-<span id="cb1-14"><a aria-label="14"></a><span class="dv">9</span>,<span class="dv">5</span>,<span class="dv">1</span>,<span class="dv">5</span>,</span>
-<span id="cb1-15"><a aria-label="15"></a><span class="dv">10</span>,<span class="dv">5</span>,<span class="dv">3</span>,<span class="dv">7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(simp, <span class="fu">aes</span>(study, score)) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a>avg <span class="ot">&lt;-</span> simp <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(ID) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">study =</span> <span class="fu">mean</span>(study), <span class="at">score =</span> <span class="fu">mean</span>(score))</span>
+<span id="cb2-3"><a aria-label="3"></a>(p <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Ignore the students"</span>)) <span class="sc">+</span></span>
+<span id="cb2-4"><a aria-label="4"></a>  (p <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">data =</span> avg, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">data =</span> avg, <span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Average each student"</span>)) <span class="sc">+</span></span>
+<span id="cb2-5"><a aria-label="5"></a>  (p <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> ID), <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">colour =</span> ID), <span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Look within students"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-3-1.png" width="1248"></p>
+</figure>
 </div>
-
-<img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-2-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-
-<img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-4-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-
-<img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-5-1.png" width="960" class="r-stretch"></section>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">c</span>(<span class="at">ignore =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(score <span class="sc">~</span> study, simp))[[<span class="dv">2</span>]],</span>
+<span id="cb3-2"><a aria-label="2"></a>  <span class="at">average =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(score <span class="sc">~</span> study, avg))[[<span class="dv">2</span>]],</span>
+<span id="cb3-3"><a aria-label="3"></a>  <span class="at">multilevel =</span> <span class="fu">fixef</span>(<span class="fu">lmer</span>(score <span class="sc">~</span> <span class="fu">I</span>(study <span class="sc">-</span> usual_study) <span class="sc">+</span> usual_study <span class="sc">+</span></span>
+<span id="cb3-4"><a aria-label="4"></a>                          (<span class="dv">1</span> <span class="sc">|</span> ID), simp))[[<span class="dv">2</span>]]) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    ignore    average multilevel 
+     -0.71      -1.08       0.98 </code></pre>
+</div>
+</div>
+</section>
 <section id="aggregation-obscures-hypotheses" class="slide level2">
 <h2>1. Aggregation obscures hypotheses</h2>
 <ul>
-<li><p>Between person H1: Do students who study more get better grades?</p></li>
-<li><p>Within person H2: When a student studies, do they get better grades?</p></li>
-<li><p>H1 and H2 are independent from one another! Aggregation collapses the two. When you have nested data with many DVs it is important to not aggregate.</p></li>
+<li><strong>Between</strong>-person H1: Do students who study more get better grades?</li>
+<li><strong>Within</strong>-person H2: When a student studies more, do they get better grades?</li>
+<li>H1 and H2 are independent from one another! Here one is negative and the other is positive, and both are true.</li>
+<li>Aggregation collapses the two</li>
 </ul>
+<p>Think of an example where they’d go in opposite directions. (Hint: exercise and heart attacks. Typing speed and typos.)</p>
 </section>
 <section id="regressions-within-regressions" class="slide level2">
 <h2>2. Regressions within regressions</h2>
-<p>Helps to take multilevel and split it into the different levels.</p>
-<p>Level 1 is the smallest unit of analysis (students, waves, trials, family members)</p>
-<p>Level 2 variables are what level 1 variables are “nested” in (people, schools, counties, families, dyads)</p>
-<p>We are going to use level one components to run a regression, and use the results to run a second regression (coefficients as outcomes)</p>
+<p>It helps to split a multilevel model into its levels</p>
+<ul>
+<li><strong>Level 1</strong> is the smallest unit of analysis (students, waves, trials, family members)</li>
+<li><strong>Level 2</strong> variables are what level 1 is “nested” in (people, schools, counties, families, dyads)</li>
+</ul>
+<p>We run a regression in each group, then use the results in a second regression (coefficients as outcomes)</p>
 </section>
-<section id="stroop-example" class="slide level2">
+<section id="stroop-example" class="slide level2 smaller">
 <h2>Stroop example</h2>
-<p>Level 1 can be thought of as regressions for each person. DV is reaction time, our dummy is congruent (0) vs incongruent (1) trials</p>
+<p>One regression per person. The DV is reaction time; our dummy is congruent (0) vs.&nbsp;incongruent (1) trials</p>
 <p><span class="math display">\[Y_\text{josh} = \beta_{0} + \beta_{1}D_\text{josh} + \varepsilon_\text{josh}\]</span></p>
-<p><span class="math inline">\(\beta_{0}\)</span> is my average for congruent trials, whereas <span class="math inline">\(\beta_{1}\)</span> is my difference between congruent and incongruent.</p>
-</section>
-<section class="slide level2">
-
+<p><span class="math inline">\(\beta_{0}\)</span> is my average for congruent trials, <span class="math inline">\(\beta_{1}\)</span> is my difference between congruent and incongruent</p>
 <ul>
-<li><p>If we do that for everyone in the study, we have a vector of scores that represent j people’s average RT for congruent trials <span class="math inline">\(\beta_{0j}\)</span> and another vector of scores that represent j people’s difference between conditions <span class="math inline">\(\beta_{1j}\)</span>.</p></li>
-<li><p>People are going to differ on each of these – some will be faster, some will have a larger vs smaller stroop effect.</p></li>
-<li><p>We can then run more regressions using these coefficients (<span class="math inline">\(\beta_{0j}\)</span> &amp; <span class="math inline">\(\beta_{1j}\)</span>) as DVs. For example, do instructors (0) or students (1) have faster congruent trials?</p></li>
+<li>Do that for everyone and we have a <strong>column</strong> of <span class="math inline">\(\beta_{0j}\)</span> and a <strong>column</strong> of <span class="math inline">\(\beta_{1j}\)</span></li>
+<li>People differ on each of these: some are faster, some have a larger Stroop effect</li>
+<li>Those columns can be DVs. Do instructors or students have faster congruent trials?</li>
 </ul>
 </section>
-<section id="level-1-equation" class="slide level2">
-<h2>Level 1 equation</h2>
-<p><span class="math display">\[Y_{i,j} = \beta_{0j} + \beta_{1j}X_{i,j} + \varepsilon_{i,j}\]</span></p>
-</section>
-<section id="level-2-equation" class="slide level2">
-<h2>Level 2 equation</h2>
+<section id="the-equations" class="slide level2 smaller">
+<h2>The equations</h2>
+<p><strong>Level 1</strong></p>
+<p><span class="math display">\[Y_{ij} = \beta_{0j} + \beta_{1j}X_{ij} + \varepsilon_{ij}\]</span></p>
+<p><strong>Level 2</strong></p>
 <p><span class="math display">\[\beta_{0j} = \gamma_{00} + U_{0j}\]</span> <span class="math display">\[\beta_{1j} = \gamma_{10} + U_{1j}\]</span></p>
-<p>Our <span class="math inline">\(\beta_1\)</span> coefficient indexes people’s slope, and can be thought of as a simple vector of scores. This vector can be a DV and can be decomposed further by a simple regression. There is some average effect (fixed effect) that serves as the intercept. The <span class="math inline">\(U_{j}\)</span> are like residuals.</p>
+<p>There is some average effect (the <span class="math inline">\(\gamma\)</span>s). The <span class="math inline">\(U\)</span>s are like residuals, but for people.</p>
+<p>These equations are also a recipe. So…</p>
 </section>
-<section class="slide level2">
-
+<section id="build-it-level-2-first" class="slide level2 smaller">
+<h2>Build it, level 2 first</h2>
 <div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">library</span>(readr)</span>
-<span id="cb2-2"><a aria-label="2"></a>mlm <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"mlm_example.csv"</span>)</span>
-<span id="cb2-3"><a aria-label="3"></a></span>
-<span id="cb2-4"><a aria-label="4"></a>mlm<span class="sc">$</span>year <span class="ot">&lt;-</span> mlm<span class="sc">$</span>week</span>
-<span id="cb2-5"><a aria-label="5"></a></span>
-<span id="cb2-6"><a aria-label="6"></a><span class="fu">set.seed</span>(<span class="dv">11</span>)</span>
-<span id="cb2-7"><a aria-label="7"></a>ex.random <span class="ot">&lt;-</span> mlm <span class="sc">%&gt;%</span> </span>
-<span id="cb2-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(ID) <span class="sc">%&gt;%</span> </span>
-<span id="cb2-9"><a aria-label="9"></a>  distinct <span class="sc">%&gt;%</span> </span>
-<span id="cb2-10"><a aria-label="10"></a>  <span class="fu">sample_n</span>(<span class="dv">3</span>) </span>
-<span id="cb2-11"><a aria-label="11"></a></span>
-<span id="cb2-12"><a aria-label="12"></a>example2 <span class="ot">&lt;-</span></span>
-<span id="cb2-13"><a aria-label="13"></a>  <span class="fu">left_join</span>(ex.random, mlm)  </span>
-<span id="cb2-14"><a aria-label="14"></a>  </span>
-<span id="cb2-15"><a aria-label="15"></a>g2<span class="ot">&lt;-</span> <span class="fu">ggplot</span>(example2,</span>
-<span id="cb2-16"><a aria-label="16"></a>   <span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> SMN7, <span class="at">group =</span> ID)) <span class="sc">+</span>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">stat_smooth</span>(<span class="at">method=</span><span class="st">"lm"</span>, <span class="at">formula=</span>y<span class="sc">~</span><span class="dv">1</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>( <span class="sc">~</span>ID) <span class="sc">+</span></span>
-<span id="cb2-17"><a aria-label="17"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> .<span class="dv">13</span>) <span class="sc">+</span>  <span class="fu">ylab</span>(<span class="st">"DV"</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">"trial"</span>) <span class="sc">+</span></span>
-<span id="cb2-18"><a aria-label="18"></a>  <span class="fu">geom_label</span>(<span class="at">label=</span><span class="st">"Grand mean "</span>,  <span class="at">x=</span><span class="dv">1</span>,<span class="at">y=</span>.<span class="dv">13</span>,</span>
-<span id="cb2-19"><a aria-label="19"></a>    <span class="at">linewidth =</span> <span class="fl">0.15</span>) </span>
-<span id="cb2-20"><a aria-label="20"></a>g2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-6-1.png" width="960" class="r-stretch"></section>
-<section id="different-levels" class="slide level2">
-<h2>3. Different levels</h2>
-<p>The third way is to think of questions at different levels. Level 1 is the smallest unit of analysis (students, waves, trials, family members). We can ask questions about those levels</p>
-<p>Level 2 variables are what level 1 variables are “nested” in (people, schools, counties, families, dyads). We can ask separate questions about those levels.</p>
-</section>
-<section class="slide level2">
-
-
-<img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-7-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-<p><span class="math display">\[Score_{i,j} = \beta_{0j} + \beta_{1j}(S_{ij}-\bar{S}_j) + \varepsilon_{i,j}\]</span></p>
-</section>
-<section id="level-2-equation-1" class="slide level2">
-<h2>Level 2 equation</h2>
-<p><span class="math display">\[\beta_{0j} = \gamma_{00} + \gamma_{01}\bar{S}_{j} + U_{0j}\]</span> <span class="math display">\[\beta_{1j} = \gamma_{10}\]</span></p>
-<p>What direction will the <span class="math inline">\(\gamma_{01}\)</span> coefficient be? <span class="math inline">\(\gamma_{10}\)</span>?</p>
-</section>
-<section id="variance-decomposition" class="slide level2">
-<h2>4. Variance decomposition</h2>
-<p>For standard regression, we think of error as existing in one big bucket called <span class="math inline">\(\varepsilon\)</span> . Everything that we do not know goes into that bucket, from measurement error to unmeasured important factors.</p>
-<p>For MLMs we will be breaking up ( <span class="math inline">\(\varepsilon\)</span> ) into multiple buckets. These useful “buckets” (Us) are what we refer to as random/varying effects.</p>
-<p>Thinking about MLM as two separate regressions, these can be conceptualized as residuals. Thinking about variance decomposition, these can be thought of as similar to ANOVA models.</p>
-</section>
-<section class="slide level2">
-
-<p>Assume a simple regression model where we ignore person deviations across trials to estimate a stroop effect. The stroop effect is the same, but what do we do with all the variance we did not measure? It goes into the error bucket.</p>
-</section>
-<section class="slide level2">
-
-<ul>
-<li><p>An MLM model, in contrast, models person specific deviations. The result is that the error bucket is smaller! Tests are more powerful this way, and we have new variables we can use to understand.</p></li>
-<li><p>We will treat random effects as variables themselves e.g.&nbsp;individual differences in change. They index how much people DIFFER on some effect.</p></li>
-</ul>
-</section>
-<section id="random-and-fixed-effects" class="slide level2 smaller">
-<h2>Random and fixed effects</h2>
-<div class="columns">
-<div class="column" style="width:40%;">
-<p>Level 1: <span class="math display">\[{Y}_{ij} = \beta_{0j}  + \beta_{1j}X_{ij}  +\varepsilon_{ij}\]</span></p>
-<p>Level 2: <span class="math display">\[{\beta}_{0j} = \gamma_{00} + U_{0j}\]</span> <span class="math display">\[\beta_{1j} = \gamma_{10} + U_{1j}\]</span> Combined: <span class="math display">\[{Y}_{ij} = \gamma_{00} + U_{0j} + (\gamma_{10} +  U_{1j})X_{ij}  + \varepsilon_{ij}\]</span></p>
-</div><div class="column" style="width:60%;">
-<p><span class="math inline">\(U_{0j}\)</span> is considered a random effect, as it varies across our grouping</p>
-<p><span class="math inline">\(\gamma_{00}\)</span> is considered a fixed effect, as it is what is fixed (average) across our grouping</p>
-</div></div>
-</section>
-<section id="shrinkagepartial-pooling" class="slide level2">
-<h2>5. Shrinkage/partial pooling</h2>
-<ul>
-<li><p>We treat our group variable as coming from a population. All groups are alike (because they are from the same population), but different in their own way. Because of this it is helpful to use information from other groups to help make predictions.</p></li>
-<li><p>We do this in standard regression where we make predictions based on values from the whole dataset (not just binned Xs). A similar analogy for MLM is running a regression for each group. We want to pool as this leads to better predictions as we are not over fitting our data!</p></li>
-</ul>
-</section>
-<section id="complete-partial-and-no-pooling" class="slide level2 smaller">
-<h2>Complete, partial and no pooling</h2>
-<ul>
-<li><p>Complete assumes everyone is the same, with <span class="math inline">\(U_{0j}\)</span> being zero for everyone.</p></li>
-<li><p>No pooling is if we calculate every person’s effect with a regression, ignoring everyone else.</p></li>
-<li><p>Partial pooling is in the middle, a weighted average between the two. For those with fewer trials there is less information for a particular individual, thus the complete pooling estimate will be given more weight. If someone has a lot of data, their weighted average is closer to no pooling.</p></li>
-<li><p>Partial pooling prevents both over- and underfitting of your data, leading to better out-of-sample predictions.</p></li>
-</ul>
-</section>
-<section id="complete-pooling" class="slide level2">
-<h2>Complete pooling</h2>
-<p>Ignores any dependency. Doesn’t learn from others, assumes everyone is the same. Underfits the model.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">ggplot</span>(mlm, <span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> SMN7)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">stat_smooth</span>(<span class="at">method=</span><span class="st">"lm"</span>) <span class="sc">+</span><span class="fu">ylab</span>(<span class="st">"test score"</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">"study"</span>) <span class="sc">+</span>  <span class="fu">theme</span>(<span class="at">axis.ticks.y =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb3-2"><a aria-label="2"></a>        <span class="at">axis.text.y =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-8-1.png" width="960" class="r-stretch"></section>
-<section id="no-pooling" class="slide level2">
-<h2>No Pooling</h2>
-<p>Everyone is unique and we cannot learn from others. Leads to overfitting</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">ggplot</span>(mlm, <span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> SMN7, <span class="at">group =</span> ID)) <span class="sc">+</span> <span class="fu">geom_line</span>() <span class="sc">+</span>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">facet_wrap</span>( <span class="sc">~</span> ID) <span class="sc">+</span><span class="fu">ylab</span>(<span class="st">"test score"</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">"study"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-9-1.png" width="960" class="r-stretch"></section>
-<section id="partial-pooling-aka-shrinkage-aka-regularization" class="slide level2">
-<h2>Partial pooling aka shrinkage aka regularization</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">library</span>(lme4)</span>
-<span id="cb5-2"><a aria-label="2"></a>pp.fit <span class="ot">&lt;-</span> <span class="fu">lmer</span>(SMN7 <span class="sc">~</span> week <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> week <span class="sc">|</span> ID), <span class="at">data =</span> mlm)</span>
-<span id="cb5-3"><a aria-label="3"></a><span class="co"># each person's line from the MLM: pulled toward the average line (black)</span></span>
-<span id="cb5-4"><a aria-label="4"></a>mlm <span class="sc">%&gt;%</span> </span>
-<span id="cb5-5"><a aria-label="5"></a>  <span class="fu">drop_na</span>(SMN7, week) <span class="sc">%&gt;%</span> </span>
-<span id="cb5-6"><a aria-label="6"></a>  <span class="fu">mutate</span>(<span class="at">pooled =</span> <span class="fu">predict</span>(pp.fit), <span class="at">average =</span> <span class="fu">predict</span>(pp.fit, <span class="at">re.form =</span> <span class="cn">NA</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb5-7"><a aria-label="7"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> SMN7, <span class="at">group =</span> ID, <span class="at">colour =</span> ID)) <span class="sc">+</span></span>
-<span id="cb5-8"><a aria-label="8"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb5-9"><a aria-label="9"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> pooled), <span class="at">alpha =</span> .<span class="dv">5</span>) <span class="sc">+</span></span>
-<span id="cb5-10"><a aria-label="10"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> average), <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
-<span id="cb5-11"><a aria-label="11"></a>  <span class="fu">scale_color_viridis_c</span>() <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">"test score"</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">"study amount"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-10-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-<p>Partial pooling aka shrinkage provides the optimal amount of learning from others. Assumes people come from the same distribution but are distinct from one another.</p>
-<p>If you have a little data, then the safe bet is to look at the average. If you have a lot of data, you can ignore others.</p>
-</section>
-<section id="example-1" class="slide level2">
-<h2>Example</h2>
-<p>Day to day negative affect</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>melsm <span class="sc">%&gt;%</span> </span>
-<span id="cb6-2"><a aria-label="2"></a><span class="fu">distinct</span>(record_id) <span class="sc">%&gt;%</span> </span>
-<span id="cb6-3"><a aria-label="3"></a>  <span class="fu">count</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">400</span>)</span>
+<span id="cb5-2"><a aria-label="2"></a>people <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">60</span>,</span>
+<span id="cb5-3"><a aria-label="3"></a>                 <span class="co"># gamma00 + U0: average speed</span></span>
+<span id="cb5-4"><a aria-label="4"></a>                 <span class="at">b0 =</span> <span class="dv">600</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">60</span>, <span class="dv">0</span>, <span class="dv">80</span>),</span>
+<span id="cb5-5"><a aria-label="5"></a>                 <span class="co"># gamma10 + U1: Stroop effect</span></span>
+<span id="cb5-6"><a aria-label="6"></a>                 <span class="at">b1 =</span> <span class="dv">100</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">60</span>, <span class="dv">0</span>, <span class="dv">40</span>),</span>
+<span id="cb5-7"><a aria-label="7"></a>                 <span class="co"># trials per condition</span></span>
+<span id="cb5-8"><a aria-label="8"></a>                 <span class="at">trials =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">10</span>, <span class="dv">40</span>), <span class="dv">60</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb5-9"><a aria-label="9"></a>stroop <span class="ot">&lt;-</span> people <span class="sc">%&gt;%</span> <span class="fu">uncount</span>(trials <span class="sc">*</span> <span class="dv">2</span>, <span class="at">.remove =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb5-10"><a aria-label="10"></a>  <span class="fu">group_by</span>(id) <span class="sc">%&gt;%</span></span>
+<span id="cb5-11"><a aria-label="11"></a>  <span class="fu">mutate</span>(<span class="at">incongruent =</span> <span class="fu">rep</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">length.out =</span> <span class="fu">n</span>()),</span>
+<span id="cb5-12"><a aria-label="12"></a>         <span class="co"># level 1</span></span>
+<span id="cb5-13"><a aria-label="13"></a>         <span class="at">rt =</span> b0 <span class="sc">+</span> b1 <span class="sc">*</span> incongruent <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="dv">0</span>, <span class="dv">150</span>)) <span class="sc">%&gt;%</span> <span class="fu">ungroup</span>()</span>
+<span id="cb5-14"><a aria-label="14"></a>stroop <span class="sc">%&gt;%</span> <span class="fu">select</span>(id, incongruent, rt) <span class="sc">%&gt;%</span> <span class="fu">head</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>    n
-1 193</code></pre>
+<pre><code># A tibble: 3 × 3
+     id incongruent    rt
+  &lt;int&gt;       &lt;int&gt; &lt;dbl&gt;
+1     1           0  746.
+2     1           1  587.
+3     1           0  660.</code></pre>
+</div>
+</div>
+<p>Five numbers built this world: 600, 100, 80, 40, 150</p>
+</section>
+<section id="fit-it-two-ways" class="slide level2 smaller">
+<h2>Fit it two ways</h2>
+<p><strong>By hand:</strong> 60 regressions, then average the coefficients</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>each <span class="ot">&lt;-</span> stroop <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(id) <span class="sc">%&gt;%</span> <span class="fu">group_modify</span>(\(d, k) {</span>
+<span id="cb7-2"><a aria-label="2"></a>  b <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(rt <span class="sc">~</span> incongruent, d))</span>
+<span id="cb7-3"><a aria-label="3"></a>  <span class="fu">tibble</span>(<span class="at">int =</span> b[<span class="dv">1</span>], <span class="at">effect =</span> b[<span class="dv">2</span>]) })</span>
+<span id="cb7-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">intercept =</span> <span class="fu">mean</span>(each<span class="sc">$</span>int), <span class="at">effect =</span> <span class="fu">mean</span>(each<span class="sc">$</span>effect), <span class="at">sd_int =</span> <span class="fu">sd</span>(each<span class="sc">$</span>int),</span>
+<span id="cb7-5"><a aria-label="5"></a>  <span class="at">sd_effect =</span> <span class="fu">sd</span>(each<span class="sc">$</span>effect)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>intercept    effect    sd_int sd_effect 
+    596.0     115.0      96.9      85.8 </code></pre>
+</div>
+</div>
+<p><strong>All at once:</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lmer</span>(rt <span class="sc">~</span> incongruent <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> incongruent <span class="sc">|</span> id), <span class="at">data =</span> stroop)</span>
+<span id="cb9-2"><a aria-label="2"></a><span class="fu">round</span>(<span class="fu">fixef</span>(fit), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept) incongruent 
+      595.1       113.5 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">VarCorr</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Groups   Name        Std.Dev. Corr   
+ id       (Intercept)  81.537         
+          incongruent  38.154  -0.175 
+ Residual             150.810         </code></pre>
+</div>
+</div>
+<p>By hand, people look <em>too</em> different (compare the SDs to 80 and 40). Why?</p>
+</section>
+<section id="read-the-formula" class="slide level2 smaller">
+<h2>Read the formula</h2>
+<p><code>rt ~ incongruent + (1 + incongruent | id)</code></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piece</th>
+<th>Means</th>
+<th>Our number</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>rt ~ 1 + incongruent</code></td>
+<td><strong>fixed</strong> effects: the average person</td>
+<td>600, 100</td>
+</tr>
+<tr class="even">
+<td><code>( ... | id)</code></td>
+<td>“varies by person”</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>1</code> inside the ( )</td>
+<td>people differ in their intercept</td>
+<td>SD 80</td>
+</tr>
+<tr class="even">
+<td><code>incongruent</code> inside the ( )</td>
+<td>people differ in their effect</td>
+<td>SD 40</td>
+</tr>
+<tr class="odd">
+<td>(always there)</td>
+<td>trial-to-trial noise</td>
+<td>SD 150</td>
+</tr>
+</tbody>
+</table>
+<p><code>(1 | id)</code>: everyone has their own intercept, but the same effect</p>
+</section>
+<section id="random-and-fixed-effects" class="slide level2">
+<h2>Random and fixed effects</h2>
+<p><span class="math display">\[{Y}_{ij} = \underbrace{\gamma_{00} + \gamma_{10}X_{ij}}_{\text{fixed}} + \underbrace{U_{0j} +  U_{1j}X_{ij}}_{\text{random}}  + \varepsilon_{ij}\]</span></p>
+<ul>
+<li><span class="math inline">\(\gamma\)</span>: a <strong>fixed effect</strong>, the average across our groups</li>
+<li><span class="math inline">\(U_{j}\)</span>: a <strong>random effect</strong>, as it varies across our groups</li>
+<li>Random effects are variables themselves, e.g., individual differences in change. They index how much people DIFFER on some effect.</li>
+</ul>
+</section>
+<section id="different-levels-different-questions" class="slide level2 smaller">
+<h2>3. Different levels, different questions</h2>
+<p>Split a level 1 predictor into two: your own average, and today compared to your own average</p>
+<p><span class="math display">\[Score_{ij} = \beta_{0j} + \beta_{1j}(S_{ij}-\bar{S}_j) + \varepsilon_{ij}\]</span> <span class="math display">\[\beta_{0j} = \gamma_{00} + \gamma_{01}\bar{S}_{j} + U_{0j} \qquad \beta_{1j} = \gamma_{10}\]</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>simp <span class="ot">&lt;-</span> simp <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(ID) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">study_avg =</span> <span class="fu">mean</span>(study), <span class="at">study_today =</span> study <span class="sc">-</span> study_avg) <span class="sc">%&gt;%</span></span>
+<span id="cb13-2"><a aria-label="2"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb13-3"><a aria-label="3"></a><span class="fu">lmer</span>(score <span class="sc">~</span> study_today <span class="sc">+</span> study_avg <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> ID), <span class="at">data =</span> simp) <span class="sc">%&gt;%</span> <span class="fu">fixef</span>() <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept) study_today   study_avg 
+      10.34        0.96       -1.08 </code></pre>
+</div>
+</div>
+<p>Before you look: what direction will <span class="math inline">\(\gamma_{01}\)</span> be? <span class="math inline">\(\gamma_{10}\)</span>?</p>
+</section>
+<section id="variance-decomposition" class="slide level2 smaller">
+<h2>4. Variance decomposition</h2>
+<p>In standard regression everything we don’t know goes into one big bucket called <span class="math inline">\(\varepsilon\)</span>. In MLM we break it into several buckets, the <span class="math inline">\(U\)</span>s and what’s left.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">401</span>)</span>
+<span id="cb15-2"><a aria-label="2"></a><span class="co"># people SD 2, days SD 1</span></span>
+<span id="cb15-3"><a aria-label="3"></a>buckets <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">id =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="at">each =</span> <span class="dv">20</span>), <span class="at">y =</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">0</span>, <span class="dv">2</span>)[id] <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">2000</span>, <span class="dv">0</span>, <span class="dv">1</span>))</span>
+<span id="cb15-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">one_bucket =</span> <span class="fu">sigma</span>(<span class="fu">lm</span>(y <span class="sc">~</span> <span class="dv">1</span>, buckets)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>one_bucket 
+  2.208239 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">VarCorr</span>(<span class="fu">lmer</span>(y <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> id), buckets))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Groups   Name        Std.Dev.
+ id       (Intercept) 1.9847  
+ Residual             0.9873  </code></pre>
+</div>
+</div>
+<p><strong>Intraclass correlation (ICC)</strong>: the share of the variance that is between people</p>
+<p><span class="math display">\[ICC = \frac{\text{var}(U_0)}{\text{var}(U_0) + \text{var}(\varepsilon)} = \frac{4}{4 + 1} = .80\]</span></p>
+</section>
+<section id="what-if-we-ignore-the-nesting" class="slide level2">
+<h2>What if we ignore the nesting?</h2>
+<p>Do instructors differ from students? 20 people, 30 trials each, and <strong>no real difference</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">403</span>)</span>
+<span id="cb19-2"><a aria-label="2"></a>one_study <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb19-3"><a aria-label="3"></a>  d <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">id =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>, <span class="at">each =</span> <span class="dv">30</span>), <span class="at">instructor =</span> <span class="fu">as.numeric</span>(id <span class="sc">&gt;</span> <span class="dv">10</span>),</span>
+<span id="cb19-4"><a aria-label="4"></a>              <span class="at">rt =</span> <span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="dv">600</span>, <span class="dv">80</span>)[id] <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">600</span>, <span class="dv">0</span>, <span class="dv">150</span>))</span>
+<span id="cb19-5"><a aria-label="5"></a>  t_mlm <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="fu">lmer</span>(rt <span class="sc">~</span> instructor <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> id), d))<span class="sc">$</span>coefficients[<span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb19-6"><a aria-label="6"></a>  <span class="fu">c</span>(<span class="at">ignore_nesting =</span> <span class="fu">tidy</span>(<span class="fu">lm</span>(rt <span class="sc">~</span> instructor, d))<span class="sc">$</span>p.value[<span class="dv">2</span>] <span class="sc">&lt;</span> .<span class="dv">05</span>,</span>
+<span id="cb19-7"><a aria-label="7"></a>    <span class="at">multilevel =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span><span class="fu">abs</span>(t_mlm), <span class="at">df =</span> <span class="dv">18</span>) <span class="sc">&lt;</span> .<span class="dv">05</span>)</span>
+<span id="cb19-8"><a aria-label="8"></a>}</span>
+<span id="cb19-9"><a aria-label="9"></a><span class="fu">rowMeans</span>(<span class="fu">replicate</span>(<span class="dv">600</span>, <span class="fu">one_study</span>()), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)  <span class="co"># both should be .05</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ignore_nesting     multilevel 
+    0.49000000     0.05333333 </code></pre>
+</div>
+</div>
+<p>600 trials aren’t 600 people</p>
+</section>
+<section id="shrinkagepartial-pooling" class="slide level2 smaller">
+<h2>5. Shrinkage/partial pooling</h2>
+<p>What’s Rachel’s Stroop effect? She only did 8 trials.</p>
+<ul>
+<li><strong>No pooling</strong>: use only her data. Everyone is unique, and we can’t learn from others. Overfits.</li>
+<li><strong>Complete pooling</strong>: use the group average for her. Everyone is the same. Underfits.</li>
+<li><strong>Partial pooling</strong>: a weighted average of the two. If you have a little data, the safe bet is to lean on the average. If you have a lot of data, you can ignore others.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>guesses <span class="ot">&lt;-</span> each <span class="sc">%&gt;%</span> <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span> <span class="fu">transmute</span>(id, <span class="at">none =</span> effect) <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">partial =</span> <span class="fu">coef</span>(fit)<span class="sc">$</span>id<span class="sc">$</span>incongruent, <span class="at">complete =</span> <span class="fu">fixef</span>(fit)[[<span class="dv">2</span>]]) <span class="sc">%&gt;%</span></span>
+<span id="cb21-3"><a aria-label="3"></a>    <span class="fu">left_join</span>(people, <span class="at">by =</span> <span class="st">"id"</span>)</span>
+<span id="cb21-4"><a aria-label="4"></a>guesses <span class="sc">%&gt;%</span> <span class="fu">select</span>(id, trials, <span class="at">truth =</span> b1, none, partial, complete) <span class="sc">%&gt;%</span></span>
+<span id="cb21-5"><a aria-label="5"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">1</span>, <span class="at">by =</span> trials) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="fu">across</span>(truth<span class="sc">:</span>complete, \(v) <span class="fu">round</span>(v, <span class="dv">0</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 6
+     id trials truth  none partial complete
+  &lt;int&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;
+1     1      4    59   105     112      114
+2     6     10    65   101     109      114
+3     8     40    95   157     138      114</code></pre>
+</div>
+</div>
+</section>
+<section id="see-the-shrinkage" class="slide level2">
+<h2>See the shrinkage</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>guesses <span class="sc">%&gt;%</span> <span class="fu">pivot_longer</span>(<span class="fu">c</span>(none, partial)) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">name =</span> <span class="fu">factor</span>(name, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No pooling"</span>, <span class="st">"Partial"</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb23-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(name, value, <span class="at">group =</span> id)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="at">alpha =</span> .<span class="dv">5</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fu">fixef</span>(fit)[<span class="dv">2</span>], <span class="at">colour =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb23-3"><a aria-label="3"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>trials, <span class="at">labeller =</span> <span class="fu">labeller</span>(<span class="at">trials =</span> \(x) <span class="fu">paste</span>(x, <span class="st">"trials per condition"</span>))) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Stroop effect (ms)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-12-1.png" width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Red = average. The less data you have, the more you get pulled toward everyone else.</p>
+</section>
+<section id="is-it-actually-better" class="slide level2">
+<h2>Is it actually better?</h2>
+<p>We know everyone’s true effect, so grade each method: how far off is it, on average?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>rmse <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sqrt</span>(<span class="fu">mean</span>((x <span class="sc">-</span> guesses<span class="sc">$</span>b1)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb24-2"><a aria-label="2"></a><span class="fu">c</span>(<span class="at">no_pooling =</span> <span class="fu">rmse</span>(guesses<span class="sc">$</span>none), <span class="at">partial =</span> <span class="fu">rmse</span>(guesses<span class="sc">$</span>partial),</span>
+<span id="cb24-3"><a aria-label="3"></a>  <span class="at">complete =</span> <span class="fu">rmse</span>(guesses<span class="sc">$</span>complete)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>no_pooling    partial   complete 
+      77.7       36.5       42.0 </code></pre>
+</div>
+</div>
+<p>Partial pooling prevents both over- and underfitting. (Remember this. It comes back as <strong>regularization</strong> in machine learning and <strong>priors</strong> in Bayes.)</p>
+</section>
+<section id="example-day-to-day-negative-affect" class="slide level2">
+<h2>Example: day to day negative affect</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>melsm <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data_mlm_HW.csv"</span>)</span>
+<span id="cb26-2"><a aria-label="2"></a>melsm <span class="sc">%&gt;%</span> <span class="fu">count</span>(record_id) <span class="sc">%&gt;%</span></span>
+<span id="cb26-3"><a aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">people =</span> <span class="fu">n</span>(), <span class="at">fewest_days =</span> <span class="fu">min</span>(n), <span class="at">median_days =</span> <span class="fu">median</span>(n),</span>
+<span id="cb26-4"><a aria-label="4"></a>            <span class="at">most_days =</span> <span class="fu">max</span>(n))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  people fewest_days median_days most_days
+1    193           8          74        99</code></pre>
 </div>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>melsm <span class="sc">%&gt;%</span> </span>
-<span id="cb8-2"><a aria-label="2"></a>    <span class="fu">count</span>(record_id) <span class="sc">%&gt;%</span> </span>
-<span id="cb8-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> n)) <span class="sc">+</span></span>
-<span id="cb8-4"><a aria-label="4"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
-<span id="cb8-5"><a aria-label="5"></a>  <span class="fu">scale_x_continuous</span>(<span class="st">"number of days"</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">NA</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">16</span>)</span>
+<span id="cb28-2"><a aria-label="2"></a>melsm <span class="sc">%&gt;%</span> <span class="fu">filter</span>(record_id <span class="sc">%in%</span> <span class="fu">sample</span>(<span class="fu">unique</span>(record_id), <span class="dv">12</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb28-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(day, N_A.std)) <span class="sc">+</span> <span class="fu">geom_line</span>() <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>record_id, <span class="at">ncol =</span> <span class="dv">6</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"negative affect"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-15-1.png" width="1152"></p>
+</figure>
 </div>
-<img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-13-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>melsm <span class="sc">%&gt;%</span> </span>
-<span id="cb9-2"><a aria-label="2"></a>  <span class="fu">nest</span>(<span class="at">data =</span> <span class="sc">!</span>record_id) <span class="sc">%&gt;%</span> </span>
-<span id="cb9-3"><a aria-label="3"></a>  <span class="fu">slice_sample</span>(<span class="at">n =</span> <span class="dv">16</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb9-4"><a aria-label="4"></a>  <span class="fu">unnest</span>(data) <span class="sc">%&gt;%</span> </span>
-<span id="cb9-5"><a aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> N_A.lag)) <span class="sc">+</span></span>
-<span id="cb9-6"><a aria-label="6"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
-<span id="cb9-7"><a aria-label="7"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"black"</span>, <span class="at">size =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb9-8"><a aria-label="8"></a>  <span class="fu">ylab</span>(<span class="st">"negative affect (standardized)"</span>) <span class="sc">+</span></span>
-<span id="cb9-9"><a aria-label="9"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>record_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
 </div>
-<img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-14-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
+</div>
+</section>
+<section id="model-1-just-the-buckets" class="slide level2">
+<h2>Model 1: just the buckets</h2>
 <div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">library</span>(lme4)</span>
-<span id="cb10-2"><a aria-label="2"></a>mlm<span class="fl">.1</span><span class="ot">&lt;-</span> <span class="fu">lmer</span>(N_A.std <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> (<span class="dv">1</span><span class="sc">|</span> record_id), <span class="at">data =</span> melsm)</span>
-<span id="cb10-3"><a aria-label="3"></a><span class="fu">summary</span>(mlm<span class="fl">.1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>mlm<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">lmer</span>(N_A.std <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> record_id), <span class="at">data =</span> melsm)</span>
+<span id="cb29-2"><a aria-label="2"></a><span class="fu">summary</span>(mlm<span class="fl">.1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML ['lmerMod']
 Formula: N_A.std ~ 1 + (1 | record_id)
@@ -508,14 +585,22 @@ Fixed effects:
 </div>
 </div>
 </section>
-<section class="slide level2">
-
+<section id="how-to-read-model-1" class="slide level2 smaller scrollable">
+<h2>How to read Model 1</h2>
+<ol type="1">
+<li><strong>Bottom line first:</strong> <code>Number of obs: 13033, groups: record_id, 193</code>. Is that your design? Always check.</li>
+<li><strong>Random effects.</strong> People’s averages vary with an SD of 0.72. Days vary around a person’s own average with an SD of 0.63.</li>
+<li><strong>ICC</strong> = 0.52 / (0.52 + 0.4) = 0.56. A bit more than half of negative affect is <em>who you are</em>; the rest is <em>what kind of day it is</em>.</li>
+<li><strong>Fixed effects.</strong> The intercept is the average person’s average.</li>
+</ol>
+<p>Where are the <em>p</em>-values? <code>lme4</code> won’t give you any, because nobody agrees on the degrees of freedom. <span class="math inline">\(|t| &gt; 2\)</span> is a fine rule with this many people, or load <code>lmerTest</code>.</p>
+</section>
+<section id="model-2-do-steps-matter" class="slide level2">
+<h2>Model 2: do steps matter?</h2>
+<p><code>steps.pmd</code>: today’s steps compared to <strong>your own</strong> average. Everyone gets the same slope.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>mlm<span class="fl">.2</span><span class="ot">&lt;-</span> <span class="fu">lmer</span>(N_A.std <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> steps.pmd <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> record_id), <span class="at">data =</span> melsm)</span>
-<span id="cb12-2"><a aria-label="2"></a><span class="fu">summary</span>(mlm<span class="fl">.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>mlm<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">lmer</span>(N_A.std <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> steps.pmd <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> record_id), <span class="at">data =</span> melsm)</span>
+<span id="cb31-2"><a aria-label="2"></a><span class="fu">summary</span>(mlm<span class="fl">.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML ['lmerMod']
 Formula: N_A.std ~ 1 + steps.pmd + (1 | record_id)
@@ -544,14 +629,12 @@ steps.pmd -0.007</code></pre>
 </div>
 </div>
 </section>
-<section class="slide level2">
-
+<section id="model-3-does-everyone-get-the-same-slope" class="slide level2">
+<h2>Model 3: does everyone get the same slope?</h2>
 <div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>mlm<span class="fl">.3</span><span class="ot">&lt;-</span> <span class="fu">lmer</span>(N_A.std <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> steps.pmd <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> steps.pmd<span class="sc">|</span> record_id), <span class="at">data =</span> melsm)</span>
-<span id="cb14-2"><a aria-label="2"></a><span class="fu">summary</span>(mlm<span class="fl">.3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>mlm<span class="fl">.3</span> <span class="ot">&lt;-</span> <span class="fu">lmer</span>(N_A.std <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> steps.pmd <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> steps.pmd <span class="sc">|</span> record_id),</span>
+<span id="cb33-2"><a aria-label="2"></a>              <span class="at">data =</span> melsm)</span>
+<span id="cb33-3"><a aria-label="3"></a><span class="fu">summary</span>(mlm<span class="fl">.3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear mixed model fit by REML ['lmerMod']
 Formula: N_A.std ~ 1 + steps.pmd + (1 + steps.pmd | record_id)
@@ -581,85 +664,82 @@ steps.pmd -0.172</code></pre>
 </div>
 </div>
 </section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>mlm<span class="fl">.4</span><span class="ot">&lt;-</span> <span class="fu">lmer</span>(N_A.std <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> steps.pmd <span class="sc">+</span> steps.pm  <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> steps.pmd<span class="sc">|</span> record_id), <span class="at">data =</span> melsm)</span>
-<span id="cb16-2"><a aria-label="2"></a><span class="fu">summary</span>(mlm<span class="fl">.4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Linear mixed model fit by REML ['lmerMod']
-Formula: N_A.std ~ 1 + steps.pmd + steps.pm + (1 + steps.pmd | record_id)
-   Data: melsm
-
-REML criterion at convergence: 25913
-
-Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--5.7784 -0.4699 -0.0217  0.4162  8.0776 
-
-Random effects:
- Groups    Name        Variance Std.Dev. Corr  
- record_id (Intercept) 0.52618  0.72538        
-           steps.pmd   0.00585  0.07648  -0.30 
- Residual              0.39817  0.63101        
-Number of obs: 13033, groups:  record_id, 193
-
-Fixed effects:
-             Estimate Std. Error t value
-(Intercept) -0.027652   0.052655  -0.525
-steps.pmd   -0.039211   0.009906  -3.958
-steps.pm    -0.026233   0.081729  -0.321
-
-Correlation of Fixed Effects:
-          (Intr) stps.pmd
-steps.pmd -0.171         
-steps.pm  -0.036 -0.046  </code></pre>
-</div>
-</div>
+<section id="how-to-read-model-3" class="slide level2 smaller">
+<h2>How to read Model 3</h2>
+<ul>
+<li><strong>Fixed slope</strong>, -0.039: on days when the average person walks 1 unit more than usual, their negative affect is 0.04 SD lower. Reliable, but tiny.</li>
+<li><strong>Random slope SD</strong>, 0.077: people differ in that slope. About 95% of people have a slope between <span class="math inline">\(-0.04 \pm 2 \times 0.08\)</span>, or -0.19 to 0.11</li>
+<li>So for 70% of people the slope is negative, and for the rest it’s positive!</li>
+<li><strong>Corr</strong>, -0.3: people with higher average negative affect tend to have more negative slopes</li>
+</ul>
+<p>The average effect and “the effect for everyone” are different things. Only the random part tells you about the second one.</p>
 </section>
-<section class="slide level2">
-
+<section id="see-model-3" class="slide level2">
+<h2>See Model 3</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>mlm<span class="fl">.5</span><span class="ot">&lt;-</span> <span class="fu">lmer</span>(N_A.std <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> steps.pmd <span class="sc">*</span> steps.pm  <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> steps.pmd<span class="sc">|</span> record_id), <span class="at">data =</span> melsm)</span>
-<span id="cb18-2"><a aria-label="2"></a><span class="fu">summary</span>(mlm<span class="fl">.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>cf <span class="ot">&lt;-</span> <span class="fu">coef</span>(mlm<span class="fl">.3</span>)<span class="sc">$</span>record_id <span class="sc">%&gt;%</span> <span class="fu">as_tibble</span>()</span>
+<span id="cb35-2"><a aria-label="2"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">geom_abline</span>(<span class="at">data =</span> cf, <span class="fu">aes</span>(<span class="at">intercept =</span> <span class="st">`</span><span class="at">(Intercept)</span><span class="st">`</span>, <span class="at">slope =</span> steps.pmd), <span class="at">alpha =</span> .<span class="dv">25</span>) <span class="sc">+</span></span>
+<span id="cb35-3"><a aria-label="3"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="fu">fixef</span>(mlm<span class="fl">.3</span>)[<span class="dv">1</span>], <span class="at">slope =</span> g, <span class="at">colour =</span> <span class="st">"red"</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb35-4"><a aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Steps compared to your own average"</span>, <span class="at">y =</span> <span class="st">"Negative affect"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="7-mlm_files/figure-revealjs/unnamed-chunk-20-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>193 people. Red = the fixed effect.</p>
+</section>
+<section id="model-4-add-a-level-2-predictor" class="slide level2">
+<h2>Model 4: add a level 2 predictor</h2>
+<p><code>steps.pm</code>: your average steps. Between-person question!</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>mlm<span class="fl">.4</span> <span class="ot">&lt;-</span> <span class="fu">lmer</span>(N_A.std <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> steps.pmd <span class="sc">+</span> steps.pm <span class="sc">+</span></span>
+<span id="cb36-2"><a aria-label="2"></a>              (<span class="dv">1</span> <span class="sc">+</span> steps.pmd <span class="sc">|</span> record_id), <span class="at">data =</span> melsm)</span>
+<span id="cb36-3"><a aria-label="3"></a><span class="fu">round</span>(<span class="fu">summary</span>(mlm<span class="fl">.4</span>)<span class="sc">$</span>coefficients, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Linear mixed model fit by REML ['lmerMod']
-Formula: N_A.std ~ 1 + steps.pmd * steps.pm + (1 + steps.pmd | record_id)
-   Data: melsm
-
-REML criterion at convergence: 25919
-
-Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--5.7772 -0.4701 -0.0214  0.4176  8.0754 
-
-Random effects:
- Groups    Name        Variance Std.Dev. Corr  
- record_id (Intercept) 0.525913 0.72520        
-           steps.pmd   0.005835 0.07639  -0.30 
- Residual              0.398193 0.63103        
-Number of obs: 13033, groups:  record_id, 193
-
-Fixed effects:
-                   Estimate Std. Error t value
-(Intercept)        -0.02820    0.05265  -0.536
-steps.pmd          -0.03691    0.01051  -3.513
-steps.pm           -0.01669    0.08301  -0.201
-steps.pmd:steps.pm -0.01031    0.01578  -0.653
-
-Correlation of Fixed Effects:
-            (Intr) stps.pmd steps.pm
-steps.pmd   -0.166                  
-steps.pm    -0.038  0.016           
-stps.pmd:s.  0.016 -0.335   -0.175  </code></pre>
+<pre><code>            Estimate Std. Error t value
+(Intercept)   -0.028      0.053  -0.525
+steps.pmd     -0.039      0.010  -3.958
+steps.pm      -0.026      0.082  -0.321</code></pre>
 </div>
 </div>
+<ul>
+<li>Within: a day with more steps than usual is a better day</li>
+<li>Between: are people who walk more happier people? Not that we can tell. Look at the standard error, too. Why is it so much bigger than the one for <code>steps.pmd</code>?</li>
+</ul>
+</section>
+<section id="model-5-cross-level-interaction" class="slide level2">
+<h2>Model 5: cross-level interaction</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>mlm<span class="fl">.5</span> <span class="ot">&lt;-</span> <span class="fu">lmer</span>(N_A.std <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> steps.pmd <span class="sc">*</span> steps.pm <span class="sc">+</span></span>
+<span id="cb38-2"><a aria-label="2"></a>              (<span class="dv">1</span> <span class="sc">+</span> steps.pmd <span class="sc">|</span> record_id), <span class="at">data =</span> melsm)</span>
+<span id="cb38-3"><a aria-label="3"></a><span class="fu">round</span>(<span class="fu">summary</span>(mlm<span class="fl">.5</span>)<span class="sc">$</span>coefficients, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                   Estimate Std. Error t value
+(Intercept)          -0.028      0.053  -0.536
+steps.pmd            -0.037      0.011  -3.513
+steps.pm             -0.017      0.083  -0.201
+steps.pmd:steps.pm   -0.010      0.016  -0.653</code></pre>
+</div>
+</div>
+<ul>
+<li>You already know how to read this: it’s an interaction</li>
+<li>Does the effect of a good walking <em>day</em> depend on whether you’re a walking <em>person</em>?</li>
+<li>In level 2 terms: can <code>steps.pm</code> explain why people have different slopes?</li>
+</ul>
+</section>
+<section id="your-turn" class="slide level2 scrollable">
+<h2>Your turn</h2>
+<ol type="1">
+<li>In the Stroop world, set the SD of <code>b1</code> to 0. What does <code>lmer</code> say about the random slope? (Look for a warning.)</li>
+<li>Give everyone 200 trials. What happens to shrinkage?</li>
+<li>Write the <code>lmer</code> formula for: kids in classrooms, does homework time predict grades, and does that differ by classroom?</li>
+</ol>
 
 
 </section>

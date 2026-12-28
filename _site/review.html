@@ -205,521 +205,301 @@
 </div>
 
 </section>
-<section class="slide level2">
-
+<section id="today" class="slide level2 scrollable">
+<h2>Today</h2>
+<ol type="1">
+<li><strong>Which world is it?</strong> We made the data. You work out how.</li>
+<li><strong>Real data.</strong> Five models of weight, read out loud</li>
+</ol>
+<p>For every model: write the equation, interpret each number, sketch the picture</p>
+</section>
+<section id="which-world-is-it" class="slide level2">
+<h2>Which world is it?</h2>
+<p>Six datasets, six recipes. Match them up.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>nhanes <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">"nhanes_small.csv"</span>)</span>
-<span id="cb1-2"><a aria-label="2"></a>nhanes <span class="ot">=</span> <span class="fu">na.omit</span>(nhanes)</span>
-<span id="cb1-3"><a aria-label="3"></a></span>
-<span id="cb1-4"><a aria-label="4"></a><span class="fu">describe</span>(nhanes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>           vars  n     mean    sd  median  trimmed   mad      min     max
-ID            1 63 51727.19 53.34 51732.0 51729.63 62.27 51624.00 51809.0
-SurveyYr*     2 63     1.00  0.00     1.0     1.00  0.00     1.00     1.0
-Gender*       3 63     1.44  0.50     1.0     1.43  0.00     1.00     2.0
-Age           4 63    43.71 15.73    44.0    42.37 19.27    21.00    80.0
-Weight        5 63    78.24 18.93    75.7    76.57 17.35    50.70   134.3
-Poverty       6 63     2.68  1.65     2.2     2.68  1.60     0.07     5.0
-Smoke100n*    7 63     1.37  0.49     1.0     1.33  0.00     1.00     2.0
-            range  skew kurtosis   se
-ID         185.00 -0.35    -1.09 6.72
-SurveyYr*    0.00   NaN      NaN 0.00
-Gender*      1.00  0.22    -1.98 0.06
-Age         59.00  0.54    -0.59 1.98
-Weight      83.60  0.72     0.24 2.39
-Poverty      4.93  0.25    -1.33 0.21
-Smoke100n*   1.00  0.55    -1.73 0.06</code></pre>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="review_files/figure-revealjs/unnamed-chunk-2-1.png" width="1152"></p>
+</figure>
+</div>
 </div>
 </div>
 </section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(Weight <span class="sc">~</span> Age, <span class="at">data =</span> nhanes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = Weight ~ Age, data = nhanes)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--30.855 -15.534   1.538   8.499  48.302 
-
-Coefficients:
-            Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)  99.8213     6.5247  15.299  &lt; 2e-16 ***
-Age          -0.4937     0.1406  -3.512 0.000843 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 17.41 on 61 degrees of freedom
-Multiple R-squared:  0.1682,    Adjusted R-squared:  0.1546 
-F-statistic: 12.33 on 1 and 61 DF,  p-value: 0.0008434</code></pre>
-</div>
-</div>
+<section id="the-recipes" class="slide level2 smaller">
+<h2>The recipes</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>Recipe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>y = 1 + .9*x + e</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>y = 1 + .9*x*g + e</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>y = 1 + e</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>y = 1 + .9*x + 2*g + e</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>y = 1 + .9*x - 1.8*x*g + e</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>y = 1 + 2*g + e</code></td>
+</tr>
+</tbody>
+</table>
+<p>For each: what would <code>lm(y ~ x * g)</code> report for its four coefficients?</p>
 </section>
-<section class="slide level2">
-
+<section id="answers" class="slide level2">
+<h2>Answers</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>w <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(world) <span class="sc">%&gt;%</span> <span class="fu">group_modify</span>(\(d, k) <span class="fu">tidy</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x <span class="sc">*</span> g, d))) <span class="sc">%&gt;%</span></span>
+<span id="cb1-2"><a aria-label="2"></a>  <span class="fu">select</span>(world, term, estimate) <span class="sc">%&gt;%</span></span>
+<span id="cb1-3"><a aria-label="3"></a>    <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> term, <span class="at">values_from =</span> estimate) <span class="sc">%&gt;%</span></span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(v) <span class="fu">round</span>(v, <span class="dv">1</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 5
+# Groups:   world [6]
+  world `(Intercept)`     x     g `x:g`
+  &lt;chr&gt;         &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 A               0.9   0.1   0.1   0  
+2 B               0.9   1     0.1   0  
+3 C               0.9   0.1   2.1   0  
+4 D               0.9   1     2.1   0  
+5 E               0.9   1     0.1  -1.8
+6 F               0.9   0.1   0.1   0.9</code></pre>
+</div>
+</div>
+<p>A = 3, B = 1, C = 6, D = 4, E = 5, F = 2</p>
+</section>
+<section id="real-data-nhanes" class="slide level2">
+<h2>Real data: NHANES</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>nhanes <span class="sc">%&gt;%</span> <span class="fu">select</span>(Weight, Age, Poverty, Gender, Smoke100n) <span class="sc">%&gt;%</span> <span class="fu">summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     Weight            Age           Poverty         Gender        Smoke100n 
+ Min.   : 50.70   Min.   :21.00   Min.   :0.070   female:35   Non-Smoker:40  
+ 1st Qu.: 64.90   1st Qu.:29.00   1st Qu.:1.315   male  :28   Smoker    :23  
+ Median : 75.70   Median :44.00   Median :2.200                              
+ Mean   : 78.24   Mean   :43.71   Mean   :2.676                              
+ 3rd Qu.: 87.60   3rd Qu.:55.00   3rd Qu.:4.770                              
+ Max.   :134.30   Max.   :80.00   Max.   :5.000                              </code></pre>
+</div>
+</div>
+<p><code>Weight</code> in kilograms. <code>Poverty</code>: ratio of family income to the poverty line (higher = more income). <code>Smoke100n</code>: smoked at least 100 cigarettes.</p>
+</section>
+<section id="one-continuous-predictor" class="slide level2 smaller">
+<h2>One continuous predictor</h2>
 <p>For 1 predictor, this is the same as a ____</p>
 <div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> nhanes, <span class="fu">aes</span>(<span class="at">x =</span> Age, <span class="at">y =</span> Weight)) <span class="sc">+</span></span>
-<span id="cb5-2"><a aria-label="2"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"cornflowerblue"</span>) <span class="sc">+</span></span>
-<span id="cb5-3"><a aria-label="3"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
-<span id="cb5-4"><a aria-label="4"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">18</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">tidy</span>(<span class="fu">lm</span>(Weight <span class="sc">~</span> Age, <span class="at">data =</span> nhanes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  term        estimate std.error statistic  p.value
+  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 (Intercept)   99.8       6.52      15.3  1.50e-22
+2 Age           -0.494     0.141     -3.51 8.43e- 4</code></pre>
 </div>
-<img data-src="review_files/figure-revealjs/unnamed-chunk-4-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
+</div>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(Weight <span class="sc">~</span> Smoke100n, <span class="at">data =</span> nhanes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">ggplot</span>(nhanes, <span class="fu">aes</span>(Age, Weight)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = Weight ~ Smoke100n, data = nhanes)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--28.102 -13.902  -2.661   9.789  55.498 
-
-Coefficients:
-                Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)       78.802      3.016  26.132   &lt;2e-16 ***
-Smoke100nSmoker   -1.542      4.991  -0.309    0.758    
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 19.07 on 61 degrees of freedom
-Multiple R-squared:  0.001562,  Adjusted R-squared:  -0.01481 
-F-statistic: 0.09542 on 1 and 61 DF,  p-value: 0.7585</code></pre>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="review_files/figure-revealjs/unnamed-chunk-6-1.png" width="960"></p>
+</figure>
+</div>
 </div>
 </div>
 </section>
-<section class="slide level2">
-
+<section id="one-categorical-predictor" class="slide level2 smaller">
+<h2>One categorical predictor</h2>
+<p>This is the same as a ____</p>
 <div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> nhanes, <span class="fu">aes</span>(<span class="at">x =</span> Smoke100n, <span class="at">y =</span> Weight)) <span class="sc">+</span></span>
-<span id="cb8-2"><a aria-label="2"></a>  <span class="fu">geom_dotplot</span>(<span class="at">binaxis =</span> <span class="st">"y"</span>, <span class="at">stackdir =</span> <span class="st">"center"</span>,</span>
-<span id="cb8-3"><a aria-label="3"></a>               <span class="fu">aes</span>(<span class="at">fill =</span> Smoke100n)) <span class="sc">+</span></span>
-<span id="cb8-4"><a aria-label="4"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span>mean, <span class="at">geom=</span><span class="st">"point"</span>, <span class="at">shape=</span><span class="dv">18</span>,</span>
-<span id="cb8-5"><a aria-label="5"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">"black"</span>) <span class="sc">+</span></span>
-<span id="cb8-6"><a aria-label="6"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">18</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="review_files/figure-revealjs/unnamed-chunk-6-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(Weight <span class="sc">~</span> Age <span class="sc">+</span> Poverty, <span class="at">data =</span> nhanes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">tidy</span>(<span class="fu">lm</span>(Weight <span class="sc">~</span> Smoke100n, <span class="at">data =</span> nhanes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = Weight ~ Age + Poverty, data = nhanes)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--30.307 -14.269   1.356   8.897  42.618 
-
-Coefficients:
-            Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept) 106.2313     7.6779  13.836  &lt; 2e-16 ***
-Age          -0.5145     0.1397  -3.684 0.000495 ***
-Poverty      -2.0559     1.3347  -1.540 0.128723    
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 17.22 on 60 degrees of freedom
-Multiple R-squared:  0.1998,    Adjusted R-squared:  0.1732 
-F-statistic: 7.492 on 2 and 60 DF,  p-value: 0.001246</code></pre>
+<pre><code># A tibble: 2 × 5
+  term            estimate std.error statistic  p.value
+  &lt;chr&gt;              &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 (Intercept)        78.8       3.02    26.1   7.89e-35
+2 Smoke100nSmoker    -1.54      4.99    -0.309 7.58e- 1</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">ggplot</span>(nhanes, <span class="fu">aes</span>(Smoke100n, Weight)) <span class="sc">+</span> <span class="fu">geom_jitter</span>(<span class="at">width =</span> .<span class="dv">1</span>, <span class="at">alpha =</span> .<span class="dv">5</span>) <span class="sc">+</span> <span class="fu">stat_summary</span>(<span class="at">fun.data =</span> mean_cl_normal, <span class="at">colour =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="review_files/figure-revealjs/unnamed-chunk-8-1.png" width="960"></p>
+</figure>
+</div>
 </div>
 </div>
 </section>
-<section class="slide level2">
-
+<section id="two-predictors" class="slide level2 smaller">
+<h2>Two predictors</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>covar.model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Weight <span class="sc">~</span> Age <span class="sc">+</span> Poverty, <span class="at">data =</span> nhanes)</span>
+<span id="cb11-2"><a aria-label="2"></a><span class="fu">tidy</span>(covar.model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  term        estimate std.error statistic  p.value
+  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 (Intercept)  106.        7.68      13.8  2.51e-20
+2 Age           -0.514     0.140     -3.68 4.95e- 4
+3 Poverty       -2.06      1.33      -1.54 1.29e- 1</code></pre>
+</div>
+</div>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>covar.model <span class="ot">=</span> <span class="fu">lm</span>(Weight <span class="sc">~</span> Age <span class="sc">+</span> Poverty, <span class="at">data =</span> nhanes)</span>
-<span id="cb11-2"><a aria-label="2"></a></span>
-<span id="cb11-3"><a aria-label="3"></a>output <span class="ot">=</span> <span class="fu">predict_response</span>(covar.model, <span class="at">terms =</span> <span class="st">"Poverty"</span>)</span>
-<span id="cb11-4"><a aria-label="4"></a></span>
-<span id="cb11-5"><a aria-label="5"></a>output</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">plot</span>(<span class="fu">predict_response</span>(covar.model, <span class="at">terms =</span> <span class="st">"Poverty"</span>), <span class="at">show_data =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code># Predicted values of Weight
-
-Poverty | Predicted |       95% CI
-----------------------------------
-   0.00 |     83.59 | 75.24, 91.95
-   0.50 |     82.57 | 75.32, 89.81
-   1.50 |     80.51 | 75.16, 85.86
-   2.00 |     79.48 | 74.79, 84.18
-   2.50 |     78.45 | 74.09, 82.82
-   3.00 |     77.43 | 73.00, 81.85
-   3.50 |     76.40 | 71.53, 81.27
-   5.00 |     73.31 | 65.74, 80.89
-
-Adjusted for:
-* Age = 44.00</code></pre>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="review_files/figure-revealjs/unnamed-chunk-10-1.png" width="960"></p>
+</figure>
 </div>
 </div>
+</div>
+<p>What is Age set to when we draw this line?</p>
 </section>
-<section class="slide level2">
-
+<section id="continuous-by-continuous" class="slide level2 smaller">
+<h2>Continuous by continuous</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">tibble</span>(output)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>cont.inter <span class="ot">&lt;-</span> <span class="fu">lm</span>(Weight <span class="sc">~</span> Age <span class="sc">*</span> Poverty, <span class="at">data =</span> nhanes)</span>
+<span id="cb14-2"><a aria-label="2"></a><span class="fu">tidy</span>(cont.inter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 11 × 6
-       x predicted std.error conf.low conf.high group
-   &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;fct&gt;
- 1   0        83.6      4.18     75.2      91.9 1    
- 2   0.5      82.6      3.62     75.3      89.8 1    
- 3   1        81.5      3.11     75.3      87.8 1    
- 4   1.5      80.5      2.68     75.2      85.9 1    
- 5   2        79.5      2.35     74.8      84.2 1    
- 6   2.5      78.5      2.18     74.1      82.8 1    
- 7   3        77.4      2.21     73.0      81.9 1    
- 8   3.5      76.4      2.43     71.5      81.3 1    
- 9   4        75.4      2.80     69.8      81.0 1    
-10   4.5      74.3      3.26     67.8      80.9 1    
-11   5        73.3      3.79     65.7      80.9 1    </code></pre>
+<pre><code># A tibble: 4 × 5
+  term          estimate std.error statistic  p.value
+  &lt;chr&gt;            &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 (Intercept) 106.         11.6      9.14    6.78e-13
+2 Age          -0.516       0.247   -2.09    4.11e- 2
+3 Poverty      -2.08        4.09    -0.508   6.13e- 1
+4 Age:Poverty   0.000570    0.0920   0.00620 9.95e- 1</code></pre>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> output, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> predicted)) <span class="sc">+</span></span>
-<span id="cb15-2"><a aria-label="2"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
-<span id="cb15-3"><a aria-label="3"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> nhanes, <span class="fu">aes</span>(<span class="at">x =</span> Poverty, <span class="at">y =</span> Weight)) <span class="sc">+</span></span>
-<span id="cb15-4"><a aria-label="4"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">18</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">"Poverty"</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">"Weight"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="fu">plot</span>(<span class="fu">predict_response</span>(cont.inter, <span class="at">terms =</span> <span class="fu">c</span>(<span class="st">"Age"</span>, <span class="st">"Poverty [meansd]"</span>)), <span class="at">show_data =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="review_files/figure-revealjs/unnamed-chunk-12-1.png" width="960"></p>
+</figure>
 </div>
-<img data-src="review_files/figure-revealjs/unnamed-chunk-10-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(Weight <span class="sc">~</span> Age <span class="sc">*</span> Poverty, <span class="at">data =</span> nhanes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = Weight ~ Age * Poverty, data = nhanes)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--30.305 -14.289   1.367   8.892  42.600 
-
-Coefficients:
-              Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)  1.063e+02  1.163e+01   9.136 6.78e-13 ***
-Age         -5.157e-01  2.470e-01  -2.088   0.0411 *  
-Poverty     -2.080e+00  4.094e+00  -0.508   0.6133    
-Age:Poverty  5.703e-04  9.198e-02   0.006   0.9951    
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 17.36 on 59 degrees of freedom
-Multiple R-squared:  0.1998,    Adjusted R-squared:  0.1592 
-F-statistic: 4.912 on 3 and 59 DF,  p-value: 0.004103</code></pre>
 </div>
 </div>
 </section>
-<section class="slide level2">
-
+<section id="continuous-by-categorical" class="slide level2 smaller">
+<h2>Continuous by categorical</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>mixed.inter <span class="ot">&lt;-</span> <span class="fu">lm</span>(Weight <span class="sc">~</span> Age <span class="sc">*</span> Gender, <span class="at">data =</span> nhanes)</span>
+<span id="cb17-2"><a aria-label="2"></a><span class="fu">tidy</span>(mixed.inter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 5
+  term           estimate std.error statistic  p.value
+  &lt;chr&gt;             &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 (Intercept)      94.1       7.70     12.2   8.37e-18
+2 Age              -0.513     0.161    -3.19  2.25e- 3
+3 Gendermale        7.60     12.3       0.617 5.40e- 1
+4 Age:Gendermale    0.170     0.269     0.630 5.31e- 1</code></pre>
+</div>
+</div>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>cont.inter <span class="ot">=</span> <span class="fu">lm</span>(Weight <span class="sc">~</span> Age <span class="sc">*</span> Poverty, <span class="at">data =</span> nhanes)</span>
-<span id="cb18-2"><a aria-label="2"></a></span>
-<span id="cb18-3"><a aria-label="3"></a>output.cont.inter <span class="ot">=</span> <span class="fu">predict_response</span>(cont.inter, <span class="at">terms =</span> <span class="fu">c</span>(<span class="st">"Age"</span>, <span class="st">"Poverty [meansd]"</span>))</span>
-<span id="cb18-4"><a aria-label="4"></a></span>
-<span id="cb18-5"><a aria-label="5"></a>output.cont.inter</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">plot</span>(<span class="fu">predict_response</span>(mixed.inter, <span class="at">terms =</span> <span class="fu">c</span>(<span class="st">"Age"</span>, <span class="st">"Gender"</span>)), <span class="at">show_data =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code># Predicted values of Weight
-
-Poverty: 1.03
-
-Age | Predicted |        95% CI
--------------------------------
- 20 |     93.84 | 83.12, 104.56
- 30 |     88.69 | 80.59,  96.78
- 40 |     83.54 | 77.11,  89.97
- 50 |     78.38 | 71.87,  84.90
- 60 |     73.23 | 64.94,  81.52
- 80 |     62.93 | 48.89,  76.97
-
-Poverty: 2.68
-
-Age | Predicted |        95% CI
--------------------------------
- 20 |     90.43 | 82.28,  98.58
- 30 |     85.28 | 79.40,  91.17
- 40 |     80.14 | 75.64,  84.64
- 50 |     75.00 | 70.17,  79.83
- 60 |     69.86 | 63.24,  76.47
- 80 |     59.57 | 47.87,  71.27
-
-Poverty: 4.32
-
-Age | Predicted |        95% CI
--------------------------------
- 20 |     87.03 | 74.95,  99.12
- 30 |     81.90 | 73.56,  90.24
- 40 |     76.77 | 70.51,  83.03
- 50 |     71.64 | 64.22,  79.05
- 60 |     66.50 | 55.69,  77.32
- 80 |     56.24 | 36.76,  75.72</code></pre>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="review_files/figure-revealjs/unnamed-chunk-14-1.png" width="960"></p>
+</figure>
+</div>
 </div>
 </div>
 </section>
-<section class="slide level2">
-
+<section id="categorical-by-categorical" class="slide level2 smaller">
+<h2>Categorical by categorical</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">tibble</span>(output.cont.inter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>cat.inter <span class="ot">&lt;-</span> <span class="fu">lm</span>(Weight <span class="sc">~</span> Gender <span class="sc">*</span> Smoke100n, <span class="at">data =</span> nhanes)</span>
+<span id="cb20-2"><a aria-label="2"></a><span class="fu">tidy</span>(cat.inter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 39 × 6
-       x predicted std.error conf.low conf.high group
-   &lt;int&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;fct&gt;
- 1    20      93.8      5.36     83.1     105.  1.03 
- 2    20      90.4      4.07     82.3      98.6 2.68 
- 3    20      87.0      6.04     74.9      99.1 4.32 
- 4    25      91.3      4.66     81.9     101.  1.03 
- 5    25      87.9      3.48     80.9      94.8 2.68 
- 6    25      84.5      5.05     74.4      94.6 4.32 
- 7    30      88.7      4.05     80.6      96.8 1.03 
- 8    30      85.3      2.94     79.4      91.2 2.68 
- 9    30      81.9      4.17     73.6      90.2 4.32 
-10    35      86.1      3.54     79.0      93.2 1.03 
-# ℹ 29 more rows</code></pre>
+<pre><code># A tibble: 4 × 5
+  term                       estimate std.error statistic  p.value
+  &lt;chr&gt;                         &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 (Intercept)                   70.1       3.38    20.7   9.11e-29
+2 Gendermale                    23.3       5.52     4.21  8.70e- 5
+3 Smoke100nSmoker                3.44      6.33     0.544 5.88e- 1
+4 Gendermale:Smoke100nSmoker   -16.7       9.00    -1.85  6.94e- 2</code></pre>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">plot</span>(output.cont.inter, <span class="at">show_data =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">plot</span>(<span class="fu">predict_response</span>(cat.inter, <span class="at">terms =</span> <span class="fu">c</span>(<span class="st">"Gender"</span>, <span class="st">"Smoke100n"</span>))) <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-
-</div>
-<img data-src="review_files/figure-revealjs/unnamed-chunk-14-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(Weight <span class="sc">~</span> Age <span class="sc">*</span> Gender, <span class="at">data =</span> nhanes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = Weight ~ Age * Gender, data = nhanes)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--30.421 -10.701  -2.001   6.628  54.559 
-
-Coefficients:
-               Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)     94.1103     7.7019  12.219  &lt; 2e-16 ***
-Age             -0.5132     0.1607  -3.194  0.00225 ** 
-Gendermale       7.5977    12.3183   0.617  0.53975    
-Age:Gendermale   0.1699     0.2695   0.630  0.53085    
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 15.91 on 59 degrees of freedom
-Multiple R-squared:  0.3276,    Adjusted R-squared:  0.2934 
-F-statistic: 9.583 on 3 and 59 DF,  p-value: 3.012e-05</code></pre>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="review_files/figure-revealjs/unnamed-chunk-16-1.png" width="960"></p>
+</figure>
 </div>
 </div>
+</div>
+<p>Work out all four group means from the four coefficients</p>
 </section>
-<section class="slide level2">
-
+<section id="what-if-we-ran-this-study-again" class="slide level2">
+<h2>What if we ran this study again?</h2>
+<p>Pretend our Age model is the truth. Simulate new studies <strong>from the model</strong>, and refit.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>mixed.inter <span class="ot">=</span> <span class="fu">lm</span>(Weight <span class="sc">~</span> Age <span class="sc">*</span> Gender, <span class="at">data =</span> nhanes)</span>
-<span id="cb25-2"><a aria-label="2"></a></span>
-<span id="cb25-3"><a aria-label="3"></a>output.mixed.inter <span class="ot">=</span> <span class="fu">predict_response</span>(mixed.inter, <span class="at">terms =</span> <span class="fu">c</span>(<span class="st">"Age"</span>, <span class="st">"Gender"</span>))</span>
-<span id="cb25-4"><a aria-label="4"></a></span>
-<span id="cb25-5"><a aria-label="5"></a>output.mixed.inter</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">10</span>)</span>
+<span id="cb23-2"><a aria-label="2"></a>m <span class="ot">&lt;-</span> <span class="fu">lm</span>(Weight <span class="sc">~</span> Age, <span class="at">data =</span> nhanes)</span>
+<span id="cb23-3"><a aria-label="3"></a>again <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(<span class="fu">simulate</span>(m, <span class="at">nsim =</span> <span class="dv">1000</span>),</span>
+<span id="cb23-4"><a aria-label="4"></a>                 \(new_y) <span class="fu">coef</span>(<span class="fu">lm</span>(new_y <span class="sc">~</span> nhanes<span class="sc">$</span>Age))[<span class="dv">2</span>])</span>
+<span id="cb23-5"><a aria-label="5"></a><span class="fu">c</span>(<span class="at">sd_of_slopes =</span> <span class="fu">sd</span>(again), <span class="at">reported_SE =</span> <span class="fu">tidy</span>(m)<span class="sc">$</span>std.error[<span class="dv">2</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># Predicted values of Weight
-
-Gender: male
-
-Age | Predicted |        95% CI
--------------------------------
- 20 |     94.84 | 83.50, 106.18
- 30 |     91.41 | 83.40,  99.42
- 40 |     87.97 | 81.88,  94.07
- 50 |     84.54 | 77.64,  91.44
- 60 |     81.11 | 71.34,  90.88
- 80 |     74.24 | 56.81,  91.67
-
-Gender: female
-
-Age | Predicted |        95% CI
--------------------------------
- 20 |     83.85 | 74.20,  93.50
- 30 |     78.71 | 71.51,  85.92
- 40 |     73.58 | 67.97,  79.19
- 50 |     68.45 | 62.82,  74.08
- 60 |     63.32 | 56.07,  70.56
- 80 |     53.05 | 40.55,  65.55</code></pre>
+<pre><code>sd_of_slopes  reported_SE 
+   0.1434968    0.1405732 </code></pre>
 </div>
 </div>
+<p>Any model can make data. <code>simulate()</code> works on almost everything we’ll fit this semester.</p>
 </section>
-<section class="slide level2">
+<section id="your-turn-stump-your-neighbor" class="slide level2 scrollable">
+<h2>Your turn: stump your neighbor</h2>
+<ol type="1">
+<li>Pick <span class="math inline">\(b_0\)</span>, <span class="math inline">\(b_1\)</span>, <span class="math inline">\(b_2\)</span>, <span class="math inline">\(b_3\)</span> and sigma. Write them down and hide them.</li>
+<li>Simulate 200 people and send your neighbor <strong>only</strong> the data</li>
+<li>They fit a model and guess your five numbers</li>
+<li>Who was off by more than 2 standard errors? Should anyone be?</li>
+</ol>
 
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="fu">tibble</span>(output.mixed.inter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 26 × 6
-       x predicted std.error conf.low conf.high group 
-   &lt;int&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;fct&gt; 
- 1    20      94.8      5.67     83.5     106.  male  
- 2    20      83.8      4.82     74.2      93.5 female
- 3    25      93.1      4.79     83.5     103.  male  
- 4    25      81.3      4.18     72.9      89.6 female
- 5    30      91.4      4.00     83.4      99.4 male  
- 6    30      78.7      3.60     71.5      85.9 female
- 7    35      89.7      3.39     82.9      96.5 male  
- 8    35      76.1      3.13     69.9      82.4 female
- 9    40      88.0      3.05     81.9      94.1 male  
-10    40      73.6      2.80     68.0      79.2 female
-# ℹ 16 more rows</code></pre>
-</div>
-</div>
+
 </section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a><span class="fu">plot</span>(output.mixed.inter, <span class="at">show_data =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="review_files/figure-revealjs/unnamed-chunk-18-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(Weight <span class="sc">~</span> Gender <span class="sc">*</span> Smoke100n, <span class="at">data =</span> nhanes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = Weight ~ Gender * Smoke100n, data = nhanes)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--28.738 -12.576  -3.176   7.262  64.224 
-
-Coefficients:
-                           Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)                  70.076      3.381  20.725  &lt; 2e-16 ***
-Gendermale                   23.271      5.522   4.215  8.7e-05 ***
-Smoke100nSmoker               3.444      6.326   0.544   0.5882    
-Gendermale:Smoke100nSmoker  -16.652      9.003  -1.850   0.0694 .  
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 16.91 on 59 degrees of freedom
-Multiple R-squared:  0.2412,    Adjusted R-squared:  0.2026 
-F-statistic:  6.25 on 3 and 59 DF,  p-value: 0.0009319</code></pre>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>nhanes<span class="sc">$</span>Gender <span class="ot">=</span> <span class="fu">factor</span>(nhanes<span class="sc">$</span>Gender)</span>
-<span id="cb32-2"><a aria-label="2"></a>nhanes<span class="sc">$</span>Smoke100n <span class="ot">=</span> <span class="fu">factor</span>(nhanes<span class="sc">$</span>Smoke100n)</span>
-<span id="cb32-3"><a aria-label="3"></a>cat.inter <span class="ot">=</span> <span class="fu">lm</span>(Weight <span class="sc">~</span> Gender <span class="sc">*</span> Smoke100n, <span class="at">data =</span> nhanes)</span>
-<span id="cb32-4"><a aria-label="4"></a></span>
-<span id="cb32-5"><a aria-label="5"></a>output.cat.inter <span class="ot">=</span> <span class="fu">predict_response</span>(cat.inter, <span class="at">terms =</span> <span class="fu">c</span>(<span class="st">"Gender"</span>, <span class="st">"Smoke100n"</span>))</span>
-<span id="cb32-6"><a aria-label="6"></a></span>
-<span id="cb32-7"><a aria-label="7"></a>output.cat.inter</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code># Predicted values of Weight
-
-Smoke100n: Non-Smoker
-
-Gender | Predicted |        95% CI
-----------------------------------
-female |     70.08 | 63.31,  76.84
-male   |     93.35 | 84.61, 102.08
-
-Smoke100n: Smoker
-
-Gender | Predicted |        95% CI
-----------------------------------
-female |     73.52 | 62.82,  84.22
-male   |     80.14 | 70.76,  89.52</code></pre>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a><span class="fu">tibble</span>(output.cat.inter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 6
-  x      predicted std.error conf.low conf.high group     
-  &lt;fct&gt;      &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;fct&gt;     
-1 female      70.1      3.38     63.3      76.8 Non-Smoker
-2 female      73.5      5.35     62.8      84.2 Smoker    
-3 male        93.3      4.37     84.6     102.  Non-Smoker
-4 male        80.1      4.69     70.8      89.5 Smoker    </code></pre>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a><span class="fu">plot</span>(output.cat.inter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-
-
-<img data-src="review_files/figure-revealjs/unnamed-chunk-22-1.png" width="960" class="r-stretch"></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">

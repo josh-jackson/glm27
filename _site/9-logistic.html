@@ -208,452 +208,406 @@
 <section id="this-whole-semester-has-been-linear-regression-on-steroids" class="slide level2">
 <h2>This whole semester has been linear regression (on steroids)</h2>
 <ul>
-<li><p>We’ve had continuous IVs (regression)</p></li>
-<li><p>We’ve had categorical IVs (factorial ANOVA)</p></li>
-<li><p>We’ve had a mixture of continuous/categorical IVs (more regression)</p></li>
-<li><p>But we’ve never had a DV variable that is categorical… in comes Logistic Regression</p></li>
+<li>We’ve had continuous IVs (regression)</li>
+<li>We’ve had categorical IVs (factorial ANOVA)</li>
+<li>We’ve had a mixture of continuous/categorical IVs (more regression)</li>
+<li>But we’ve never had a <strong>DV</strong> that is categorical… in comes logistic regression</li>
 </ul>
-</section>
-<section id="linear-regression" class="slide level2">
-<h2>Linear Regression</h2>
-<p>When we have a continuous DV, we can…</p>
-<ul>
-<li><p>Calculate the <span class="math inline">\(R^2\)</span> and determine if our IVs &amp; DV are correlated (large value = large effect)</p></li>
-<li><p>Calculate a <span class="math inline">\(p\)</span>-value to determine if <span class="math inline">\(R^2\)</span> (or our model) is statistically significant</p></li>
-<li><p>Use the line/slope of a linear regression to make a calculated prediction of <em>y</em> given <em>x</em></p></li>
-<li><p>Compare models</p></li>
-<li><p>Add in predictors &amp; look at interactions</p></li>
-</ul>
-</section>
-<section id="logistic-regression" class="slide level2">
-<h2>Logistic Regression</h2>
-<p>What is the goal of prediction when you have a categorical (dichotomous) outcome?</p>
-<p>We are trying to see if something is <strong><em>TRUE</em></strong> or <strong><em>FALSE</em></strong></p>
+<p>Clinical diagnosis, disease, experiences (yes/no), correct/incorrect</p>
 </section>
 <section id="learning-goals" class="slide level2 scrollable">
-<h2>Learning Goals</h2>
+<h2>Learning goals</h2>
 <ol type="1">
 <li>WTF is logistic regression. When to use it?</li>
 <li>WTF is the generalized linear model. When to use it?</li>
 <li>WTF is maximum likelihood estimation</li>
 <li>HTF do I do this in <code>R</code></li>
 </ol>
+<p>Learning goals today are <em>not</em>: know every little thing about odds/probabilities/weird things I’m going to introduce, or memorize anything</p>
 </section>
-<section id="learning-goals-1" class="slide level2">
-<h2>Learning Goals</h2>
-<p>Learning goals today are <em>not</em>:</p>
-<ul>
-<li>know every little thing about odds/probabilities/weird things I’m going to introduce</li>
-<li>know every element of the output</li>
-<li>memorize anything</li>
-</ul>
+<section id="a-mean-of-0s-and-1s" class="slide level2">
+<h2>A mean of 0s and 1s</h2>
+<p>Out of 100 people, 27 have PTSD (1) and 73 do not (0)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>ptsd <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">0</span>, <span class="fu">c</span>(<span class="dv">27</span>, <span class="dv">73</span>))</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="fu">mean</span>(ptsd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.27</code></pre>
+</div>
+</div>
+<p>The mean <strong>is</strong> the proportion, which <strong>is</strong> the probability of getting a 1. So when we model the mean of Y, we’re modeling a probability.</p>
+<p>How do we make data like that? Flip a coin that comes up 1 with probability <span class="math inline">\(p\)</span>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">600</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a><span class="fu">rbinom</span>(<span class="dv">20</span>, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> .<span class="dv">27</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 0 0 0 0 1 0 0 0 0 0 0 1 0 1 0 1 0 0 0 0</code></pre>
+</div>
+</div>
 </section>
-<section id="logistic-regression-1" class="slide level2">
-<h2>Logistic Regression</h2>
-<p>Used when your DV is binary (0,1)</p>
-<ul>
-<li>Clinical diagnosis</li>
-<li>Disease prevalence</li>
-<li>Experiences (Yes/No)</li>
-<li>Correct/Incorrect</li>
-</ul>
+<section id="build-it-hours-studied-and-passing" class="slide level2">
+<h2>Build it: hours studied and passing</h2>
+<p>Everyone has their own coin. Studying makes it a better coin.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">601</span>)</span>
+<span id="cb5-2"><a aria-label="2"></a>n     <span class="ot">&lt;-</span> <span class="dv">300</span></span>
+<span id="cb5-3"><a aria-label="3"></a>hours <span class="ot">&lt;-</span> <span class="fu">runif</span>(n, <span class="dv">0</span>, <span class="dv">10</span>)</span>
+<span id="cb5-4"><a aria-label="4"></a><span class="co"># turn a line into a probability (more soon)</span></span>
+<span id="cb5-5"><a aria-label="5"></a>p     <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">3</span> <span class="sc">+</span> .<span class="dv">6</span> <span class="sc">*</span> hours)</span>
+<span id="cb5-6"><a aria-label="6"></a>pass  <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, p)                      <span class="co"># flip each person's coin</span></span>
+<span id="cb5-7"><a aria-label="7"></a><span class="fu">tibble</span>(hours, p, pass) <span class="sc">%&gt;%</span> <span class="fu">head</span>(<span class="dv">4</span>) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  hours     p  pass
+  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1  5.59  0.59     0
+2  5.48  0.57     0
+3  9.67  0.94     1
+4  5.22  0.53     1</code></pre>
+</div>
+</div>
+<p>Where’s the error term? There isn’t one. The coin flip <em>is</em> the randomness.</p>
 </section>
-<section class="slide level2">
-
-<p>The mean of the distribution is the same as the proportion of 1’s in the distribution.</p>
-<ul>
-<li>Out of 100 people, 27 have PTSD (1) and 73 do not have PTSD (0)</li>
-<li>The mean of the distribution is .27</li>
-<li>Probability of getting a 1 is .27</li>
-</ul>
+<section id="try-a-straight-line" class="slide level2 smaller">
+<h2>Try a straight line</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>d <span class="ot">&lt;-</span> <span class="fu">tibble</span>(hours, p, pass)</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(hours, pass)) <span class="sc">+</span> <span class="fu">geom_jitter</span>(<span class="at">height =</span> .<span class="dv">02</span>, <span class="at">alpha =</span> .<span class="dv">4</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">fullrange =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">12</span>) <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">linetype =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="9-logistic_files/figure-revealjs/unnamed-chunk-5-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">predict</span>(<span class="fu">lm</span>(pass <span class="sc">~</span> hours), <span class="fu">data.frame</span>(<span class="at">hours =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">10</span>))) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    1     2     3 
+-0.05  0.49  1.03 </code></pre>
+</div>
+</div>
+<p>A probability below 0 and another above 1… yikes</p>
 </section>
-<section class="slide level2">
-
-<p>If we plotted these points, they are either 1’s or 0’s</p>
-
-<img data-src="Log.1.png" class="r-stretch"></section>
-<section class="slide level2">
-
-<p>If we plot our OLS regression line, it doesn’t make sense! Predicted values can go above 1 or below 0…yikes</p>
-
-<img data-src="Log.2.png" class="r-stretch"></section>
-<section id="section" class="slide level2 smaller">
-<h2></h2>
-<p>Instead, we fit this non-linear function. None of our data fall on the line!<br>
-<img data-src="Log.3.png" height="560"></p>
-</section>
-<section id="where-is-the-line" class="slide level2">
-<h2>Where is the line??</h2>
-<p>Rather than a straight, fitted line like linear regression, logistic regression fits an S-shaped logistic function.</p>
-<p>This curved line can tell us the <strong>probability that something will be “1” given <em>X</em></strong></p>
-</section>
-<section id="model-complexity" class="slide level2">
-<h2>Model Complexity</h2>
-<p>…and just like linear regression, we can make simple models (a relationship between <em>x</em> and <em>y</em>, with <em>y</em> being a binary variable) or more complicated models (with covariates).</p>
-<p>Unlike linear regression, it isn’t as easy to just compare a more complex model to a simple model</p>
-</section>
-<section id="assumption-violations" class="slide level2">
+<section id="assumption-violations" class="slide level2 smaller">
 <h2>Assumption violations</h2>
 <p>When our outcome is binary, we violate OLS regression assumptions</p>
-<p>Violates:</p>
 <ul>
-<li><p>Correctly specified form (not linear)</p></li>
-<li><p>Homoscedasticity (as probability approaches 1 or 0, variance approaches 0)</p></li>
-<li><p>Normality of the errors (lol not close)</p></li>
+<li>Correctly specified form (not linear)</li>
+<li>Homoscedasticity (as probability approaches 1 or 0, variance approaches 0)</li>
+<li>Normality of the errors (lol not close)</li>
 </ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">augment</span>(<span class="fu">lm</span>(pass <span class="sc">~</span> hours)) <span class="sc">%&gt;%</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(.fitted, .resid)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">5</span>) <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="9-logistic_files/figure-revealjs/unnamed-chunk-7-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
-<section id="need-to-think-in-terms-of-probabilities" class="slide level2">
-<h2>Need to think in terms of probabilities</h2>
-<ul>
-<li><p>If we use OLS, we violate assumptions and have predicted values that go outside 0 &amp; 1</p></li>
-<li><p>How does the predicted probability of getting a 0 or a 1 relate to our predictors?</p></li>
-</ul>
-<p><span class="math display">\[\hat{p}_{i} \leftrightsquigarrow b_{0} + b_{1}X_{1} + b_{2}X_{2} + \dots + b_{p}X_{p}\]</span></p>
+<section id="bend-the-line" class="slide level2">
+<h2>Bend the line</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>bins <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">bin =</span> <span class="fu">cut</span>(hours, <span class="dv">0</span><span class="sc">:</span><span class="dv">10</span>)) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(bin) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">hours =</span> <span class="fu">mean</span>(hours), <span class="at">pass =</span> <span class="fu">mean</span>(pass))</span>
+<span id="cb11-2"><a aria-label="2"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(hours, pass)) <span class="sc">+</span> <span class="fu">geom_jitter</span>(<span class="at">height =</span> .<span class="dv">02</span>, <span class="at">alpha =</span> .<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">data =</span> bins, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">colour =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb11-3"><a aria-label="3"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> glm, <span class="at">method.args =</span> <span class="fu">list</span>(<span class="at">family =</span> binomial), <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Probability of passing"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="9-logistic_files/figure-revealjs/unnamed-chunk-8-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Red: the proportion who passed in each hour. The curve is the <strong>probability that Y is 1, given X</strong>. None of the 0s and 1s fall on it!</p>
 </section>
-<section id="generalized-linear-models" class="slide level2">
+<section id="generalized-linear-models" class="slide level2 smaller">
 <h2>Generalized linear models</h2>
-<ul>
-<li><p>Extends the general linear model framework</p></li>
-<li><p>Used to describe different Data Generating Processes (DGPs) other than Gaussian normal</p></li>
-<li><p>Need to use if we cannot use the Gaussian normal e.g.&nbsp;the range of Y is restricted (e.g.&nbsp;binary, count) and/or the variance of Y depends on the mean, etc…</p></li>
-<li><p>In other words, <strong>what is your DGP?</strong></p></li>
-</ul>
-</section>
-<section id="generalized-linear-models-1" class="slide level2">
-<h2>Generalized linear models</h2>
-<ul>
-<li>Gaussian model is <span class="math display">\[y_i \sim  N(\mu_i, \sigma)\]</span></li>
-</ul>
+<p>Extends the general linear model to other <strong>data generating processes</strong></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Gaussian</strong></p>
+<p><span class="math display">\[y_i \sim  N(\mu_i, \sigma)\]</span></p>
 <p><span class="math display">\[\mu_i = \alpha + \beta x_i\]</span></p>
-<ul>
-<li>The parameters of the normal distribution are the mean μ and the standard deviation σ (or the variance <span class="math inline">\(\sigma^2\)</span>)</li>
-</ul>
-</section>
-<section class="slide level2">
-
-<ul>
-<li>Binomial outcome is <span class="math display">\[y_i \sim  Binomial(n, p_i)\]</span></li>
-</ul>
-<p><span class="math display">\[f(p_i) = \alpha + \beta x_i\]</span></p>
-<ul>
-<li><strong>n</strong> stands for the number of times the experiment runs.</li>
-<li><strong><em>p</em></strong> represents the probability of one specific outcome.</li>
-</ul>
-</section>
-<section id="glm-components" class="slide level2">
-<h2>GLM components</h2>
-<p>It is not common to have an average outcome <span class="math inline">\(\mu\)</span> (other than in a normal distribution)</p>
-<p>It is not common to have parameters range from negative to positive infinity.</p>
-<p>We need something that translates our model into the parameters that describe the distribution.</p>
-</section>
-<section id="logistic-regression-2" class="slide level2">
-<h2>Logistic regression</h2>
+<p><code>rnorm(n, a + b*x, sigma)</code></p>
+</div><div class="column" style="width:50%;">
+<p><strong>Binomial</strong></p>
 <p><span class="math display">\[y_i \sim  Binomial(n, p_i)\]</span></p>
 <p><span class="math display">\[f(p_i) = \alpha + \beta x_i\]</span></p>
-<p>Our number of trials is <span class="math inline">\(n\)</span>, so we are predicting the probability of <span class="math inline">\(y\)</span>. Probabilities are bounded between zero and one.</p>
-<p>Because our variables are not in probability units we need to “link” them via a function. The linear right side of the equation is not in the same units as the non-linear left side.</p>
-<p>The two most popular are logit and log. Others are available too, such as probit.</p>
-</section>
-<section id="link-function-for-logistic" class="slide level2">
-<h2>Link function for logistic</h2>
+<p><code>rbinom(n, 1, plogis(a + b*x))</code></p>
+</div></div>
 <ul>
-<li><p>We need to map (0,1) to <span class="math inline">\((-\infty, \infty)\)</span></p></li>
-<li><p>Logistic regression uses the logit link to connect the predicted probabilities to the predictors; its inverse is the logistic (sigmoid) function</p></li>
-<li><p>Think of it as a transformation of <span class="math inline">\(\hat{Y}\)</span>s</p></li>
+<li>The line goes from <span class="math inline">\(-\infty\)</span> to <span class="math inline">\(\infty\)</span>, but <span class="math inline">\(p\)</span> has to stay between 0 and 1. So we need a <strong>link function</strong>, <span class="math inline">\(f\)</span>, to translate.</li>
+<li>Use one when the range of Y is restricted (binary, counts), or the variance of Y depends on the mean</li>
+<li>In other words, <strong>what is your DGP?</strong> If you can simulate it, you know which model to use.</li>
 </ul>
 </section>
-<section id="sigmoid-function" class="slide level2">
-<h2>Sigmoid function</h2>
-<p><span class="math display">\[f(x) = \frac{1}{1+e^{-x}}\]</span></p>
-<p>… where <span class="math inline">\(e\)</span> is Euler’s number</p>
+<section id="the-link-from-line-to-probability" class="slide level2 smaller">
+<h2>The link: from line to probability</h2>
+<p><span class="math display">\[\hat{p} = \frac{1}{1+e^{-(b_{0}+b_{1}X)}}\]</span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">exp</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>by_hand <span class="ot">&lt;-</span> <span class="cf">function</span>(line) <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>(<span class="sc">-</span>line))</span>
+<span id="cb12-2"><a aria-label="2"></a>line <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="sc">-</span><span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">10</span>)</span>
+<span id="cb12-3"><a aria-label="3"></a><span class="fu">rbind</span>(line, <span class="at">by_hand =</span> <span class="fu">by_hand</span>(line), <span class="at">plogis =</span> <span class="fu">plogis</span>(line)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 2.718282</code></pre>
+<pre><code>        [,1]   [,2] [,3]  [,4] [,5]
+line     -10 -2.000  0.0 2.000   10
+by_hand    0  0.119  0.5 0.881    1
+plogis     0  0.119  0.5 0.881    1</code></pre>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<p>The y-axis is the “rolling mean” of the DV (or the proportion of 1’s). This logistic curve relates <span class="math inline">\(X\)</span> (the IV) to our <span class="math inline">\(P(\bar{Y})\)</span></p>
-
-<img data-src="Log.4.png" class="r-stretch"></section>
-<section id="sigmoid-function-cont." class="slide level2">
-<h2>Sigmoid function (cont.)</h2>
-<p>For the Sigmoid function, as <em>x</em> approaches <span class="math inline">\(\infty\)</span>, it reaches a natural limit at 1.</p>
-<p>As <em>x</em> approaches <span class="math inline">\(-\infty\)</span>, it reaches a natural limit of 0</p>
-<p>This all keeps the limits within the 0, 1 range.</p>
-</section>
-<section class="slide level2">
-
-<p><span class="math display">\[f(x) = \frac{1}{1+e^{-x}}\]</span> <span class="math display">\[\hat{p} = \frac{1}{1+e^{-(b_{0}+b_{1}X)}}\]</span></p>
 <ul>
-<li><p>The form of the logistic function is still nonlinear (because probabilities can only range from 0 to 1)</p></li>
-<li><p>Since it’s nonlinear, <span class="math inline">\(b\)</span> can’t be interpreted as easily as we’ve been doing with OLS regression.</p></li>
-<li><p>So in order to interpret our model parameter, we need to convert to <strong>odds</strong></p></li>
+<li>As the line goes to <span class="math inline">\(\infty\)</span>, <span class="math inline">\(p\)</span> hits a ceiling at 1. As it goes to <span class="math inline">\(-\infty\)</span>, <span class="math inline">\(p\)</span> hits a floor at 0</li>
+<li>That’s the <strong>sigmoid</strong> (logistic) function. Going the other way, from probability to line, is the <strong>logit</strong>.</li>
 </ul>
 </section>
-<section class="slide level2">
-
-<p>Here, <span class="math inline">\(\hat{p}\)</span> is the probability of a 1 (the proportion of 1s, the mean of Y), <span class="math inline">\(e\)</span> is the base of the natural logarithm (about 2.718), and <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span> are the parameters of the model. The value of <span class="math inline">\(b_0\)</span> sets <span class="math inline">\(\hat{p}\)</span> when X is zero, and <span class="math inline">\(b_1\)</span> adjusts how quickly the probability changes as X changes (we can have standardized and unstandardized b weights in logistic regression, just as in ordinary linear regression). Because the relation between X and <span class="math inline">\(\hat{p}\)</span> is nonlinear, <span class="math inline">\(b_1\)</span> is not as straightforward to interpret as it is in ordinary linear regression.</p>
+<section id="what-do-b_0-and-b_1-do" class="slide level2">
+<h2>What do <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span> do?</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb14-2"><a aria-label="2"></a>curve_plot <span class="ot">&lt;-</span> <span class="cf">function</span>(d, lab) <span class="fu">ggplot</span>(d, <span class="fu">aes</span>(x, <span class="fu">plogis</span>(b0 <span class="sc">+</span> b1 <span class="sc">*</span> x), <span class="at">colour =</span> <span class="fu">factor</span>(v))) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.4</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"p"</span>, <span class="at">colour =</span> lab) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span>
+<span id="cb14-3"><a aria-label="3"></a><span class="fu">curve_plot</span>(<span class="fu">expand_grid</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">6</span>, <span class="dv">6</span>, .<span class="dv">1</span>), <span class="at">v =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">2</span>)) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">b0 =</span> v, <span class="at">b1 =</span> <span class="dv">1</span>), <span class="st">"b0"</span>) <span class="sc">+</span></span>
+<span id="cb14-4"><a aria-label="4"></a>  <span class="fu">curve_plot</span>(<span class="fu">expand_grid</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">6</span>, <span class="dv">6</span>, .<span class="dv">1</span>), <span class="at">v =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, .<span class="dv">5</span>, <span class="dv">3</span>)) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">b0 =</span> <span class="dv">0</span>, <span class="at">b1 =</span> v), <span class="st">"b1"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="9-logistic_files/figure-revealjs/unnamed-chunk-10-1.png" width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\(b_0\)</span> slides it left and right. <span class="math inline">\(b_1\)</span> makes it steeper (or flips it).</p>
 </section>
 <section id="odds" class="slide level2 smaller">
 <h2>Odds</h2>
+<p><span class="math display">\[odds = \frac {p}{1-p} \qquad\qquad p= \frac{odds}{1+odds}\]</span></p>
 <ul>
-<li>Odds are defined as the probability of being a case divided by the probability of being a noncase</li>
-<li>Not bound between 0 and 1</li>
-<li>Range from 0 to infinity</li>
-<li>Less than one is less than 50% probability</li>
+<li>Odds: something happening over something <strong>not</strong> happening. Probability: something happening over <strong>everything</strong> that could happen.</li>
 </ul>
-<p><span class="math display">\[odds = \frac {\hat{p}}{1-\hat{p}}\]</span></p>
-<p><span class="math display">\[probability= \frac{odds}{1+odds}\]</span></p>
-</section>
-<section id="odds-versus-probability" class="slide level2">
-<h2>Odds versus Probability</h2>
-<p>Put simply:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>p_ <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">1</span>, .<span class="dv">25</span>, .<span class="dv">5</span>, .<span class="dv">75</span>, .<span class="dv">9</span>)</span>
+<span id="cb15-2"><a aria-label="2"></a><span class="fu">tibble</span>(<span class="at">probability =</span> p_, <span class="at">odds =</span> p_ <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> p_), <span class="at">log_odds =</span> <span class="fu">log</span>(odds)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 3
+  probability  odds log_odds
+        &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;
+1        0.1   0.11     -2.2
+2        0.25  0.33     -1.1
+3        0.5   1         0  
+4        0.75  3         1.1
+5        0.9   9         2.2</code></pre>
+</div>
+</div>
 <ul>
-<li>Odds are the ratio of something happening over something not happening.</li>
-<li>Probability is the ratio of something happening over everything that could happen.</li>
-</ul>
-<p>The odds being so asymmetrical (unlike probability) make it difficult to compare the odds of being 0 versus the odds of being 1. So we use something called log odds.</p>
-</section>
-<section id="log-odds" class="slide level2">
-<h2>Log Odds</h2>
-<p>Taking the log of the odds solves this problem by making everything symmetrical!</p>
-<p>Odds are 1 to 6:</p>
-<ul>
-<li>log(1/6) = log(0.17) = -1.79</li>
-</ul>
-<p>Odds are 6 to 1:</p>
-<ul>
-<li>log(6/1) = log(6) = 1.79</li>
+<li>Odds go from 0 to infinity and are lopsided: “less likely” is squished between 0 and 1</li>
+<li><strong>Log odds</strong> are symmetrical, and have no floor or ceiling. Just like a line!</li>
 </ul>
 </section>
-<section id="from-probability-to-logit" class="slide level2">
+<section id="from-probability-to-logit" class="slide level2 smaller">
 <h2>From probability to logit</h2>
-<p><span class="math display">\[f(x) = \frac{1}{1+e^{-x}}\]</span> <span class="math display">\[\hat{p} = \frac{1}{1+e^{-(b_{0}+b_{1}X)}}\]</span></p>
-<p><span class="math display">\[odds = \frac {\hat{p}}{1-\hat{p}}=e^{b_{0}+b_{1}X}\]</span> <span class="math display">\[logit= Log(odds)=ln(\frac{\hat{p}}{1-\hat{p}}) = b_{0}+b_{1}X\]</span></p>
-</section>
-<section id="logit" class="slide level2">
-<h2>Logit</h2>
-<p><span class="math display">\[logit= Log(odds)=ln(\frac{\hat{p}}{1-\hat{p}}) = b_{0}+b_{1}X\]</span></p>
+<p><span class="math display">\[odds = \frac {\hat{p}}{1-\hat{p}}=e^{b_{0}+b_{1}X}\]</span></p>
+<p><span class="math display">\[logit = \ln\left(\frac{\hat{p}}{1-\hat{p}}\right) = b_{0}+b_{1}X\]</span></p>
 <ul>
-<li><p>DV is a logit, the natural log of odds</p></li>
-<li><p>Predicted scores are not dichotomous</p></li>
-<li><p>Instead of predicting probabilities directly, we are instead predicting the log of the odds.</p></li>
-<li><p>The regression we are used to is not predicting <span class="math inline">\(\hat{Y}\)</span>, because we’re predicting (or relating our IV) <em>logits</em></p></li>
+<li>So the regression you know and love predicts the <strong>log of the odds</strong></li>
+<li>How the hell do you interpret a logit? Not easily… convert back to odds, or to probabilities</li>
 </ul>
+<p>Does this seem convoluted? It’s bananas.</p>
 </section>
-<section id="now-what" class="slide level2">
-<h2>Now what?</h2>
-<ul>
-<li><p>In order to get the probability of Y being 1, at some value of X, based on some model parameters ( <span class="math inline">\(b_0\)</span>, <span class="math inline">\(b_1\)</span> etc. ), we rearrange our equation so that we actually get the predicted logit (log of odds) given our model parameters.</p></li>
-<li><p>How the hell do you interpret a logit? Not easily…</p></li>
-<li><p>Convert back into odds</p></li>
-<li><p>Convert your odds back into probabilities</p></li>
-</ul>
-</section>
-<section id="uhhhhhh" class="slide level2">
-<h2>Uhhhhhh</h2>
-<p>Does this seem convoluted?</p>
-<p>We are predicting logits, which happen to be the log of odds. It’s bananas.</p>
-<p>How do we get these numbers in the first place? Can we use OLS?</p>
-</section>
-<section id="estimation-with-maximum-likelihood" class="slide level2">
-<h2>Estimation with Maximum Likelihood</h2>
-<ul>
-<li><p>OLS minimizes the errors ( <span class="math inline">\(SS_{res}\)</span>), which maximizes ( <span class="math inline">\(SS_{reg}\)</span>)</p></li>
-<li><p>In logistic regression we are not so lucky</p></li>
-<li><p>Need to rely on iterative procedure, Maximum Likelihood (ML) Estimation:</p>
-<ul>
-<li>Pick parameters of your model ( <span class="math inline">\(b_0\)</span>, <span class="math inline">\(b_1\)</span> etc. ), and calculate the <em>likelihood</em> of the data, given those parameters. We do this iteratively until we find the best parameters – the ones that <em>maximize</em> the <em>likelihood</em> of your data.</li>
-</ul></li>
-</ul>
-</section>
-<section id="estimation-with-maximum-likelihood-1" class="slide level2">
-<h2>Estimation with Maximum Likelihood</h2>
-<p>Do any of you hike? Know how to read a topographic map?</p>
-<p>ML Estimation is sort of like going hiking with your data to find the highest point. And most of the time you can!</p>
-<p>But if you take a wrong turn, you might get screwed. It’s the risk we take when using ML Estimation!</p>
-</section>
-<section id="estimation-with-maximum-likelihood-2" class="slide level2">
-<h2>Estimation with Maximum Likelihood</h2>
-<p>We are using the distribution of the data to find the location that maximizes the likelihood of observing the variable that we measured.</p>
-<p>We are essentially trying to find the optimal value for the mean (or standard deviation) for a distribution given our observed data.</p>
-<p>We are talking here about the mean of the distribution, not the mean of the data. (However, in a normal distribution, these are the same thing.)</p>
-</section>
-<section id="estimation-with-maximum-likelihood-3" class="slide level2">
-<h2>Estimation with Maximum Likelihood</h2>
-<ul>
-<li><p>So we get model parameters, estimated via MLE (instead of OLS)</p></li>
-<li><p>Same but different:</p>
-<ul>
-<li><p>Asymptotic standard errors (an approximation to the standard error)</p></li>
-<li><p>Interpret test statistics as <span class="math inline">\(z\)</span>’s, not <span class="math inline">\(t\)</span>’s</p></li>
-<li><p>No <span class="math inline">\(t\)</span>-tests; instead a Wald test = <span class="math inline">\(\chi^2\)</span> test with 1 df = <span class="math inline">\((\frac{coef}{se})^2\)</span></p></li>
-</ul></li>
-</ul>
-<p>Asymptotic SEs are just approximations, since the finite-sample distribution of the estimator isn’t known</p>
-</section>
-<section id="all-together-now" class="slide level2 smaller">
-<h2>All Together Now</h2>
-<ul>
-<li>We try to predict binary outcomes. Our DV is dichotomous.</li>
-<li>We can use categorical or continuous predictors (IVs) to do so</li>
-<li>We can write the equation in roughly the same way</li>
-<li>We cannot use OLS because it will give us impossible values and just logically it doesn’t work. We use ML Estimation to determine our logistic regression coefficients instead. This gives us a S-shaped curve</li>
-<li>We can ask if our coefficients are significantly different from 0</li>
-<li>We convert to odds and/or probabilities</li>
-</ul>
-</section>
-<section id="glm-in-r" class="slide level2">
-<h2>GLM in R</h2>
+<section id="fit-it" class="slide level2 smaller">
+<h2>Fit it</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" data-code-line-numbers="2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">glm</span>(formula,</span>
-<span id="cb3-2"><a aria-label="2"></a>    <span class="at">family =</span> <span class="fu">gaussian</span>(<span class="at">link=</span><span class="st">"identity"</span>),</span>
-<span id="cb3-3"><a aria-label="3"></a>    data,</span>
-<span id="cb3-4"><a aria-label="4"></a>    weights,</span>
-<span id="cb3-5"><a aria-label="5"></a>    subset,</span>
-<span id="cb3-6"><a aria-label="6"></a>    na.action,</span>
-<span id="cb3-7"><a aria-label="7"></a>    <span class="at">start =</span> <span class="cn">NULL</span>,</span>
-<span id="cb3-8"><a aria-label="8"></a>    etastart,</span>
-<span id="cb3-9"><a aria-label="9"></a>    mustart,</span>
-<span id="cb3-10"><a aria-label="10"></a>    offset, </span>
-<span id="cb3-11"><a aria-label="11"></a>    <span class="at">control =</span> <span class="fu">glm.control</span>(...),</span>
-<span id="cb3-12"><a aria-label="12"></a>    <span class="at">model =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-13"><a aria-label="13"></a>    <span class="at">method =</span> <span class="st">"glm.fit"</span>,</span>
-<span id="cb3-14"><a aria-label="14"></a>    <span class="at">x =</span> <span class="cn">FALSE</span>, </span>
-<span id="cb3-15"><a aria-label="15"></a>    <span class="at">y =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-16"><a aria-label="16"></a>    <span class="at">contrasts =</span> <span class="cn">NULL</span>, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section class="slide level2">
-
-<p>The <code>family</code> argument specifies the distribution. In R, families have default links.</p>
-
-<img data-src="glmfamily.png" class="r-stretch"></section>
-<section id="glm-in-r-1" class="slide level2">
-<h2>GLM in R</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" data-code-line-numbers="1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">glm</span>(y <span class="sc">~</span> X1 <span class="sc">+</span> X2 <span class="sc">+</span> X3,</span>
-<span id="cb4-2"><a aria-label="2"></a>    <span class="at">family =</span> binomial,</span>
-<span id="cb4-3"><a aria-label="3"></a>    <span class="at">data =</span> dataset)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Specify the model like you would with <code>lm</code></p>
-</section>
-<section id="glm-in-r-2" class="slide level2">
-<h2>GLM in R</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" data-code-line-numbers="2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">glm</span>(y <span class="sc">~</span> X1 <span class="sc">+</span> X2 <span class="sc">+</span> X3,</span>
-<span id="cb5-2"><a aria-label="2"></a>    <span class="at">family =</span> binomial,</span>
-<span id="cb5-3"><a aria-label="3"></a>    <span class="at">data =</span> dataset)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Specify the distribution you’re working with. With binary outcomes, we’ll use the binomial.</p>
-</section>
-<section id="glm-in-r-3" class="slide level2">
-<h2>GLM in R</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" data-code-line-numbers="3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">glm</span>(y <span class="sc">~</span> X1 <span class="sc">+</span> X2 <span class="sc">+</span> X3,</span>
-<span id="cb6-2"><a aria-label="2"></a>    <span class="at">family =</span> binomial,</span>
-<span id="cb6-3"><a aria-label="3"></a>    <span class="at">data =</span> dataset)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Specify your dataset.</p>
-</section>
-<section id="how-to-interpret" class="slide level2">
-<h2>How to interpret</h2>
-<ul>
-<li><p><span class="math inline">\(b_1\)</span> is the predicted change in the logit for a 1-unit change in X, holding the other predictors constant</p></li>
-<li><p>For a 1-unit change in X, holding other predictors constant, the odds that Y = 1 are multiplied by <span class="math inline">\(e^{b_{1}}\)</span></p>
-<ul>
-<li>e.g., <span class="math inline">\(b_{1}\)</span> = .4, <span class="math inline">\(e^{.4}\)</span> = 1.49</li>
-</ul></li>
-<li><p>For fitted values, need to use the entire equation: <span class="math inline">\(\text{odds} = e^{b_{0}+b_{1}X_{1}}\)</span></p></li>
-<li><p>Turn to probabilities by: <span class="math inline">\(\frac{\text{odds}}{(1 + \text{odds})}\)</span></p></li>
-</ul>
-</section>
-<section id="example" class="slide level2">
-<h2>Example</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># 1 = not premature</span></span>
-<span id="cb7-2"><a aria-label="2"></a>mortality</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>m <span class="ot">&lt;-</span> <span class="fu">glm</span>(pass <span class="sc">~</span> hours, <span class="at">family =</span> binomial)</span>
+<span id="cb17-2"><a aria-label="2"></a><span class="fu">tidy</span>(m) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">truth =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, .<span class="dv">6</span>), <span class="at">.after =</span> estimate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 300 × 4
-   Intelligence_Self Intelligence_Mate premature.d NOT.premature
-               &lt;dbl&gt;             &lt;dbl&gt; &lt;fct&gt;               &lt;dbl&gt;
- 1                22                19 normal                  1
- 2                22                18 normal                  1
- 3                21                21 normal                  1
- 4                22                17 normal                  1
- 5                19                18 normal                  1
- 6                19                20 premature               0
- 7                16                18 normal                  1
- 8                15                11 premature               0
- 9                16                21 normal                  1
-10                19                22 normal                  1
-# ℹ 290 more rows</code></pre>
+<pre><code># A tibble: 2 × 6
+  term        estimate truth std.error statistic  p.value
+  &lt;chr&gt;          &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 (Intercept)   -2.98   -3      0.362      -8.22 2.05e-16
+2 hours          0.590   0.6    0.0659      8.95 3.53e-19</code></pre>
 </div>
 </div>
+<p>Like <code>lm</code>, plus one argument: <code>family</code> says which distribution. In R, families have default links.</p>
+<p><img data-src="glmfamily.png" height="300"></p>
 </section>
-<section class="slide level2">
-
+<section id="logits-odds-probability" class="slide level2 smaller">
+<h2>Logits, odds, probability</h2>
+<p><span class="math inline">\(b_1\)</span> = 0.59, so for every extra hour, the odds of passing are multiplied by <span class="math inline">\(e^{b_1}\)</span> = 1.8</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>death<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">lm</span>(NOT.premature <span class="sc">~</span> Intelligence_Self , <span class="at">data =</span> mortality)</span>
-<span id="cb9-2"><a aria-label="2"></a><span class="fu">summary</span>(death<span class="fl">.1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">tibble</span>(<span class="at">hours =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb19-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">log_odds =</span> <span class="fu">predict</span>(m, <span class="fu">tibble</span>(hours)),</span>
+<span id="cb19-3"><a aria-label="3"></a>         <span class="at">odds     =</span> <span class="fu">exp</span>(log_odds),</span>
+<span id="cb19-4"><a aria-label="4"></a>         <span class="at">p        =</span> odds <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> odds),</span>
+<span id="cb19-5"><a aria-label="5"></a>         <span class="at">log_odds_change =</span> log_odds <span class="sc">-</span> <span class="fu">lag</span>(log_odds),</span>
+<span id="cb19-6"><a aria-label="6"></a>         <span class="at">odds_ratio      =</span> odds <span class="sc">/</span> <span class="fu">lag</span>(odds),</span>
+<span id="cb19-7"><a aria-label="7"></a>         <span class="at">p_change        =</span> p <span class="sc">-</span> <span class="fu">lag</span>(p)) <span class="sc">%&gt;%</span></span>
+<span id="cb19-8"><a aria-label="8"></a>  <span class="fu">slice</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">10</span>, <span class="dv">11</span>) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = NOT.premature ~ Intelligence_Self, data = mortality)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--0.9030  0.1084  0.1538  0.1907  0.3355 
-
-Coefficients:
-                  Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)       0.641769   0.098636   6.506 3.25e-10 ***
-Intelligence_Self 0.011357   0.005807   1.956   0.0514 .  
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 0.3745 on 298 degrees of freedom
-Multiple R-squared:  0.01267,   Adjusted R-squared:  0.009362 
-F-statistic: 3.826 on 1 and 298 DF,  p-value: 0.05141</code></pre>
+<pre><code># A tibble: 8 × 7
+  hours log_odds  odds     p log_odds_change odds_ratio p_change
+  &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;           &lt;dbl&gt;      &lt;dbl&gt;    &lt;dbl&gt;
+1     0    -2.98  0.05  0.05           NA          NA      NA   
+2     1    -2.39  0.09  0.08            0.59        1.8     0.04
+3     2    -1.8   0.17  0.14            0.59        1.8     0.06
+4     4    -0.62  0.54  0.35            0.59        1.8     0.12
+5     5    -0.03  0.97  0.49            0.59        1.8     0.14
+6     6     0.56  1.75  0.64            0.59        1.8     0.14
+7     9     2.33 10.3   0.91            0.59        1.8     0.06
+8    10     2.92 18.6   0.95            0.59        1.8     0.04</code></pre>
 </div>
 </div>
+<p>Which column of changes stays the same? Which one doesn’t?</p>
 </section>
-<section class="slide level2">
-
+<section id="an-odds-ratio-is-not-a-probability" class="slide level2 smaller">
+<h2>An odds ratio is not a probability</h2>
+<p>The same odds ratio of 2 for everyone. How many more people get sick?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>death<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">glm</span>(NOT.premature <span class="sc">~</span> Intelligence_Self , <span class="at">data =</span> mortality)</span>
-<span id="cb11-2"><a aria-label="2"></a><span class="fu">summary</span>(death<span class="fl">.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a><span class="fu">tibble</span>(<span class="at">p_before =</span> <span class="fu">c</span>(.<span class="dv">001</span>, .<span class="dv">01</span>, .<span class="dv">10</span>, .<span class="dv">50</span>, .<span class="dv">90</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">odds_after =</span> <span class="dv">2</span> <span class="sc">*</span> p_before <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> p_before),</span>
+<span id="cb21-3"><a aria-label="3"></a>         <span class="at">p_after =</span> odds_after <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> odds_after), <span class="at">extra_per_1000 =</span> <span class="dv">1000</span> <span class="sc">*</span></span>
+<span id="cb21-4"><a aria-label="4"></a>           (p_after <span class="sc">-</span> p_before)) <span class="sc">%&gt;%</span></span>
+<span id="cb21-5"><a aria-label="5"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), \(v) <span class="fu">round</span>(v, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-glm(formula = NOT.premature ~ Intelligence_Self, data = mortality)
-
-Coefficients:
-                  Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)       0.641769   0.098636   6.506 3.25e-10 ***
-Intelligence_Self 0.011357   0.005807   1.956   0.0514 .  
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-(Dispersion parameter for gaussian family taken to be 0.1402466)
-
-    Null deviance: 42.330  on 299  degrees of freedom
-Residual deviance: 41.793  on 298  degrees of freedom
-AIC: 266.05
-
-Number of Fisher Scoring iterations: 2</code></pre>
+<pre><code># A tibble: 5 × 4
+  p_before odds_after p_after extra_per_1000
+     &lt;dbl&gt;      &lt;dbl&gt;   &lt;dbl&gt;          &lt;dbl&gt;
+1    0.001      0.002   0.002          0.998
+2    0.01       0.02    0.02           9.80 
+3    0.1        0.222   0.182         81.8  
+4    0.5        2       0.667        167.   
+5    0.9       18       0.947         47.4  </code></pre>
+</div>
+</div>
+<p>“Doubles the odds!” could mean 1 more person in 1,000, or 167 more. Always report predicted probabilities, too.</p>
+</section>
+<section id="maximum-likelihood" class="slide level2 smaller">
+<h2>Maximum likelihood</h2>
+<p>OLS picks the line with the smallest squared errors. Here we ask instead: <strong>which parameters make our data most likely?</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>log_lik <span class="ot">&lt;-</span> <span class="cf">function</span>(b0, b1) <span class="fu">sum</span>(<span class="fu">dbinom</span>(pass, <span class="dv">1</span>, <span class="fu">plogis</span>(b0 <span class="sc">+</span> b1 <span class="sc">*</span> hours), <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb23-2"><a aria-label="2"></a><span class="fu">c</span>(<span class="at">truth =</span> <span class="fu">log_lik</span>(<span class="sc">-</span><span class="dv">3</span>, .<span class="dv">6</span>), <span class="at">silly =</span> <span class="fu">log_lik</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">glm =</span> <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(m))) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> truth  silly    glm 
+-144.0 -207.9 -144.0 </code></pre>
+</div>
+</div>
+<p>Try lots of them:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>grid <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(<span class="at">b0 =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">0</span>, .<span class="dv">05</span>), <span class="at">b1 =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">1.2</span>, .<span class="dv">01</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb25-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">ll =</span> <span class="fu">map2_dbl</span>(b0, b1, log_lik))</span>
+<span id="cb25-3"><a aria-label="3"></a><span class="fu">slice_max</span>(grid, ll, <span class="at">n =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+     b0    b1    ll
+  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1    -3  0.59 -144.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="fu">coef</span>(m)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept)       hours 
+ -2.9782111   0.5900516 </code></pre>
 </div>
 </div>
 </section>
-<section class="slide level2">
-
+<section id="go-hiking-with-your-data" class="slide level2 smaller">
+<h2>Go hiking with your data</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>death<span class="fl">.3</span> <span class="ot">&lt;-</span> <span class="fu">glm</span>(NOT.premature <span class="sc">~</span> Intelligence_Self,</span>
-<span id="cb13-2"><a aria-label="2"></a>               <span class="at">family =</span> binomial, <span class="at">data =</span> mortality)</span>
-<span id="cb13-3"><a aria-label="3"></a><span class="fu">summary</span>(death<span class="fl">.3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a><span class="fu">ggplot</span>(grid, <span class="fu">aes</span>(b0, b1)) <span class="sc">+</span> <span class="fu">geom_contour_filled</span>(<span class="fu">aes</span>(<span class="at">z =</span> ll), <span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="fu">max</span>(grid<span class="sc">$</span>ll) <span class="sc">-</span> <span class="fu">c</span>(<span class="dv">200</span>, <span class="dv">100</span>, <span class="dv">50</span>, <span class="dv">20</span>, <span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">2</span>, <span class="dv">0</span>))) <span class="sc">+</span> </span>
+<span id="cb29-2"><a aria-label="2"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="fu">coef</span>(m)[<span class="dv">1</span>], <span class="at">y =</span> <span class="fu">coef</span>(m)[<span class="dv">2</span>], <span class="at">colour =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span> <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="sc">-</span><span class="dv">3</span>, <span class="at">y =</span> .<span class="dv">6</span>, <span class="at">shape =</span> <span class="dv">4</span>, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">stroke =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">fill =</span> <span class="st">"log-likelihood"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="9-logistic_files/figure-revealjs/unnamed-chunk-17-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Know how to read a topographic map? ML is like going hiking to find the highest point (red). The X is the truth. Take a wrong turn and you might get stuck on the wrong hill, but for these models there’s only one.</p>
+</section>
+<section id="same-but-different" class="slide level2 smaller">
+<h2>Same but different</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><code>lm</code></th>
+<th><code>glm</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Finds the best values by</td>
+<td>least squares</td>
+<td>maximum likelihood</td>
+</tr>
+<tr class="even">
+<td>Test statistic</td>
+<td><em>t</em></td>
+<td><em>z</em> (Wald test)</td>
+</tr>
+<tr class="odd">
+<td>“Error” left over</td>
+<td><span class="math inline">\(SS_{residual}\)</span>, sigma</td>
+<td>deviance (smaller = better)</td>
+</tr>
+<tr class="even">
+<td>Compare models</td>
+<td><em>F</em></td>
+<td>chi-squared on the change in deviance</td>
+</tr>
+<tr class="odd">
+<td>Variance explained</td>
+<td><span class="math inline">\(R^2\)</span></td>
+<td>no simple version (there are many “pseudo” ones)</td>
+</tr>
+</tbody>
+</table>
+<p>Standard errors are approximations that work well in big samples. Do they work?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">602</span>)</span>
+<span id="cb30-2"><a aria-label="2"></a>b <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, { h <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">300</span>, <span class="dv">0</span>, <span class="dv">10</span>)</span>
+<span id="cb30-3"><a aria-label="3"></a>  <span class="fu">coef</span>(<span class="fu">glm</span>(<span class="fu">rbinom</span>(<span class="dv">300</span>, <span class="dv">1</span>, <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">3</span> <span class="sc">+</span> .<span class="dv">6</span> <span class="sc">*</span> h)) <span class="sc">~</span> h, <span class="at">family =</span> binomial))[<span class="dv">2</span>] })</span>
+<span id="cb30-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">average =</span> <span class="fu">mean</span>(b), <span class="at">sd_of_estimates =</span> <span class="fu">sd</span>(b), <span class="at">reported_SE =</span> <span class="fu">tidy</span>(m)<span class="sc">$</span>std.error[<span class="dv">2</span>]) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        average sd_of_estimates     reported_SE 
+          0.608           0.067           0.066 </code></pre>
+</div>
+</div>
+</section>
+<section id="real-data-who-lives-past-62" class="slide level2 smaller">
+<h2>Real data: who lives past 62?</h2>
+<p>Self-rated intelligence, 300 people followed until they died. 1 = made it past 62.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>mortality <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"longevity.csv"</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">NOT.premature =</span> <span class="fu">as.numeric</span>(Time <span class="sc">&gt;</span> <span class="dv">62</span>))</span>
+<span id="cb32-2"><a aria-label="2"></a><span class="fu">mean</span>(mortality<span class="sc">$</span>NOT.premature)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.83</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>death<span class="fl">.3</span> <span class="ot">&lt;-</span> <span class="fu">glm</span>(NOT.premature <span class="sc">~</span> Intelligence_Self, <span class="at">family =</span> binomial, <span class="at">data =</span> mortality)</span>
+<span id="cb34-2"><a aria-label="2"></a><span class="fu">summary</span>(death<span class="fl">.3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -677,71 +631,135 @@ Number of Fisher Scoring iterations: 4</code></pre>
 </div>
 </div>
 </section>
-<section id="interpretation" class="slide level2">
-<h2>Interpretation</h2>
-<p>For a 1-unit change in X, holding other predictors constant, the odds that Y = 1 are multiplied by <span class="math inline">\(e^{b_{1}}\)</span></p>
+<section id="how-to-read-it" class="slide level2 smaller">
+<h2>How to read it</h2>
+<ul>
+<li><code>Intelligence_Self</code> = 0.08: change in the <em>log odds</em> for 1 more point. Only the sign is easy to read.</li>
+<li><span class="math inline">\(e^{0.08}\)</span> = 1.08: each point multiplies the odds of not dying early by 1.08, an 8% increase in the <strong>odds</strong>, not in the probability</li>
+<li><em>p</em> = 0.053. You know how to think about that by now.</li>
+<li>Null deviance: how badly you do with no predictors. Residual deviance: how badly you do now. The difference is the model test:</li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">exp</span>(.<span class="dv">08012</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a><span class="fu">anova</span>(<span class="fu">glm</span>(NOT.premature <span class="sc">~</span> <span class="dv">1</span>, <span class="at">family =</span> binomial, <span class="at">data =</span> mortality), death<span class="fl">.3</span>, <span class="at">test =</span> <span class="st">"Chisq"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 1.083417</code></pre>
+<pre><code>Analysis of Deviance Table
+
+Model 1: NOT.premature ~ 1
+Model 2: NOT.premature ~ Intelligence_Self
+  Resid. Df Resid. Dev Df Deviance Pr(&gt;Chi)  
+1       299     273.53                       
+2       298     269.75  1   3.7805  0.05185 .
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
-<p><em>For every 1-unit increase in Intelligence, the odds of not having a premature death increase by 8%</em></p>
 </section>
 <section id="specific-values" class="slide level2">
-<h2>Specific Values?</h2>
-<p>What if you want the probability of <em>not</em> dying prematurely for a given level of Intelligence? (Now that we’ve run our model and have parameters…)</p>
-<p>For fitted values, need to use the entire equation: <span class="math inline">\(\text{odds} = e^{b_{0}+b_{1}X_{1}}\)</span></p>
+<h2>Specific values</h2>
+<p>What’s the probability of <em>not</em> dying prematurely if you rate yourself a 20?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="co"># get the odds at a given value of X (here 20)</span></span>
-<span id="cb17-2"><a aria-label="2"></a><span class="fu">exp</span>(<span class="fl">0.28695</span> <span class="sc">+</span> (.<span class="dv">08012</span><span class="sc">*</span><span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a><span class="co"># by hand: use the whole equation</span></span>
+<span id="cb38-2"><a aria-label="2"></a>odds <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">coef</span>(death<span class="fl">.3</span>)[[<span class="dv">1</span>]] <span class="sc">+</span> <span class="fu">coef</span>(death<span class="fl">.3</span>)[[<span class="dv">2</span>]] <span class="sc">*</span> <span class="dv">20</span>)</span>
+<span id="cb38-3"><a aria-label="3"></a><span class="fu">c</span>(<span class="at">odds =</span> odds, <span class="at">probability =</span> odds <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> odds))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 6.615067</code></pre>
+<pre><code>       odds probability 
+  6.6144524   0.8686708 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="co"># now get the probability</span></span>
-<span id="cb19-2"><a aria-label="2"></a><span class="fl">6.615067</span> <span class="sc">/</span> (<span class="dv">1</span><span class="fl">+6.615067</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a><span class="co"># or let R do it</span></span>
+<span id="cb40-2"><a aria-label="2"></a><span class="fu">predict</span>(death<span class="fl">.3</span>, <span class="fu">tibble</span>(<span class="at">Intelligence_Self =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">25</span>)),</span>
+<span id="cb40-3"><a aria-label="3"></a>        <span class="at">type =</span> <span class="st">"response"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8686814</code></pre>
+<pre><code>        1         2         3         4 
+0.6654157 0.7480240 0.8686708 0.9080317 </code></pre>
 </div>
 </div>
 </section>
-<section id="probit" class="slide level2">
-<h2>Probit</h2>
-<p>We can have different link functions. When your response variable (DV) is truly binary – the data generating process generates legit binary data – logit is your pick.</p>
-</section>
-<section class="slide level2">
-
-<p>What if your response variable is binary, but the underlying construct you are trying to measure is likely Gaussian? Ex: depressed vs.&nbsp;not depressed. But the underlying latent construct is continuous. More appropriate then is the <strong>probit</strong> link function.</p>
-<p><a href="https://stats.stackexchange.com/questions/20523/difference-between-logit-and-probit-models">Stack exchange thread if you’re going down this route</a></p>
-</section>
-<section id="probit-1" class="slide level2">
-<h2>Probit</h2>
+<section id="always-plot-the-probabilities" class="slide level2">
+<h2>Always plot the probabilities</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>death<span class="fl">.4</span> <span class="ot">&lt;-</span> <span class="fu">glm</span>(NOT.premature <span class="sc">~</span> Intelligence_Self,</span>
-<span id="cb21-2"><a aria-label="2"></a>        <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"probit"</span>), <span class="at">data =</span> mortality)</span>
-<span id="cb21-3"><a aria-label="3"></a><span class="fu">summary</span>(death<span class="fl">.4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a><span class="fu">library</span>(ggeffects)</span>
+<span id="cb42-2"><a aria-label="2"></a><span class="fu">ggpredict</span>(death<span class="fl">.3</span>, <span class="st">"Intelligence_Self [2:25]"</span>) <span class="sc">%&gt;%</span> <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(x, predicted)) <span class="sc">+</span> <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> conf.low, <span class="at">ymax =</span> conf.high), <span class="at">alpha =</span> .<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.3</span>) <span class="sc">+</span></span>
+<span id="cb42-3"><a aria-label="3"></a>  <span class="fu">geom_jitter</span>(<span class="at">data =</span> mortality, <span class="fu">aes</span>(Intelligence_Self, NOT.premature), <span class="at">height =</span> .<span class="dv">02</span>, <span class="at">alpha =</span> .<span class="dv">3</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="sc">-</span>.<span class="dv">03</span>, <span class="fl">1.03</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Self-rated intelligence"</span>, <span class="at">y =</span> <span class="st">"Probability of living past 62"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="9-logistic_files/figure-revealjs/unnamed-chunk-23-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Where does the band get wide? Why?</p>
+</section>
+<section id="should-we-have-cut-it-at-62" class="slide level2">
+<h2>Should we have cut it at 62?</h2>
+<p><code>Time</code> was continuous. We chopped it into 0s and 1s. What does that cost?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">603</span>)</span>
+<span id="cb43-2"><a aria-label="2"></a>cost <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, { x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">200</span>); y <span class="ot">&lt;-</span> .<span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">200</span>)</span>
+<span id="cb43-3"><a aria-label="3"></a>  <span class="fu">c</span>(<span class="at">continuous =</span> <span class="fu">tidy</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x))<span class="sc">$</span>p.value[<span class="dv">2</span>],</span>
+<span id="cb43-4"><a aria-label="4"></a>    <span class="at">cut_in_two =</span> <span class="fu">tidy</span>(<span class="fu">glm</span>(<span class="fu">as.numeric</span>(y <span class="sc">&gt;</span> <span class="sc">-</span><span class="dv">1</span>) <span class="sc">~</span> x,</span>
+<span id="cb43-5"><a aria-label="5"></a>                          <span class="at">family =</span> binomial))<span class="sc">$</span>p.value[<span class="dv">2</span>]) })</span>
+<span id="cb43-6"><a aria-label="6"></a><span class="fu">rowMeans</span>(cost <span class="sc">&lt;</span> .<span class="dv">05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-glm(formula = NOT.premature ~ Intelligence_Self, family = binomial(link = "probit"), 
-    data = mortality)
-
-Coefficients:
-                  Estimate Std. Error z value Pr(&gt;|z|)  
-(Intercept)        0.21961    0.38376   0.572   0.5671  
-Intelligence_Self  0.04513    0.02319   1.946   0.0516 .
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-(Dispersion parameter for binomial family taken to be 1)
-
-    Null deviance: 273.53  on 299  degrees of freedom
-Residual deviance: 269.72  on 298  degrees of freedom
-AIC: 273.72
-
-Number of Fisher Scoring iterations: 4</code></pre>
+<pre><code>continuous cut_in_two 
+     0.794      0.454 </code></pre>
 </div>
 </div>
+<p>Logistic regression is for outcomes that <strong>are</strong> binary. Don’t make one on purpose.</p>
+</section>
+<section id="probit" class="slide level2 smaller">
+<h2>Probit</h2>
+<p>What if your outcome is binary, but what’s underneath is continuous? Depressed vs.&nbsp;not depressed: everyone has some level of depression, and we draw a line.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">604</span>)</span>
+<span id="cb45-2"><a aria-label="2"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">5000</span>)</span>
+<span id="cb45-3"><a aria-label="3"></a>depression <span class="ot">&lt;-</span> .<span class="dv">5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">5000</span>)              <span class="co"># latent, normal, unseen</span></span>
+<span id="cb45-4"><a aria-label="4"></a>diagnosed  <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(depression <span class="sc">&gt;</span> <span class="dv">1</span>)        <span class="co"># past the cutoff</span></span>
+<span id="cb45-5"><a aria-label="5"></a><span class="fu">coef</span>(<span class="fu">glm</span>(diagnosed <span class="sc">~</span> x, <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"probit"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept)           x 
+ -0.9826291   0.5051648 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a><span class="fu">coef</span>(<span class="fu">glm</span>(diagnosed <span class="sc">~</span> x, <span class="at">family =</span> binomial))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept)           x 
+ -1.6702238   0.8906103 </code></pre>
+</div>
+</div>
+<p><strong>Probit</strong> finds the numbers we used (-1 and .5). Logit describes the same data in different units, about 1.7 times bigger. Predicted probabilities are nearly identical. <a href="https://stats.stackexchange.com/questions/20523/difference-between-logit-and-probit-models">More on choosing</a></p>
+</section>
+<section id="same-idea-other-outcomes" class="slide level2">
+<h2>Same idea, other outcomes</h2>
+<p>Counts? Number of drinks last week can’t be negative, and more drinking means more spread</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">605</span>)</span>
+<span id="cb49-2"><a aria-label="2"></a>stress <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">500</span>)</span>
+<span id="cb49-3"><a aria-label="3"></a>drinks <span class="ot">&lt;-</span> <span class="fu">rpois</span>(<span class="dv">500</span>, <span class="at">lambda =</span> <span class="fu">exp</span>(.<span class="dv">5</span> <span class="sc">+</span> .<span class="dv">4</span> <span class="sc">*</span> stress))</span>
+<span id="cb49-4"><a aria-label="4"></a><span class="fu">coef</span>(<span class="fu">glm</span>(drinks <span class="sc">~</span> stress, <span class="at">family =</span> poisson))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept)      stress 
+  0.5035724   0.3669502 </code></pre>
+</div>
+</div>
+<p>Each unit of stress multiplies the expected number of drinks by <span class="math inline">\(e^{.4}\)</span> = 1.49. Find your DGP, pick your family, and everything else is what you already know.</p>
+</section>
+<section id="all-together-now" class="slide level2 smaller scrollable">
+<h2>All together now</h2>
+<ul>
+<li>Our DV is dichotomous. We can use categorical or continuous predictors, and write the equation in roughly the same way</li>
+<li>OLS gives us impossible values, so we bend the line with a link function</li>
+<li>We use maximum likelihood to find the coefficients</li>
+<li>We convert to odds and/or probabilities so humans can understand it</li>
+</ul>
+<p><strong>Your turn</strong></p>
+<ol type="1">
+<li>Add a second predictor to the passing world (say, went to review session: 0/1) and recover its odds ratio</li>
+<li>Add an interaction. Look at it in log odds and in probabilities. Same story?</li>
+<li>Make an outcome only 2% of people have. How many people do you need?</li>
+</ol>
 
 
 </section>

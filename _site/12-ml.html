@@ -205,143 +205,141 @@
 </div>
 
 </section>
-<section id="today" class="slide level2">
-<h2>Today</h2>
-<ul>
-<li>Start looking at topics related to <strong>machine learning</strong></li>
-</ul>
-</section>
-<section id="explanation-vs.-prediction" class="slide level2">
-<h2>Explanation vs.&nbsp;Prediction</h2>
+<section id="explanation-vs.-prediction" class="slide level2 smaller">
+<h2>Explanation vs.&nbsp;prediction</h2>
 <p><em>Explanation</em>: describe causal underpinnings of behaviors/outcomes</p>
-<p><em>Prediction</em>: Accurately forecast behaviors/outcomes</p>
-<p>Similarities:</p>
+<p><em>Prediction</em>: accurately forecast behaviors/outcomes</p>
 <ul>
-<li><p>Both are goals of science.</p></li>
-<li><p>Good predictions can help us develop theories of explanation and vice versa</p></li>
+<li>Both are goals of science, and good predictions can help us develop theories of explanation, and vice versa</li>
+<li>But they pull in different directions. Remember the collider? Great predictor, terrible explanation.</li>
+<li>What do we do in Psychology and Neuroscience? What about regression?</li>
 </ul>
-</section>
-<section id="explanation-vs.-prediction-1" class="slide level2">
-<h2>Explanation vs.&nbsp;Prediction</h2>
-<p>Statistical Tensions</p>
-<ul>
-<li><p>Statistical models that accurately describe causal truths often have poor prediction and are complex</p></li>
-<li><p>Predictive models are often very different from the “true”, underlying data generating processes</p></li>
-</ul>
-</section>
-<section id="explanation-vs.-prediction-2" class="slide level2">
-<h2>Explanation vs.&nbsp;Prediction</h2>
-<ul>
-<li><p>What do we do in Psychology and Neuroscience?</p></li>
-<li><p>What about regression?</p></li>
-</ul>
-<p>Point of Yarkoni &amp; Westfall (2017):</p>
-<ul>
-<li><p>How far have we really come in the past 10 years? 20 years? 30 years? …not as far as we’d like</p></li>
-<li><p><em>We should spend more time and resources developing predictive models than we currently do</em></p></li>
-</ul>
+<p><em>We should spend more time and resources developing predictive models than we currently do.</em> That’s the point of Yarkoni &amp; Westfall (2017). How far have we really come in the past 10, 20, 30 years? Not as far as we’d like.</p>
 </section>
 <section class="slide level2">
 
-
-<img data-src="ai.png" class="r-stretch"></section>
-<section id="maybe-helpful-definitions" class="slide level2">
-<h2>Maybe Helpful Definitions</h2>
-<p><strong>Machine Learning (ML)</strong> is the process of feeding previous observations into a computer and using the computer to generate predictions for new observations. AKA:</p>
-<ul>
-<li><p>machine inference</p></li>
-<li><p>pattern recognition (Google Photos!)</p></li>
-<li><p>statistical estimation</p></li>
-<li><p>prediction modeling</p></li>
-<li><p>statistical learning (ish)</p></li>
-</ul>
+<img data-src="ai.png" class="r-stretch">
 </section>
-<section id="maybe-helpful-definitions-1" class="slide level2">
-<h2>Maybe Helpful Definitions</h2>
-<p><strong>Training</strong> occurs by extracting patterns from the observed data; think of this as <em>learning</em></p>
-<p><strong>Testing</strong> occurs by verifying predictions on previously unobserved data; think of this as <em>evaluating</em></p>
+<section id="maybe-helpful-definitions" class="slide level2">
+<h2>Maybe helpful definitions</h2>
+<p><strong>Machine Learning (ML)</strong> is the process of feeding previous observations into a computer and using the computer to generate predictions for new observations. AKA pattern recognition, prediction modeling, statistical learning (ish)</p>
+<p><strong>Training</strong>: extracting patterns from the observed data; think of this as <em>learning</em></p>
+<p><strong>Testing</strong>: verifying predictions on previously unobserved data; think of this as <em>evaluating</em></p>
 <p><strong>Artificial Intelligence</strong> is not the same as machine learning. AI is the simulation of human intelligence by computers; AI systems are generally trained with machine learning approaches.</p>
 </section>
-<section id="some-more-definitions" class="slide level2">
+<section id="some-more-definitions" class="slide level2 smaller">
 <h2>Some more definitions</h2>
-<p><strong>Supervised Learning:</strong> using known patterns between input and output observations to train a mapping between the two</p>
+<p><strong>Supervised learning:</strong> using known patterns between inputs and outputs to train a mapping between the two</p>
 <ul>
-<li><p><strong>Regression!</strong> learning the mapping between a continuous input feature variable and a continuous output target variable</p></li>
-<li><p><strong>Classification:</strong> learning the mapping between a continuous input feature variable and a categorical output target variable (i.e., a label)</p></li>
+<li><strong>Regression!</strong> The output is continuous</li>
+<li><strong>Classification:</strong> the output is a category (i.e., a label). You’ve done this too: logistic regression</li>
+</ul>
+<p><strong>Unsupervised learning:</strong> determining patterns in observations without guiding referents</p>
+<ul>
+<li><strong>Dimensionality reduction:</strong> decreasing the number of features (PCA, ICA; factor analysis is a cousin)</li>
+<li><strong>Clustering:</strong> grouping things together that are similar as determined by <em>some</em> metric</li>
+</ul>
+<p><strong>Reinforcement learning:</strong> learning from feedback (rewards) about how well you did</p>
+<p>Algorithms: OLS regression, logistic regression, ridge, LASSO, nearest neighbor, k-means, support vector machines, random forests, neural networks (deep, convolutional, recurrent…), and many more</p>
+</section>
+<section id="you-should-be-afraid-very-afraid" class="slide level2 center">
+<h2>You should be afraid… very afraid</h2>
+<p>of <strong>overfitting</strong>: mistaking sample-specific noise for signal</p>
+</section>
+<section id="build-it-2-things-matter-30-dont" class="slide level2">
+<h2>Build it: 2 things matter, 30 don’t</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">800</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>make_data <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">n =</span> <span class="dv">60</span>, <span class="at">junk =</span> <span class="dv">30</span>) {</span>
+<span id="cb1-3"><a aria-label="3"></a>  X <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n <span class="sc">*</span> (<span class="dv">2</span> <span class="sc">+</span> junk)), n,</span>
+<span id="cb1-4"><a aria-label="4"></a>              <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="cn">NULL</span>,</span>
+<span id="cb1-5"><a aria-label="5"></a>                              <span class="fu">c</span>(<span class="st">"real1"</span>, <span class="st">"real2"</span>,</span>
+<span id="cb1-6"><a aria-label="6"></a>                                <span class="fu">paste0</span>(<span class="st">"junk"</span>, <span class="dv">1</span><span class="sc">:</span>junk))))</span>
+<span id="cb1-7"><a aria-label="7"></a>  <span class="fu">as_tibble</span>(X) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">y =</span> .<span class="dv">5</span> <span class="sc">*</span> real1 <span class="sc">+</span> .<span class="dv">5</span> <span class="sc">*</span> real2 <span class="sc">+</span> <span class="fu">rnorm</span>(n))</span>
+<span id="cb1-8"><a aria-label="8"></a>}</span>
+<span id="cb1-9"><a aria-label="9"></a>ours <span class="ot">&lt;-</span> <span class="fu">make_data</span>()</span>
+<span id="cb1-10"><a aria-label="10"></a>new  <span class="ot">&lt;-</span> <span class="fu">make_data</span>(<span class="at">n =</span> <span class="dv">5000</span>)  <span class="co"># people we haven't met yet</span></span>
+<span id="cb1-11"><a aria-label="11"></a></span>
+<span id="cb1-12"><a aria-label="12"></a>small <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> real1 <span class="sc">+</span> real2, <span class="at">data =</span> ours)</span>
+<span id="cb1-13"><a aria-label="13"></a>big   <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> ., <span class="at">data =</span> ours)                  <span class="co"># throw in everything</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Which one will have the bigger <span class="math inline">\(R^2\)</span>?</p>
+</section>
+<section id="grade-them-on-new-people" class="slide level2 smaller">
+<h2>Grade them on new people</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>r2 <span class="ot">&lt;-</span> <span class="cf">function</span>(model, data) { yhat <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">predict</span>(model, data))</span>
+<span id="cb2-2"><a aria-label="2"></a>  <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>((data<span class="sc">$</span>y <span class="sc">-</span> yhat)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">sum</span>((data<span class="sc">$</span>y <span class="sc">-</span> <span class="fu">mean</span>(data<span class="sc">$</span>y))<span class="sc">^</span><span class="dv">2</span>) }</span>
+<span id="cb2-3"><a aria-label="3"></a><span class="fu">tibble</span>(<span class="at">model =</span> <span class="fu">c</span>(<span class="st">"2 real predictors"</span>, <span class="st">"+ 30 junk"</span>),</span>
+<span id="cb2-4"><a aria-label="4"></a>       <span class="at">our_sample =</span> <span class="fu">c</span>(<span class="fu">r2</span>(small, ours), <span class="fu">r2</span>(big, ours)),</span>
+<span id="cb2-5"><a aria-label="5"></a>       <span class="at">new_people =</span> <span class="fu">c</span>(<span class="fu">r2</span>(small, new), <span class="fu">r2</span>(big, new))) <span class="sc">%&gt;%</span></span>
+<span id="cb2-6"><a aria-label="6"></a>         <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(v) <span class="fu">round</span>(v, <span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  model             our_sample new_people
+  &lt;chr&gt;                  &lt;dbl&gt;      &lt;dbl&gt;
+1 2 real predictors       0.25       0.34
+2 + 30 junk               0.71      -0.44</code></pre>
+</div>
+</div>
+<ul>
+<li>The best possible <span class="math inline">\(R^2\)</span> in this world is .5 / 1.5 = .33. The big model did “better” than the truth. That’s how you know it’s lying.</li>
+<li>A negative <span class="math inline">\(R^2\)</span>: you’d be better off guessing the mean for everyone</li>
+<li>OLS models tend to be overfit because they minimize error for <em>a specific sample</em></li>
 </ul>
 </section>
-<section id="some-more-definitions-1" class="slide level2">
-<h2>Some more definitions</h2>
-<p><strong>Unsupervised Learning:</strong> determining patterns in observations without guiding referents</p>
-<ul>
-<li><p><strong>Dimensionality Reduction:</strong> decreasing the overall number of features considered in a learning procedure (i.e., PCA, ICA etc.)</p></li>
-<li><p><strong>Clustering:</strong> grouping features together that are similar as determined by <em>some</em> metric</p></li>
-</ul>
+<section id="the-more-you-add" class="slide level2">
+<h2>The more you add…</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">801</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a>curve <span class="ot">&lt;-</span> <span class="fu">map_dfr</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">40</span>, \(s) { d <span class="ot">&lt;-</span> <span class="fu">make_data</span>(<span class="dv">60</span>, <span class="dv">40</span>); nw <span class="ot">&lt;-</span> <span class="fu">make_data</span>(<span class="dv">1000</span>, <span class="dv">40</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="fu">map_dfr</span>(<span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">40</span>, <span class="dv">4</span>), \(k) { v <span class="ot">&lt;-</span> <span class="fu">names</span>(d)[<span class="dv">1</span><span class="sc">:</span>(<span class="dv">2</span> <span class="sc">+</span> k)]; m <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">reformulate</span>(v, <span class="st">"y"</span>), d); <span class="fu">tibble</span>(k, <span class="st">`</span><span class="at">Our sample</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">r2</span>(m, d), <span class="st">`</span><span class="at">New people</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">r2</span>(m, nw)) }) })</span>
+<span id="cb4-4"><a aria-label="4"></a>curve <span class="sc">%&gt;%</span> <span class="fu">pivot_longer</span>(<span class="sc">-</span>k) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(k, name) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">value =</span> <span class="fu">mean</span>(value), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(k, value, <span class="at">colour =</span> name)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.4</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>, <span class="at">linetype =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb4-6"><a aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Junk predictors"</span>, <span class="at">y =</span> <span class="st">"R-squared"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="12-ml_files/figure-revealjs/unnamed-chunk-4-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Dashed: the truth. The gap between the lines <strong>is</strong> overfitting.</p>
 </section>
-<section id="wash-u" class="slide level2">
-<h2><span class="citation" data-cites="Wash">@Wash</span> U</h2>
-<ul>
-<li><p><strong>Reinforcement Learning:</strong> determining a mapping between input and output observations using only a measure of training quality</p></li>
-<li><p>ML classes in CS department</p></li>
-<li><p>Wouter Kool for reinforcement learning</p></li>
-<li><p>ACCSN with Dennis Barbour and myself for high level discussions on these topics</p></li>
-<li><p>Poli Sci department for dealing with categorical outcomes</p></li>
-</ul>
+<section id="bias-and-variance" class="slide level2 smaller">
+<h2>Bias and variance</h2>
+<p><strong>Bias</strong>: systematically over- or under-estimating. <strong>Variance</strong>: how much estimates tend to jump around from sample to sample.</p>
+<p><img data-src="biasvariance.png" height="430"></p>
+<p><strong>Tradeoff</strong>: we can reduce variance at the expense of increasing bias, and vice versa</p>
 </section>
-<section id="machine-learning-algorithms" class="slide level2 smaller">
-<h2>Machine Learning Algorithms</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li>ordinary least squares linear regression</li>
-<li>logistic regression</li>
-<li>k-means clustering</li>
-<li>nearest neighbor</li>
-<li>naive Bayes</li>
-<li>ridge regression</li>
-<li>LASSO regression</li>
-<li>support vector machine</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<ul>
-<li>random forest</li>
-<li>Gaussian process estimator</li>
-<li>multilayer perceptron (deep net)</li>
-<li>convolutional network</li>
-<li>recurrent network</li>
-<li>generative adversarial network</li>
-</ul>
-</div></div>
+<section id="is-a-little-bias-worth-it" class="slide level2">
+<h2>Is a little bias worth it?</h2>
+<p>True slope = .3, 20 people. Method 1: <code>lm</code>. Method 2: <code>lm</code>, but shrink the answer by a third.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">802</span>)</span>
+<span id="cb5-2"><a aria-label="2"></a>b <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10000</span>, { x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">20</span>)</span>
+<span id="cb5-3"><a aria-label="3"></a>  <span class="fu">coef</span>(<span class="fu">lm</span>(.<span class="dv">3</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">20</span>) <span class="sc">~</span> x))[<span class="dv">2</span>] })</span>
+<span id="cb5-4"><a aria-label="4"></a>grade <span class="ot">&lt;-</span> <span class="cf">function</span>(est) <span class="fu">c</span>(<span class="at">average =</span> <span class="fu">mean</span>(est), <span class="at">bias =</span> <span class="fu">mean</span>(est) <span class="sc">-</span> .<span class="dv">3</span>,</span>
+<span id="cb5-5"><a aria-label="5"></a>                         <span class="at">sd =</span> <span class="fu">sd</span>(est), <span class="at">typical_miss =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((est <span class="sc">-</span></span>
+<span id="cb5-6"><a aria-label="6"></a>                             .<span class="dv">3</span>)<span class="sc">^</span><span class="dv">2</span>)))</span>
+<span id="cb5-7"><a aria-label="7"></a><span class="fu">rbind</span>(<span class="at">unbiased =</span> <span class="fu">grade</span>(b), <span class="at">shrunken =</span> <span class="fu">grade</span>(b <span class="sc">*</span> <span class="dv">2</span><span class="sc">/</span><span class="dv">3</span>)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         average bias    sd typical_miss
+unbiased     0.3  0.0 0.246        0.246
+shrunken     0.2 -0.1 0.164        0.192</code></pre>
+</div>
+</div>
+<p>Wrong on average, but closer to the truth in a typical study! With 2,000 people, it’d be a bad deal. Why?</p>
 </section>
-<section id="some-terminology" class="slide level2">
-<h2>Some terminology</h2>
-<p><strong>Overfitting</strong> is when we <em>mistakenly</em> fit sample-specific noise as if it were actually a signal.</p>
+<section id="so-what-do-we-do" class="slide level2 smaller">
+<h2>So what do we do?</h2>
+<p><strong>Big data</strong></p>
 <ul>
-<li>If our model has a <span class="math inline">\(R^2 = .9\)</span>, we do an excellent job of explaining variance <em>in our sample</em>.</li>
-<li>OLS models tend to be overfit because they minimize error for a specific sample</li>
-</ul>
-</section>
-<section id="bias-and-variance" class="slide level2">
-<h2>Bias and Variance</h2>
-<p><strong>Bias</strong> refers to systematically over- or under-estimating parameters.</p>
-<p><strong>Variance</strong> refers to how much estimates tend to jump around</p>
-<p><strong>Bias-Variance Tradeoff</strong> we can reduce variance around our estimates but at the expense of increasing bias of estimates and vice versa</p>
-<p><strong>Underfitting</strong> means we can’t capture a relationship at all – not as big of a problem for us</p>
-</section>
-<section class="slide level2">
-
-
-<img data-src="biasvariance.png" class="r-stretch"></section>
-<section class="slide level2">
-
-<h3 id="you-should-be-afraidvery-afraid">You should be afraid…very afraid</h3>
-</section>
-<section id="section" class="slide level2 smaller">
-<h2></h2>
-<p>How do we take what we know from overfitting &amp; the bias-variance tradeoff and incorporate it? What can we learn from the ML world?</p>
-<p><strong>Big Data</strong></p>
-<ul>
-<li>Reduce the likelihood of overfitting – more data means less error</li>
+<li>More data means less error, so there’s less noise to mistake for signal</li>
 </ul>
 <p><strong>Cross-validation</strong></p>
 <ul>
@@ -352,478 +350,270 @@
 <li>Constrain the model to be less overfit</li>
 </ul>
 </section>
-<section class="slide level2">
-
+<section id="why-more-data-helps" class="slide level2 smaller">
+<h2>Why more data helps</h2>
+<blockquote>
 <p>“Every pattern that could be observed in a given dataset reflects some…unknown combination of signal and error”</p>
+</blockquote>
 <p>Error is random, so it cannot correlate with anything; as we aggregate many pieces of information together, we reduce error.</p>
-
-<img data-src="snr.jpeg" class="r-stretch"></section>
-<section id="cross-validation" class="slide level2">
+<p><img data-src="snr.jpeg" height="320"></p>
+</section>
+<section id="cross-validation" class="slide level2 smaller">
 <h2>Cross-validation</h2>
-<p><strong>Cross-validation</strong> is a family of techniques that involve testing and training a model on different samples of data.</p>
-</section>
-<section id="cross-validation-hold-out-samples" class="slide level2 smaller">
-<h2>Cross-validation: Hold-out Samples</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
+<p>We don’t have 5,000 new people. So hide some of the ones we have.</p>
+<p><strong>Hold-out sample</strong></p>
 <ul>
-<li>Split into training and testing sets</li>
-<li>Fit your model on the <em>training</em> set</li>
-<li>Predict outputs for your <em>testing</em> set</li>
+<li>Split into <em>training</em> and <em>testing</em> sets</li>
+<li>Fit your model on the training set, predict the testing set</li>
 </ul>
-</div><div class="column" style="width:50%;">
-<p><strong>Pros</strong></p>
-<ul>
-<li>Straightforward; computationally easy</li>
-</ul>
-<p><strong>Cons</strong></p>
-<ul>
-<li>Which data go into which set?</li>
-<li>What if the vast majority of group A fall into the training set and the vast majority of group B fall into the testing set?</li>
-</ul>
-</div></div>
-</section>
-<section id="k-fold-cross-validation" class="slide level2">
-<h2>K-fold Cross-validation</h2>
-<ul>
-<li>Make <em>k</em> subsets of your data</li>
-<li>Repeat the hold-out method of test/train, but do it <em>k</em> times</li>
-<li>Get the model fit for all <em>k</em> iterations; take the average model fit</li>
-</ul>
-</section>
-<section class="slide level2">
-
-
-<img data-src="K-fold_cross_validation_EN.svg" class="r-stretch"><p>[https://en.wikipedia.org/wiki/Cross-validation_(statistics)]</p>
-</section>
-<section id="k-fold-cross-validation-1" class="slide level2">
-<h2>K-fold Cross-validation</h2>
-<p>Pros</p>
-<ul>
-<li><p>Doesn’t matter much which data points fall into test or train since each subset can be both a test and a training set</p></li>
-<li><p>The more folds you do (larger <em>k</em>), the more you are able to decrease your variance around your averaged model fit</p></li>
-</ul>
-<p>Cons</p>
-<ul>
-<li>Can take a decent amount of computational power, depending on the dataset</li>
-</ul>
-</section>
-<section id="leave-one-out-cross-validation" class="slide level2">
-<h2>Leave-One-Out Cross-validation</h2>
-<ul>
-<li>Same as <em>k</em>-fold, but now <em>k</em> is equal to your <span class="math inline">\(N\)</span></li>
-</ul>
-<p>Pros</p>
-<ul>
-<li>Good estimations</li>
-</ul>
-<p>Cons</p>
-<ul>
-<li>Even more computationally expensive</li>
-<li>Especially if using “big data”</li>
-</ul>
-</section>
-<section class="slide level2">
-
+<p>Straightforward! But which data go into which set? You got lucky or unlucky, and you wasted half your people:</p>
 <div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(here)</span>
-<span id="cb1-2"><a aria-label="2"></a>stress.data <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="fu">here</span>(<span class="st">"stress.csv"</span>))</span>
-<span id="cb1-3"><a aria-label="3"></a><span class="fu">library</span>(psych)</span>
-<span id="cb1-4"><a aria-label="4"></a><span class="fu">describe</span>(stress.data, <span class="at">fast =</span> T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">803</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>one_split <span class="ot">&lt;-</span> <span class="cf">function</span>() { tr <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">60</span>, <span class="dv">30</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a>  <span class="fu">r2</span>(<span class="fu">lm</span>(y <span class="sc">~</span> real1 <span class="sc">+</span> real2, ours[tr, ]), ours[<span class="sc">-</span>tr, ]) }</span>
+<span id="cb7-4"><a aria-label="4"></a><span class="fu">replicate</span>(<span class="dv">6</span>, <span class="fu">one_split</span>()) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>        vars   n   mean     sd median  min    max  range  skew kurtosis    se
-id         1 118 488.65 295.95 462.50 2.00 986.00 984.00  0.10    -1.29 27.24
-Anxiety    2 118   7.61   2.49   7.75 0.70  14.64  13.94 -0.18     0.28  0.23
-Stress     3 118   5.18   1.88   5.27 0.62  10.32   9.71  0.08     0.22  0.17
-Support    4 118   8.73   3.28   8.52 0.02  17.34  17.32  0.18     0.19  0.30
-group      5 118    NaN     NA     NA  Inf   -Inf   -Inf    NA       NA    NA</code></pre>
-</div>
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>model.lm <span class="ot">=</span> <span class="fu">lm</span>(Stress <span class="sc">~</span> Anxiety<span class="sc">*</span>Support<span class="sc">*</span>group, </span>
-<span id="cb3-2"><a aria-label="2"></a>              <span class="at">data =</span> stress.data)</span>
-<span id="cb3-3"><a aria-label="3"></a><span class="fu">summary</span>(model.lm)<span class="sc">$</span>r.squared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.4126943</code></pre>
+<pre><code>[1]  0.37  0.15 -0.04  0.21  0.07  0.05</code></pre>
 </div>
 </div>
 </section>
-<section id="a-brief-aside" class="slide level2">
-<h2>A brief aside:</h2>
-<p>Newer package called <code>tidymodels</code> is better for machine learning, but requires many more steps. For now, this is the simpler method.</p>
-<p><code>R</code> vs.&nbsp;<code>Python</code> 🐍: <code>R</code> is excellent for statistics and visualizing data, which is most of what we do in Psychology. <code>Python</code> is better for machine learning and is more of a full suite language.</p>
-<p>If you’re going hard with ML, use <code>tidymodels</code> or Python.</p>
-</section>
-<section id="example-10-fold-cross-validation" class="slide level2">
-<h2>Example: 10-fold cross validation</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">library</span>(caret)</span>
-<span id="cb5-2"><a aria-label="2"></a><span class="fu">set.seed</span>(<span class="dv">3890</span>) <span class="co"># folds are random</span></span>
-<span id="cb5-3"><a aria-label="3"></a><span class="co"># set control parameters</span></span>
-<span id="cb5-4"><a aria-label="4"></a>ctrl <span class="ot">&lt;-</span> <span class="fu">trainControl</span>(<span class="at">method=</span><span class="st">"cv"</span>, <span class="at">number=</span><span class="dv">10</span>)</span>
-<span id="cb5-5"><a aria-label="5"></a><span class="co"># use train() instead of lm()</span></span>
-<span id="cb5-6"><a aria-label="6"></a>cv.model <span class="ot">&lt;-</span> <span class="fu">train</span>(Stress <span class="sc">~</span> Anxiety<span class="sc">*</span>Support<span class="sc">*</span>group, </span>
-<span id="cb5-7"><a aria-label="7"></a>               <span class="at">data =</span> stress.data, </span>
-<span id="cb5-8"><a aria-label="8"></a>               <span class="at">trControl=</span>ctrl, <span class="co"># what are the control parameters</span></span>
-<span id="cb5-9"><a aria-label="9"></a>               <span class="at">method=</span><span class="st">"lm"</span>) <span class="co"># what kind of model</span></span>
-<span id="cb5-10"><a aria-label="10"></a>cv.model</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Linear Regression 
-
-118 samples
-  3 predictor
-
-No pre-processing
-Resampling: Cross-Validated (10 fold) 
-Summary of sample sizes: 106, 106, 106, 106, 107, 106, ... 
-Resampling results:
-
-  RMSE      Rsquared  MAE     
-  1.555212  0.347354  1.256583
-
-Tuning parameter 'intercept' was held constant at a value of TRUE</code></pre>
-</div>
-</div>
-</section>
-<section id="cross-validation-summary" class="slide level2">
-<h2>Cross-Validation Summary</h2>
+<section id="k-fold-cross-validation" class="slide level2 smaller">
+<h2>K-fold cross-validation</h2>
 <ul>
-<li><p>Tempers your estimates to protect against overfitting</p></li>
-<li><p>You do not need fancy ML algorithms. You can do this with your classic regression!</p></li>
-<li><p>If your whole sample is not representative, this will not save you</p></li>
+<li>Make <em>k</em> subsets of your data. Take turns: each one gets to be the test set once</li>
+<li>Average the <em>k</em> fits</li>
+</ul>
+<p><img data-src="K-fold_cross_validation_EN.svg" height="390"></p>
+<p><a href="https://en.wikipedia.org/wiki/Cross-validation_(statistics)">Source</a></p>
+</section>
+<section id="do-it-by-hand" class="slide level2">
+<h2>Do it by hand</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">804</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>cv <span class="ot">&lt;-</span> <span class="cf">function</span>(formula, data, <span class="at">k =</span> <span class="dv">10</span>) {</span>
+<span id="cb9-3"><a aria-label="3"></a>  <span class="co"># everyone gets a fold</span></span>
+<span id="cb9-4"><a aria-label="4"></a>  fold <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="at">length.out =</span> <span class="fu">nrow</span>(data)))</span>
+<span id="cb9-5"><a aria-label="5"></a>  yhat <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">nrow</span>(data))</span>
+<span id="cb9-6"><a aria-label="6"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>k) {</span>
+<span id="cb9-7"><a aria-label="7"></a>    m <span class="ot">&lt;-</span> <span class="fu">lm</span>(formula, <span class="at">data =</span> data[fold <span class="sc">!=</span> i, ])  <span class="co"># train on everyone else</span></span>
+<span id="cb9-8"><a aria-label="8"></a>    <span class="co"># predict the ones left out</span></span>
+<span id="cb9-9"><a aria-label="9"></a>    yhat[fold <span class="sc">==</span> i] <span class="ot">&lt;-</span> <span class="fu">predict</span>(m, data[fold <span class="sc">==</span> i, ])</span>
+<span id="cb9-10"><a aria-label="10"></a>  }</span>
+<span id="cb9-11"><a aria-label="11"></a>  <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>((data<span class="sc">$</span>y <span class="sc">-</span> yhat)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">sum</span>((data<span class="sc">$</span>y <span class="sc">-</span> <span class="fu">mean</span>(data<span class="sc">$</span>y))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb9-12"><a aria-label="12"></a>}</span>
+<span id="cb9-13"><a aria-label="13"></a><span class="fu">c</span>(<span class="at">small =</span> <span class="fu">cv</span>(y <span class="sc">~</span> real1 <span class="sc">+</span> real2, ours), <span class="at">big =</span> <span class="fu">cv</span>(y <span class="sc">~</span> ., ours)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>small   big 
+ 0.16 -0.61 </code></pre>
+</div>
+</div>
+<p>It caught the liar, with only our 60 people. Compare it to what happened with 5,000 new ones.</p>
+</section>
+<section id="how-many-folds" class="slide level2">
+<h2>How many folds?</h2>
+<p>More folds means bigger training sets, but more computing. 5 or 10 is typical.</p>
+<p><strong>Leave-one-out</strong>: <em>k</em> = <em>N</em>. Good estimates, computationally expensive… except for <code>lm</code>, where there’s a shortcut you’ve met before (deleted residuals!)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>((<span class="fu">resid</span>(small) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">hatvalues</span>(small)))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  <span class="fu">sum</span>((ours<span class="sc">$</span>y <span class="sc">-</span> <span class="fu">mean</span>(ours<span class="sc">$</span>y))<span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.157433</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">cv</span>(y <span class="sc">~</span> real1 <span class="sc">+</span> real2, ours, <span class="at">k =</span> <span class="dv">60</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.157433</code></pre>
+</div>
+</div>
+</section>
+<section id="real-data-and-a-real-package" class="slide level2 smaller">
+<h2>Real data, and a real package</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">library</span>(caret)</span>
+<span id="cb15-2"><a aria-label="2"></a><span class="fu">set.seed</span>(<span class="dv">3890</span>)  <span class="co"># folds are random</span></span>
+<span id="cb15-3"><a aria-label="3"></a>model.lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(Stress <span class="sc">~</span> Anxiety <span class="sc">*</span> Support <span class="sc">*</span> group, <span class="at">data =</span> stress.data)</span>
+<span id="cb15-4"><a aria-label="4"></a>cv.model <span class="ot">&lt;-</span> <span class="fu">train</span>(Stress <span class="sc">~</span> Anxiety <span class="sc">*</span> Support <span class="sc">*</span> group, <span class="at">data =</span> stress.data,</span>
+<span id="cb15-5"><a aria-label="5"></a>                  <span class="at">method =</span> <span class="st">"lm"</span>,  <span class="co"># what kind of model</span></span>
+<span id="cb15-6"><a aria-label="6"></a>                  <span class="at">trControl =</span> <span class="fu">trainControl</span>(<span class="at">method =</span> <span class="st">"cv"</span>, <span class="at">number =</span> <span class="dv">10</span>))</span>
+<span id="cb15-7"><a aria-label="7"></a><span class="fu">c</span>(<span class="at">in_sample =</span> <span class="fu">summary</span>(model.lm)<span class="sc">$</span>r.squared,</span>
+<span id="cb15-8"><a aria-label="8"></a>  <span class="at">cross_validated =</span> cv.model<span class="sc">$</span>results<span class="sc">$</span>Rsquared) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      in_sample cross_validated 
+           0.41            0.35 </code></pre>
+</div>
+</div>
+<ul>
+<li>You do not need fancy ML algorithms. You can do this with your classic regression!</li>
+<li>If your whole sample is not representative, this will not save you</li>
+<li>Going hard with ML? Use <code>tidymodels</code> or Python 🐍</li>
 </ul>
 </section>
-<section id="regularization" class="slide level2">
+<section id="the-most-common-way-to-mess-up" class="slide level2">
+<h2>The most common way to mess up</h2>
+<p>Nothing is going on. 50 people, 1,000 useless predictors. Pick the 10 that correlate best with Y, <em>then</em> cross-validate.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">805</span>)</span>
+<span id="cb17-2"><a aria-label="2"></a>leak <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb17-3"><a aria-label="3"></a>  X <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">50</span> <span class="sc">*</span> <span class="dv">1000</span>), <span class="dv">50</span>); y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">50</span>)</span>
+<span id="cb17-4"><a aria-label="4"></a>  best <span class="ot">&lt;-</span> <span class="fu">order</span>(<span class="sc">-</span><span class="fu">abs</span>(<span class="fu">cor</span>(X, y)))[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]  <span class="co"># peeked at everyone!</span></span>
+<span id="cb17-5"><a aria-label="5"></a>  <span class="fu">cv</span>(y <span class="sc">~</span> ., <span class="fu">data.frame</span>(X[, best], y))</span>
+<span id="cb17-6"><a aria-label="6"></a>}</span>
+<span id="cb17-7"><a aria-label="7"></a><span class="fu">mean</span>(<span class="fu">replicate</span>(<span class="dv">50</span>, <span class="fu">leak</span>()))                                 <span class="co"># truth: 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.4901231</code></pre>
+</div>
+</div>
+<p>The test people helped choose the model, so they aren’t “new” anymore. <strong>Everything</strong> that looks at Y has to happen inside the folds.</p>
+</section>
+<section id="regularization" class="slide level2 smaller">
 <h2>Regularization</h2>
-<p>Penalizing a model as it grows more complex.</p>
+<p>Penalizing a model as it grows more complex</p>
+<p><strong>LASSO</strong> (Least Absolute Shrinkage and Selection Operator): OLS, plus a price for every bit of coefficient</p>
+<p><span class="math display">\[\text{minimize} \quad \sum(Y - \hat{Y})^2 + \lambda \sum |b_j|\]</span></p>
 <ul>
-<li>Usually involves <strong><em>shrinking</em></strong> coefficient estimates – the model will fit less well in-sample but may be more predictive</li>
+<li><span class="math inline">\(\lambda = 0\)</span>: no price, plain OLS. Bigger <span class="math inline">\(\lambda\)</span>: estimates shrink toward 0</li>
+<li>Some go <strong>all the way</strong> to 0, so it helps with variable selection</li>
+<li>Coefficients are biased (too small) but jump around less. We just saw why that can be a good deal.</li>
 </ul>
 </section>
-<section id="section-1" class="slide level2 smaller">
-<h2></h2>
-<p><strong>LASSO regression</strong>: balance minimizing sum of squared residuals (OLS) and minimizing the sum of absolute values of coefficients.</p>
-<ul>
-<li><p>Penalize the size of the coefficients</p></li>
-<li><p>The larger the penalty applied, the more estimates go towards zero (or “shrink” – the first “S”)</p></li>
-<li><p>Coefficients are more biased (tend to underestimate coefficients) but produce less variability in results</p></li>
-<li><p>Also helps with variable selection</p></li>
-</ul>
-<p>The coefficient <span class="math inline">\(\lambda\)</span> is used to penalize the model.</p>
-<p>Least Absolute Shrinkage and Selection Operator</p>
-</section>
-<section id="lasso-regression" class="slide level2">
-<h2>LASSO Regression</h2>
-<ul>
-<li><p>The <code>glmnet</code> package has the tools for LASSO regression.</p></li>
-<li><p>One small complication is that the package uses matrix algebra, so you need to feed it a matrix of predictors – specifically, instead of saying “find the interaction between A and B”, you need to create the variable that represents this term.</p></li>
-<li><p>Luckily, the function <code>model.matrix()</code> can do this for you.</p></li>
-</ul>
-</section>
-<section class="slide level2">
-
+<section id="turn-up-the-price" class="slide level2 smaller">
+<h2>Turn up the price</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">library</span>(glmnet)  <span class="co"># wants a matrix, not a formula</span></span>
+<span id="cb19-2"><a aria-label="2"></a>X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">select</span>(ours, <span class="sc">-</span>y))</span>
+<span id="cb19-3"><a aria-label="3"></a>lasso <span class="ot">&lt;-</span> <span class="fu">glmnet</span>(X, ours<span class="sc">$</span>y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># provide your original lm model to get matrix of predictors</span></span>
-<span id="cb7-2"><a aria-label="2"></a>X.matrix <span class="ot">&lt;-</span> <span class="fu">model.matrix.lm</span>(model.lm) </span>
-<span id="cb7-3"><a aria-label="3"></a><span class="fu">head</span>(X.matrix)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">as.matrix</span>(lasso<span class="sc">$</span>beta) <span class="sc">%&gt;%</span> <span class="fu">as_tibble</span>(<span class="at">rownames =</span> <span class="st">"term"</span>) <span class="sc">%&gt;%</span> <span class="fu">pivot_longer</span>(<span class="sc">-</span>term, <span class="at">names_to =</span> <span class="st">"s"</span>, <span class="at">values_to =</span> <span class="st">"b"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">lambda =</span> lasso<span class="sc">$</span>lambda[<span class="fu">as.integer</span>(<span class="fu">str_remove</span>(s, <span class="st">"s"</span>)) <span class="sc">+</span> <span class="dv">1</span>], <span class="at">real =</span> <span class="fu">str_detect</span>(term, <span class="st">"real"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb20-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(lambda, b, <span class="at">group =</span> term, <span class="at">colour =</span> real)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">linewidth =</span> real)) <span class="sc">+</span> <span class="fu">scale_x_log10</span>() <span class="sc">+</span> <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"grey70"</span>, <span class="st">"red"</span>)) <span class="sc">+</span> <span class="fu">scale_linewidth_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(.<span class="dv">6</span>, <span class="fl">1.6</span>)) <span class="sc">+</span></span>
+<span id="cb20-4"><a aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Lambda (penalty)"</span>, <span class="at">y =</span> <span class="st">"Coefficient"</span>, <span class="at">colour =</span> <span class="st">"Real predictor?"</span>, <span class="at">linewidth =</span> <span class="st">"Real predictor?"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>  (Intercept)  Anxiety Support groupTx Anxiety:Support Anxiety:groupTx
-1           1 10.18520  6.1602       1        62.74287         10.1852
-2           1  5.58873  8.9069       0        49.77826          0.0000
-3           1  6.58500 10.5433       1        69.42763          6.5850
-4           1  8.95430 11.4605       1       102.62076          8.9543
-5           1  7.59910  5.5516       0        42.18716          0.0000
-6           1  8.15600  7.5117       1        61.26543          8.1560
-  Support:groupTx Anxiety:Support:groupTx
-1          6.1602                62.74287
-2          0.0000                 0.00000
-3         10.5433                69.42763
-4         11.4605               102.62076
-5          0.0000                 0.00000
-6          7.5117                61.26543</code></pre>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="12-ml_files/figure-revealjs/unnamed-chunk-12-1.png" width="960"></p>
+</figure>
 </div>
 </div>
+</div>
+<p>Each line is a predictor. As the penalty grows, who dies first?</p>
 </section>
-<section class="slide level2">
-
+<section id="which-penalty-cross-validate" class="slide level2">
+<h2>Which penalty? Cross-validate!</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">library</span>(glmnet)</span>
-<span id="cb9-2"><a aria-label="2"></a>lasso.mod <span class="ot">&lt;-</span> <span class="fu">glmnet</span>(<span class="at">x =</span> X.matrix[,<span class="sc">-</span><span class="dv">1</span>], <span class="co">#don't need the intercept </span></span>
-<span id="cb9-3"><a aria-label="3"></a>                    <span class="at">y =</span> stress.data<span class="sc">$</span>Stress)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section class="slide level2">
-
-<div class="columns">
-<div class="column" style="width:40%;">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>lasso.mod</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">806</span>)</span>
+<span id="cb21-2"><a aria-label="2"></a>cvfit <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(X, ours<span class="sc">$</span>y)</span>
+<span id="cb21-3"><a aria-label="3"></a>b <span class="ot">&lt;-</span> <span class="fu">coef</span>(cvfit, <span class="at">s =</span> <span class="st">"lambda.1se"</span>)[<span class="sc">-</span><span class="dv">1</span>, ]</span>
+<span id="cb21-4"><a aria-label="4"></a>b[b <span class="sc">!=</span> <span class="dv">0</span>] <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>
-Call:  glmnet(x = X.matrix[, -1], y = stress.data$Stress) 
-
-   Df  %Dev  Lambda
-1   0  0.00 0.97920
-2   1  4.66 0.89220
-3   1  8.54 0.81300
-4   1 11.75 0.74080
-5   1 14.42 0.67500
-6   1 16.64 0.61500
-7   1 18.48 0.56040
-8   1 20.00 0.51060
-9   1 21.27 0.46520
-10  1 22.32 0.42390
-11  1 23.20 0.38620
-12  2 24.11 0.35190
-13  2 24.98 0.32070
-14  2 25.70 0.29220
-15  2 26.29 0.26620
-16  3 27.40 0.24260
-17  2 29.39 0.22100
-18  2 30.44 0.20140
-19  2 31.31 0.18350
-20  2 32.03 0.16720
-21  2 32.63 0.15230
-22  2 33.13 0.13880
-23  2 33.54 0.12650
-24  2 33.88 0.11520
-25  2 34.17 0.10500
-26  2 34.41 0.09567
-27  2 34.60 0.08717
-28  2 34.76 0.07943
-29  2 34.90 0.07237
-30  3 35.40 0.06594
-31  3 36.32 0.06009
-32  3 37.09 0.05475
-33  3 37.72 0.04988
-34  3 38.25 0.04545
-35  3 38.69 0.04141
-36  4 39.06 0.03774
-37  4 39.35 0.03438
-38  4 39.61 0.03133
-39  4 39.81 0.02855
-40  4 39.99 0.02601
-41  4 40.13 0.02370
-42  4 40.25 0.02159
-43  4 40.35 0.01968
-44  6 40.45 0.01793
-45  5 40.57 0.01633
-46  5 40.65 0.01488
-47  5 40.72 0.01356
-48  5 40.78 0.01236
-49  5 40.83 0.01126
-50  6 40.88 0.01026
-51  6 40.95 0.00935
-52  6 41.00 0.00852
-53  6 41.04 0.00776
-54  6 41.08 0.00707
-55  6 41.11 0.00644
-56  6 41.13 0.00587
-57  6 41.15 0.00535
-58  6 41.17 0.00487
-59  6 41.18 0.00444
-60  6 41.19 0.00405
-61  6 41.20 0.00369
-62  6 41.21 0.00336
-63  6 41.22 0.00306
-64  6 41.22 0.00279
-65  6 41.23 0.00254
-66  6 41.23 0.00231
-67  6 41.24 0.00211
-68  7 41.24 0.00192
-69  7 41.24 0.00175
-70  7 41.24 0.00160
-71  7 41.25 0.00145
-72  7 41.25 0.00132
-73  7 41.25 0.00121
-74  7 41.25 0.00110
-75  7 41.25 0.00100
-76  7 41.26 0.00091
-77  7 41.26 0.00083
-78  7 41.26 0.00076
-79  7 41.26 0.00069
-80  7 41.26 0.00063
-81  7 41.26 0.00057
-82  7 41.26 0.00052
-83  7 41.26 0.00048
-84  7 41.26 0.00043
-85  7 41.26 0.00040
-86  7 41.26 0.00036
-87  7 41.26 0.00033</code></pre>
+<pre><code> real1  real2  junk1 junk28 
+  0.21   0.23   0.12  -0.09 </code></pre>
 </div>
 </div>
-</div><div class="column" style="width:60%;">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>guess <span class="ot">&lt;-</span> <span class="fu">predict</span>(cvfit, <span class="fu">as.matrix</span>(<span class="fu">select</span>(new, <span class="sc">-</span>y)), <span class="at">s =</span> <span class="st">"lambda.min"</span>)</span>
+<span id="cb23-2"><a aria-label="2"></a>r2_lasso <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>((new<span class="sc">$</span>y <span class="sc">-</span> guess)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">sum</span>((new<span class="sc">$</span>y <span class="sc">-</span> <span class="fu">mean</span>(new<span class="sc">$</span>y))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb23-3"><a aria-label="3"></a><span class="fu">c</span>(<span class="at">lasso =</span> r2_lasso, <span class="at">everything_lm =</span> <span class="fu">r2</span>(big, new),</span>
+<span id="cb23-4"><a aria-label="4"></a>  <span class="at">truth_lm =</span> <span class="fu">r2</span>(small, new)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        lasso everything_lm      truth_lm 
+         0.14         -0.44          0.34 </code></pre>
+</div>
+</div>
+<p>LASSO started with all 32 predictors and no hints. The “truth” model had us telling it the answer.</p>
+</section>
+<section id="lasso-on-the-stress-data" class="slide level2 smaller">
+<h2>LASSO on the stress data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>X.matrix <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(model.lm)[, <span class="sc">-</span><span class="dv">1</span>]            <span class="co"># turns a formula into a matrix (no intercept)</span></span>
+<span id="cb25-2"><a aria-label="2"></a><span class="fu">set.seed</span>(<span class="dv">3890</span>)</span>
+<span id="cb25-3"><a aria-label="3"></a>cv.stress <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(X.matrix, stress.data<span class="sc">$</span>Stress)</span>
+<span id="cb25-4"><a aria-label="4"></a><span class="fu">cbind</span>(<span class="at">ols =</span> <span class="fu">coef</span>(model.lm), <span class="at">min =</span> <span class="fu">as.numeric</span>(<span class="fu">coef</span>(cv.stress, <span class="at">s =</span> <span class="st">"lambda.min"</span>)),</span>
+<span id="cb25-5"><a aria-label="5"></a>      <span class="at">one_se =</span> <span class="fu">as.numeric</span>(<span class="fu">coef</span>(cv.stress, <span class="at">s =</span> <span class="st">"lambda.1se"</span>))) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                          ols   min one_se
+(Intercept)             -2.32 -2.36   1.01
+Anxiety                  0.61  0.61   0.16
+Support                  0.65  0.64   0.34
+groupTx                 -1.28 -0.75   0.00
+Anxiety:Support         -0.04 -0.04   0.00
+Anxiety:groupTx          0.05  0.00   0.00
+Support:groupTx          0.07  0.03   0.00
+Anxiety:Support:groupTx  0.00  0.01   0.00</code></pre>
+</div>
+</div>
 <ul>
-<li>DF = number of non-zero coefficients</li>
-<li>dev = <span class="math inline">\(R^2\)</span></li>
-<li>lambda = complexity parameter
-<ul>
-<li>how much to down-weight</li>
-<li>0 = no penalty (OLS); no upper limit</li>
-</ul></li>
+<li><code>min</code>: the <span class="math inline">\(\lambda\)</span> with the best cross-validated fit. <code>one_se</code>: the simplest model that’s about as good</li>
+<li>A 0 means “not needed for prediction”. It does <strong>not</strong> mean “no effect”</li>
 </ul>
-</div></div>
 </section>
-<section id="what-value-of-lambda-to-choose" class="slide level2">
-<h2>What value of <span class="math inline">\(\lambda\)</span> to choose?</h2>
-<p>Looks like coefficients 1, 2, and 3 have high values even with shrinkage.</p>
+<section id="see-the-choice" class="slide level2">
+<h2>See the choice</h2>
 <div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">plot</span>(lasso.mod, <span class="at">xvar =</span> <span class="st">"dev"</span>, <span class="at">label =</span> T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="12-ml_files/figure-revealjs/unnamed-chunk-6-1.png" width="960" class="r-stretch"></section>
-<section id="what-value-of-lambda-to-choose-1" class="slide level2">
-<h2>What value of <span class="math inline">\(\lambda\)</span> to choose?</h2>
-<p>Looking for <span class="math inline">\(\lambda\)</span> values where those coefficients are still different from 0.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">plot</span>(lasso.mod, <span class="at">xvar =</span> <span class="st">"lambda"</span>, <span class="at">label =</span> <span class="cn">TRUE</span>, <span class="at">cex =</span> <span class="dv">8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="12-ml_files/figure-revealjs/unnamed-chunk-7-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>coef <span class="ot">=</span> <span class="fu">coef</span>(lasso.mod, <span class="at">s =</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="dv">5</span>))</span>
-<span id="cb14-2"><a aria-label="2"></a><span class="fu">round</span>(<span class="at">x =</span> coef, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>8 x 1 sparse Matrix of class "dgCMatrix"
-                        s=0.006737947
-(Intercept)                     -2.21
-Anxiety                          0.57
-Support                          0.62
-groupTx                         -0.49
-Anxiety:Support                 -0.04
-Anxiety:groupTx                  .   
-Support:groupTx                  0.03
-Anxiety:Support:groupTx          0.00</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="fu">plot</span>(cv.stress)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="12-ml_files/figure-revealjs/unnamed-chunk-16-1.png" width="960"></p>
+</figure>
 </div>
 </div>
+</div>
+<p>Penalty gets smaller from left to right. Right line = <code>min</code>, left line = <code>one_se</code>. Numbers on top = how many predictors are left.</p>
 </section>
-<section class="slide level2">
-
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>coef <span class="ot">=</span> <span class="fu">coef</span>(lasso.mod, <span class="at">s =</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="dv">4</span>))</span>
-<span id="cb16-2"><a aria-label="2"></a><span class="fu">round</span>(<span class="at">x =</span> coef, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>8 x 1 sparse Matrix of class "dgCMatrix"
-                        s=0.01831564
-(Intercept)                    -1.85
-Anxiety                         0.50
-Support                         0.58
-groupTx                         0.00
-Anxiety:Support                -0.03
-Anxiety:groupTx                 0.00
-Support:groupTx                 0.00
-Anxiety:Support:groupTx         .   </code></pre>
-</div>
-</div>
+<section id="youve-seen-shrinkage-before" class="slide level2">
+<h2>You’ve seen shrinkage before</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Where</th>
+<th>Pulled toward</th>
+<th>How much</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Multilevel models</td>
+<td>the average person</td>
+<td>depends on how much data each person has</td>
+</tr>
+<tr class="even">
+<td>Bayes</td>
+<td>the prior</td>
+<td>depends on the prior and how much data</td>
+</tr>
+<tr class="odd">
+<td>LASSO</td>
+<td>zero</td>
+<td><span class="math inline">\(\lambda\)</span>, chosen by cross-validation</td>
+</tr>
+</tbody>
+</table>
+<p>Same idea three times: a little bias, a lot less variance</p>
 </section>
-<section class="slide level2">
-
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>coef <span class="ot">=</span> <span class="fu">coef</span>(lasso.mod, <span class="at">s =</span> <span class="dv">0</span>)</span>
-<span id="cb18-2"><a aria-label="2"></a>coef</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>8 x 1 sparse Matrix of class "dgCMatrix"
-                                 s=0
-(Intercept)             -2.373766131
-Anxiety                  0.612812455
-Support                  0.650290859
-groupTx                 -1.044285345
-Anxiety:Support         -0.045146588
-Anxiety:groupTx          0.025299852
-Support:groupTx          0.048852216
-Anxiety:Support:groupTx  0.005913829</code></pre>
-</div>
-</div>
-<p><span class="math inline">\(\lambda = 0\)</span> is pretty close to our OLS solution</p>
-</section>
-<section class="slide level2">
-
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>coef <span class="ot">=</span> <span class="fu">coef</span>(lasso.mod, <span class="at">s =</span> <span class="dv">1</span>)</span>
-<span id="cb20-2"><a aria-label="2"></a>coef</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>8 x 1 sparse Matrix of class "dgCMatrix"
-                             s=1
-(Intercept)             5.180003
-Anxiety                 .       
-Support                 .       
-groupTx                 .       
-Anxiety:Support         .       
-Anxiety:groupTx         .       
-Support:groupTx         .       
-Anxiety:Support:groupTx .       </code></pre>
-</div>
-</div>
-<p><span class="math inline">\(\lambda = 1\)</span> is a huge penalty</p>
-</section>
-<section class="slide level2">
-
-<p>Choosing a lambda based on eyeballing can be hard. We can use cross-validation instead to help us choose!</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">3890</span>)</span>
-<span id="cb22-2"><a aria-label="2"></a>cvfit <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(<span class="at">x =</span> X.matrix[,<span class="sc">-</span><span class="dv">1</span>], <span class="at">y =</span> stress.data<span class="sc">$</span>Stress, <span class="at">type.measure =</span> <span class="st">"deviance"</span>)</span>
-<span id="cb22-3"><a aria-label="3"></a>cvfit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:  cv.glmnet(x = X.matrix[, -1], y = stress.data$Stress, type.measure = "deviance") 
-
-Measure: Mean-squared Error 
-
-     Lambda Index Measure     SE Nonzero
-min 0.00211    67   2.230 0.2343       6
-1se 0.10500    25   2.458 0.2372       2</code></pre>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">plot</span>(cvfit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-
-</div>
-<img data-src="12-ml_files/figure-revealjs/unnamed-chunk-13-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-<p>Once you’ve imposed a shrinkage penalty on your coefficients, you’ve wandered far from the realm of NHST.</p>
-<p>In general, you’ll find that very few ML techniques are compatible with probability theory (including Bayesian), because they’re focused on different goals.</p>
-<p>Instead of asking, “how does random chance factor into my result?”, machine learning optimizes (out of sample) prediction. Both methods explicitly deal with random variability.</p>
-<p>Rather than estimating degree of randomness, in machine learning, we’re trying to remove it.</p>
-</section>
-<section id="summary-yarkoni-and-westfall-2017" class="slide level2">
-<h2>Summary: Yarkoni and Westfall (2017)</h2>
-<p><strong>Big Data</strong></p>
+<section id="no-p-values-here" class="slide level2 smaller">
+<h2>No <em>p</em>-values here</h2>
 <ul>
-<li>Reduce the likelihood of overfitting – more data means less error</li>
+<li>Once you’ve imposed a shrinkage penalty on your coefficients, you’ve wandered far from the realm of NHST</li>
+<li>Instead of asking, “how does random chance factor into my result?”, machine learning optimizes (out of sample) prediction</li>
+<li>And don’t sneak them back in: running <code>lm</code> on what LASSO picked and reading the <em>p</em>-values is the same mistake as peeking</li>
 </ul>
-<p><strong>Cross-validation</strong></p>
-<ul>
-<li>Is my model overfit?</li>
-</ul>
-<p><strong>Regularization</strong></p>
-<ul>
-<li>Constrain the model to be less overfit</li>
-</ul>
+<p>At WashU: ML classes in the CS department; Wouter Kool for reinforcement learning; ACCSN with Dennis Barbour and myself for high level discussions on these topics; Poli Sci for dealing with categorical outcomes</p>
+</section>
+<section id="your-turn" class="slide level2 scrollable">
+<h2>Your turn</h2>
+<ol type="1">
+<li>Rerun the 30-junk world with <code>n = 600</code>. Is overfitting still a problem? With 60 people and 5 junk?</li>
+<li>Make <code>real1</code> and <code>real2</code> correlate .9. What does LASSO keep?</li>
+<li>Pick a paper you like that reports an <span class="math inline">\(R^2\)</span>. What would you expect in new people? What would you need to check?</li>
+</ol>
 
 
 </section>

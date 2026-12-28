@@ -209,707 +209,570 @@
 <h2>Today</h2>
 <ul>
 <li>Assumptions of GLM regression models</li>
-<li>Diagnostics (checking those assumptions)</li>
+<li>What happens when you break them (we’ll break them on purpose)</li>
+<li>Diagnostics: how to tell if they’re broken in your data</li>
+<li>Outliers</li>
 </ul>
 </section>
 <section id="blue" class="slide level2">
 <h2>BLUE</h2>
 <p><strong>B</strong>est <strong>L</strong>inear <strong>U</strong>nbiased <strong>E</strong>stimate of beta <span class="math inline">\((\beta)\)</span></p>
 <ul>
-<li>Unbiased</li>
-<li>Efficient</li>
-<li>Consistent</li>
+<li><strong>Unbiased</strong>: right on average</li>
+<li><strong>Efficient</strong>: as little study-to-study wobble as possible</li>
+<li><strong>Consistent</strong>: closer to the truth as N grows</li>
 </ul>
 </section>
 <section id="assumptions-of-regression" class="slide level2 scrollable">
 <h2>Assumptions of regression</h2>
 <ol type="1">
-<li><p>No measurement error</p></li>
-<li><p>Correctly specified form</p></li>
-<li><p>No omitted variables</p></li>
-<li><p>Homoscedasticity</p></li>
-<li><p>Independence among the residuals</p></li>
-<li><p>Normally distributed residuals</p></li>
+<li>No measurement error</li>
+<li>Correctly specified form</li>
+<li>No omitted variables</li>
+<li>Homoscedasticity</li>
+<li>Independence among the residuals</li>
+<li>Normally distributed residuals</li>
 </ol>
+<p>If we violate them, two things can go wrong: <em>biased</em> <strong>coefficients</strong>, or <em>biased</em> <strong>standard errors</strong></p>
 </section>
-<section id="what-happens-if-we-violate-assumptions" class="slide level2 scrollable">
-<h2>What happens if we violate assumptions?</h2>
-<ol type="1">
-<li><p><em>Biased</em> regression <strong>coefficients</strong></p></li>
-<li><p><em>Biased</em> <strong>standard errors</strong></p></li>
-</ol>
-</section>
-<section class="slide level2">
-
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Violated Regression Assumption</th>
-<th>Coefficients</th>
-<th>Standard Errors</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1. Measured without error</td>
-<td>Biased</td>
-<td>Biased</td>
-</tr>
-<tr class="even">
-<td>2. Correctly specified form</td>
-<td>Biased</td>
-<td>Biased</td>
-</tr>
-<tr class="odd">
-<td>3. Correctly specified model</td>
-<td>Biased</td>
-<td>Biased</td>
-</tr>
-<tr class="even">
-<td>4. Homoscedasticity</td>
-<td></td>
-<td>Biased</td>
-</tr>
-<tr class="odd">
-<td>5. Independent Errors</td>
-<td></td>
-<td>Biased</td>
-</tr>
-<tr class="even">
-<td>6. Normality of the Errors</td>
-<td></td>
-<td>Biased</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section class="slide level2">
-
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Assumption</th>
-<th>Detection</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1. Measured without error</td>
-<td>Reliability</td>
-</tr>
-<tr class="even">
-<td>2. Correctly specified form</td>
-<td>Residuals against predicted</td>
-</tr>
-<tr class="odd">
-<td>3. Correctly specified model</td>
-<td>Theory, endogeneity test</td>
-</tr>
-<tr class="even">
-<td>4. Homoscedasticity</td>
-<td>Residuals against predicted</td>
-</tr>
-<tr class="odd">
-<td>5. Independent Errors</td>
-<td>Research Design</td>
-</tr>
-<tr class="even">
-<td>6. Normality of the Errors</td>
-<td>q-q plot or distribution</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section class="slide level2">
-
-<div class="cell" data-messages="false">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>a_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">here</span>(<span class="st">"anxiety.csv"</span>))</span>
-<span id="cb1-2"><a aria-label="2"></a><span class="fu">library</span>(broom)</span>
-<span id="cb1-3"><a aria-label="3"></a>model<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">lm</span>(Anxiety <span class="sc">~</span> Support, a_data)</span>
-<span id="cb1-4"><a aria-label="4"></a>aug_1<span class="ot">&lt;-</span> <span class="fu">augment</span>(model<span class="fl">.1</span>)</span>
-<span id="cb1-5"><a aria-label="5"></a>aug_1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 118 × 8
-   Anxiety Support .fitted  .resid    .hat .sigma    .cooksd .std.resid
-     &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;
- 1   10.2     6.16    8.68  1.51   0.0137    2.10 0.00366        0.725 
- 2    5.59    8.91    7.54 -1.95   0.00850   2.09 0.00376       -0.937 
- 3    6.58   10.5     6.86 -0.278  0.0111    2.10 0.000100      -0.134 
- 4    8.95   11.5     6.48  2.47   0.0144    2.09 0.0103         1.19  
- 5    7.60    5.55    8.93 -1.33   0.0165    2.10 0.00346       -0.642 
- 6    8.16    7.51    8.12  0.0368 0.00966   2.10 0.00000153     0.0177
- 7    9.08    8.56    7.69  1.39   0.00850   2.10 0.00192        0.669 
- 8    3.41    4.1     9.53 -6.12   0.0255    2.02 0.115         -2.96  
- 9    8.66    5.39    9.00 -0.340  0.0173    2.10 0.000237      -0.164 
-10    4.85   13.9     5.47 -0.620  0.0299    2.10 0.00139       -0.301 
-# ℹ 108 more rows</code></pre>
-</div>
-</div>
-</section>
-<section id="residuals" class="slide level2">
-<h2>Residuals</h2>
-<p>Residuals are your best diagnostic tool for assessing your regression model. Not only can they tell you if you’ve violated assumptions, but they can point to specific cases that contribute to the violations. This may help you to:</p>
-<ul>
-<li>Notice patterns, which may lead you to change your theory</li>
-<li>Remove problematic cases</li>
-<li>Improve your research design</li>
-</ul>
-</section>
-<section id="what-are-residuals" class="slide level2">
-<h2>What are residuals?</h2>
+<section id="build-a-crash-test" class="slide level2">
+<h2>Build a crash test</h2>
+<p>Make a world where the true slope is .5, run 1,000 studies in it, and ask three questions</p>
 <div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb3-2"><a aria-label="2"></a><span class="fu">ggplot</span>(aug_1, <span class="fu">aes</span>(<span class="at">x =</span> Support, <span class="at">y =</span> Anxiety)) <span class="sc">+</span></span>
-<span id="cb3-3"><a aria-label="3"></a>  <span class="co">#geom_smooth(method = "lm", se = FALSE, color = "lightgrey") +  # Plot regression slope</span></span>
-<span id="cb3-4"><a aria-label="4"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> Support, <span class="at">yend =</span> .fitted), <span class="at">alpha =</span> .<span class="dv">2</span>) <span class="sc">+</span>  <span class="co"># alpha to fade lines</span></span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb3-6"><a aria-label="6"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> .fitted), <span class="at">shape =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb3-7"><a aria-label="7"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="dv">15</span>)) <span class="sc">+</span></span>
-<span id="cb3-8"><a aria-label="8"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Support Predicting Anxiety"</span>,</span>
-<span id="cb3-9"><a aria-label="9"></a>       <span class="at">subtitle =</span> <span class="st">"Univariate"</span>) <span class="sc">+</span> </span>
-<span id="cb3-10"><a aria-label="10"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>crash_test <span class="ot">&lt;-</span> <span class="cf">function</span>(world, <span class="at">sims =</span> <span class="dv">1000</span>) {</span>
+<span id="cb1-2"><a aria-label="2"></a>  studies <span class="ot">&lt;-</span> <span class="fu">replicate</span>(sims, {</span>
+<span id="cb1-3"><a aria-label="3"></a>    m <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> <span class="fu">world</span>()))<span class="sc">$</span>coefficients</span>
+<span id="cb1-4"><a aria-label="4"></a>    <span class="fu">c</span>(<span class="at">slope =</span> m[<span class="dv">2</span>, <span class="dv">1</span>], <span class="at">se =</span> m[<span class="dv">2</span>, <span class="dv">2</span>]) })</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="fu">tibble</span>(<span class="at">average_slope =</span> <span class="fu">mean</span>(studies[<span class="st">"slope"</span>, ]),      <span class="co"># is it .5?</span></span>
+<span id="cb1-6"><a aria-label="6"></a>         <span class="at">real_wobble   =</span> <span class="fu">sd</span>(studies[<span class="st">"slope"</span>, ]),  <span class="co"># what the SE should be</span></span>
+<span id="cb1-7"><a aria-label="7"></a>         <span class="at">reported_SE   =</span> <span class="fu">mean</span>(studies[<span class="st">"se"</span>, ]),  <span class="co"># what R tells you it is</span></span>
+<span id="cb1-8"><a aria-label="8"></a>         <span class="co"># is it 95%?</span></span>
+<span id="cb1-9"><a aria-label="9"></a>         <span class="at">coverage      =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(studies[<span class="st">"slope"</span>, ] <span class="sc">-</span> .<span class="dv">5</span>) <span class="sc">&lt;</span> <span class="fl">1.98</span> <span class="sc">*</span></span>
+<span id="cb1-10"><a aria-label="10"></a>                              studies[<span class="st">"se"</span>, ]))</span>
+<span id="cb1-11"><a aria-label="11"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-3-1.png" width="960" class="r-stretch"></section>
-<section id="measurement-error" class="slide level2">
-<h2>1. Measurement Error</h2>
-<p>Assumption 1: No measurement error in our independent variables</p>
+</section>
+<section id="no-violations" class="slide level2">
+<h2>No violations</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>n <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb2-2"><a aria-label="2"></a>perfect <span class="ot">&lt;-</span> <span class="cf">function</span>() <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(n), <span class="at">y =</span> .<span class="dv">5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(n))</span>
+<span id="cb2-3"><a aria-label="3"></a></span>
+<span id="cb2-4"><a aria-label="4"></a><span class="fu">set.seed</span>(<span class="dv">1</span>); <span class="fu">crash_test</span>(perfect)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  average_slope real_wobble reported_SE coverage
+          &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;
+1         0.501       0.103       0.100    0.941</code></pre>
+</div>
+</div>
+<p>Right on average, the reported SE matches the real wobble, and 95% intervals work 95% of the time. Now let’s break things.</p>
+</section>
+<section id="measurement-error" class="slide level2 smaller">
+<h2>1. Measurement error</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>error_in_x <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="fu">tibble</span>(<span class="at">true_x =</span> <span class="fu">rnorm</span>(n), <span class="at">y =</span> .<span class="dv">5</span> <span class="sc">*</span> true_x <span class="sc">+</span> <span class="fu">rnorm</span>(n), <span class="at">x =</span> true_x <span class="sc">+</span> <span class="fu">rnorm</span>(n))</span>
+<span id="cb4-3"><a aria-label="3"></a>}</span>
+<span id="cb4-4"><a aria-label="4"></a>error_in_y <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(n), <span class="at">true_y =</span> .<span class="dv">5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(n), <span class="at">y =</span> true_y <span class="sc">+</span> <span class="fu">rnorm</span>(n))</span>
+<span id="cb4-6"><a aria-label="6"></a>}</span>
+<span id="cb4-7"><a aria-label="7"></a></span>
+<span id="cb4-8"><a aria-label="8"></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
+<span id="cb4-9"><a aria-label="9"></a><span class="fu">bind_rows</span>(<span class="st">`</span><span class="at">Error in X</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">crash_test</span>(error_in_x),</span>
+<span id="cb4-10"><a aria-label="10"></a>          <span class="st">`</span><span class="at">Error in Y</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">crash_test</span>(error_in_y), <span class="at">.id =</span> <span class="st">"world"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(v) <span class="fu">round</span>(v, <span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  world      average_slope real_wobble reported_SE coverage
+  &lt;chr&gt;              &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;
+1 Error in X          0.25        0.08        0.08     0.1 
+2 Error in Y          0.5         0.14        0.14     0.94</code></pre>
+</div>
+</div>
 <ul>
-<li><p>How does measurement error affect our coefficient estimates?</p></li>
-<li><p>How does measurement error affect the standard errors of the coefficients?</p></li>
-<li><p>How can we check this assumption?</p></li>
+<li>Error in X: the slope gets <strong>cut in half</strong> (here, reliability is .5). More people won’t help.</li>
+<li>Error in Y: right on average, just noisier</li>
 </ul>
 </section>
 <section id="reliability-can-help" class="slide level2">
-<h2>Reliability Can Help!</h2>
-<p>With one predictor, measurement error makes our estimate <em>UNDER</em>-estimate the true association, on average. (With several predictors, the bias can go in either direction.) This is because</p>
+<h2>Reliability can help!</h2>
 <p><span class="math display">\[r_{xy} = \rho\sqrt{r_{xx}r_{yy}}\]</span></p>
-<p>Measurement error inflates our standard errors, because they add…error</p>
-<p>There is ALWAYS measurement error. What do we do about this?</p>
+<ul>
+<li>With one predictor, measurement error makes us <em>UNDER</em>-estimate the true association, on average</li>
+<li>With several predictors, the bias can go in either direction. Badly measured covariates don’t control for much.</li>
+<li>There is ALWAYS measurement error. What do we do about this?
+<ul>
+<li>Better measures, more items, and (coming soon) latent variables</li>
+</ul></li>
+</ul>
 </section>
-<section id="form" class="slide level2">
+<section id="form" class="slide level2 smaller">
 <h2>2. Form</h2>
-<p>Assumption 2: Correctly specified form</p>
-
-<img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-4-1.png" width="960" class="r-stretch"><p>Don’t use linear models on non-linear data! This will underestimate <span class="math inline">\(R^2\)</span></p>
-</section>
-<section id="model" class="slide level2">
-<h2>3. Model</h2>
-<p>Assumption 3: Correctly specified model</p>
-<ul>
-<li><p>This is especially important for multiple regression.</p></li>
-<li><p>Two problems:</p></li>
-</ul>
-<blockquote>
-<p>“Over control” and your coefficient is no longer interpretable</p>
-</blockquote>
-<blockquote>
-<p>“Under control” and your coefficient is no longer interpretable</p>
-</blockquote>
-</section>
-<section id="model-1" class="slide level2 scrollable">
-<h2>3. Model</h2>
-<blockquote>
-<p>“Over control” and your coefficient is no longer interpretable</p>
-</blockquote>
-<p>Cohen and Cohen (1983) discuss several problems associated with the inclusion of covariates/multiple independent predictors in a model. Those problems were:</p>
-<ol type="1">
-<li>Computational accuracy (not a problem now, because computers)</li>
-<li>Sampling stability (tolerance)</li>
-<li>Interpretation</li>
-</ol>
-</section>
-<section class="slide level2">
-
-<blockquote>
-<p>“Over control” and your coefficient is no longer interpretable</p>
-</blockquote>
-<p>Including multiple predictors in your model requires adjusting for the overlap in these predictors.</p>
-<p><span class="math display">\[se_{b} = \frac{s_{Y}}{s_{X}}\sqrt{\frac {1-R_{Y\hat{Y}}^2}{n-p-1}}\sqrt{\frac{1}{1-R_{12}^2}}\]</span></p>
-<p>Tolerance (in a two-predictor regression) is:</p>
-<p><span class="math display">\[1-R_{12}^2\]</span></p>
-</section>
-<section class="slide level2">
-
-<p>If your two independent predictors are highly correlated, tolerance gets smaller.</p>
-<ul>
-<li>As tolerance gets smaller, the standard error gets larger. This is referred to as <em>variance inflation</em>. The <strong>variance inflation factor</strong> is an index to assess this problem.</li>
-</ul>
-<p><span class="math display">\[\text{VIF} = \frac{1}{\text{Tolerance}} = \frac{1}{1-R^2_{12}}\]</span></p>
-<ul>
-<li>As the standard error becomes larger, the CIs around coefficients become larger. When CIs around estimates are large, then we say the coefficients are <em>unstable.</em></li>
-</ul>
-</section>
-<section class="slide level2">
-
-<p>VIF is not bounded, but generally large numbers (greater than 5 or 10, depending on who’s giving you the heuristic) indicate a problem.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>curvy <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">runif</span>(<span class="dv">200</span>, <span class="sc">-</span><span class="dv">2</span>, <span class="dv">3</span>), <span class="at">y =</span> x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">200</span>))</span>
+<span id="cb6-3"><a aria-label="3"></a>aug   <span class="ot">&lt;-</span> <span class="fu">augment</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x, curvy))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">library</span>(car)</span>
-<span id="cb4-2"><a aria-label="2"></a>model<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">lm</span>(Anxiety <span class="sc">~</span> Support <span class="sc">+</span> Stress, a_data)</span>
-<span id="cb4-3"><a aria-label="3"></a><span class="fu">vif</span>(model<span class="fl">.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb7-2"><a aria-label="2"></a>(<span class="fu">ggplot</span>(aug, <span class="fu">aes</span>(x, y)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">5</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Data"</span>)) <span class="sc">+</span></span>
+<span id="cb7-3"><a aria-label="3"></a>  (<span class="fu">ggplot</span>(aug, <span class="fu">aes</span>(.fitted, .resid)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">5</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Residuals vs. fitted"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-6-1.png" width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Don’t use linear models on non-linear data! Residuals should look like nothing. If you see a shape, the model missed something.</p>
+</section>
+<section id="omitted-variables" class="slide level2 smaller">
+<h2>3. Omitted variables</h2>
+<p>If this is the true model: <span class="math inline">\(Y_i = b_0 + b_{1}X_{1} + b_{2}X_{2} + \epsilon_{i}\)</span>, but you leave out <span class="math inline">\(X_2\)</span>, it gets absorbed into the error:</p>
+<p><span class="math display">\[Y_i = b_0 + b_{1}X_{1} + (\epsilon_{i} + b_{2}X_{2})\]</span></p>
+<p>If <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> are correlated, your predictor is now related to your error. This is called <strong>endogeneity</strong>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>omitted <span class="ot">&lt;-</span> <span class="cf">function</span>() <span class="fu">tibble</span>(<span class="at">z =</span> <span class="fu">rnorm</span>(n), <span class="at">x =</span> .<span class="dv">6</span> <span class="sc">*</span> z <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, .<span class="dv">8</span>), <span class="at">y =</span> .<span class="dv">5</span> <span class="sc">*</span> x <span class="sc">+</span> .<span class="dv">5</span> <span class="sc">*</span> z <span class="sc">+</span> <span class="fu">rnorm</span>(n))</span>
+<span id="cb8-2"><a aria-label="2"></a><span class="fu">set.seed</span>(<span class="dv">4</span>); <span class="fu">crash_test</span>(omitted)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  average_slope real_wobble reported_SE coverage
+          &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;
+1         0.799       0.111       0.109    0.233</code></pre>
+</div>
+</div>
+<p>Can we see it in the residuals?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>d <span class="ot">&lt;-</span> <span class="fu">omitted</span>(); <span class="fu">round</span>(<span class="fu">cor</span>(d<span class="sc">$</span>x, <span class="fu">resid</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x, d))), <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
+<p>Nope. OLS residuals are <em>always</em> uncorrelated with the predictors. Only theory can help. (Next deck: causal models.)</p>
+</section>
+<section id="homoscedasticity" class="slide level2 smaller">
+<h2>4. Homoscedasticity</h2>
+<p>The spread of the errors is the same everywhere (for groups: homogeneity of variance)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="co"># noisier at the extremes</span></span>
+<span id="cb12-2"><a aria-label="2"></a>hetero <span class="ot">&lt;-</span> <span class="cf">function</span>() <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(n),</span>
+<span id="cb12-3"><a aria-label="3"></a>                            <span class="at">y =</span> .<span class="dv">5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, .<span class="dv">3</span> <span class="sc">+</span> <span class="fu">abs</span>(x)))</span>
+<span id="cb12-4"><a aria-label="4"></a><span class="fu">set.seed</span>(<span class="dv">5</span>); <span class="fu">crash_test</span>(hetero)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  average_slope real_wobble reported_SE coverage
+          &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;
+1         0.500       0.202       0.125    0.773</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">6</span>)</span>
+<span id="cb14-2"><a aria-label="2"></a><span class="fu">bind_rows</span>(<span class="at">Fine =</span> <span class="fu">perfect</span>(), <span class="at">Heteroscedastic =</span> <span class="fu">hetero</span>(), <span class="at">.id =</span> <span class="st">"world"</span>) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(world) <span class="sc">%&gt;%</span> <span class="fu">group_modify</span>(\(d, k) <span class="fu">augment</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x, d))) <span class="sc">%&gt;%</span></span>
+<span id="cb14-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(.fitted, .resid)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">6</span>) <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>world, <span class="at">scales =</span> <span class="st">"free_x"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-10-1.png" width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The slope is fine. The standard error is lying to you.</p>
+</section>
+<section id="independence" class="slide level2">
+<h2>5. Independence</h2>
+<p>100 rows, but only 10 families of 10. Everyone in a family shares the same X and some of the same luck.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>clustered <span class="ot">&lt;-</span> <span class="cf">function</span>() <span class="fu">tibble</span>(<span class="at">family =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">each =</span> <span class="dv">10</span>),</span>
+<span id="cb15-2"><a aria-label="2"></a>                               <span class="at">x =</span> <span class="fu">rnorm</span>(<span class="dv">10</span>)[family], </span>
+<span id="cb15-3"><a aria-label="3"></a>                               <span class="at">y =</span> .<span class="dv">5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">0</span>, .<span class="dv">7</span>)[family] <span class="sc">+</span></span>
+<span id="cb15-4"><a aria-label="4"></a>                                 <span class="fu">rnorm</span>(n, <span class="dv">0</span>, .<span class="dv">7</span>))</span>
+<span id="cb15-5"><a aria-label="5"></a><span class="fu">set.seed</span>(<span class="dv">7</span>); <span class="fu">crash_test</span>(clustered)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  average_slope real_wobble reported_SE coverage
+          &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;
+1         0.505       0.251       0.107    0.592</code></pre>
+</div>
+</div>
+<p>You think you have 100 people. You have something closer to 10. This one is <strong>bad</strong>, and it’s why we have multilevel models.</p>
+</section>
+<section id="normality-of-the-errors" class="slide level2">
+<h2>6. Normality of the errors</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>skewed <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">n =</span> <span class="dv">100</span>) {                      <span class="co"># very skewed errors</span></span>
+<span id="cb17-2"><a aria-label="2"></a>  <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(n), <span class="at">y =</span> .<span class="dv">5</span> <span class="sc">*</span> x <span class="sc">+</span> (<span class="fu">rexp</span>(n) <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb17-3"><a aria-label="3"></a>}</span>
+<span id="cb17-4"><a aria-label="4"></a><span class="fu">set.seed</span>(<span class="dv">8</span>)</span>
+<span id="cb17-5"><a aria-label="5"></a><span class="fu">crash_test</span>(skewed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  average_slope real_wobble reported_SE coverage
+          &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;
+1         0.501       0.102       0.101    0.956</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">crash_test</span>(\() <span class="fu">skewed</span>(<span class="at">n =</span> <span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  average_slope real_wobble reported_SE coverage
+          &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;
+1         0.491       0.382       0.330    0.911</code></pre>
+</div>
+</div>
+<p>Hardly matters, because of the central limit theorem. This is the assumption people worry about most!</p>
+</section>
+<section id="the-scoreboard" class="slide level2 smaller">
+<h2>The scoreboard</h2>
+<div style="font-size: 0.8em">
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Violated assumption</th>
+<th>Coefficients</th>
+<th>Standard errors</th>
+<th>How to spot it</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Measured without error</td>
+<td>Biased</td>
+<td>OK, but around the wrong number</td>
+<td>Reliability</td>
+<td>SEM, better measures</td>
+</tr>
+<tr class="even">
+<td>2. Correctly specified form</td>
+<td>Biased</td>
+<td>Biased</td>
+<td>Residuals vs.&nbsp;predicted</td>
+<td>Different model</td>
+</tr>
+<tr class="odd">
+<td>3. No omitted variables</td>
+<td>Biased</td>
+<td>OK, but around the wrong number</td>
+<td>Theory</td>
+<td>¯<code>\_</code>(ツ)<code>_</code>/¯</td>
+</tr>
+<tr class="even">
+<td>4. Homoscedasticity</td>
+<td></td>
+<td>Biased</td>
+<td>Residuals vs.&nbsp;predicted</td>
+<td>Bootstrap, robust SEs</td>
+</tr>
+<tr class="odd">
+<td>5. Independent errors</td>
+<td></td>
+<td>Biased</td>
+<td>Research design</td>
+<td>Multilevel models</td>
+</tr>
+<tr class="even">
+<td>6. Normality of the errors</td>
+<td></td>
+<td>Small samples only</td>
+<td>Q-Q plot</td>
+<td>Usually nothing</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Regression is <strong>robust</strong> to some violations (4, a bit; 6, a lot), and not at all to others</p>
+</section>
+<section id="can-you-spot-it" class="slide level2">
+<h2>Can you spot it?</h2>
+<p>One of these is a real violation. The other three are fine. Which one?</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-13-1.png" width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Panel 3. The point: random data looks lumpy. Compare your residual plot to some you know are fine before you panic.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="real-data-anxiety-support" class="slide level2">
+<h2>Real data: Anxiety ~ Support</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>aug_1 <span class="ot">&lt;-</span> <span class="fu">augment</span>(model<span class="fl">.1</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">ID =</span> <span class="fu">row_number</span>())</span>
+<span id="cb21-2"><a aria-label="2"></a>(<span class="fu">ggplot</span>(aug_1, <span class="fu">aes</span>(.fitted, .resid)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Form, spread"</span>)) <span class="sc">+</span></span>
+<span id="cb21-3"><a aria-label="3"></a>  (<span class="fu">ggplot</span>(aug_1, <span class="fu">aes</span>(ID, .resid)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Independence"</span>)) <span class="sc">+</span></span>
+<span id="cb21-4"><a aria-label="4"></a>  (<span class="fu">ggplot</span>(aug_1, <span class="fu">aes</span>(<span class="at">sample =</span> .std.resid)) <span class="sc">+</span> <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">geom_abline</span>() <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Normality"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-14-1.png" width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>What do you think?</p>
+</section>
+<section id="make-your-own-lineup" class="slide level2">
+<h2>Make your own lineup</h2>
+<p>Your model can make data that <em>does</em> meet the assumptions. Does the real one stand out?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">9</span>)</span>
+<span id="cb22-2"><a aria-label="2"></a>fakes <span class="ot">&lt;-</span> <span class="fu">simulate</span>(model<span class="fl">.1</span>, <span class="at">nsim =</span> <span class="dv">8</span>)  <span class="co"># 8 datasets from the fitted model</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a><span class="fu">bind_cols</span>(<span class="at">real =</span> a_data<span class="sc">$</span>Anxiety, fakes) <span class="sc">%&gt;%</span> <span class="fu">set_names</span>(<span class="fu">c</span>(<span class="st">"real"</span>, <span class="fu">paste</span>(<span class="st">"fake"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>))) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">Support =</span> a_data<span class="sc">$</span>Support) <span class="sc">%&gt;%</span></span>
+<span id="cb23-2"><a aria-label="2"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>Support, <span class="at">names_to =</span> <span class="st">"set"</span>, <span class="at">values_to =</span> <span class="st">"y"</span>) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(set) <span class="sc">%&gt;%</span> <span class="fu">group_modify</span>(\(d, k) <span class="fu">augment</span>(<span class="fu">lm</span>(y <span class="sc">~</span> Support, d))) <span class="sc">%&gt;%</span></span>
+<span id="cb23-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(.fitted, .resid)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">5</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>set, <span class="at">ncol =</span> <span class="dv">5</span>, <span class="at">scales =</span> <span class="st">"free_x"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-16-1.png" width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="screening-your-data" class="slide level2 smaller scrollable">
+<h2>Screening your data</h2>
+<ol type="1">
+<li><strong>Descriptives.</strong> Check the min and max. Is your grouping variable a factor or numeric? Skew? Reliability of your scales? Does pairwise vs.&nbsp;listwise deletion change the correlations?</li>
+<li><strong>Plot</strong> univariate and bivariate distributions. Look for skew, outliers, and unexpected patterns.</li>
+<li><strong>Test assumptions of your model(s)</strong>
+<ul>
+<li>Residuals by fitted values and by predictors: form, homoscedasticity</li>
+<li>Residuals by ID number, date, or another variable not in your model: independence</li>
+<li>Q-Q plot: normality</li>
+<li>VIF of each term</li>
+</ul></li>
+<li><strong>Look for outliers</strong></li>
+</ol>
+<p>Changing the model based on assumptions: OK, but validate it in new data. Changing it based on the significance tests: <em>bad</em>.</p>
+</section>
+<section id="outliers" class="slide level2 center">
+<h2>Outliers</h2>
+</section>
+<section id="three-ways-to-be-weird" class="slide level2 scrollable">
+<h2>Three ways to be weird</h2>
+<ol type="1">
+<li><strong>Leverage</strong>: how unusual is this case in terms of the <em>predictors</em>? (Doesn’t depend on Y.)</li>
+<li><strong>Distance</strong>: how far is the case from its predicted value?</li>
+<li><strong>Influence</strong>: how much does the regression change if the case is removed?</li>
+</ol>
+<p><span class="math display">\[\text{Influence} = \text{Leverage} \times \text{Distance}\]</span></p>
+</section>
+<section id="add-one-weird-person" class="slide level2 smaller">
+<h2>Add one weird person</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">11</span>)</span>
+<span id="cb24-2"><a aria-label="2"></a>base <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(<span class="dv">30</span>), <span class="at">y =</span> .<span class="dv">5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">0</span>, .<span class="dv">7</span>))</span>
+<span id="cb24-3"><a aria-label="3"></a>weird <span class="ot">&lt;-</span> <span class="fu">tribble</span>(<span class="sc">~</span>who, <span class="sc">~</span>x, <span class="sc">~</span>y,</span>
+<span id="cb24-4"><a aria-label="4"></a>                 <span class="st">"Distance only"</span>, <span class="dv">0</span>, <span class="dv">5</span>,</span>
+<span id="cb24-5"><a aria-label="5"></a>                 <span class="st">"Leverage only"</span>, <span class="dv">5</span>, <span class="fl">2.5</span>,</span>
+<span id="cb24-6"><a aria-label="6"></a>                 <span class="st">"Both"</span>, <span class="dv">5</span>, <span class="sc">-</span><span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>with_weird <span class="ot">&lt;-</span> weird <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">who =</span> <span class="fu">fct_inorder</span>(who)) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(who) <span class="sc">%&gt;%</span> <span class="fu">group_modify</span>(\(w, k) <span class="fu">bind_rows</span>(base, w) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">added =</span> <span class="fu">row_number</span>() <span class="sc">==</span> <span class="dv">31</span>))</span>
+<span id="cb25-2"><a aria-label="2"></a><span class="fu">ggplot</span>(with_weird, <span class="fu">aes</span>(x, y)) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">data =</span> base, <span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>, <span class="at">fullrange =</span> <span class="cn">TRUE</span>, <span class="at">linetype =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb25-3"><a aria-label="3"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">fullrange =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> added, <span class="at">size =</span> added)) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>who) <span class="sc">+</span></span>
+<span id="cb25-4"><a aria-label="4"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"red"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span> <span class="fu">scale_size_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="dv">5</span>), <span class="at">guide =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-18-1.png" width="1248"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Dashed: the line without them</p>
+</section>
+<section id="the-numbers-for-that-person" class="slide level2 smaller">
+<h2>The numbers for that person</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>with_weird <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(who) <span class="sc">%&gt;%</span></span>
+<span id="cb26-2"><a aria-label="2"></a>  <span class="fu">group_modify</span>(\(d, k) { m <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x, d)</span>
+<span id="cb26-3"><a aria-label="3"></a>    <span class="fu">augment</span>(m) <span class="sc">%&gt;%</span> <span class="fu">slice</span>(<span class="dv">31</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb26-4"><a aria-label="4"></a>      <span class="fu">transmute</span>(<span class="at">slope =</span> <span class="fu">coef</span>(m)[<span class="dv">2</span>], <span class="at">leverage =</span> .hat, <span class="at">residual =</span> .resid,</span>
+<span id="cb26-5"><a aria-label="5"></a>                <span class="at">deleted_resid =</span> <span class="fu">rstudent</span>(m)[<span class="dv">31</span>], <span class="at">cooks_d =</span> .cooksd) }) <span class="sc">%&gt;%</span></span>
+<span id="cb26-6"><a aria-label="6"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), \(v) <span class="fu">round</span>(v, <span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 6
+# Groups:   who [3]
+  who           slope leverage residual deleted_resid cooks_d
+  &lt;fct&gt;         &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;         &lt;dbl&gt;   &lt;dbl&gt;
+1 Distance only  0.61     0.04     4.84          7.54    0.39
+2 Leverage only  0.51     0.65     0.01          0.02    0   
+3 Both          -0.16     0.65    -1.89         -4.92   12.7 </code></pre>
+</div>
+</div>
+<ul>
+<li>Slope without them: 0.5</li>
+<li>The “Both” person pulls the line toward themselves, which hides their own residual. <strong>Deleted residuals</strong> fix this: predict each person from a model fit without them.</li>
+</ul>
+</section>
+<section id="influence-the-names-youll-see" class="slide level2 smaller">
+<h2>Influence, the names you’ll see</h2>
+<ul>
+<li><p><strong>Cook’s distance</strong>: how much do <em>all</em> predictions change without case <em>i</em>?</p></li>
+<li><p><strong>DFFITS</strong>: how much does the predicted value for that case change?</p></li>
+<li><p><strong>DFBETAS</strong>: how much does each coefficient change?</p></li>
+<li><p><strong>Mahalanobis distance</strong>: leverage’s cousin, distance from the center of all the predictors</p></li>
+</ul>
+<p>They all come from the same idea: leave one person out, refit. So do that:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>i <span class="ot">&lt;-</span> <span class="dv">7</span></span>
+<span id="cb28-2"><a aria-label="2"></a><span class="fu">coef</span>(<span class="fu">lm</span>(Anxiety <span class="sc">~</span> Support, a_data)) <span class="sc">-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(Anxiety <span class="sc">~</span> Support, a_data[<span class="sc">-</span>i, ]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  (Intercept)       Support 
+ 0.0136090913 -0.0001940996 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">dfbeta</span>(model<span class="fl">.1</span>)[i, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  (Intercept)       Support 
+ 0.0136090913 -0.0001940996 </code></pre>
+</div>
+</div>
+</section>
+<section id="cooks-distance-in-our-data" class="slide level2 smaller">
+<h2>Cook’s distance in our data</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>aug_1 <span class="sc">%&gt;%</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(ID, .cooksd)) <span class="sc">+</span> <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> ID, <span class="at">yend =</span> <span class="dv">0</span>)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb32-2"><a aria-label="2"></a>  <span class="fu">geom_text</span>(<span class="at">data =</span> <span class="fu">slice_max</span>(aug_1, .cooksd, <span class="at">n =</span> <span class="dv">4</span>), <span class="fu">aes</span>(<span class="at">label =</span> ID), <span class="at">vjust =</span> <span class="sc">-</span>.<span class="dv">6</span>, <span class="at">size =</span> <span class="dv">6</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Cook's distance"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-21-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>top <span class="ot">&lt;-</span> <span class="fu">slice_max</span>(aug_1, .cooksd, <span class="at">n =</span> <span class="dv">4</span>)<span class="sc">$</span>ID</span>
+<span id="cb33-2"><a aria-label="2"></a><span class="fu">rbind</span>(<span class="at">everyone =</span> <span class="fu">coef</span>(model<span class="fl">.1</span>),</span>
+<span id="cb33-3"><a aria-label="3"></a>      <span class="at">without_top_4 =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(Anxiety <span class="sc">~</span> Support, a_data[<span class="sc">-</span>top, ])))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>              (Intercept)    Support
+everyone         11.23183 -0.4143754
+without_top_4    11.94988 -0.4778889</code></pre>
+</div>
+</div>
+</section>
+<section id="recommendations" class="slide level2">
+<h2>Recommendations</h2>
+<ul>
+<li>Analyze data with/without outliers and see how results change</li>
+<li>If you throw out cases you must believe they are not representative of the population of interest or have an appropriate explanation. You need to be able to <strong>defend your decision</strong> to the readers, your colleagues, and yourself. You also need to tell people what the hell you did</li>
+<li>Don’t throw out data just to be “safe”. Data are hard to collect and outliers are expected!</li>
+</ul>
+</section>
+<section id="what-if-you-throw-them-out-anyway" class="slide level2">
+<h2>What if you throw them out anyway?</h2>
+<p>Nothing is going on, and nobody is a mistake. “Clean” the data only when <em>p</em> &gt; .05:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">12</span>)</span>
+<span id="cb35-2"><a aria-label="2"></a>false_alarm <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, {</span>
+<span id="cb35-3"><a aria-label="3"></a>  d <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(<span class="dv">40</span>), <span class="at">y =</span> <span class="fu">rnorm</span>(<span class="dv">40</span>))</span>
+<span id="cb35-4"><a aria-label="4"></a>  m <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x, d); p1 <span class="ot">&lt;-</span> <span class="fu">tidy</span>(m)<span class="sc">$</span>p.value[<span class="dv">2</span>]</span>
+<span id="cb35-5"><a aria-label="5"></a>  <span class="co"># drop "outliers"</span></span>
+<span id="cb35-6"><a aria-label="6"></a>  p2 <span class="ot">&lt;-</span> <span class="fu">tidy</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x, d[<span class="fu">abs</span>(<span class="fu">rstandard</span>(m)) <span class="sc">&lt;</span> <span class="dv">2</span>, ]))<span class="sc">$</span>p.value[<span class="dv">2</span>]</span>
+<span id="cb35-7"><a aria-label="7"></a>  <span class="fu">c</span>(<span class="at">honest =</span> p1 <span class="sc">&lt;</span> .<span class="dv">05</span>, <span class="at">flexible =</span> p1 <span class="sc">&lt;</span> .<span class="dv">05</span> <span class="sc">|</span> p2 <span class="sc">&lt;</span> .<span class="dv">05</span>) })</span>
+<span id="cb35-8"><a aria-label="8"></a><span class="fu">rowMeans</span>(false_alarm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  honest flexible 
+   0.042    0.111 </code></pre>
+</div>
+</div>
+<p>And that’s with only one rule for what counts as an outlier</p>
+</section>
+<section id="multicollinearity" class="slide level2 smaller">
+<h2>Multicollinearity</h2>
+<p>Predictors that are highly related to each other. We saw this one already: slopes are still right on average, but standard errors blow up.</p>
+<p><span class="math display">\[\text{Tolerance} = 1-R^2_{12} \qquad \text{VIF} = \frac{1}{\text{Tolerance}}\]</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>car<span class="sc">::</span><span class="fu">vif</span>(model<span class="fl">.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> Support   Stress 
 1.378785 1.378785 </code></pre>
 </div>
-</div>
-<p>The lesson from tolerance is that, as you add predictors to your model, it is best to select predictors that are not correlated or minimally correlated with each other.</p>
-<p>What about interpretation?</p>
-</section>
-<section class="slide level2">
-
-<ul>
-<li><p>What construct does an independent variable represent once the shared variance with other constructs has been removed?</p></li>
-<li><p>Partialling changes the meaning and interpretation of a variable.</p></li>
-<li><p>Partialling only takes variance away from the reliable <span class="math inline">\((r_{xx})\)</span> part of a measurement.</p>
-<ul>
-<li>If a scale has reliability .7 and correlates with another variable at .3, then partialling out the covariate removes .3 of the valid .7 variance or 9% out of 49%</li>
-</ul></li>
-</ul>
-<p>[<a href="https://doi.org/10.1177/1073191106290562">Lynam et al., 2006</a>]</p>
-</section>
-<section id="lessons-from-lynam-et-al.-2006" class="slide level2">
-<h2>Lessons from [Lynam et al., 2006]</h2>
-<ul>
-<li><p>Heterogeneous measures run the risk of greater dissimilarity following partialling. They showed this empirically.</p></li>
-<li><p>Partialling out sub-scales – some correlations are even negative</p></li>
-<li><p><strong>Nothing is a good substitute for good theory and reliable measurement.</strong></p></li>
-<li><p>Always present zero-order correlations.</p></li>
-</ul>
-</section>
-<section id="model-2" class="slide level2">
-<h2>3. Model</h2>
-<p>Assumption 3: Correctly specified model</p>
-<ul>
-<li><p>This is especially important for multiple regression.</p></li>
-<li><p>Two problems:</p></li>
-</ul>
-<blockquote>
-<p>“Over control” and your coefficient is no longer interpretable</p>
-</blockquote>
-<blockquote>
-<p><strong>“Under control” and your coefficient is no longer interpretable</strong></p>
-</blockquote>
-</section>
-<section id="endogeneity" class="slide level2">
-<h2>Endogeneity</h2>
-<blockquote>
-<p>“Under control” and your coefficient is no longer interpretable</p>
-</blockquote>
-<p><strong>Endogeneity</strong> is when your error term is associated with a predictor.</p>
-<ul>
-<li>Typically when you leave out an important predictor.</li>
-</ul>
-</section>
-<section id="section" class="slide level2 smaller">
-<h2></h2>
-<p>If this is the true model:</p>
-<p><span class="math display">\[Y_i = b_0 + b_{1}X_{1} + b_{2}X_{2} + \epsilon_{i}\]</span></p>
-<p>But you only model this:</p>
-<p><span class="math display">\[Y_i = b_0 + b_{1}X_{1} + \epsilon_{i}\]</span></p>
-<p>The extra term is absorbed into the error so that</p>
-<p><span class="math display">\[Y_i = b_0 + b_{1}X_{1} + (\epsilon_{i} + b_{2}X_{2})\]</span></p>
-<p>If <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> are correlated, and <span class="math inline">\(X_2\)</span> is associated with <span class="math inline">\(Y_i\)</span> above and beyond <span class="math inline">\(X_1\)</span>, then the residual and predictor in the model you ran will be correlated! ( <span class="math inline">\(r_{x_1,\epsilon} \neq 0\)</span> )</p>
-</section>
-<section id="conditioning-on-a-collider" class="slide level2">
-<h2>Conditioning on a collider</h2>
-<p>Many ways this can happen but one common one is selecting a sample (clinical students, college students) that is associated with your variables of interest (e.g., emotion regulation, memory ability)</p>
-
-<img data-src="collider.png" class="r-stretch"></section>
-<section id="homoscedasticity" class="slide level2">
-<h2>4. Homoscedasticity</h2>
-<p><strong>Homogeneity of variance</strong></p>
-<ul>
-<li><p>the variance of an outcome is the same across two (or more) groups</p></li>
-<li><p>Levene’s test</p></li>
-</ul>
-<p><strong>Homoscedasticity</strong></p>
-<ul>
-<li><p>the variance of an outcome is the same across all levels of all continuous predictor variables</p></li>
-<li><p>visual inspection of residuals by fitted values</p></li>
-</ul>
-</section>
-<section id="homoscedasticity-1" class="slide level2">
-<h2>4. Homoscedasticity</h2>
-<div class="cell" data-layout-align="center">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> aug_1, <span class="fu">aes</span>(<span class="at">x=</span>.fitted, <span class="at">y=</span>.resid)) <span class="sc">+</span> </span>
-<span id="cb6-2"><a aria-label="2"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb6-3"><a aria-label="3"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb6-4"><a aria-label="4"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">20</span>) <span class="sc">+</span></span>
-<span id="cb6-5"><a aria-label="5"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-6-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section>
-<section id="independence-among-the-errors" class="slide level2">
-<h2>5. Independence among the errors</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>aug_1<span class="sc">$</span>ID <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">118</span>)</span>
-<span id="cb7-2"><a aria-label="2"></a><span class="fu">ggplot</span>(<span class="at">data =</span> aug_1, </span>
-<span id="cb7-3"><a aria-label="3"></a>       <span class="fu">aes</span>(<span class="at">x=</span>ID, <span class="at">y =</span> .resid)) <span class="sc">+</span> </span>
-<span id="cb7-4"><a aria-label="4"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span>  </span>
-<span id="cb7-5"><a aria-label="5"></a>  <span class="fu">geom_smooth</span>(<span class="at">se =</span> F) <span class="sc">+</span></span>
-<span id="cb7-6"><a aria-label="6"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb7-7"><a aria-label="7"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="diagnostics_files/figure-revealjs/independence-1.png" width="960" class="r-stretch"></section>
-<section id="normality-of-the-errors" class="slide level2">
-<h2>6. Normality of the errors</h2>
-
-<img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-7-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">ggplot</span>(model<span class="fl">.1</span>) <span class="sc">+</span></span>
-<span id="cb8-2"><a aria-label="2"></a>  <span class="fu">stat_qq</span>(<span class="fu">aes</span>(<span class="at">sample =</span> .stdresid)) <span class="sc">+</span></span>
-<span id="cb8-3"><a aria-label="3"></a>  <span class="fu">geom_abline</span>() <span class="sc">+</span></span>
-<span id="cb8-4"><a aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Q-Q Plot"</span>,</span>
-<span id="cb8-5"><a aria-label="5"></a>       <span class="at">subtitle =</span> <span class="st">"for Normality of Errors"</span>) <span class="sc">+</span></span>
-<span id="cb8-6"><a aria-label="6"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-8-1.png" width="960" class="r-stretch"></section>
-<section id="normality-of-the-errors-1" class="slide level2">
-<h2>6. Normality of the errors</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">library</span>(car)</span>
-<span id="cb9-2"><a aria-label="2"></a><span class="fu">qqPlot</span>(model<span class="fl">.1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">cor</span>(a_data<span class="sc">$</span>Support, a_data<span class="sc">$</span>Stress)<span class="sc">^</span><span class="dv">2</span>)       <span class="co"># by hand</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]  8 84</code></pre>
+<pre><code>[1] 1.378785</code></pre>
 </div>
 </div>
-<img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-9-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Assumption</th>
-<th>Fix</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1. Measured without error</td>
-<td>SEM, factor scores, more data, better design</td>
-</tr>
-<tr class="even">
-<td>2. Correctly specified form</td>
-<td>Different model</td>
-</tr>
-<tr class="odd">
-<td>3. Correctly specified model</td>
-<td>¯<code>\_</code>(ツ)<code>_</code>/¯ &amp; specificity analyses</td>
-</tr>
-<tr class="even">
-<td>4. Homoscedasticity</td>
-<td>Bootstraps, WLS, transformations</td>
-</tr>
-<tr class="odd">
-<td>5. Independent Errors</td>
-<td>Use different analysis method</td>
-</tr>
-<tr class="even">
-<td>6. Normality of the Errors</td>
-<td>Additional IVs, different form</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="robustness" class="slide level2">
-<h2>Robustness</h2>
-<p>Regression models are considered <strong>robust</strong> meaning that even when you violate assumptions, you can still use the same models with some safety.</p>
 <ul>
-<li>E.g., <em>t</em>-tests are robust to violations of normality, because we can fall back on the central limit theorem.</li>
-</ul>
-<p>Regression is robust to violations of <em>some</em> assumptions, primarily</p>
-<ul>
-<li>Homoscedasticity</li>
-<li>Normality of errors</li>
-</ul>
-</section>
-<section class="slide level2">
-
-<p>There’s also an underlying assumption that our models are developed independent of the data.</p>
-<ul>
-<li><p>Changing the model based on assumptions does violate the data-model-independence assumption, but it’s unclear how this affects the inferences. In general, it’s a good idea to validate the new model using a new dataset.</p></li>
-<li><p>Changing the model based on the significance tests is <em>bad</em> and it’s fairly clear how this affects our inferences.</p></li>
-</ul>
-</section>
-<section id="screening-your-data" class="slide level2 scrollable">
-<h2>Screening your data</h2>
-<ol type="1">
-<li>Calculate univariate and bivariate descriptive stats</li>
-</ol>
-<ul>
-<li>Check the min and max to make sure data were entered correctly</li>
-<li>Check the class of the variable
-<ul>
-<li>is your grouping variable a factor or numeric?</li>
-</ul></li>
-<li>Check for skew or compare the mean and median</li>
-<li>Compare correlation matrices with pairwise and listwise deletion for bias in missingness.</li>
-<li>Calculate reliability for your scales.</li>
-</ul>
-</section>
-<section id="screening-your-data-1" class="slide level2 scrollable">
-<h2>Screening your data</h2>
-<ol start="2" type="1">
-<li>Plot univariate and bivariate distributions</li>
-</ol>
-<ul>
-<li><p>Look for skew and outliers</p></li>
-<li><p>Check correlation heat maps for expected and unexpected patterns in items</p></li>
-</ul>
-</section>
-<section id="screening-your-data-2" class="slide level2 smaller scrollable">
-<h2>Screening your data</h2>
-<ol start="3" type="1">
-<li>Test assumptions of your model(s)</li>
-</ol>
-<ul>
-<li>Calculate the VIF of each term</li>
-<li>Graph residuals by predictors to check for non-linearity. (This can’t reveal endogeneity: OLS residuals are always uncorrelated with the predictors.)</li>
-<li>Graph residuals by fitted values to check for homoscedasticity.</li>
-<li>Graph residuals by ID number (or date, or another variable not in your model) to check for independence.</li>
-<li>Graph the distribution of residuals or the Q-Q plot to check for normality.</li>
-</ul>
-</section>
-<section id="screening-your-data-3" class="slide level2 scrollable">
-<h2>Screening your data</h2>
-<ol start="4" type="1">
-<li>Look for univariate or multivariate <strong>outliers</strong>.</li>
-</ol>
-<ul>
-<li><p>Broadly defined as atypical or highly influential data point(s)</p></li>
-<li><p>Due to contamination (e.g.&nbsp;recording error) or accurate observation of a rare case</p></li>
-<li><p>Univariate vs.&nbsp;Multivariate</p></li>
-</ul>
-<p>How do we typically describe or identify outliers?</p>
-</section>
-<section id="section-1" class="slide level2 smaller scrollable">
-<h2></h2>
-<p>Outliers can be described in terms of three different metrics. Each conveys a sense of the magnitude of outliery-ness the case exhibits. However, some metrics also describe the degree to which your inferences will change:</p>
-<ol type="1">
-<li>Leverage
-<ul>
-<li>How unusual is this case from the rest of the cases in terms of predictors?</li>
-</ul></li>
-<li>Distance
-<ul>
-<li>How distant is the observed case from the predicted value?</li>
-</ul></li>
-<li>Influence
-<ul>
-<li>How much does the regression coefficient change if the case is removed?</li>
-</ul></li>
-</ol>
-</section>
-<section id="outliers" class="slide level2">
-<h2>Outliers</h2>
-<p><strong>Leverage</strong> tells us how far observed values for a case are from mean values on the set of IVs (centroid).</p>
-<ul>
-<li><p>Not dependent on Y values</p></li>
-<li><p>High leverage cases have greater potential to influence regression results</p></li>
-</ul>
-</section>
-<section id="leverage" class="slide level2">
-<h2>Leverage</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">library</span>(car)</span>
-<span id="cb11-2"><a aria-label="2"></a><span class="fu">leveragePlots</span>(model<span class="fl">.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-12-1.png" width="960" class="r-stretch"></section>
-<section id="outliers-1" class="slide level2">
-<h2>Outliers</h2>
-<p>One common metric for describing leverage is <strong>Mahalanobis Distance</strong>, which is the multidimensional extension of Euclidean distance where vectors are non-orthogonal. Given a set of variables, <span class="math inline">\(\mathbf{X}\)</span> with means <span class="math inline">\(\mathbf{\mu}\)</span> and covariance <span class="math inline">\(\Sigma\)</span>:</p>
-<p><span class="math display">\[\large D^2 = (x - \mu)' \Sigma^{-1} (x - \mu)\]</span></p>
-</section>
-<section id="outliers-2" class="slide level2">
-<h2>Outliers</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>m <span class="ot">=</span> <span class="fu">colMeans</span>(a_data[<span class="fu">c</span>(<span class="st">"Stress"</span>, <span class="st">"Support"</span>)], <span class="at">na.rm =</span> T)</span>
-<span id="cb12-2"><a aria-label="2"></a>cov <span class="ot">=</span> <span class="fu">cov</span>(a_data[<span class="fu">c</span>(<span class="st">"Stress"</span>, <span class="st">"Support"</span>)])</span>
-<span id="cb12-3"><a aria-label="3"></a>MD <span class="ot">=</span> <span class="fu">mahalanobis</span>(<span class="at">x =</span> a_data[,<span class="fu">c</span>(<span class="st">"Stress"</span>, <span class="st">"Support"</span>)], <span class="at">center =</span> m, <span class="at">cov =</span> cov)</span>
-<span id="cb12-4"><a aria-label="4"></a></span>
-<span id="cb12-5"><a aria-label="5"></a>cutoff <span class="ot">&lt;-</span> <span class="fu">qchisq</span>(<span class="at">p =</span> <span class="fl">0.95</span>, <span class="at">df =</span> <span class="dv">2</span>) <span class="co"># df = number of variables in MD</span></span>
-<span id="cb12-6"><a aria-label="6"></a>cutoff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 5.991465</code></pre>
-</div>
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="do">## Display observations whose distance greater than cutoff value</span></span>
-<span id="cb14-2"><a aria-label="2"></a>a_data[MD <span class="sc">&gt;</span> cutoff ,]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>     id  Anxiety   Stress  Support   group
-12  109  6.30689  0.87730  1.73650 Control
-19  149  3.06053 10.32460 15.15890      Tx
-32  248  1.42272  6.21800 17.33930      Tx
-45  321 12.46200  6.93395  3.63877 Control
-47  328  1.43546 10.26690 16.60940      Tx
-90  750  7.93810  2.18252 11.47610 Control
-111 937  7.16339  0.61620  0.02270      Tx
-112 944  0.69848  9.16670 16.98160 Control</code></pre>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="fu">data.frame</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(MD), <span class="at">MD =</span> MD) <span class="sc">%&gt;%</span></span>
-<span id="cb16-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> MD)) <span class="sc">+</span></span>
-<span id="cb16-3"><a aria-label="3"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb16-4"><a aria-label="4"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> x, <span class="at">yend =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
-<span id="cb16-5"><a aria-label="5"></a>  <span class="fu">scale_x_continuous</span>(<span class="st">"ID"</span>)<span class="sc">+</span></span>
-<span id="cb16-6"><a aria-label="6"></a>  <span class="fu">ylim</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">12</span>)) <span class="sc">+</span></span>
-<span id="cb16-7"><a aria-label="7"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-14-1.png" width="960" class="r-stretch"></section>
-<section id="outliers-3" class="slide level2">
-<h2>Outliers</h2>
-<ul>
-<li><p><strong>Distance</strong> is the distance from prediction, or how far a case’s observed value is from its predicted value</p>
-<ul>
-<li><p>i.e., residual</p></li>
-<li><p>In units of Y.</p></li>
-</ul></li>
-</ul>
-<p>What might be problematic about looking at residuals in order to identify outliers?</p>
-</section>
-<section id="distance" class="slide level2">
-<h2>Distance</h2>
-<p>Raw residuals come from a model that is influenced by the outliers, making it harder to detect the outliers in the first place. To avoid this issue, it is advisable to examine the <strong>deleted residuals.</strong></p>
-<ul>
-<li><p>This value represents the distance between the observed value and a predicted value <em>that is calculated from a regression model based on all data except the case at hand</em></p></li>
-<li><p>The leave-one-out procedure is often referred to as a “jack-knife” procedure.</p></li>
-</ul>
-</section>
-<section id="outliers-4" class="slide level2">
-<h2>Outliers</h2>
-<p><strong>Influence</strong> refers to how much a regression equation would change if the extreme case (outlier) is removed.</p>
-<p><span class="math inline">\(\text{Influence} = \text{Leverage} \times \text{Distance}\)</span></p>
-<p>The most common are:</p>
-<ul>
-<li>Cook’s Distance (change in model fit)</li>
-<li>DFFITS (change in model fit, standardized)</li>
-<li>DFBETAS (change in coefficient estimate without the outlier)</li>
-</ul>
-</section>
-<section id="outliers-5" class="slide level2">
-<h2>Outliers</h2>
-<p><strong>Cook’s Distance</strong> is calculated by removing the <span class="math inline">\(i\)</span>th data point from the model and recalculating the regression. It summarizes how much all the values in the regression model change when the <span class="math inline">\(i\)</span>th observation is removed.</p>
-<p><span class="math display">\[CD_i = \frac{\sum_{j=1}^n(\hat{Y}_j-\hat{Y}_{j(i)})^2}{(p+1)MSE}\]</span></p>
-</section>
-<section id="cooks-distance" class="slide level2">
-<h2>Cook’s Distance</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>aug_1<span class="sc">$</span>ID <span class="ot">=</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(aug_1)</span>
-<span id="cb17-2"><a aria-label="2"></a><span class="fu">ggplot</span>(aug_1, <span class="fu">aes</span>(<span class="at">x =</span> ID, <span class="at">y =</span> .cooksd)) <span class="sc">+</span></span>
-<span id="cb17-3"><a aria-label="3"></a><span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb17-4"><a aria-label="4"></a><span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">rownames</span>(aug_1)), <span class="at">vjust =</span> <span class="sc">-</span><span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb17-5"><a aria-label="5"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-
-</div>
-<img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-15-1.png" width="960" class="r-stretch"></section>
-<section class="slide level2">
-
-<p><strong>DFFITS</strong> indexes how much the predicted value for a case changes if you remove the case from the equation.</p>
-<p><strong>DFBETAs</strong> index how much the estimate for a coefficient changes if you remove a case from the equation.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a><span class="fu">head</span>(<span class="fu">dffits</span>(model<span class="fl">.2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>           1            2            3            4            5            6 
- 0.142822222 -0.194364090 -0.026149990  0.133725184 -0.130437196 -0.004986982 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">head</span>(<span class="fu">dfbeta</span>(model<span class="fl">.2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   (Intercept)       Support        Stress
-1  0.076047188 -0.0017168702 -0.0083977784
-2  0.022146938  0.0045635001 -0.0165118777
-3  0.003825565 -0.0004751821 -0.0007221716
-4 -0.045340834 -0.0007265234  0.0121830652
-5 -0.039420102  0.0065137198 -0.0063488839
-6 -0.001418211  0.0001272720 -0.0001032229</code></pre>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-
-<img data-src="diagnostics_files/figure-revealjs/unnamed-chunk-17-1.png" width="960" class="r-stretch"></section>
-<section id="recommendations" class="slide level2">
-<h2>Recommendations</h2>
-<ul>
-<li><p>Analyze data with/without outliers and see how results change</p></li>
-<li><p>If you throw out cases you must believe it is not representative of the population of interest or have an appropriate explanation. You need to be able to <strong>defend your decision</strong> to the readers, your colleagues, and yourself. You also need to tell people what the hell you did</p></li>
-<li><p>Don’t throw out data just to be “safe”. Data are hard to collect and outliers are expected!</p></li>
-</ul>
-</section>
-<section id="multicollinearity" class="slide level2">
-<h2>Multicollinearity</h2>
-<p><strong>Multicollinearity</strong> occurs when predictor variables are highly related to each other.</p>
-<ul>
-<li><p>This can be a simple relationship, such as when X1 is strongly correlated with X2. This is easy to recognize, interpret, and correct for.</p></li>
-<li><p>Sometimes multicollinearity is difficult to detect, such as when X1 is not strongly correlated with X2, X3, or X4, but the combination of the latter three is a strong predictor of X1.</p></li>
-</ul>
-</section>
-<section id="addressing-multicollinearity" class="slide level2">
-<h2>Addressing Multicollinearity</h2>
-<ul>
-<li><p>Increase sample size</p></li>
-<li><p>Remove a variable from your model</p></li>
-<li><p>Composite or factor scores: if variables are highly correlated because they index the same underlying construct, why not just use them to create a more precise measure of that construct?</p></li>
-<li><p>Centering (only helps when your model includes interaction or polynomial terms)</p></li>
+<li>VIF greater than 5 or 10 (depending on who you ask) indicates a problem</li>
+<li>It can be hard to detect: X1 may not be strongly correlated with X2, X3, or X4, but the three together predict X1</li>
+<li>What to do: more people, fewer variables, or combine them into one better measure. Centering only helps with interaction or polynomial terms.</li>
 </ul>
 </section>
 <section id="suppression" class="slide level2">
 <h2>Suppression</h2>
-<p>Multicollinearity is related to suppression. Normally our standardized partial regression coefficients fall between 0 and <span class="math inline">\(r_{Y1}\)</span>. However, it is possible for <span class="math inline">\(b_{Y1}\)</span> to be larger than <span class="math inline">\(r_{Y1}\)</span>. We refer to this phenomenon as <strong>suppression.</strong></p>
-<ul>
-<li><p>A non-significant <span class="math inline">\(r_{Y1}\)</span> can become a significant <span class="math inline">\(b_{Y1}\)</span> when additional variables are added to the model.</p></li>
-<li><p>A <em>positive</em> <span class="math inline">\(r_{Y1}\)</span> can become a <em>negative</em> and significant <span class="math inline">\(b_{Y1}\)</span>.</p></li>
-</ul>
+<p>Normally standardized partial coefficients fall between 0 and <span class="math inline">\(r_{Y1}\)</span>. Sometimes adding a variable makes a slope <em>bigger</em>, or flips its sign.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">13</span>)</span>
+<span id="cb41-2"><a aria-label="2"></a><span class="co"># people who know more, worry more</span></span>
+<span id="cb41-3"><a aria-label="3"></a>knowledge <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>); anxiety <span class="ot">&lt;-</span> .<span class="dv">6</span> <span class="sc">*</span> knowledge <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>, <span class="dv">0</span>, .<span class="dv">8</span>)</span>
+<span id="cb41-4"><a aria-label="4"></a>exam <span class="ot">&lt;-</span> .<span class="dv">8</span> <span class="sc">*</span> knowledge <span class="sc">-</span> .<span class="dv">5</span> <span class="sc">*</span> anxiety <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>, <span class="dv">0</span>, .<span class="dv">5</span>)</span>
+<span id="cb41-5"><a aria-label="5"></a><span class="fu">coef</span>(<span class="fu">lm</span>(exam <span class="sc">~</span> anxiety))[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    anxiety 
+-0.03815573 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(exam <span class="sc">~</span> anxiety <span class="sc">+</span> knowledge))[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   anxiety 
+-0.5115645 </code></pre>
+</div>
+</div>
+<p>Is this a fluke or the truth? Here it’s the truth, because we built it. In your data, you need a theory.</p>
+</section>
+<section id="your-turn" class="slide level2 scrollable">
+<h2>Your turn</h2>
+<p>Use <code>crash_test()</code>:</p>
+<ol type="1">
+<li>Break two assumptions at once. Which one does the damage?</li>
+<li>Fix #5: keep one average per family and rerun. What happens to coverage?</li>
+<li>How bad does heteroscedasticity have to be before coverage drops below 90%?</li>
+</ol>
 
 
 </section>
