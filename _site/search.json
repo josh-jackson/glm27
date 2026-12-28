@@ -445,7 +445,7 @@
     "href": "homework.html",
     "title": "Homework",
     "section": "",
-    "text": "R Refresher\nHW #2\nHW #3\nHW #4\nHW #4.5\nHW #5\nHW #6/7: MLM\nHW #8: SEM\nHW #9: Logistic regression\nHW #10: Bayes and machine learning"
+    "text": "R Refresher\nHW #2\nHW #3\nHW #4\nHW #4.5\nHW #5\nHW: Factorial designs\nHW: Resampling\nHW #6/7: MLM\nHW #8: SEM\nHW #9: Logistic regression\nHW #10: Bayes and machine learning"
   },
   {
     "objectID": "diagnostics.html#today",
@@ -2634,7 +2634,7 @@
   {
     "objectID": "7-hw.html",
     "href": "7-hw.html",
-    "title": "Homework 6: Factorial designs",
+    "title": "Homework: Factorial designs",
     "section": "",
     "text": "Data: The data consist of a 2x3 anova design examining comics. The two factors are 1) Publisher, which has two levels (DC or Marvel comics), and 2) Alignment, which has three levels (good, bad, neutral). The DV is Total, which is a combination of strength, intelligence, speed, durability, power, and combat. Higher scores are better.\nThe research question is whether there are differences in total across publisher, across type of superhero alignment and whether there is an interaction between these two factors. Data can be found here: superhero.csv\nRemember that if you work with a peer or use AI tools like Chat-GPT, you must cite them in your code.\nYou will submit both your .Rmd/.qmd and HTML files to Canvas. For all figures, you must be intentional. Change the axes names, the theme etc. Do not settle for the defaults!\nGood luck!\n\nWrite the equation that you will use to test the hypothesis. Run this in R and interpret what each of the coefficients means.\nAre there any significant differences between?\n\n\n\n\nGood and bad?\nDC vs Marvel\nDC bad superheroes vs Marvel bad superheroes\nDC neutral vs DC bad\n\n\n\nWhat are the standardized (Cohen’s d) differences between the groups in #2?\nCreate two graphs. one that shows cell differences between groups, and one that shows differences in one of the marginal means."
   },

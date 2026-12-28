@@ -14,9 +14,10 @@ Read this first; update it after each completed task. Planning notes are in the 
 ## Next steps
 1. Instructor: look through the rewritten decks.
 2. Instructors: settle the grading plan; write the 2027 syllabus and replace the PDF.
-3. Homework: decide whether to assign the resampling and factorial homeworks (written, not linked); rename files to match their numbers, add 2027 due dates.
+3. Homework: rename files to match their numbers, add 2027 due dates.
 
 ## Session log
+- 2026-12-28: factorial and resampling homeworks added to the homework page.
 - 2026-12-28: homework checked against the new decks; public repo and Pages site created.
 - 2026-12-28: all decks rewritten around simulations, lecture order changed, site rendered.
 - 2026-12-28: repo started from the 2026 files; light proof; two decks rebuilt; site rendered.

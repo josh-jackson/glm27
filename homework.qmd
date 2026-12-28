@@ -14,6 +14,10 @@ title: "Homework"
 
 -   [HW #5](6-hw.qmd)
 
+-   [HW: Factorial designs](7-hw.qmd)
+
+-   [HW: Resampling](10-hw.qmd)
+
 -   [HW #6/7: MLM](mlm-hw.qmd)
 
 -   [HW #8: SEM](sem-hw.qmd)

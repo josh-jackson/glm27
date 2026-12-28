@@ -7,7 +7,7 @@ Quarto website: lectures are revealjs decks with live R code, homework are Quart
 ## Layout
 - `_quarto.yml` (navbar: Home, Lectures, Homework, Syllabus; lux theme). `index.qmd`, `lectures.qmd`, `homework.qmd`, `syllabus.qmd` (embeds a PDF).
 - Lectures: file numbers do NOT match teaching order; `lectures.qmd` has the order. Every deck is linked.
-- Homework: `homework.qmd` has the order. `5-hw.qmd`, `7-hw.qmd` and `10-hw.qmd` exist but aren't linked.
+- Homework: `homework.qmd` has the order. `5-hw.qmd` exists but isn't linked.
 - `pvalues.qmd` and `8-sem.qmd` were rebuilt in Dec 2026 from Keynote PDFs; figures in `img/`.
 - Data: CSVs in the top folder, served on the site; decks and homework use local copies, never links to old repos.
 - `*.rds` fits are gitignored (kept on this Mac, originals in Box). Never delete them; don't refit long models without asking.

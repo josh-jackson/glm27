@@ -1,5 +1,5 @@
 ---
-title: "Homework 6: Factorial designs"
+title: "Homework: Factorial designs"
 ---
 
 **Data:** The data consist of a 2x3 anova design examining comics. The two factors are 1) Publisher, which has two levels (DC or Marvel comics), and 2) Alignment, which has three levels (good, bad, neutral). The DV is Total, which is a combination of strength, intelligence, speed, durability, power, and combat. Higher scores are better.
