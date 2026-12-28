@@ -1,0 +1,420 @@
+---
+title: "Back to basics: p-values"
+subtitle: "And the mess we've created"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
+execute:
+  echo: true
+editor: source
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+# shade the tails of a normal sampling distribution
+tails <- function(mean = 0, sd = 1, lower = NULL, upper = NULL, obs = NULL, xlab = "x") {
+  d <- tibble(x = seq(mean - 4 * sd, mean + 4 * sd, length.out = 1001), y = dnorm(x, mean, sd))
+  p <- ggplot(d, aes(x, y)) + geom_area(fill = "grey25")
+  if (!is.null(lower)) p <- p + geom_area(data = filter(d, x <= lower), fill = "tomato")
+  if (!is.null(upper)) p <- p + geom_area(data = filter(d, x >= upper), fill = "tomato")
+  if (!is.null(obs)) p <- p + geom_vline(xintercept = obs, colour = "purple", linewidth = 1)
+  p + labs(x = xlab, y = "density") + theme_bw(base_size = 20)
+}
+```
+
+## Null Hypothesis Significance Testing (NHST) {.smaller}
+
+-   A hypothesis is a statement about a **population**
+-   Null Hypothesis ( $H_0$ ) is the hypothesis against which the research result is tested
+    -   It is often 0 (nil hypothesis) but doesn't have to be
+    -   In words, "there is no relationship between X & Y" or "the intervention has no effect on the outcome" or "there is no difference between two values"
+    -   In math:
+
+$$H_0: \rho_{XY} = 0 \qquad H_0: \mu_1 - \mu_2 = 0 \qquad H_0: \mu_1 - \mu_2 = 4$$
+
+## NHST: the alternative
+
+-   We work with probabilities. In order to do so, you need to cover all possible events
+-   The alternative hypothesis ( $H_1$ or $H_A$ ) is every possible event not represented by the null hypothesis
+
+$$H_0: \mu = 4 \qquad\qquad H_0: \mu \leq -4$$ $$H_1: \mu \neq 4 \qquad\qquad H_1: \mu > -4$$
+
+## NHST: steps {.smaller}
+
+1.  Define $H_0$ and $H_1$ (null and alternative hypotheses)
+2.  Choose your alpha level (what are you willing to call "unlikely"?)
+    -   Less than 5%? Less than 1%? Less than 10%?
+    -   This acts as your threshold for making decisions
+3.  Collect data
+4.  Define your sampling distribution using your null hypothesis and either the knowns about the population or estimates of the population from your sample
+5.  Calculate the probability of your data or more extreme under the null (you'll need some kind of standardized score, like a *z*-statistic)
+6.  Compare your probability (*p*-value) to your alpha level and decide whether your data are "statistically significant" (reject the null) or not (fail to reject the null)
+
+## Step 1: Define $H_0$ and $H_1$
+
+-   $H_0$: Ratings of women come from the same population as the ratings of men; means are the same
+-   $H_1$: Ratings of women do not come from the same population as ratings of men; means are different
+
+$$\Large H_0: \mu_{men} = \mu_{women}$$ $$\Large H_1: \mu_{men} \neq \mu_{women}$$
+
+## Step 2: Set $\alpha$ {.smaller}
+
+Define what "unlikely" means
+
+-   Is a 5% chance or less considered unlikely?
+-   Is a 10% chance or less considered unlikely?
+
+Most often, $\alpha = .05$
+
+Our hypothesis is 2-sided; that is, we have not specified a *direction*
+
+-   1-sided (1-tailed): If we expect the mean for women to be LESS than the mean for men, then our whole 5% can stay in the lower tail
+-   2-sided (2-tailed): If we don't know the direction, then our 5% needs to get split up between both tails (2.5% on either side)
+
+## Step 2: Cutoffs for $\alpha$ {.smaller}
+
+:::: columns
+::: {.column width="40%"}
+-   These cutoffs will be different based on the parameters of the normal that we define (e.g., mean & SEM)
+-   For the standard normal, 1-tailed = 1.64 & 2-tailed = 1.96
+
+$$\text{Critical value} = \mu_0 \pm z \frac{\sigma}{\sqrt{N}}$$
+:::
+
+::: {.column width="60%"}
+```{r}
+#| code-fold: true
+#| fig-height: 7
+library(patchwork)
+(tails(lower = qnorm(.025), upper = qnorm(.975)) + ggtitle("2-tailed")) /
+  (tails(lower = qnorm(.05)) + ggtitle("1-tailed"))
+```
+:::
+::::
+
+## Step 3: Collect data
+
+![](img/pvalues/data-collection.jpg){fig-align="center"}
+
+## Step 4: Define the sampling distribution {.smaller}
+
+:::: columns
+::: {.column width="40%"}
+-   The mean of the sampling distribution = the mean of the null hypothesis (5.3)
+-   The standard deviation of the sampling distribution (SEM):
+
+$$SEM = \frac{\sigma}{\sqrt{N}} = \frac{3.3}{\sqrt{9}} = 1.1$$
+
+-   Purple line: our sample mean, 2.9
+:::
+
+::: {.column width="60%"}
+```{r}
+#| code-fold: true
+#| fig-height: 6
+tails(5.3, 1.1, lower = 5.3 - 1.96 * 1.1, upper = 5.3 + 1.96 * 1.1,
+      obs = 2.9, xlab = "Average rating of candidate")
+```
+:::
+::::
+
+## Step 5: Get a *z*-statistic {.smaller}
+
+-   Now we have:
+    -   A normal distribution, for which we know the mean ( $\mu_M$ ) & standard deviation (SEM)
+    -   A score of interest, our sample mean (and we want to compare this to our sampling distribution of means)
+-   Let's use these to get a *z*-statistic
+
+$$\Large z = \frac{\bar{X} - \mu}{SEM} = \frac{2.9 - 5.3}{1.1} = -2.18$$
+
+## Step 5: Get the probability
+
+```{r}
+pnorm(q = -2.18) * 2
+```
+
+**If the null were true**, the probability that the average female applicant's score would be at least 2.18 standard errors away from the average male score (in either direction) is .03.
+
+## Step 6: Decision time {.smaller}
+
+:::: columns
+::: {.column width="55%"}
+-   *p* = .03
+-   Our *p* is less than our cutoff of .05
+-   "Statistical significance"
+-   The mean rating of female applicants is significantly different from the mean of male applicants, *p* = .03
+:::
+
+::: {.column width="45%"}
+![](img/pvalues/two-buttons.jpg){height="560"}
+:::
+::::
+
+## Statistical tests
+
+-   All parametric statistical tests follow this framework
+-   It's not always with a normal distribution, though. There are other probability distributions! $\chi^2$, *F*, *t*, binomial, Poisson, and so many more!
+-   We use these theoretical distributions to make probability statements (this is the point of parametric tests)
+
+## *p*-values {.smaller}
+
+:::: columns
+::: {.column width="60%"}
+-   $p(D | H_0)$, not $p(H_0 | D)$
+-   It does **not**...
+    -   Tell you the probability that the null hypothesis is true
+    -   *Prove* that the alternative hypothesis is true
+    -   Tell you anything about the *size or magnitude* of any observed difference in your data
+-   What's the difference between *p* = .04 & *p* = .06?
+:::
+
+::: {.column width="40%"}
+![](img/pvalues/afraid-to-ask.jpg)
+:::
+::::
+
+## How did we get here? No one wanted this {.smaller}
+
+:::: columns
+::: {.column width="50%"}
+**Fisher: significance tests**
+
+-   "Significant" = "worthy of further investigation"
+-   No decision
+-   Evidence against the null
+-   Quantify evidence
+-   Continuous *p*-values
+-   Pulled the .05 rule out of thin air
+:::
+
+::: {.column width="50%"}
+**Neyman/Pearson: hypothesis tests**
+
+-   Acceptance procedure (lots of planning pre-experiment on costs)
+-   Binary decision theory
+-   Only a decision
+:::
+::::
+
+[Source](https://link.springer.com/chapter/10.1007/164_2019_286)
+
+## What do we learn from *p* \< .05?
+
+As used in the current NHST framework, not classic
+
+::: incremental
+-   The probability of our alternative hypothesis being correct? **NOPE**
+-   The likelihood that our theory is correct? **NOPE**
+-   Is it something we should pay attention to? **NOPE**: you need to decide this in the broader context of your theory, the literature, the specifics of your study, etc.!
+:::
+
+## NHST is a decision making tool {.center}
+
+*What if you make the **wrong** decision?*
+
+## Type I errors {.smaller}
+
+Falsely rejecting the null hypothesis is a **Type I error**. Traditionally this has been viewed as particularly important to control at a low level (akin to avoiding false conviction of an innocent defendant).
+
+|             | Reject $H_0$     | Do not reject    |
+|:------------|:----------------:|:----------------:|
+| $H_0$ true  | **Type I error** | Correct decision |
+| $H_0$ false | Correct decision | Type II error    |
+
+NHST is designed to make it easy to control Type I errors. We set the proportion of such errors that we would be willing to tolerate in the long run. This is the significance level ( $\alpha$ ). By tradition this is no greater than .05.
+
+## Type II errors
+
+Failing to reject the null hypothesis when it is false is a **Type II error**. This is sometimes viewed as a failure in signal detection.
+
+|             | Reject $H_0$     | Do not reject     |
+|:------------|:----------------:|:-----------------:|
+| $H_0$ true  | Type I error     | Correct decision  |
+| $H_0$ false | Correct decision | **Type II error** |
+
+Controlling Type II errors is more challenging because it depends on several factors. But we DO want to control them. **Power is the probability of correctly rejecting a false null hypothesis.**
+
+## Power analysis: controlling Type II errors
+
+Four quantities are interrelated:
+
+1.  Sample size
+2.  Effect size
+3.  Significance level ( $\alpha$ )
+4.  Power
+
+We must specify a specific value for the alternative hypothesis to estimate and control Type II errors.
+
+## Power
+
+Your ability to detect an effect *if it's actually there*
+
+-   What happens if you are underpowered?
+
+## "Good" science? {.smaller}
+
+:::: columns
+::: {.column width="60%"}
+-   *p* \< .05 as a condition for publication
+-   Publication as a condition for tenure
+-   Novelty as a condition for publication in top-tier journals
+-   Institutionalization of NHST
+-   High public interest in neuroscience & psychological research
+-   Unavoidable role of human motives: fame, recognition, ego
+:::
+
+::: {.column width="40%"}
+![](img/pvalues/file-drawer.jpg)
+:::
+::::
+
+## What kind of science have we produced?
+
+-   *p* \< .05 as a primary goal
+-   Publication bias: "successes" are published, "failures" end up in file drawers
+-   Overestimation of effect sizes in published work
+-   Underestimation of complexity (why did the failures occur?)
+-   Underestimation of power
+-   Inability to replicate
+-   Vague alternative hypotheses/crappy theories
+
+## What kind of science have we produced? {.smaller}
+
+-   Dichotomous thinking (based on *p*): research either "succeeds" or "fails" to find the expected difference
+-   No motivation to pursue failures to reject the null
+-   Harvesting (mostly) the low-hanging fruit in science to publish quickly and often
+-   Weak theory
+    -   Low precision ("difference" is enough)
+    -   No non-nil null hypotheses
+    -   Weak, slow progress as a science
+
+## People have been mad about this for a while {.smaller}
+
+-   "The textbooks are wrong. The teaching is wrong. The seminar you just attended is wrong. The most prestigious journal in your scientific field is wrong." -- Ziliak and McCloskey (2008)
+-   "... surely the most bone-headedly misguided procedure ever institutionalized in the rote training of science students" -- Rozeboom (1997)
+-   "Statistical significance testing retards the growth of scientific knowledge; it never makes a positive contribution" -- Schmidt and Hunter (1997)
+-   "... an instance of a kind of essential mindlessness in the conduct of research" -- Bakan (1966)
+
+## People have been mad about this for a while (cont.) {.smaller}
+
+-   "... despite the awesome pre-eminence this method has attained in our journals and textbooks of applied statistics, it is based upon a fundamental misunderstanding of the nature of rational inference, and is seldom if ever appropriate to the aims of scientific research" -- Rozeboom (1960)
+-   "What's wrong with [NHST]? Well, among many other things, it does not tell us what we want to know, and we so much want to know what we want to know that, out of desperation, we nevertheless believe that it does!" -- Cohen (1994)
+
+## False positive psychology: imagine rolling a die
+
+-   Probability you roll a 2?
+    -   P(2) = 1/6 = 16.7%
+-   If you roll the die twice, what is the probability that you get a 2 at least once? `r round(100 * (1 - (5/6)^2), 1)`%
+-   If you roll the die 5 times, what is the probability that you get a 2 at least once? `r round(100 * (1 - (5/6)^5), 1)`%
+-   Roll the die enough times, and you'll eventually get a 2. NHST when the null is true is like rolling a 20-sided die.
+
+## False positive psychology (Simmons et al., 2011)
+
+-   But each study is NOT a single roll of the die!
+-   Instead, each study (even those with only 1 NHST test) might represent many rolls of the die
+-   **Researcher degrees of freedom.** Decisions that a researcher makes that change the statistical test
+    -   Additional dependent variables
+    -   Tests with or without covariates
+    -   Data peeking
+
+## False positive psychology (Simmons et al., 2011)
+
+Each time we see how a decision affected our result, we are rolling the dice again
+
+![](img/pvalues/simmons-table1.png){fig-align="center"}
+
+## Just replicate the study... {.center}
+
+Duh
+
+## *p*-values and CIs {.smaller}
+
+**p-values**
+
+-   The probability of getting the observed or a more extreme value of the test statistic, given that the null hypothesis is true
+-   Binary decision "significant" or "not significant"
+
+**Confidence intervals**
+
+-   Precision of your estimate; wider = less precise
+-   Range gets smaller as N increases
+-   Most basic is ±1 standard error of the mean (68% CI for the population mean)
+
+## Effect sizes
+
+:::: columns
+::: {.column width="60%"}
+-   Magnitude of the effect; "how big?"
+-   A million effect sizes; most basic is a Pearson correlation
+-   NOT systematically altered by N
+:::
+
+::: {.column width="40%"}
+![](img/pvalues/effect-size-lie.jpg)
+:::
+::::
+
+## Always plot your data
+
+These three have the same means, SDs, and correlation ( *r* = -.06 )
+
+::: {layout-ncol="3"}
+![](img/pvalues/r06-a.png)
+
+![](img/pvalues/r06-b.png)
+
+![](img/pvalues/r06-c.png)
+:::
+
+## Inability to replicate: what changes can we make?
+
+::: incremental
+-   Effect size estimates and CIs, but not *p*
+-   Require exact replication attempts as a condition of publication and funding
+-   Require pre-registration
+-   Publish everything and let meta-analysis sort it out
+:::
+
+## Challenges to be addressed
+
+-   Institutionalization of different procedures... it's hard to move away from a seemingly helpful heuristic!
+-   Journals need to change their values (why should they, they are making money)
+-   How do we shift media values? Replication is not sexy
+-   How do we shift academic values? What will impact tenure? How do we re-calibrate "productivity"? Citation indices?
+
+## Is Psych bullshit?
+
+-   Inability to replicate has been viewed as a singular failure of psychology as a science
+-   But...
+    -   Literally every field is struggling with this; it's not just psychology
+    -   At minimum, it tells us that we don't know things as well as we think we do. Is that a failure of science?
+    -   Can we progress?
+
+## {.smaller}
+
+> A good laboratory, like a good bank or corporation or government, has to run like a computer. Almost everything is done flawlessly, by the book, and all the numbers add up to the predicted sums. The days go by. And then, if it is a lucky day, and a lucky laboratory, somebody makes a mistake . . . something is obviously screwed up, and then the action can begin. The next step is the crucial one. If the investigator can bring himself to say, "But even so, look at that!" then the new finding, whatever it is, is ready for the snatching. What is needed for progress to be made, is the move based on the error . . . The capacity to leap across mountains of information to land lightly on the wrong side represents the highest of human endowments.
+
+Lewis Thomas (1974), *The Medusa and the Snail*
+
+##
+
+> It is time to insist that science does not progress by carefully designed steps called "experiments" each of which has a well-defined beginning and end. Science is a continuous and often disorderly and accidental process. A first principle not formally recognized by scientific methodologists: when you run onto something interesting, drop everything else and study it.
+
+B. F. Skinner (1968), *A case history in scientific method*
+
+##
+
+> "The most exciting phrase to hear in science, the one that heralds new discoveries, is not 'Eureka!', but 'That's funny...'"
+
+Isaac Asimov
+
+## Wrapping up
+
+-   You can't solve all jobs with a wrench
+-   NHST is just one of the tools in your toolbelt
+-   Effect sizes, confidence intervals, and replications are all also tools
+-   More sophisticated methods of inference also exist. The rest of this class is exploring what those frameworks look like.
+    -   As we get further along, you will see a move away from *p*-values and towards fit measures. These have room for interpretation, but give a more holistic picture. It is an art form, not a science!

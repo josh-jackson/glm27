@@ -1,0 +1,450 @@
+---
+title: "Structural Equation Modeling"
+subtitle: "(And some other stuff)"
+format:
+  revealjs:
+    slide-number: true
+    scrollable: true
+    code-summary: Show the code
+execute:
+  echo: true
+  message: false
+  warning: false
+editor: source
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(lavaan)
+
+# one-factor path diagram: a circle on top, squares below
+one_factor <- function(loadings = NULL, latent = TRUE, resid = TRUE) {
+  items <- tibble(x = c(-2, 0, 2), y = 0, lab = c("Sad", "Cry", "Loss"))
+  p <- ggplot()
+  if (latent) {
+    p <- p +
+      geom_segment(data = items, aes(x = 0, y = 2.35, xend = x * .9, yend = .42),
+                   arrow = arrow(length = unit(.12, "in"), type = "closed"), linewidth = .8) +
+      annotate("point", x = 0, y = 2.8, size = 48, shape = 21, fill = "darkseagreen2") +
+      annotate("text", x = 0, y = 2.8, label = "Depression:\nEmotional", size = 5.5)
+    if (resid) p <- p +
+      geom_curve(data = items, aes(x = x - .25, y = -.36, xend = x + .25, yend = -.36), curvature = 1.6,
+                 arrow = arrow(length = unit(.08, "in"), ends = "both", type = "closed"))
+  }
+  if (!is.null(loadings)) p <- p +
+    geom_label(data = mutate(items, l = loadings), aes(x = x * .5, y = 1.35, label = l), size = 7, linewidth = 0)
+  p + geom_tile(data = items, aes(x, y), width = 1.1, height = .7, fill = "lightblue", colour = "black") +
+    geom_text(data = items, aes(x, y, label = lab), size = 7) +
+    coord_cartesian(xlim = c(-3, 3), ylim = c(-1.1, 3.9)) + theme_void()
+}
+```
+
+## What have we been doing?
+
+**Regression**
+
+-   $Y = b_0 + b_1X + b_2Z + \epsilon$
+-   What is observed?
+-   Is this what you want to measure?
+
+## Latent variable modeling {.smaller}
+
+-   Structural Equation Modeling (SEM). AKA:
+    -   Covariance Structure Analysis
+    -   Covariance Structure Modeling
+    -   Analysis of Covariance Structures
+-   A big family. It includes:
+    -   Confirmatory factor analysis
+    -   Path analysis
+    -   Mediation analysis
+    -   Latent growth modeling
+
+## Latent variable modeling: the logic
+
+-   The reason two measured variables can correlate with each other is because they are caused by the same latent variable
+-   They share some amount of variance
+-   If that shared variance is instead attributed to the latent variable, then the two variables will be independent of one another
+-   The manifest (observed) variables are dependent upon the latent variable
+
+## Example: The Beck Depression Inventory
+
+:::: columns
+::: {.column width="40%"}
+**Emotional component**
+
+-   "I feel sad"
+-   "I cry from sadness"
+-   "I no longer have interest in things I used to be interested in"
+:::
+
+::: {.column width="60%"}
+```{r}
+#| echo: false
+#| fig-height: 5
+one_factor(latent = FALSE) +
+  geom_curve(aes(x = -1.8, y = .45, xend = -.2, yend = .45), curvature = -.6, arrow = arrow(length = unit(.1, "in"), ends = "both", type = "closed")) +
+  geom_curve(aes(x = .2, y = .45, xend = 1.8, yend = .45), curvature = -.6, arrow = arrow(length = unit(.1, "in"), ends = "both", type = "closed")) +
+  annotate("text", x = c(-1, 1), y = 1.35, label = c("r = .8", "r = .75"), size = 7)
+```
+:::
+::::
+
+## Example: The Beck Depression Inventory {.smaller}
+
+:::: columns
+::: {.column width="40%"}
+**Emotional component**
+
+-   "I feel sad"
+-   "I cry from sadness"
+-   "I no longer have interest in things I used to be interested in"
+-   What's up with these arrows?
+:::
+
+::: {.column width="60%"}
+```{r}
+#| echo: false
+#| fig-height: 6
+one_factor(resid = FALSE)
+```
+:::
+::::
+
+## Playing with shapes! {.smaller}
+
+:::: columns
+::: {.column width="40%"}
+-   Squares = manifest variables, observed variables, indicator variables
+-   Circles = latent variables
+-   Straight arrows = regression paths (here, factor loadings)
+-   Curved rams-horn arrows = residuals/errors
+:::
+
+::: {.column width="60%"}
+```{r}
+#| echo: false
+#| fig-height: 6
+one_factor()
+```
+:::
+::::
+
+## Remember Experimental Psych?
+
+-   How do we know that the green circle is actually the emotional component of depression?
+-   What is this called?
+
+## The goals {.smaller}
+
+:::: columns
+::: {.column width="45%"}
+-   What are the relationships between observed items and latent variables? (the **measurement** model)
+-   What are the relationships amongst latent variables? (the **structural** model)
+:::
+
+::: {.column width="55%"}
+![](img/sem/abc-model.png){height="540"}
+:::
+::::
+
+## Under the hood
+
+-   Take the variance-covariance matrix of your observed data
+-   Take the variance-covariance matrix implied by your model
+-   Do they match up?
+
+## Factor loadings
+
+Factor loadings are extremely similar to regression coefficients. What does each of these tell you?
+
+::: {layout-ncol="2"}
+```{r}
+#| echo: false
+#| fig-height: 4.6
+one_factor(c(".7", ".7", ".7"), resid = FALSE)
+```
+
+```{r}
+#| echo: false
+#| fig-height: 4.6
+one_factor(c(".1", ".7", ".8"), resid = FALSE)
+```
+:::
+
+## Factor loadings
+
+And these?
+
+::: {layout-ncol="2"}
+```{r}
+#| echo: false
+#| fig-height: 4.6
+one_factor(c("-.7", ".6", "-.8"), resid = FALSE)
+```
+
+```{r}
+#| echo: false
+#| fig-height: 4.6
+one_factor(c("-.7", "0", "-.8"), resid = FALSE)
+```
+:::
+
+## How are A, B, and C related? {.smaller}
+
+:::: columns
+::: {.column width="40%"}
+Who decided these relationships?
+
+::: fragment
+You did. **You are in control!**
+:::
+:::
+
+::: {.column width="60%"}
+![](img/sem/abc-model.png){height="560"}
+:::
+::::
+
+## The good
+
+-   (Mostly confirmatory.) Directly test hypotheses
+-   Use any type of data. Any. No, seriously. Any.
+-   Latent variables are "error-free"
+-   Evaluating is holistic. Hypothesized model is "good" if it fits the data.
+    -   Disconfirmatory procedure. Can never prove one model is "true", but I can rule out other crappier models
+
+## The bad and the ugly
+
+-   Overfitting (wait until we get to machine learning tools!)
+-   Increased researcher degrees of freedom
+-   Need a big N!
+-   **WARNING:** SEM cannot "prove" a model is correct or even prove causality. There are other ways of dealing with causal inference
+
+## A brief aside about overfitting
+
+Let's say we have these data
+
+```{r}
+#| echo: false
+#| fig-height: 5
+set.seed(4)
+truth <- tibble(x = seq(0, 1, length.out = 200), y = sin(2 * pi * x))
+train <- tibble(x = seq(0, 1, length.out = 10), y = sin(2 * pi * x) + rnorm(10, 0, .25))
+test  <- tibble(x = runif(100), y = sin(2 * pi * x) + rnorm(100, 0, .25))
+ggplot(train, aes(x, y)) + geom_line(data = truth, colour = "seagreen") +
+  geom_point(size = 4, shape = 1, stroke = 1.5, colour = "blue") + theme_bw(base_size = 20)
+```
+
+Idea for this example: Dennis Barbour
+
+## I could fit a line using any number of parameters
+
+```{r}
+#| echo: false
+#| fig-height: 6
+polyfit <- function(m) if (m == 0) lm(y ~ 1, train) else lm(y ~ poly(x, m), train)
+map_dfr(c(0, 1, 3, 9), \(m) mutate(truth, fit = predict(polyfit(m), truth), M = paste("M =", m))) %>%
+  ggplot(aes(x, y)) + geom_line(colour = "seagreen") + geom_line(aes(y = fit), colour = "red", linewidth = 1) +
+  geom_point(data = train, size = 3, shape = 1, stroke = 1.2, colour = "blue") +
+  facet_wrap(~M) + coord_cartesian(ylim = c(-1.6, 1.6)) + theme_bw(base_size = 20)
+```
+
+## Why not use all 9?
+
+:::: columns
+::: {.column width="35%"}
+-   Overfitting
+-   What would happen if I used a NEW dataset instead of the training dataset?
+:::
+
+::: {.column width="65%"}
+```{r}
+#| echo: false
+#| fig-height: 6
+rmse <- function(m, d) sqrt(mean((d$y - predict(polyfit(m), d))^2))
+tibble(M = 0:9) %>%
+  mutate(Training = map_dbl(M, rmse, d = train), Test = map_dbl(M, rmse, d = test)) %>%
+  pivot_longer(-M, names_to = "data", values_to = "RMSE") %>%
+  ggplot(aes(M, RMSE, colour = data)) + geom_line(linewidth = 1) + geom_point(size = 3) +
+  scale_x_continuous(breaks = 0:9) + coord_cartesian(ylim = c(0, 1.2)) +
+  labs(x = "M (degree of polynomial)", colour = NULL) +
+  theme_bw(base_size = 20) + theme(legend.position = "top")
+```
+:::
+::::
+
+## Example of testing hypotheses
+
+Is it one brain network or two? Which model is better?
+
+![](img/sem/brain-networks.png){fig-align="center" height="480"}
+
+## Fit measures: there are too many {.smaller}
+
+| Measure | What it is | Rule of thumb |
+|---|---|---|
+| Chi-squared test | Observed = model-implied matrix? Fine, but has problems (e.g., big N) | want *p* \> .05 |
+| Comparative Fit Index (CFI) | Hypothesized vs. "baseline" model | Bigger is better, \> .90 |
+| Tucker Lewis Index (TLI) | Hypothesized vs. "baseline" model | Bigger is better, \> .90 |
+| Root Mean Square Error of Approx. (RMSEA) | Compared to a "perfect" model; absolute fit | Smaller is better, \< .08 |
+| Standardized Root Mean Square Residual (SRMR) | Compared to a "perfect" model; absolute fit | Smaller is better, \< .08 |
+| Akaike and Bayesian Information Criteria (AIC, BIC) | Combo of model complexity and performance | Smallest wins; the value itself is meaningless |
+
+## Part 2 {.center}
+
+## Quick recap
+
+-   Squares? Circles? Straight arrows? Curved arrows?
+-   What are the relationships between observed items and latent variables?
+-   What are the relationships amongst latent variables?
+-   What are we comparing when we ask whether a model "fits"?
+
+## A summary from Shenyang Guo, Professor of Social Work
+
+-   The goal: based on the theoretical model, you want to come up with a meaningful and parsimonious model.
+-   The model-fit indices for your final model should indicate that your model has a reasonably good fit.
+-   You should test several competing models
+-   You are not compelled to eliminate all nonsignificant paths.
+
+## Why use this? {.smaller}
+
+You can have different patterns for item groupings, and latent factors themselves can be correlated or uncorrelated
+
+![](img/sem/patterns.png){fig-align="center" height="500"}
+
+## Why use this? {.smaller}
+
+You can have higher order factors, especially if the latent factors are correlated
+
+![](img/sem/higher-order.png){fig-align="center" height="500"}
+
+## Some conventions
+
+-   Minimum of 3 items per latent factor. 1 or 2 is possible but a pain in the butt.
+-   Latent factors do not inherently have a metric. You need to give it one. There are 2 ways of doing this (R will do this for you, and you can go between them):
+    -   Make the variance of the latent factor equal to 1
+    -   Make one of the factor loadings equal to 1
+
+## Can the model be estimated? {.smaller}
+
+-   You can't estimate more parameters than you have known pieces of data
+-   The known pieces are the unique variances and covariances of your items, **not** your sample size. With $p$ items:
+
+$$\text{knowns} = \frac{p(p+1)}{2}$$
+
+-   3 items: 6 knowns. One factor needs 6 parameters (3 loadings + 3 residuals, factor variance = 1), so *df* = 0 and fit is perfect no matter what
+-   4 items: 10 knowns, 8 parameters, *df* = 2. Now the model can be wrong!
+
+## Example: Singer's RVES {.smaller}
+
+-   A prior study has supported a 6-factor solution to the 26-item data, and the development of the following 6 subscales measuring recent violence exposure:
+    -   F1. Victimized/witnessing at home
+    -   F2. Witnessing at home
+    -   F3. Shooting/knife attack
+    -   F4. Sexual abuse
+    -   F5. Witnessing in neighborhood
+    -   F6. Victimized at school or in neighborhood
+-   Since all factors are correlated (overlapped), we want to know whether or not a further generalizability can be arrived at
+
+## Example: Singer's RVES {.smaller}
+
+:::: columns
+::: {.column width="38%"}
+-   The fit indices for the left figure are better than the right figure. Therefore, we prefer the left figure (aka 2 higher order factors)
+-   If we wanted to create "total" scores, we would need 2 totals, rather than just 1
+:::
+
+::: {.column width="62%"}
+![](img/sem/rves.png)
+:::
+::::
+
+## SEM in R
+
+-   `lavaan` package
+-   Excellent tutorial found here: <https://lavaan.ugent.be/tutorial/>
+-   Step 1: define the model as a text string
+-   Step 2: run a particular function on the defined model
+-   Let's walk through their SEM example together
+-   Graphing is a massive pain in the ass. We will not ask you to graph these. We might ask you to sketch out what you did (PowerPoint, drawing apps etc.)
+
+## The lavaan language
+
+| Symbol | Read it as | Use |
+|---|---|---|
+| `=~` | "is measured by" | latent variable and its items |
+| `~` | "is regressed on" | regression |
+| `~~` | "covaries with" | (co)variances, residual covariances |
+
+## Their example: political democracy {.smaller}
+
+75 developing countries. Does industrialization in 1960 predict democracy in 1960 and 1965?
+
+```{r}
+library(lavaan)
+head(PoliticalDemocracy, 3)
+```
+
+-   `x1`--`x3`: industrialization in 1960
+-   `y1`--`y4`: democracy in 1960
+-   `y5`--`y8`: the same four democracy measures in 1965
+
+## Step 1: define the model
+
+```{r}
+model <- '
+  # measurement model
+    ind60 =~ x1 + x2 + x3
+    dem60 =~ y1 + y2 + y3 + y4
+    dem65 =~ y5 + y6 + y7 + y8
+
+  # regressions
+    dem60 ~ ind60
+    dem65 ~ ind60 + dem60
+
+  # residual correlations (same measure, two years)
+    y1 ~~ y5
+    y2 ~~ y4 + y6
+    y3 ~~ y7
+    y4 ~~ y8
+    y6 ~~ y8
+'
+```
+
+## Step 2: run it
+
+```{r}
+fit <- sem(model, data = PoliticalDemocracy)
+fitMeasures(fit, c("chisq", "df", "pvalue", "cfi", "tli", "rmsea", "srmr"))
+```
+
+Is this a good model?
+
+## What do the paths say?
+
+```{r}
+library(broom)
+tidy(fit) %>%
+  filter(op %in% c("=~", "~")) %>%
+  select(term, estimate, std.error, p.value, std.all) %>%
+  mutate(across(where(is.numeric), \(x) round(x, 2)))
+```
+
+## Comparing models {.smaller}
+
+What if we leave out the residual correlations?
+
+```{r}
+model.simple <- '
+  ind60 =~ x1 + x2 + x3
+  dem60 =~ y1 + y2 + y3 + y4
+  dem65 =~ y5 + y6 + y7 + y8
+  dem60 ~ ind60
+  dem65 ~ ind60 + dem60
+'
+fit.simple <- sem(model.simple, data = PoliticalDemocracy)
+anova(fit, fit.simple)
+```
+
+Which model do you prefer? What does each model claim about the world?
