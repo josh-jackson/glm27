@@ -4,7 +4,7 @@
     "href": "syllabus.html",
     "title": "Syllabus",
     "section": "",
-    "text": "Download syllabus"
+    "text": "Draft. Grading and dates can still change before the first day of class (Wednesday, January 20).\nWhen: Mondays and Wednesdays, 10:00–11:20\nWhere: TBA\nWebsite: https://josh-jackson.github.io/glm27/ (slides, homework, data)\nQuestions: Slack\nInstructors\nAssistant to the instructor\nAbout office hours: no one ever comes to office hours. So ask on Slack, or make an appointment with either of us, and we will be happy to help. If it turns out that everyone wants office hours and no one posts on Slack, we’ll adjust. The point is that we are here to help you, no matter the medium."
   },
   {
     "objectID": "review.html#today",
@@ -3491,5 +3491,47 @@
     "title": "Homework 8: SEM",
     "section": "",
     "text": "Please complete this assignment by creating a new RMarkdown (or Quarto) file. Be sure to include your name in the preamble. Please submit both your .Rmd (or .qmd) and your .html files to Canvas.\nData: hw-9-data.csv"
+  },
+  {
+    "objectID": "syllabus.html#what-is-this-course",
+    "href": "syllabus.html#what-is-this-course",
+    "title": "Syllabus",
+    "section": "What is this course?",
+    "text": "What is this course?\nThe General(ized) Linear Model (GLM) is a family of statistical techniques popular in the social sciences, such as ANOVA, regression, and logistic regression. The main goal is for you to understand the basics and nuances of the GLM. We will also introduce extensions that are common in psychology and neuroscience: structural equation models, multilevel models, Bayesian analyses, and machine learning.\nYou will not be expected to know every detail of every test. By the end of the course you should be able to:\n\nExplain the general framework behind most of the statistical tests used in psychology and neuroscience\nFit these models in R, and simulate data to see how they work\nRead the output and say what it means in plain words\nTell when a model, or the code that made it, is wrong\n\nOther courses on campus cover some of these topics and may focus more on the statistical models themselves. We focus on how the models are used in psychology.\nWhat class looks like: we build a small world where we know the truth, fit a model to it, and see whether the model finds it. Then we break it. Bring your laptop."
+  },
+  {
+    "objectID": "syllabus.html#what-do-you-need",
+    "href": "syllabus.html#what-do-you-need",
+    "title": "Syllabus",
+    "section": "What do you need?",
+    "text": "What do you need?\n\nStatistics: Psych 3000 (Introduction to Psychological Statistics; formerly Psych 300) or its equivalent\nR: you must be proficient in R. Show it by having completed Applied Statistical Analysis with R (Psych 3175/4175), or by completing an assignment from us at least 2 weeks before the semester begins.\nBook (not required): Gelman, Hill, & Vehtari, Regression and Other Stories (ROS). The PDF is free."
+  },
+  {
+    "objectID": "syllabus.html#grading",
+    "href": "syllabus.html#grading",
+    "title": "Syllabus",
+    "section": "Grading",
+    "text": "Grading\nYou can use AI on the homework, so homework is where you practice. Quizzes and check-ins are where you show us what you learned.\n\n\n\nPiece\nShare of grade\n\n\n\n\nQuizzes (8, lowest one dropped)\n45%\n\n\nCheck-ins (2)\n25%\n\n\nHomework (12, lowest one dropped)\n20%\n\n\nParticipation\n10%\n\n\n\nThere are no exams.\n\nQuizzes\nShort quizzes (12 minutes) at the start of class, on paper, with no notes and no AI. You will read output, do a small calculation, sketch something, or fix a wrong sentence. If you understood your own homework, you will be fine. Because we drop your lowest quiz, there are no make-ups.\n\n\nCheck-ins\nTwice a semester you sit down with one of us for 10 minutes and bring one of your own homeworks. We pick a chunk of code and a result, and ask:\n\nWhat does this line do? What would happen without it?\nSay this result in a sentence with no statistics words.\nWhat if we changed something? (another predictor, a centered variable, a different reference group)\n\n\n\nHomework\nHomework is graded complete or incomplete. Complete means you made an honest try at every question, the code runs, and it shows every step: reading in the data, cleaning, analyses, and graphs. Turn in both your .qmd (or .Rmd) and the .html on Canvas.\nHomework is due at the start of class. Each day it is late you lose 5%, up to 5 days. After that it is a 0.\n\n\nParticipation\nThe material can get complicated, so come ready to engage. You get a participation point for each class where you ask or answer at least one question, and we will make sure there are plenty of chances. Excused absences are handled case by case.\n\n\nLetter grades\n\n\n\nGrade\n%\nGrade\n%\nGrade\n%\n\n\n\n\nA\n93 and up\nB−\n80–82.99\nD+\n67–69.99\n\n\nA−\n90–92.99\nC+\n77–79.99\nD\n63–66.99\n\n\nB+\n87–89.99\nC\n73–76.99\nD−\n60–62.99\n\n\nB\n83–86.99\nC−\n70–72.99\nF\nbelow 60\n\n\n\nIf you take the class Pass/No Pass, you need at least 70% to pass.\nSome of you will be unhappy with a grade. Unfortunately, we are not able to change the laws of mathematics, no matter how much we like you. Instead, we build in grace by dropping your lowest quiz and your lowest homework, so everyone gets the same deal. We do not adjust grades."
+  },
+  {
+    "objectID": "syllabus.html#using-ai",
+    "href": "syllabus.html#using-ai",
+    "title": "Syllabus",
+    "section": "Using AI",
+    "text": "Using AI\nAI tools are wonderful for writing code quickly (rather than going down crazy rabbit holes), and people use them all the time outside the classroom. It would be crazy not to make them part of your learning. That said, they still give you wrong code, and wrong code often runs just fine.\n\nYou may use AI on homework. Say which tool you used and what for, and include a link to the conversation. We can show you how to copy the link. When in doubt, over-share.\nIf you used AI and don’t say so, we will treat it as an academic integrity violation.\nYou own every line you turn in. It is your job to make sure the code runs and gives the right answer. In quizzes and check-ins you will explain work like it without help.\nNo AI in quizzes or check-ins.\nNot sure whether something is allowed? Ask us."
+  },
+  {
+    "objectID": "syllabus.html#schedule",
+    "href": "syllabus.html#schedule",
+    "title": "Syllabus",
+    "section": "Schedule",
+    "text": "Schedule\nThis is an approximate schedule. Topics and dates may shift, and we will tell you when they do. Readings are chapters in Regression and Other Stories unless noted, and are optional.\n\n\n\n\n\n\n\n\n\nDate\nTopic\nReading\nDue / in class\n\n\n\n\nWed Jan 20\nWhat are models?\n\nUngraded concept check\n\n\nMon Jan 25\nGLM basics\nCh. 6\n\n\n\nWed Jan 27\nGLM basics II\nCh. 7\nR Refresher due\n\n\nMon Feb 1\nGLM basics III: variance and fit\nCh. 8\nHW 2 due\n\n\nWed Feb 3\nGLM basics III: multiple regression\nCh. 10\nHW 3 due · Quiz 1\n\n\nMon Feb 8\nInteractions\nCh. 10\n\n\n\nWed Feb 10\nInteractions II\nCh. 10\nHW 4 due\n\n\nMon Feb 15\nInteractions II: factorial designs\n\nHW 4.5 due · Quiz 2\n\n\nWed Feb 17\nReview\n\n\n\n\nMon Feb 22\nDiagnostics\nCh. 11\nHW 5 due · Quiz 3\n\n\nWed Feb 24\nCausal models\nCh. 18\n\n\n\nMon Mar 1\np-values\nCh. 4\nFactorial HW due\n\n\nWed Mar 3\nBootstrapping and permutation\nCh. 5\n\n\n\nMon Mar 8\nPower and polynomials\nCh. 16\nResampling HW due · Quiz 4\n\n\nWed Mar 10\nCheck-ins\n\nCheck-in 1\n\n\nMar 15, 17\nSpring break, no class\n\n\n\n\nMon Mar 22\nStructural equation models (SEM)\nKline (provided)\n\n\n\nWed Mar 24\nSEM in R\n\n\n\n\nMon Mar 29\nMultilevel models (MLM)\nCh. 22\nHW 8 (SEM) due · Quiz 5\n\n\nWed Mar 31\nMultilevel models\n\n\n\n\nMon Apr 5\nMultilevel models: reading output\n\n\n\n\nWed Apr 7\nLogistic regression\nCh. 13\nHW 6/7 (MLM) due · Quiz 6\n\n\nMon Apr 12\nLogistic regression\nCh. 14\n\n\n\nWed Apr 14\nBayes\nCh. 9\nHW 9 due · Quiz 7\n\n\nMon Apr 19\nBayes\n\n\n\n\nWed Apr 21\nMachine learning\nYarkoni & Westfall (2017)\n\n\n\nMon Apr 26\nGuest lecture or catch-up\n\n\n\n\nWed Apr 28\nCheck-ins\n\nHW 10 due · Quiz 8 · Check-in 2\n\n\nMon May 3\nWrap-up\n\nUngraded concept check"
+  },
+  {
+    "objectID": "syllabus.html#policies-and-resources",
+    "href": "syllabus.html#policies-and-resources",
+    "title": "Syllabus",
+    "section": "Policies and resources",
+    "text": "Policies and resources\nAcademic integrity. Cheating, plagiarizing, forgery, or giving false information to the University can lead to failing the class, suspension, or expulsion. See the Student Conduct Code.\nAccommodations. Contact Disability Resources (disabilityresources@wustl.edu, 314-935-5970), and let us know as soon as possible. Once we have your accommodation letter, we can plan together, including extra time on quizzes.\nMental and physical health. Student Health Center, 314-935-6666.\nEmergencies on campus. WashU Police, 314-935-5555.\nRelationship or sexual violence, sexual harassment, and stalking.\n\nConfidential (some limited information may be shared as needed with the appropriate administrator): the RSVP Center, rsvpcenter@wustl.edu, 314-935-3445\nTitle IX Office: Jessica Kennedy, Director & Title IX Coordinator, jwkennedy@wustl.edu, 314-935-3118\n\nYou can always come talk to us. Period. But if you tell us about child abuse, suicidal tendencies, sexual assault, sexual discrimination, sexual harassment, dating violence, domestic violence, or stalking, we are required to report it to the appropriate administrators. The University tries to keep things confidential, but some information may need to be shared when it is a matter of safety."
   }
 ]

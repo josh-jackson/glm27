@@ -1,46 +1,165 @@
 ---
-title: Syllabus
-description: "Psych 3890"
-engine: knitr
-freeze: false
-Syllabus:
-  pdf: "Syllabus_Psych3890_19Feb.pdf"
+title: "Syllabus"
+subtitle: "Psych 3890 · Advanced Psychological Statistics: The General Linear Model and Beyond · Spring 2027"
 ---
 
-```{css, echo=FALSE}
-#title-block-header .description {
-    display: none;
-}
-```
-
-```{css echo=FALSE}
-.embed-container {
-    position: relative;
-    padding-bottom: 129%;
-    height: 0;
-    overflow: hidden;
-    max-width: 100%;
-}
-
-.embed-container iframe,
-.embed-container object,
-.embed-container embed {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
-```
-
 ```{=html}
-<p class="text-center">
-  <a class="btn btn-primary btn-lg syllabus-download" href="Syllabus_Psych3890_19Feb.pdf" target="_blank">
-    <i class="fa-solid fa-file-arrow-down"></i>&ensp;Download syllabus
-  </a>
-</p>
-
-<div class="embed-container">
-  <iframe src="Syllabus_Psych3890_19Feb.pdf" style="border: 0.5px"></iframe>
-</div>
+<style>
+main strong { font-weight: 700; }
+main table td, main table th { padding: .35rem .6rem !important; }
+</style>
 ```
+
+::: {.callout-note appearance="simple"}
+**Draft.** Grading and dates can still change before the first day of class (Wednesday, January 20).
+:::
+
+**When:** Mondays and Wednesdays, 10:00--11:20\
+**Where:** TBA\
+**Website:** <https://josh-jackson.github.io/glm27/> (slides, homework, data)\
+**Questions:** [Slack](https://glmbeyond.slack.com)
+
+**Instructors**
+
+-   **Shelly Cooper, PhD** (she/her) · <shelly.cooper@wustl.edu> · Somers Family Hall 453A & Zoom · office hours TBA, or [make an appointment](https://calendly.com/shelly-cooper/30min)
+-   **Joshua Jackson, PhD** (he/him) · <j.jackson@wustl.edu> · Somers Family Hall 315B · office hours TBA, or [make an appointment](https://calendly.com/j-jackson)
+
+**Assistant to the instructor**
+
+-   **Jannah Moussaoui** · contact details and office hours TBA
+
+**About office hours:** no one ever comes to office hours. So ask on Slack, or make an appointment with either of us, and we will be happy to help. If it turns out that everyone wants office hours and no one posts on Slack, we'll adjust. The point is that we are here to help you, no matter the medium.
+
+## What is this course?
+
+The General(ized) Linear Model (GLM) is a family of statistical techniques popular in the social sciences, such as ANOVA, regression, and logistic regression. The main goal is for you to understand the basics and nuances of the GLM. We will also introduce extensions that are common in psychology and neuroscience: structural equation models, multilevel models, Bayesian analyses, and machine learning.
+
+You will not be expected to know every detail of every test. By the end of the course you should be able to:
+
+1.  Explain the general framework behind most of the statistical tests used in psychology and neuroscience
+2.  Fit these models in R, and simulate data to see how they work
+3.  Read the output and say what it means in plain words
+4.  Tell when a model, or the code that made it, is wrong
+
+Other courses on campus cover some of these topics and may focus more on the statistical models themselves. We focus on how the models are used in psychology.
+
+**What class looks like:** we build a small world where we know the truth, fit a model to it, and see whether the model finds it. Then we break it. Bring your laptop.
+
+## What do you need?
+
+-   **Statistics:** Psych 3000 (Introduction to Psychological Statistics; formerly Psych 300) or its equivalent
+-   **R:** you must be proficient in R. Show it by having completed Applied Statistical Analysis with R (Psych 3175/4175), or by completing an assignment from us at least 2 weeks before the semester begins.
+-   **Book (not required):** Gelman, Hill, & Vehtari, *Regression and Other Stories* (ROS). [The PDF is free](https://avehtari.github.io/ROS-Examples/).
+
+## Grading
+
+You can use AI on the homework, so homework is where you practice. Quizzes and check-ins are where you show us what you learned.
+
+| Piece | Share of grade |
+|:---|---:|
+| Quizzes (8, lowest one dropped) | 45% |
+| Check-ins (2) | 25% |
+| Homework (12, lowest one dropped) | 20% |
+| Participation | 10% |
+
+There are no exams.
+
+### Quizzes
+
+Short quizzes (12 minutes) at the start of class, on paper, with no notes and no AI. You will read output, do a small calculation, sketch something, or fix a wrong sentence. If you understood your own homework, you will be fine. Because we drop your lowest quiz, there are no make-ups.
+
+### Check-ins
+
+Twice a semester you sit down with one of us for 10 minutes and bring one of your own homeworks. We pick a chunk of code and a result, and ask:
+
+1.  What does this line do? What would happen without it?
+2.  Say this result in a sentence with no statistics words.
+3.  What if we changed something? (another predictor, a centered variable, a different reference group)
+
+### Homework
+
+Homework is graded complete or incomplete. Complete means you made an honest try at every question, the code runs, and it shows every step: reading in the data, cleaning, analyses, and graphs. Turn in both your `.qmd` (or `.Rmd`) and the `.html` on Canvas.
+
+Homework is due at the start of class. Each day it is late you lose 5%, up to 5 days. After that it is a 0.
+
+### Participation
+
+The material can get complicated, so come ready to engage. You get a participation point for each class where you ask or answer at least one question, and we will make sure there are plenty of chances. Excused absences are handled case by case.
+
+### Letter grades
+
+| Grade | % | Grade | % | Grade | % |
+|:--|:--|:--|:--|:--|:--|
+| A | 93 and up | B− | 80--82.99 | D+ | 67--69.99 |
+| A− | 90--92.99 | C+ | 77--79.99 | D | 63--66.99 |
+| B+ | 87--89.99 | C | 73--76.99 | D− | 60--62.99 |
+| B | 83--86.99 | C− | 70--72.99 | F | below 60 |
+
+If you take the class Pass/No Pass, you need at least 70% to pass.
+
+Some of you will be unhappy with a grade. Unfortunately, we are not able to change the laws of mathematics, no matter how much we like you. Instead, we build in grace by dropping your lowest quiz and your lowest homework, so everyone gets the same deal. **We do not adjust grades.**
+
+## Using AI
+
+AI tools are wonderful for writing code quickly (rather than going down crazy rabbit holes), and people use them all the time outside the classroom. It would be crazy not to make them part of your learning. That said, they still give you *wrong* code, and wrong code often runs just fine.
+
+-   **You may use AI on homework.** Say which tool you used and what for, and include a link to the conversation. We can show you how to copy the link. When in doubt, over-share.
+-   **If you used AI and don't say so,** we will treat it as an academic integrity violation.
+-   **You own every line you turn in.** It is your job to make sure the code runs and gives the right answer. In quizzes and check-ins you will explain work like it without help.
+-   **No AI in quizzes or check-ins.**
+-   Not sure whether something is allowed? Ask us.
+
+## Schedule
+
+This is an *approximate* schedule. Topics and dates may shift, and we will tell you when they do. Readings are chapters in *Regression and Other Stories* unless noted, and are optional.
+
+| Date | Topic | Reading | Due / in class |
+|:-----|:---------|:------|:----------|
+| Wed Jan 20 | What are models? | | Ungraded concept check |
+| Mon Jan 25 | GLM basics | Ch. 6 | |
+| Wed Jan 27 | GLM basics II | Ch. 7 | R Refresher due |
+| Mon Feb 1 | GLM basics III: variance and fit | Ch. 8 | HW 2 due |
+| Wed Feb 3 | GLM basics III: multiple regression | Ch. 10 | HW 3 due · **Quiz 1** |
+| Mon Feb 8 | Interactions | Ch. 10 | |
+| Wed Feb 10 | Interactions II | Ch. 10 | HW 4 due |
+| Mon Feb 15 | Interactions II: factorial designs | | HW 4.5 due · **Quiz 2** |
+| Wed Feb 17 | Review | | |
+| Mon Feb 22 | Diagnostics | Ch. 11 | HW 5 due · **Quiz 3** |
+| Wed Feb 24 | Causal models | Ch. 18 | |
+| Mon Mar 1 | *p*-values | Ch. 4 | Factorial HW due |
+| Wed Mar 3 | Bootstrapping and permutation | Ch. 5 | |
+| Mon Mar 8 | Power and polynomials | Ch. 16 | Resampling HW due · **Quiz 4** |
+| Wed Mar 10 | Check-ins | | **Check-in 1** |
+| *Mar 15, 17* | *Spring break, no class* | | |
+| Mon Mar 22 | Structural equation models (SEM) | Kline (provided) | |
+| Wed Mar 24 | SEM in R | | |
+| Mon Mar 29 | Multilevel models (MLM) | Ch. 22 | HW 8 (SEM) due · **Quiz 5** |
+| Wed Mar 31 | Multilevel models | | |
+| Mon Apr 5 | Multilevel models: reading output | | |
+| Wed Apr 7 | Logistic regression | Ch. 13 | HW 6/7 (MLM) due · **Quiz 6** |
+| Mon Apr 12 | Logistic regression | Ch. 14 | |
+| Wed Apr 14 | Bayes | Ch. 9 | HW 9 due · **Quiz 7** |
+| Mon Apr 19 | Bayes | | |
+| Wed Apr 21 | Machine learning | Yarkoni & Westfall (2017) | |
+| Mon Apr 26 | Guest lecture or catch-up | | |
+| Wed Apr 28 | Check-ins | | HW 10 due · **Quiz 8** · **Check-in 2** |
+| Mon May 3 | Wrap-up | | Ungraded concept check |
+
+: {tbl-colwidths="[17,33,20,30]"}
+
+## Policies and resources
+
+**Academic integrity.** Cheating, plagiarizing, forgery, or giving false information to the University can lead to failing the class, suspension, or expulsion. See the [Student Conduct Code](https://studentconduct.washu.edu/policy/student-conduct-code/).
+
+**Accommodations.** Contact [Disability Resources](https://disability.washu.edu/) (<disabilityresources@wustl.edu>, 314-935-5970), and let us know as soon as possible. Once we have your accommodation letter, we can plan together, including extra time on quizzes.
+
+**Mental and physical health.** [Student Health Center](https://studenthealthcenter.washu.edu/), 314-935-6666.
+
+**Emergencies on campus.** WashU Police, 314-935-5555.
+
+**Relationship or sexual violence, sexual harassment, and stalking.**
+
+-   Confidential (some limited information may be shared as needed with the appropriate administrator): the [RSVP Center](https://rsvpcenter.washu.edu/), <rsvpcenter@wustl.edu>, 314-935-3445
+-   [Title IX Office](https://titleix.washu.edu/): Jessica Kennedy, Director & Title IX Coordinator, <jwkennedy@wustl.edu>, 314-935-3118
+
+You can always come talk to us. Period. But if you tell us about child abuse, suicidal tendencies, sexual assault, sexual discrimination, sexual harassment, dating violence, domestic violence, or stalking, we are required to report it to the appropriate administrators. The University tries to keep things confidential, but some information may need to be shared when it is a matter of safety.

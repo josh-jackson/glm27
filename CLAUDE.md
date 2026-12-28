@@ -5,7 +5,7 @@
 Quarto website: lectures are revealjs decks with live R code, homework are Quarto docs. Audience: students who have had one statistics course and are new to regression in R.
 
 ## Layout
-- `_quarto.yml` (navbar: Home, Lectures, Homework, Syllabus; lux theme). `index.qmd`, `lectures.qmd`, `homework.qmd`, `syllabus.qmd` (embeds a PDF).
+- `_quarto.yml` (navbar: Home, Lectures, Homework, Syllabus; lux theme). `index.qmd`, `lectures.qmd`, `homework.qmd`, `syllabus.qmd` (a normal page; its schedule must match `lectures.qmd`, `homework.qmd` and the quiz dates).
 - Lectures: file numbers do NOT match teaching order; `lectures.qmd` has the order. Every deck is linked.
 - Homework: `homework.qmd` has the order. `5-hw.qmd` exists but isn't linked.
 - `pvalues.qmd` and `8-sem.qmd` were rebuilt in Dec 2026 from Keynote PDFs; figures in `img/`.
