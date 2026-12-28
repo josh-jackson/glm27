@@ -1,0 +1,19 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+/.quarto/
+.DS_Store
+.Rapp.history
+
+# Cached model fits: kept locally (needed to render), not in git.
+# 2026 originals are also in Box: GLM_3890/2026
+*.rds
+
+# Machine-specific Quarto settings (points renders at CRAN R, not Homebrew R)
+_environment.local
+
+/_*.local
+
+**/*.quarto_ipynb
