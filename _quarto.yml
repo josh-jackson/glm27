@@ -1,21 +1,28 @@
 project:
   type: website
+  render:
+    - "*.qmd"
+  resources:
+    - "*.csv"
+    - Dawtry2015-PS.pdf
+    - .nojekyll
 
 website:
-  title: "GLM 2026"
+  title: "GLM Spring 2027"
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - lectures.qmd
-      - homework.qmd
-      - syllabus.qmd
+      - href: lectures.qmd
+        text: Lectures
+      - href: homework.qmd
+        text: Homework
+      - href: syllabus.qmd
+        text: Syllabus
 
 format:
   html:
     theme: lux
-    css: styles.css
     toc: true
 
-editor: visual
-
+editor: source

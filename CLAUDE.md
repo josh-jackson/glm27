@@ -1,0 +1,26 @@
+# Psych 3890 (GLM) — course website
+
+"Advanced Psychological Statistics: The General Linear Model and Beyond", Spring 2027, Mon/Wed 10:00–11:20. Co-taught with another instructor who does not edit this repo. Started from the 2026 files (first commit = unchanged 2026 copy).
+
+Quarto website: lectures are revealjs decks with live R code, homework are Quarto docs. Audience: students who have had one statistics course and are new to regression in R.
+
+## Layout
+- `_quarto.yml` (navbar: Home, Lectures, Homework, Syllabus; lux theme). `index.qmd`, `lectures.qmd`, `homework.qmd`, `syllabus.qmd` (embeds a PDF).
+- Lectures: file numbers do NOT match teaching order; `lectures.qmd` has the order. `power.qmd` exists but isn't linked.
+- Homework: `homework.qmd` has the order. `5-hw.qmd`, `7-hw.qmd` and `10-hw.qmd` exist but aren't linked.
+- `pvalues.qmd` and `8-sem.qmd` were rebuilt in Dec 2026 from Keynote PDFs; figures in `img/`.
+- Data: CSVs in the top folder, served on the site; decks and homework use local copies, never links to old repos.
+- `*.rds` fits are gitignored (kept on this Mac, originals in Box). Never delete them; don't refit long models without asking.
+- `_site/` is rendered locally and committed; `.github/workflows/publish.yml` uploads it to GitHub Pages on push to main (no build on GitHub).
+
+## Conventions
+- tidyverse, broom, lavaan, lme4, brms; avoid deprecated functions.
+- Deck front matter: `scrollable: true`; long slides get `{.smaller}`. Don't turn on global `code-fold`.
+- Tone: conversational, a bit irreverent. Keep it.
+
+## Workflow
+- Read `PROJECT_STATUS.md` first; update it after each completed task and commit it with the work.
+- Planning notes are in the Obsidian vault: `Teaching/General Linear Model/`.
+- Render one file: `quarto render <file>.qmd`; whole site: `quarto render` (about 3 minutes). `_environment.local` (gitignored) points Quarto at CRAN R.
+- **Never push without asking**: pushing publishes to students. Commit in small, described steps.
+- **Public repo:** never commit grades, student names or work, quiz questions, answer keys, or private submission links. Quizzes and keys live in Box, not here.
