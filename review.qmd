@@ -3,193 +3,181 @@ title: "Review"
 format:
   revealjs:
     slide-number: true
+    auto-stretch: false
     scrollable: true
     code-summary: Show the code
 execute:
   echo: true
+  message: false
+  warning: false
 editor: source
 ---
 
-```{r, echo = F, warning = F, message = F}
+## Today
+
+```{r}
+#| include: false
 library(tidyverse)
-library(psych)
+library(broom)
 library(ggeffects)
+theme_set(theme_bw(base_size = 20))
+nhanes <- read.csv("nhanes_small.csv") %>% na.omit() %>% mutate(Gender = factor(Gender), Smoke100n = factor(Smoke100n))
 ```
+
+1.  **Which world is it?** We made the data. You work out how.
+2.  **Real data.** Five models of weight, read out loud
+
+For every model: write the equation, interpret each number, sketch the picture
+
+## Which world is it?
+
+Six datasets, six recipes. Match them up.
 
 ```{r}
-#| code-fold: true
-nhanes = read.csv("nhanes_small.csv")
-nhanes = na.omit(nhanes)
-
-describe(nhanes)
-
+#| echo: false
+#| fig-width: 12
+#| fig-height: 6.2
+set.seed(7)
+n <- 200
+w <- tibble(x = rnorm(n), g = rep(0:1, n / 2), e = rnorm(n, 0, .7)) %>%
+  mutate(A = 1 + e, B = 1 + .9 * x + e, C = 1 + 2 * g + e, D = 1 + .9 * x + 2 * g + e, E = 1 + .9 * x - 1.8 * x * g + e, `F` = 1 + .9 * x * g + e) %>%
+  pivot_longer(A:`F`, names_to = "world", values_to = "y")
+ggplot(w, aes(x, y, colour = factor(g))) + geom_point(alpha = .5) + facet_wrap(~world) + labs(colour = "Group")
 ```
 
-------------------------------------------------------------------------
+## The recipes {.smaller}
+
+| | Recipe |
+|---|---|
+| 1 | `y = 1 + .9*x + e` |
+| 2 | `y = 1 + .9*x*g + e` |
+| 3 | `y = 1 + e` |
+| 4 | `y = 1 + .9*x + 2*g + e` |
+| 5 | `y = 1 + .9*x - 1.8*x*g + e` |
+| 6 | `y = 1 + 2*g + e` |
+
+For each: what would `lm(y ~ x * g)` report for its four coefficients?
+
+## Answers
 
 ```{r}
-#| code-fold: true
-summary(lm(Weight ~ Age, data = nhanes))
+w %>% group_by(world) %>% group_modify(\(d, k) tidy(lm(y ~ x * g, d))) %>%
+  select(world, term, estimate) %>%
+    pivot_wider(names_from = term, values_from = estimate) %>%
+  mutate(across(where(is.numeric), \(v) round(v, 1)))
 ```
 
-------------------------------------------------------------------------
+A = 3, B = 1, C = 6, D = 4, E = 5, F = 2
+
+## Real data: NHANES
+
+```{r}
+nhanes %>% select(Weight, Age, Poverty, Gender, Smoke100n) %>% summary()
+```
+
+`Weight` in kilograms. `Poverty`: ratio of family income to the poverty line (higher = more income). `Smoke100n`: smoked at least 100 cigarettes.
+
+## One continuous predictor {.smaller}
 
 For 1 predictor, this is the same as a \_\_\_\_
 
-```{r, message=FALSE}
-#| code-fold: true
-ggplot(data = nhanes, aes(x = Age, y = Weight)) +
-  geom_point(color = "cornflowerblue") +
-  geom_smooth(method = "lm") +
-  theme_classic(base_size = 18)
+```{r}
+tidy(lm(Weight ~ Age, data = nhanes))
 ```
-
-------------------------------------------------------------------------
 
 ```{r}
 #| code-fold: true
-summary(lm(Weight ~ Smoke100n, data = nhanes))
+#| fig-height: 3.3
+ggplot(nhanes, aes(Age, Weight)) + geom_point() + geom_smooth(method = "lm")
 ```
 
-------------------------------------------------------------------------
+## One categorical predictor {.smaller}
 
-```{r, message=FALSE}
-#| code-fold: true
-ggplot(data = nhanes, aes(x = Smoke100n, y = Weight)) +
-  geom_dotplot(binaxis = "y", stackdir = "center",
-               aes(fill = Smoke100n)) +
-  stat_summary(fun=mean, geom="point", shape=18,
-               size=3, color="black") +
-  theme_classic(base_size = 18)
+This is the same as a \_\_\_\_
 
+```{r}
+tidy(lm(Weight ~ Smoke100n, data = nhanes))
 ```
-
-------------------------------------------------------------------------
 
 ```{r}
 #| code-fold: true
-summary(lm(Weight ~ Age + Poverty, data = nhanes))
+#| fig-height: 3.3
+ggplot(nhanes, aes(Smoke100n, Weight)) + geom_jitter(width = .1, alpha = .5) + stat_summary(fun.data = mean_cl_normal, colour = "red", size = 1)
 ```
 
-------------------------------------------------------------------------
+## Two predictors {.smaller}
+
+```{r}
+covar.model <- lm(Weight ~ Age + Poverty, data = nhanes)
+tidy(covar.model)
+```
 
 ```{r}
 #| code-fold: true
-covar.model = lm(Weight ~ Age + Poverty, data = nhanes)
-
-output = predict_response(covar.model, terms = "Poverty")
-
-output
+#| fig-height: 2.8
+plot(predict_response(covar.model, terms = "Poverty"), show_data = TRUE) + theme_bw(base_size = 20)
 ```
 
-------------------------------------------------------------------------
+What is Age set to when we draw this line?
+
+## Continuous by continuous {.smaller}
 
 ```{r}
-tibble(output)
+cont.inter <- lm(Weight ~ Age * Poverty, data = nhanes)
+tidy(cont.inter)
 ```
-
-------------------------------------------------------------------------
 
 ```{r}
 #| code-fold: true
-ggplot(data = output, aes(x = x, y = predicted)) +
-  geom_smooth(method = "lm") +
-  geom_point(data = nhanes, aes(x = Poverty, y = Weight)) +
-  theme_classic(base_size = 18) + xlab("Poverty") + ylab("Weight")
+#| fig-height: 3.1
+plot(predict_response(cont.inter, terms = c("Age", "Poverty [meansd]")), show_data = TRUE) + theme_bw(base_size = 20)
 ```
 
-------------------------------------------------------------------------
+## Continuous by categorical {.smaller}
+
+```{r}
+mixed.inter <- lm(Weight ~ Age * Gender, data = nhanes)
+tidy(mixed.inter)
+```
 
 ```{r}
 #| code-fold: true
-summary(lm(Weight ~ Age * Poverty, data = nhanes))
+#| fig-height: 3.1
+plot(predict_response(mixed.inter, terms = c("Age", "Gender")), show_data = TRUE) + theme_bw(base_size = 20)
 ```
 
-------------------------------------------------------------------------
+## Categorical by categorical {.smaller}
+
+```{r}
+cat.inter <- lm(Weight ~ Gender * Smoke100n, data = nhanes)
+tidy(cat.inter)
+```
 
 ```{r}
 #| code-fold: true
-cont.inter = lm(Weight ~ Age * Poverty, data = nhanes)
-
-output.cont.inter = predict_response(cont.inter, terms = c("Age", "Poverty [meansd]"))
-
-output.cont.inter
-
+#| fig-height: 2.6
+plot(predict_response(cat.inter, terms = c("Gender", "Smoke100n"))) + theme_bw(base_size = 20)
 ```
 
-------------------------------------------------------------------------
+Work out all four group means from the four coefficients
+
+## What if we ran this study again?
+
+Pretend our Age model is the truth. Simulate new studies **from the model**, and refit.
 
 ```{r}
-tibble(output.cont.inter)
+set.seed(10)
+m <- lm(Weight ~ Age, data = nhanes)
+again <- map_dbl(simulate(m, nsim = 1000),
+                 \(new_y) coef(lm(new_y ~ nhanes$Age))[2])
+c(sd_of_slopes = sd(again), reported_SE = tidy(m)$std.error[2])
 ```
 
-------------------------------------------------------------------------
+Any model can make data. `simulate()` works on almost everything we'll fit this semester.
 
-```{r}
-#| code-fold: true
-plot(output.cont.inter, show_data = TRUE)
-```
+## Your turn: stump your neighbor
 
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-summary(lm(Weight ~ Age * Gender, data = nhanes))
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-mixed.inter = lm(Weight ~ Age * Gender, data = nhanes)
-
-output.mixed.inter = predict_response(mixed.inter, terms = c("Age", "Gender"))
-
-output.mixed.inter
-```
-
-------------------------------------------------------------------------
-
-```{r}
-tibble(output.mixed.inter)
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-plot(output.mixed.inter, show_data = TRUE)
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-summary(lm(Weight ~ Gender * Smoke100n, data = nhanes))
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-nhanes$Gender = factor(nhanes$Gender)
-nhanes$Smoke100n = factor(nhanes$Smoke100n)
-cat.inter = lm(Weight ~ Gender * Smoke100n, data = nhanes)
-
-output.cat.inter = predict_response(cat.inter, terms = c("Gender", "Smoke100n"))
-
-output.cat.inter
-```
-
-------------------------------------------------------------------------
-
-```{r}
-tibble(output.cat.inter)
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-plot(output.cat.inter)
-```
+1.  Pick $b_0$, $b_1$, $b_2$, $b_3$ and sigma. Write them down and hide them.
+2.  Simulate 200 people and send your neighbor **only** the data
+3.  They fit a model and guess your five numbers
+4.  Who was off by more than 2 standard errors? Should anyone be?

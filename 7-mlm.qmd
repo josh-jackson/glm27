@@ -3,358 +3,377 @@ title: "Multilevel models (MLM)"
 format:
   revealjs:
     slide-number: true
+    auto-stretch: false
     scrollable: true
     code-summary: Show the code
 execute:
   echo: true
+  message: false
+  warning: false
 editor: source
 ---
 
-![](chelsea.jpeg)
+##
+
+![](chelsea.jpeg){.r-stretch}
 
 ## MLM
 
--   We will use MLM anytime we have more than one observation of the DV per group (e.g., per person), because observations from the same group are dependent.
+```{r}
+#| include: false
+library(tidyverse)
+library(broom)
+theme_set(theme_bw(base_size = 20))
+library(lme4)
+library(patchwork)
+```
 
--   Observations nested within people; dyads within a relationship; children in classrooms; members within family; ...
+-   We use MLM anytime we have more than one observation of the DV per group (e.g., per person), because observations from the same group are dependent
+-   Observations nested within people; people within a relationship; children in classrooms; members within a family; ...
+-   When we have such designs we violate the independence assumption. (Remember the crash test? That one was *bad*.)
 
--   When we have such designs we violate standard assumptions in regression
+Two options: (1) collapse and average, or (2) model every observation, nested in its person. Let's see what (1) can hide.
 
-## Handling multiple DVs?
+## Build it: does studying help?
 
-What if people had more than 1 DV, like we do with time? What do you do with multiple items, multiple trials, multiple \_\_\_\_\_?
+5 students, tested several times. The truth: **studying helps** (+1 point per hour). But students who find the class hard study more.
 
-Two options: (1) collapse and average across them, or (2) model every observation, nested in its person (MLM). The next slides show what (1) can hide.
+```{r}
+set.seed(77)
+students <- tibble(ID = factor(1:5), usual_study = 2:6,
+                   ability = 10 - 2 * usual_study)
+simp <- students %>% uncount(12) %>%
+  mutate(study = usual_study + rnorm(n(), 0, .6),
+         score = ability + 1 * study + rnorm(n(), 0, .4))
+```
 
-## Example
+What will the plot look like?
+
+## What do you see?
 
 ```{r}
 #| code-fold: true
-library(tidyverse)
-library(broom)
-
-simp<- tribble(
-  ~ID, ~group,  ~test.score, ~study,
-1,1,5,1,
-2,1,7,3,
-3,2,4,2,
-4,2,6,4,
-5,3,3,3,
-6,3,5,5,
-7,4,2,4,
-8,4,4,6,
-9,5,1,5,
-10,5,3,7)
+#| fig-width: 13
+#| fig-height: 3.7
+p <- ggplot(simp, aes(study, score)) + theme(legend.position = "none")
+avg <- simp %>% group_by(ID) %>% summarise(study = mean(study), score = mean(score))
+(p + geom_point(size = 2) + geom_smooth(method = lm, se = FALSE) + ggtitle("Ignore the students")) +
+  (p + geom_point(data = avg, size = 5) + geom_smooth(data = avg, method = lm, se = FALSE) + ggtitle("Average each student")) +
+  (p + geom_point(aes(colour = ID), size = 2) + geom_smooth(aes(colour = ID), method = lm, se = FALSE) + ggtitle("Look within students"))
 ```
 
-```{r, echo=FALSE}
-simp %>% 
-ggplot(aes(x=study, y=test.score)) +
-    geom_point(aes(colour = factor(group))) + theme(legend.position = "none")
-```
-
-------------------------------------------------------------------------
-
-```{r, echo = FALSE}
-simp.1<- tribble(
-  ~ID, ~group,  ~test.score, ~study,
-  1,1,6,2,
-  2,2,5,3,
-  3,3,4,4,
-  4,4,3,5,
-  5,5,2,6)
-```
-
-```{r, echo=FALSE}
-simp.1 %>% 
-ggplot(aes(x=study, y=test.score)) +
-    geom_point() +    
-    geom_smooth(method=lm, se=FALSE) +
-  geom_point(data = simp, aes(colour = factor(group))) + theme(legend.position = "none")
-```
-
-------------------------------------------------------------------------
-
-```{r, echo = FALSE}
-simp %>% 
-ggplot(aes(x=study, y=test.score, group = group)) +
-    geom_point(aes(colour = factor(group))) +   
-    geom_smooth(aes(colour = factor(group)),method=lm,se=FALSE)
+```{r}
+c(ignore = coef(lm(score ~ study, simp))[[2]],
+  average = coef(lm(score ~ study, avg))[[2]],
+  multilevel = fixef(lmer(score ~ I(study - usual_study) + usual_study +
+                          (1 | ID), simp))[[2]]) %>% round(2)
 ```
 
 ## 1. Aggregation obscures hypotheses
 
--   Between person H1: Do students who study more get better grades?
+-   **Between**-person H1: Do students who study more get better grades?
+-   **Within**-person H2: When a student studies more, do they get better grades?
+-   H1 and H2 are independent from one another! Here one is negative and the other is positive, and both are true.
+-   Aggregation collapses the two
 
--   Within person H2: When a student studies, do they get better grades?
-
--   H1 and H2 are independent from one another! Aggregation collapses the two. When you have nested data with many DVs it is important to not aggregate.
+Think of an example where they'd go in opposite directions. (Hint: exercise and heart attacks. Typing speed and typos.)
 
 ## 2. Regressions within regressions
 
-Helps to take multilevel and split it into the different levels.
+It helps to split a multilevel model into its levels
 
-Level 1 is the smallest unit of analysis (students, waves, trials, family members)
+-   **Level 1** is the smallest unit of analysis (students, waves, trials, family members)
+-   **Level 2** variables are what level 1 is "nested" in (people, schools, counties, families, dyads)
 
-Level 2 variables are what level 1 variables are "nested" in (people, schools, counties, families, dyads)
+We run a regression in each group, then use the results in a second regression (coefficients as outcomes)
 
-We are going to use level one components to run a regression, and use the results to run a second regression (coefficients as outcomes)
+## Stroop example {.smaller}
 
-## Stroop example
-
-Level 1 can be thought of as regressions for each person. DV is reaction time, our dummy is congruent (0) vs incongruent (1) trials
+One regression per person. The DV is reaction time; our dummy is congruent (0) vs. incongruent (1) trials
 
 $$Y_\text{josh} = \beta_{0} + \beta_{1}D_\text{josh} + \varepsilon_\text{josh}$$
 
-$\beta_{0}$ is my average for congruent trials, whereas $\beta_{1}$ is my difference between congruent and incongruent.
+$\beta_{0}$ is my average for congruent trials, $\beta_{1}$ is my difference between congruent and incongruent
 
-------------------------------------------------------------------------
+-   Do that for everyone and we have a **column** of $\beta_{0j}$ and a **column** of $\beta_{1j}$
+-   People differ on each of these: some are faster, some have a larger Stroop effect
+-   Those columns can be DVs. Do instructors or students have faster congruent trials?
 
--   If we do that for everyone in the study, we have a vector of scores that represent j people's average RT for congruent trials $\beta_{0j}$ and another vector of scores that represent j people's difference between conditions $\beta_{1j}$.
+## The equations {.smaller}
 
--   People are going to differ on each of these -- some will be faster, some will have a larger vs smaller stroop effect.
+**Level 1**
 
--   We can then run more regressions using these coefficients ($\beta_{0j}$ & $\beta_{1j}$) as DVs. For example, do instructors (0) or students (1) have faster congruent trials?
+$$Y_{ij} = \beta_{0j} + \beta_{1j}X_{ij} + \varepsilon_{ij}$$
 
-## Level 1 equation
-
-$$Y_{i,j} = \beta_{0j} + \beta_{1j}X_{i,j} + \varepsilon_{i,j}$$
-
-## Level 2 equation
+**Level 2**
 
 $$\beta_{0j} = \gamma_{00} + U_{0j}$$ $$\beta_{1j} = \gamma_{10} + U_{1j}$$
 
-Our $\beta_1$ coefficient indexes people's slope, and can be thought of as a simple vector of scores. This vector can be a DV and can be decomposed further by a simple regression. There is some average effect (fixed effect) that serves as the intercept. The $U_{j}$ are like residuals.
+There is some average effect (the $\gamma$s). The $U$s are like residuals, but for people.
 
-------------------------------------------------------------------------
+These equations are also a recipe. So...
+
+## Build it, level 2 first {.smaller}
+
+```{r}
+set.seed(400)
+people <- tibble(id = 1:60,
+                 # gamma00 + U0: average speed
+                 b0 = 600 + rnorm(60, 0, 80),
+                 # gamma10 + U1: Stroop effect
+                 b1 = 100 + rnorm(60, 0, 40),
+                 # trials per condition
+                 trials = sample(c(4, 10, 40), 60, replace = TRUE))
+stroop <- people %>% uncount(trials * 2, .remove = FALSE) %>%
+  group_by(id) %>%
+  mutate(incongruent = rep(0:1, length.out = n()),
+         # level 1
+         rt = b0 + b1 * incongruent + rnorm(n(), 0, 150)) %>% ungroup()
+stroop %>% select(id, incongruent, rt) %>% head(3)
+```
+
+Five numbers built this world: 600, 100, 80, 40, 150
+
+## Fit it two ways {.smaller}
+
+**By hand:** 60 regressions, then average the coefficients
+
+```{r}
+each <- stroop %>% group_by(id) %>% group_modify(\(d, k) {
+  b <- coef(lm(rt ~ incongruent, d))
+  tibble(int = b[1], effect = b[2]) })
+c(intercept = mean(each$int), effect = mean(each$effect), sd_int = sd(each$int),
+  sd_effect = sd(each$effect)) %>% round(1)
+```
+
+**All at once:**
+
+```{r}
+fit <- lmer(rt ~ incongruent + (1 + incongruent | id), data = stroop)
+round(fixef(fit), 1)
+VarCorr(fit)
+```
+
+By hand, people look *too* different (compare the SDs to 80 and 40). Why?
+
+## Read the formula {.smaller}
+
+`rt ~ incongruent + (1 + incongruent | id)`
+
+| Piece | Means | Our number |
+|---|---|---|
+| `rt ~ 1 + incongruent` | **fixed** effects: the average person | 600, 100 |
+| `( ... | id)` | "varies by person" | |
+| `1` inside the ( ) | people differ in their intercept | SD 80 |
+| `incongruent` inside the ( ) | people differ in their effect | SD 40 |
+| (always there) | trial-to-trial noise | SD 150 |
+
+`(1 | id)`: everyone has their own intercept, but the same effect
+
+## Random and fixed effects
+
+$${Y}_{ij} = \underbrace{\gamma_{00} + \gamma_{10}X_{ij}}_{\text{fixed}} + \underbrace{U_{0j} +  U_{1j}X_{ij}}_{\text{random}}  + \varepsilon_{ij}$$
+
+-   $\gamma$: a **fixed effect**, the average across our groups
+-   $U_{j}$: a **random effect**, as it varies across our groups
+-   Random effects are variables themselves, e.g., individual differences in change. They index how much people DIFFER on some effect.
+
+## 3. Different levels, different questions {.smaller}
+
+Split a level 1 predictor into two: your own average, and today compared to your own average
+
+$$Score_{ij} = \beta_{0j} + \beta_{1j}(S_{ij}-\bar{S}_j) + \varepsilon_{ij}$$ $$\beta_{0j} = \gamma_{00} + \gamma_{01}\bar{S}_{j} + U_{0j} \qquad \beta_{1j} = \gamma_{10}$$
+
+```{r}
+simp <- simp %>% group_by(ID) %>% mutate(study_avg = mean(study), study_today = study - study_avg) %>%
+  ungroup()
+lmer(score ~ study_today + study_avg + (1 | ID), data = simp) %>% fixef() %>% round(2)
+```
+
+Before you look: what direction will $\gamma_{01}$ be? $\gamma_{10}$?
+
+## 4. Variance decomposition {.smaller}
+
+In standard regression everything we don't know goes into one big bucket called $\varepsilon$. In MLM we break it into several buckets, the $U$s and what's left.
+
+```{r}
+set.seed(401)
+# people SD 2, days SD 1
+buckets <- tibble(id = rep(1:100, each = 20), y = rnorm(100, 0, 2)[id] + rnorm(2000, 0, 1))
+c(one_bucket = sigma(lm(y ~ 1, buckets)))
+VarCorr(lmer(y ~ 1 + (1 | id), buckets))
+```
+
+**Intraclass correlation (ICC)**: the share of the variance that is between people
+
+$$ICC = \frac{\text{var}(U_0)}{\text{var}(U_0) + \text{var}(\varepsilon)} = \frac{4}{4 + 1} = .80$$
+
+## What if we ignore the nesting?
+
+Do instructors differ from students? 20 people, 30 trials each, and **no real difference**
+
+```{r}
+set.seed(403)
+one_study <- function() {
+  d <- tibble(id = rep(1:20, each = 30), instructor = as.numeric(id > 10),
+              rt = rnorm(20, 600, 80)[id] + rnorm(600, 0, 150))
+  t_mlm <- summary(lmer(rt ~ instructor + (1 | id), d))$coefficients[2, 3]
+  c(ignore_nesting = tidy(lm(rt ~ instructor, d))$p.value[2] < .05,
+    multilevel = 2 * pt(-abs(t_mlm), df = 18) < .05)
+}
+rowMeans(replicate(600, one_study()), na.rm = TRUE)  # both should be .05
+```
+
+600 trials aren't 600 people
+
+## 5. Shrinkage/partial pooling {.smaller}
+
+What's Rachel's Stroop effect? She only did 8 trials.
+
+-   **No pooling**: use only her data. Everyone is unique, and we can't learn from others. Overfits.
+-   **Complete pooling**: use the group average for her. Everyone is the same. Underfits.
+-   **Partial pooling**: a weighted average of the two. If you have a little data, the safe bet is to lean on the average. If you have a lot of data, you can ignore others.
+
+```{r}
+guesses <- each %>% ungroup() %>% transmute(id, none = effect) %>%
+  mutate(partial = coef(fit)$id$incongruent, complete = fixef(fit)[[2]]) %>%
+    left_join(people, by = "id")
+guesses %>% select(id, trials, truth = b1, none, partial, complete) %>%
+  slice_head(n = 1, by = trials) %>% mutate(across(truth:complete, \(v) round(v, 0)))
+```
+
+## See the shrinkage
 
 ```{r}
 #| code-fold: true
-
-library(readr)
-mlm <- read_csv("mlm_example.csv")
-
-mlm$year <- mlm$week
-
-set.seed(11)
-ex.random <- mlm %>% 
-  dplyr::select(ID) %>% 
-  distinct %>% 
-  sample_n(3) 
-
-example2 <-
-  left_join(ex.random, mlm)  
-  
-g2<- ggplot(example2,
-   aes(x = week, y = SMN7, group = ID)) +  geom_point() + stat_smooth(method="lm", formula=y~1, se = FALSE) + facet_wrap( ~ID) +
-  geom_hline(yintercept = .13) +  ylab("DV") + xlab("trial") +
-  geom_label(label="Grand mean ",  x=1,y=.13,
-    linewidth = 0.15) 
-g2
+#| fig-width: 12
+#| fig-height: 4.4
+guesses %>% pivot_longer(c(none, partial)) %>% mutate(name = factor(name, labels = c("No pooling", "Partial"))) %>%
+  ggplot(aes(name, value, group = id)) + geom_line(alpha = .5) + geom_point(size = 2) + geom_hline(yintercept = fixef(fit)[2], colour = "red") +
+  facet_wrap(~trials, labeller = labeller(trials = \(x) paste(x, "trials per condition"))) + labs(x = NULL, y = "Stroop effect (ms)")
 ```
 
-## 3. Different levels
+Red = average. The less data you have, the more you get pulled toward everyone else.
 
-The third way is to think of questions at different levels. Level 1 is the smallest unit of analysis (students, waves, trials, family members). We can ask questions about those levels
+## Is it actually better?
 
-Level 2 variables are what level 1 variables are "nested" in (people, schools, counties, families, dyads). We can ask separate questions about those levels.
-
-------------------------------------------------------------------------
-
-```{r, echo = FALSE}
-simp %>% 
-ggplot(aes(x=study, y=test.score, group = group)) +
-    geom_point(aes(colour = factor(group))) +   
-    geom_smooth(aes(colour = factor(group)),method=lm,se=FALSE)
-```
-
-------------------------------------------------------------------------
-
-$$Score_{i,j} = \beta_{0j} + \beta_{1j}(S_{ij}-\bar{S}_j) + \varepsilon_{i,j}$$
-
-## Level 2 equation
-
-$$\beta_{0j} = \gamma_{00} + \gamma_{01}\bar{S}_{j} + U_{0j}$$ $$\beta_{1j} = \gamma_{10}$$
-
-What direction will the $\gamma_{01}$ coefficient be? $\gamma_{10}$?
-
-## 4. Variance decomposition
-
-For standard regression, we think of error as existing in one big bucket called $\varepsilon$ . Everything that we do not know goes into that bucket, from measurement error to unmeasured important factors.
-
-For MLMs we will be breaking up ( $\varepsilon$ ) into multiple buckets. These useful "buckets" (Us) are what we refer to as random/varying effects.
-
-Thinking about MLM as two separate regressions, these can be conceptualized as residuals. Thinking about variance decomposition, these can be thought of as similar to ANOVA models.
-
-------------------------------------------------------------------------
-
-Assume a simple regression model where we ignore person deviations across trials to estimate a stroop effect. The stroop effect is the same, but what do we do with all the variance we did not measure? It goes into the error bucket.
-
-------------------------------------------------------------------------
-
--   An MLM model, in contrast, models person specific deviations. The result is that the error bucket is smaller! Tests are more powerful this way, and we have new variables we can use to understand.
-
--   We will treat random effects as variables themselves e.g. individual differences in change. They index how much people DIFFER on some effect.
-
-## Random and fixed effects {.smaller}
-
-::::: columns
-::: {.column width="40%"}
-Level 1: $${Y}_{ij} = \beta_{0j}  + \beta_{1j}X_{ij}  +\varepsilon_{ij}$$
-
-Level 2: $${\beta}_{0j} = \gamma_{00} + U_{0j}$$ $$\beta_{1j} = \gamma_{10} + U_{1j}$$ Combined: $${Y}_{ij} = \gamma_{00} + U_{0j} + (\gamma_{10} +  U_{1j})X_{ij}  + \varepsilon_{ij}$$
-:::
-
-::: {.column width="60%"}
-$U_{0j}$ is considered a random effect, as it varies across our grouping
-
-$\gamma_{00}$ is considered a fixed effect, as it is what is fixed (average) across our grouping
-:::
-:::::
-
-## 5. Shrinkage/partial pooling
-
--   We treat our group variable as coming from a population. All groups are alike (because they are from the same population), but different in their own way. Because of this it is helpful to use information from other groups to help make predictions.
-
--   We do this in standard regression where we make predictions based on values from the whole dataset (not just binned Xs). A similar analogy for MLM is running a regression for each group. We want to pool as this leads to better predictions as we are not over fitting our data!
-
-## Complete, partial and no pooling {.smaller}
-
--   Complete assumes everyone is the same, with $U_{0j}$ being zero for everyone.
-
--   No pooling is if we calculate every person's effect with a regression, ignoring everyone else.
-
--   Partial pooling is in the middle, a weighted average between the two. For those with fewer trials there is less information for a particular individual, thus the complete pooling estimate will be given more weight. If someone has a lot of data, their weighted average is closer to no pooling.
-
--   Partial pooling prevents both over- and underfitting of your data, leading to better out-of-sample predictions.
-
-## Complete pooling
-
-Ignores any dependency. Doesn't learn from others, assumes everyone is the same. Underfits the model.
+We know everyone's true effect, so grade each method: how far off is it, on average?
 
 ```{r}
-#| code-fold: true
-
-ggplot(mlm, aes(x = week, y = SMN7)) + geom_point() + stat_smooth(method="lm") +ylab("test score") + xlab("study") +  theme(axis.ticks.y = element_blank(),
-        axis.text.y = element_blank())
-
+rmse <- function(x) sqrt(mean((x - guesses$b1)^2))
+c(no_pooling = rmse(guesses$none), partial = rmse(guesses$partial),
+  complete = rmse(guesses$complete)) %>% round(1)
 ```
 
-## No Pooling
+Partial pooling prevents both over- and underfitting. (Remember this. It comes back as **regularization** in machine learning and **priors** in Bayes.)
 
-Everyone is unique and we cannot learn from others. Leads to overfitting
-
-```{r}
-#| code-fold: true
-
-ggplot(mlm, aes(x = week, y = SMN7, group = ID)) + geom_line() +  geom_point() + facet_wrap( ~ ID) +ylab("test score") + xlab("study")
-
-```
-
-## Partial pooling aka shrinkage aka regularization
+## Example: day to day negative affect
 
 ```{r}
-#| code-fold: true
-
-library(lme4)
-pp.fit <- lmer(SMN7 ~ week + (1 + week | ID), data = mlm)
-# each person's line from the MLM: pulled toward the average line (black)
-mlm %>% 
-  drop_na(SMN7, week) %>% 
-  mutate(pooled = predict(pp.fit), average = predict(pp.fit, re.form = NA)) %>% 
-  ggplot(aes(x = week, y = SMN7, group = ID, colour = ID)) +
-  geom_point() +
-  geom_line(aes(y = pooled), alpha = .5) +
-  geom_line(aes(y = average), colour = "black", linewidth = 1.2) +
-  scale_color_viridis_c() + ylab("test score") + xlab("study amount")
-```
-
-------------------------------------------------------------------------
-
-Partial pooling aka shrinkage provides the optimal amount of learning from others. Assumes people come from the same distribution but are distinct from one another.
-
-If you have a little data, then the safe bet is to look at the average. If you have a lot of data, you can ignore others.
-
-## Example
-
-Day to day negative affect
-
-```{r}
-#| echo: FALSE
 melsm <- read.csv("data_mlm_HW.csv")
-
-melsm <- melsm %>% 
-  mutate(day01 = (day - 2) / max((day - 2)))
+melsm %>% count(record_id) %>%
+  summarise(people = n(), fewest_days = min(n), median_days = median(n),
+            most_days = max(n))
 ```
 
 ```{r}
 #| code-fold: true
-melsm %>% 
-distinct(record_id) %>% 
-  count()
+#| fig-width: 12
+#| fig-height: 3.4
+set.seed(16)
+melsm %>% filter(record_id %in% sample(unique(record_id), 12)) %>%
+  ggplot(aes(day, N_A.std)) + geom_line() + facet_wrap(~record_id, ncol = 6) + labs(y = "negative affect") + theme_bw(base_size = 14)
 ```
 
-```{r}
-#| code-fold: true
-melsm %>% 
-    count(record_id) %>% 
-  ggplot(aes(x = n)) +
-  geom_bar() +
-  scale_x_continuous("number of days", limits = c(0, NA))
-```
-
-------------------------------------------------------------------------
+## Model 1: just the buckets
 
 ```{r}
-#| code-fold: true
-melsm %>% 
-  nest(data = !record_id) %>% 
-  slice_sample(n = 16) %>% 
-  unnest(data) %>% 
-  ggplot(aes(x = day, y = N_A.lag)) +
-  geom_line(color = "black") +
-  geom_point(color = "black", size = 1/2) +
-  ylab("negative affect (standardized)") +
-  facet_wrap(~record_id)
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-library(lme4)
-mlm.1<- lmer(N_A.std ~ 1 + (1| record_id), data = melsm)
+mlm.1 <- lmer(N_A.std ~ 1 + (1 | record_id), data = melsm)
 summary(mlm.1)
 ```
 
-------------------------------------------------------------------------
+## How to read Model 1 {.smaller}
 
 ```{r}
-#| code-fold: true
-mlm.2<- lmer(N_A.std ~ 1 + steps.pmd + (1 | record_id), data = melsm)
+#| include: false
+v1 <- as.data.frame(VarCorr(mlm.1)); icc <- v1$vcov[1] / sum(v1$vcov)
+mlm.3 <- lmer(N_A.std ~ 1 + steps.pmd + (1 + steps.pmd | record_id), data = melsm)
+v3 <- as.data.frame(VarCorr(mlm.3)); g <- fixef(mlm.3)[[2]]; s1 <- v3$sdcor[2]
+```
+
+1.  **Bottom line first:** `Number of obs: 13033, groups: record_id, 193`. Is that your design? Always check.
+2.  **Random effects.** People's averages vary with an SD of `r round(v1$sdcor[1], 2)`. Days vary around a person's own average with an SD of `r round(v1$sdcor[2], 2)`.
+3.  **ICC** = `r round(v1$vcov[1], 2)` / (`r round(v1$vcov[1], 2)` + `r round(v1$vcov[2], 2)`) = `r round(icc, 2)`. A bit more than half of negative affect is *who you are*; the rest is *what kind of day it is*.
+4.  **Fixed effects.** The intercept is the average person's average.
+
+Where are the *p*-values? `lme4` won't give you any, because nobody agrees on the degrees of freedom. $|t| > 2$ is a fine rule with this many people, or load `lmerTest`.
+
+## Model 2: do steps matter?
+
+`steps.pmd`: today's steps compared to **your own** average. Everyone gets the same slope.
+
+```{r}
+mlm.2 <- lmer(N_A.std ~ 1 + steps.pmd + (1 | record_id), data = melsm)
 summary(mlm.2)
 ```
 
-------------------------------------------------------------------------
+## Model 3: does everyone get the same slope?
 
 ```{r}
-#| code-fold: true
-mlm.3<- lmer(N_A.std ~ 1 + steps.pmd + (1 + steps.pmd| record_id), data = melsm)
+mlm.3 <- lmer(N_A.std ~ 1 + steps.pmd + (1 + steps.pmd | record_id),
+              data = melsm)
 summary(mlm.3)
 ```
 
-------------------------------------------------------------------------
+## How to read Model 3 {.smaller}
+
+-   **Fixed slope**, `r round(g, 3)`: on days when the average person walks 1 unit more than usual, their negative affect is `r abs(round(g, 2))` SD lower. Reliable, but tiny.
+-   **Random slope SD**, `r round(s1, 3)`: people differ in that slope. About 95% of people have a slope between $`r round(g, 2)` \pm 2 \times `r round(s1, 2)`$, or `r round(g - 2 * s1, 2)` to `r round(g + 2 * s1, 2)`
+-   So for `r round(100 * pnorm(0, g, s1))`% of people the slope is negative, and for the rest it's positive!
+-   **Corr**, `r round(v3$sdcor[3], 2)`: people with higher average negative affect tend to have more negative slopes
+
+The average effect and "the effect for everyone" are different things. Only the random part tells you about the second one.
+
+## See Model 3
 
 ```{r}
 #| code-fold: true
-mlm.4<- lmer(N_A.std ~ 1 + steps.pmd + steps.pm  + (1 + steps.pmd| record_id), data = melsm)
-summary(mlm.4)
+#| fig-height: 4.3
+cf <- coef(mlm.3)$record_id %>% as_tibble()
+ggplot() + geom_abline(data = cf, aes(intercept = `(Intercept)`, slope = steps.pmd), alpha = .25) +
+  geom_abline(intercept = fixef(mlm.3)[1], slope = g, colour = "red", linewidth = 1.5) + xlim(-3, 3) + ylim(-2, 3) +
+  labs(x = "Steps compared to your own average", y = "Negative affect")
 ```
 
-------------------------------------------------------------------------
+193 people. Red = the fixed effect.
+
+## Model 4: add a level 2 predictor
+
+`steps.pm`: your average steps. Between-person question!
 
 ```{r}
-#| code-fold: true
-mlm.5<- lmer(N_A.std ~ 1 + steps.pmd * steps.pm  + (1 + steps.pmd| record_id), data = melsm)
-summary(mlm.5)
+mlm.4 <- lmer(N_A.std ~ 1 + steps.pmd + steps.pm +
+              (1 + steps.pmd | record_id), data = melsm)
+round(summary(mlm.4)$coefficients, 3)
 ```
+
+-   Within: a day with more steps than usual is a better day
+-   Between: are people who walk more happier people? Not that we can tell. Look at the standard error, too. Why is it so much bigger than the one for `steps.pmd`?
+
+## Model 5: cross-level interaction
+
+```{r}
+mlm.5 <- lmer(N_A.std ~ 1 + steps.pmd * steps.pm +
+              (1 + steps.pmd | record_id), data = melsm)
+round(summary(mlm.5)$coefficients, 3)
+```
+
+-   You already know how to read this: it's an interaction
+-   Does the effect of a good walking *day* depend on whether you're a walking *person*?
+-   In level 2 terms: can `steps.pm` explain why people have different slopes?
+
+## Your turn
+
+1.  In the Stroop world, set the SD of `b1` to 0. What does `lmer` say about the random slope? (Look for a warning.)
+2.  Give everyone 200 trials. What happens to shrinkage?
+3.  Write the `lmer` formula for: kids in classrooms, does homework time predict grades, and does that differ by classroom?

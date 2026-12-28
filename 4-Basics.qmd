@@ -3,891 +3,498 @@ title: "GLM basics III"
 format:
   revealjs:
     slide-number: true
+    auto-stretch: false
     scrollable: true
     code-summary: Show the code
 execute:
   echo: true
+  message: false
+  warning: false
 editor: source
 ---
 
-## Statistical Inference
+## Statistical inference
 
-```{r, echo = F, message = F, warning=F}
-
+```{r}
+#| include: false
 library(tidyverse)
 library(broom)
+theme_set(theme_bw(base_size = 20))
+galton.data <- psychTools::galton
+fit.1 <- lm(child ~ parent, data = galton.data)
 ```
 
 -   The way the world is = our model + error
-
 -   How good is our model? Does it "fit" the data well?
+-   To find out, take all the variability in our outcome and split it into two parts: what our model explains, and what it doesn't
 
--   To assess how well our model fits the data, we simply take all the variability in our outcome and partition it into different categories. For now, we will partition it into two categories: the variability that is predicted by (explained by) our model, and variability that is not.
+**Part 1:** how good is the model? **Part 2:** more than one predictor
 
-## Partitioning variation {.smaller}
-
--   We formally test how well we are doing with our guesses by partitioning variation
-
--   To the extent that we can generate different predicted values of Y, based on the values of the predictors, we are doing well in our prediction
+## Partitioning variation
 
 $$\sum (Y - \bar{Y})^2 = \sum (\hat{Y} -\bar{Y})^2 + \sum(Y - \hat{Y})^2$$
 
-Each of these is the sum of a squared deviation from an expected value of Y. We can abbreviate the sum of squared deviations:
-
 $$SS_{Y} = SS_{\text{Model}} + SS_{\text{Residual}}$$
 
-$$\frac{s^2_{regression}}{s^2_y} = \frac{SS_{regression}}{SS_Y} = R^2$$
-
-## Partitioning Variance
-
-The relative magnitude of sums of squares, especially in more complex designs, provides a way of identifying particularly large and important sources of variability. In the future, we can further partition $SS_{\text{Model}}$ and $SS_{\text{Residual}}$ into smaller pieces, which will help us make more specific inferences and increase statistical power, respectively.
-
-$$\Large s^2_Y = s^2_{\hat{Y}} + s^2_{e}$$
-
-## Partitioning variance in Y {.smaller}
-
-Consider the case with no correlation between X and Y
-
-$$\Large \hat{Y} = \bar{Y} + r_{xy} \frac{s_{y}}{s_{x}}(X-\bar{X})$$
-
-$$\Large \hat{Y} = \bar{Y}$$
-
-To the extent that we can generate different predicted values of Y based on the values of the predictors, we are doing well in our prediction
-
-$$\large \sum (Y - \bar{Y})^2 = \sum (\hat{Y} -\bar{Y})^2 + \sum(Y - \hat{Y})^2$$
-
-## Coefficient of Determination
-
-$$\Large \frac{s_{Model}^2}{s_{y}^2} = \frac{SS_{Model}}{SS_{Y}} = R^2$$
-
-$R^2$ represents the proportion of variance in Y that is explained by the model.
-
-$\sqrt{R^2} = R$ is the correlation between the predicted values of Y from the model and the actual values of Y
-
-$$\large \sqrt{R^2} = r_{Y\hat{Y}}$$
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-set.seed(123)
-x.1 <- rnorm(10, 0, 1)
-e.1 <- rnorm(10, 0, 2)
-y.1 <- .5 + .55 * x.1 + e.1
-d.1 <- data.frame(x.1,y.1)
-m.1 <- lm(y.1 ~ x.1, data = d.1)
-d1.f<- augment(m.1)
-```
-
-```{r}
-#| code-fold: true
-d1.f %>%
-  ggplot(aes(x = x.1, y = y.1)) +
-  geom_smooth(se = F, method = "lm")+
-  geom_point(shape = 1, size = 4) +
-  geom_point(aes(y = .fitted), color = "red", size = 4)+
-  theme_bw(base_size = 35) 
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-d1.f %>%
-  ggplot(aes(x = y.1, y = .fitted)) +
-  geom_smooth(se = F, method = "lm")+
-  geom_point(color = "black", size = 4) +
-  theme_bw(base_size = 35)
-```
-
-## Example {.smaller}
-
-```{r}
-#| code-fold: true
-galton.data <- psychTools::galton
-fit.1 = lm(child ~ parent, data = galton.data)
-summary(fit.1) 
-summary(fit.1)$r.squared
-```
-
-## Example {.smaller}
-
-```{r}
-#| code-fold: true
-cor(galton.data$parent, galton.data$child, use = "pairwise")
-```
-
-```{r}
-#| code-fold: true
-cor(galton.data$parent, galton.data$child)^2
-```
-
-------------------------------------------------------------------------
-
-```{r}
-galton.fits = augment(fit.1)
-cor(galton.fits$child, galton.fits$.fitted)
-```
-
-## Computing Sum of Squares {.smaller}
-
-$$\Large \frac{SS_{Model}}{SS_{Y}} = R^2$$ $$\Large SS_{Model} = R^2({SS_{Y})}$$
-
-$$\Large SS_{Y} = SS_{Model} + SS_{residual}$$
-
-$$\Large SS_{residual} = SS_{Y} - R^2({SS_{Y})}$$
-
-$$\Large  SS_{residual} = (1- R^2){SS_{Y}}$$
-
-## Using `R` To Check Yourself {.smaller}
-
-$$SS_{residual} = (1- R^2){SS_{Y}}$$
-
-```{r}
-r2 = summary(fit.1)$r.squared
-
-fit.1.anova = summary(aov(fit.1))
-
-ssTotal = fit.1.anova[[1]]$`Sum Sq`[1] + fit.1.anova[[1]]$`Sum Sq`[2]
-
-ssResidual = (1 - r2) * ssTotal
-
-# print things out
-fit.1.anova
-
-ssResidual
-
-```
+If X tells us nothing ( $r = 0$ ), our best guess for everyone is the mean: $\hat{Y} = \bar{Y}$, and $SS_{Model} = 0$
 
 ## Partitioning one point
 
-```{r,echo=FALSE, message=FALSE, warning = F}
+```{r}
+#| fig-height: 3.7
 #| code-fold: true
 set.seed(123)
-library(broom)
-library(tidyverse)
-x.1 <- rnorm(10, 0, 1)
-e.1 <- rnorm(10, 0, 2)
-y.1 <- .5 + .55 * x.1 + e.1
-d.1 <- data.frame(x.1,y.1)
-m.1 <- lm(y.1 ~ x.1, data = d.1)
-d1.f<- augment(m.1)
-d1.f$color = "black"
-d1.f[9, "color"] = "red"
-newcolors = c("black", "red")
+d <- tibble(x = rnorm(10), y = .5 + .55 * x + rnorm(10, 0, 2))
+f <- augment(lm(y ~ x, d)); p <- f[which.max(f$x), ]; m <- mean(d$y)
+ggplot(f, aes(x, y)) + geom_point(size = 3) + geom_smooth(method = lm, se = FALSE) + geom_hline(yintercept = m) +
+  geom_segment(aes(x = p$x, xend = p$x, y = p$.fitted, yend = p$y), colour = "red", linewidth = 1.5) +
+  geom_segment(aes(x = p$x, xend = p$x, y = m, yend = p$.fitted), colour = "blue", linewidth = 1.5)
 ```
 
-```{r, echo=FALSE}
-ggplot(d1.f , aes(x=x.1, y=y.1)) +
-  geom_point(size = 2, aes(color = color)) +
-  geom_smooth(method = lm, se = FALSE) +
-  geom_point(aes(y = .fitted, color = color), shape = 1, size = 2) +
-  geom_segment(aes( xend = x.1, yend = .fitted, color = color))+
-  geom_hline(aes(yintercept = mean(y.1)))+
-  scale_color_manual(values = newcolors)+
-  guides(color = "none")+
-  theme_bw(base_size = 20)
-```
+Blue: how far the model moved us from the mean. Red: how far we still are. (Horizontal line = mean of Y.)
 
-## Mean Square Error (MSE) {.smaller}
+## Coefficient of determination
 
--   AKA square of residual standard error/deviation (sigma)
--   *Unbiased* estimate of error variance
--   Measure of discrepancy between the data and the model
--   The MSE is the variance of data around the fitted regression line
--   Just like with MSwithin, which was variance around predicted group means
--   It is (almost) the mean of the squared residuals: divide by the residual *df* ($n - 2$ here), not $n$, to make it unbiased
+$$\frac{SS_{Model}}{SS_{Y}} = R^2$$
+
+Proportion of variance in Y that is explained by the model. $\sqrt{R^2} = R$ is the correlation between $\hat{Y}$ and $Y$.
 
 ```{r}
-head(fit.1$residuals)
-mse = round(sum(fit.1$residuals ^ 2) / fit.1$df.residual, digits = 2)
-mse
+g  <- augment(fit.1)
+SSY     <- sum((g$child - mean(g$child))^2)
+SSmodel <- sum((g$.fitted - mean(g$child))^2)
+SSresid <- sum(g$.resid^2)
+c(SSY = SSY, sum = SSmodel + SSresid, R2 = SSmodel / SSY,
+  r_squared = cor(g$child, g$.fitted)^2) %>% round(3)
 ```
 
-## MSE
+## Sigma {.smaller}
 
--   It is the square of the residual standard error/deviation (sigma) aka $RSE^2$
+$$\hat{\sigma} = \sqrt{\frac{SS_{\text{Residual}}}{df_{\text{Residual}}}} = \sqrt{\frac{\Sigma(Y_i -\hat{Y_i})^2}{N-2}}$$
+
+-   The standard deviation of Y not accounted for by the model, in original units (unlike $R^2$ )
+-   So many names: residual standard error, residual standard deviation, standard error of the estimate, $\sqrt{MSE}$. We will call it **sigma**.
 
 ```{r}
-mse = round((summary(fit.1)[["sigma"]]) ^2, digits = 2)
-mse
+c(sigma = summary(fit.1)$sigma, by_hand = sqrt(SSresid / (nrow(g) - 2)), sd_of_Y = sd(g$child))
 ```
 
-## Residual Standard Error
+Knowing the parents takes our typical miss from `r round(sd(g$child), 2)` inches to `r round(summary(fit.1)$sigma, 2)`
 
-```{r, echo=FALSE, highlight.output = 16}
-summary(fit.1)
-```
+## Why N - 2? Let's find out
 
-## Residual standard error/deviation
-
--   aka standard deviation of the residual
--   aka **standard error of the estimate**
-
-$$\hat{\sigma} = \sqrt{\frac{SS_{\text{Residual}}}{df_{\text{Residual}}}} = s_{Y|X} = \sqrt{\frac{\Sigma(Y_i -\hat{Y_i})^2}{N-2}}$$
-
--   interpreted in original units (unlike $R^2$)
-
--   standard deviation of Y not accounted for by the model
-
-## Residual standard error/deviation or standard error of the estimate
+True sigma is 10. Small studies ( *n* = 5 ), so the problem is easy to see.
 
 ```{r}
-summary(fit.1)$sigma 
-galton.data.1 = broom::augment(fit.1)
-psych::describe(galton.data.1$.resid)
-sd(galton.data$child)
+set.seed(21)
+one_mse <- function(n = 5) {
+  x <- rnorm(n); y <- 3 * x + rnorm(n, 0, 10)
+  ss <- sum(resid(lm(y ~ x))^2)
+  c(divide_by_n = ss / n, divide_by_n_minus_2 = ss / (n - 2))
+}
+rowMeans(replicate(5000, one_mse()))   # the truth is 10^2 = 100
 ```
 
-Because the size of $\hat{\sigma}$ depends on both how well the model does as well as the original units of measurement, it is important to compare it to Y to evaluate!
-
-## RSE vs MSE
-
-Residual standard error = square root of the mean square error
-
-Both measuring error, but RSE is a little more useful
-
-```{r}
-sqrt(mse)
-```
-
-## Residual Standard Error and Sigma
-
--   So many names to represent the spread of data around the regression line
--   Standard deviation of the residual, standard error of the estimate, MSE...
--   We will refer to this as sigma, and use estimated sigma, as we do not know the population value ( $\hat{\sigma}$ )
--   It is interpreted in original units (unlike $R^2$ )
--   It is the standard deviation of Y not accounted for by the model (i.e., residuals)
+The line was drawn to fit *these* points, so residuals come out too small. Dividing by *N* - 2 fixes it. We "spent" two numbers: an intercept and a slope.
 
 ## Why do we care about sigma? {.smaller}
 
--   Let's simulate!
--   Data generating process:
+Our data-generating process: $Y_{i} \sim \mathcal{N}(\mu_i,\,\sigma)$
 
-$$Y_{i} \sim\mathcal{N}(\mu,\,\sigma)\ $$
-
--   In English: our DV for individual $i$ is distributed normally with a mean of $\mu$ and a standard deviation of $\sigma$
-
--   This describes how we think our DVs are generated, and the parameters of interest. A standard regression model assumes this, but we will see other DGPs such as binomial or poisson that do not
-
--   For normal, $\mu$ gets all the focus but $\sigma$ is just as important
-
-------------------------------------------------------------------------
-
-Our plan is to fix $\mu$ and then vary sigma to see what happens
+$\mu$ gets all the focus, but $\sigma$ is just as important. Keep $\mu_i = .5 + .55x_i$, change only $\sigma$:
 
 ```{r}
-#| code-fold: true
 set.seed(1234)
-x.1 <- rnorm(1000, 0, 1) # randomly select 1000 numbers for x
-e.1 <- rnorm(1000, 0, 1) # randomly select 1000 numbers for error
-y.1 <- .5 + .55 * x.1 + e.1 # create our y
-d.1 <- data.frame(x.1,y.1) # combine x and y into a data.frame
-m.1 <- lm(y.1 ~ x.1, data = d.1) # use x to predict y with this data
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-summary(m.1)
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-library(ggplot2)
-ggplot(d.1, aes(x = x.1,y =  y.1)) +
-    geom_point() +    
-    geom_smooth(method = lm) +
-   scale_x_continuous(limits = c(-3, 3))  +
-  scale_y_continuous(limits = c(-6, 6))
-```
-
-------------------------------------------------------------------------
-
-Again, but with a larger sigma
-
-```{r}
-#| code-fold: true
-set.seed(987)
-e.2 <- rnorm(1000, 0, 2) # larger sigma
-y.2 <- .5 + .55 * x.1 + e.2 # same Xs, same mu (.5)
-d.2 <- data.frame(x.1,y.2)
-m.2 <- lm(y.2 ~ x.1, data = d.2)
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-summary(m.2)
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-ggplot(d.2, aes(x=x.1, y=y.2)) +
-    geom_point() +    
-    geom_smooth(method=lm) +
-  scale_x_continuous(limits = c(-3, 3))  +
-  scale_y_continuous(limits = c(-6, 6))
-```
-
-## R2 and residual standard deviation
-
--   two sides of same coin
-
--   one in original units, the other standardized
-
--   $R^2$ can be tricky because the numerator and denominator can be changed in different ways.
-
--   for example if variance in Y is changed but with the same regression model and residual standard error, $R^2$ could increase or decrease
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-set.seed(20200116)
-x.1 = rnorm(1000,0,1)
-e = seq(4, .01, by = -.1)
-r2 = numeric(length = length(e))
-rsd= numeric(length = length(e))
-for(i in 1:length(e)){
-  e.1 <- rnorm(1000, 0, e[i])
-  y.1 <- .5 + .55 * x.1 + e.1
-  d.1 <- data.frame(x.1,y.1)
-  m.1 <- lm(y.1 ~ x.1, data = d.1)
-  r2[i] = summary(m.1)$r.squared
-  rsd[i] = summary(m.1)$sigma
+world <- function(sigma, n = 500) {
+  tibble(sigma, x = rnorm(n), y = .5 + .55 * x + rnorm(n, 0, sigma))
 }
-
-data.frame(r2 = r2, rsd = rsd) %>%
-  ggplot(aes(x = r2, y = rsd)) + 
-  geom_line() +
-  scale_x_continuous(expression(paste(R^2))) + 
-  scale_y_continuous(expression(hat(sigma[e])))  +
-  theme_bw(base_size = 20)
-```
-
-## Inferential tests
-
-NHST is about making decisions:
-
--   these two means are/are not different
--   this correlation is/is not significantly different from 0
--   the distribution of this categorical variable is/is not different between these groups
-
-In regression, there are several inferential tests being conducted at once. The first is called the **omnibus test** -- this is a test of whether the model fits the data.
-
-## Omnibus test
-
-$$\Large H_{0}: \rho_{XY}^2= 0$$
-
-$$\Large H_{1}: \rho_{XY}^2 \neq 0$$
-
-It is possible to calculate the significance of your regression with a correlation test. In fact, it would seem quite practical and logical to do so.
-
-------------------------------------------------------------------------
-
-However, historically we use a different probability distribution -- **the *F* distribution** to estimate the significance of our model. It's important to know that these methods are mathematically equivalent. But the *F* distribution is useful here, because it works with our ability to partition variance.
-
-## Model Comparisons {.smaller}
-
--   So the omnibus $F$-statistic is the ratio of MSregression to MSresidual
--   Test of overall significance. Does your model give a better fit to the data than a model that contains no independent variables?
--   This is truly a question of model comparisons!
-
-------------------------------------------------------------------------
-
--   The basic idea is asking how much variance remains unexplained in our model. This "left over" variance can be contrasted with an alternative model/hypothesis. Does adding a new predictor variable help explain more variance or should we stick with the most parsimonious (simplest) model?
-
--   Every model you report implies that you are favoring that model over an alternative model, typically the null. Taking a more formal model comparison approach allows you to be more flexible, explicit, and deliberate.
-
-## Full vs. Restricted Models
-
-```{r}
-fit.1 <- lm(child ~ parent, data = galton.data)
-fit.0 <- lm(child ~ 1, data = galton.data)
-
-summary(fit.0)
-```
-
-------------------------------------------------------------------------
-
-```{r, echo=FALSE}
-summary(fit.1)
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-anova(fit.0)
+worlds <- map_dfr(c(.5, 1, 2), world)
 ```
 
 ```{r}
 #| code-fold: true
+#| fig-width: 12
+#| fig-height: 3.5
+ggplot(worlds, aes(x, y)) + geom_point(alpha = .4) + geom_smooth(method = lm) + facet_wrap(~sigma, labeller = label_both)
+```
+
+## Same truth, different sigma
+
+```{r}
+worlds %>% group_by(sigma) %>%
+  group_modify(\(d, k) { m <- lm(y ~ x, d)
+    tibble(slope = coef(m)[2], se = tidy(m)$std.error[2],
+           sigma_hat = summary(m)$sigma, R2 = glance(m)$r.squared) }) %>%
+  mutate(across(everything(), \(v) round(v, 3)))
+```
+
+What did sigma do to the slope? To its standard error? To $R^2$?
+
+## $R^2$ can be tricky
+
+Same slope, same sigma. The only difference is how spread out the Xs are.
+
+```{r}
+set.seed(77)
+spread <- function(sd_x) { x <- rnorm(5000, 0, sd_x)
+  m <- lm(.5 * x + rnorm(5000) ~ x)
+  c(slope = coef(m)[[2]], sigma = summary(m)$sigma,
+    R2 = summary(m)$r.squared) }
+round(rbind(narrow = spread(.5), wide = spread(3)), 2)
+```
+
+-   $R^2$ and sigma are two sides of the same coin; one is standardized, one is in original units
+-   What does this mean for a study of only top students?
+
+## The omnibus test {.smaller}
+
+Does the model give a better fit than a model with no predictors?
+
+$$H_{0}: \rho_{XY}^2= 0 \qquad H_{1}: \rho_{XY}^2 \neq 0 \qquad F = \frac{MS_{Model}}{MS_{Residual}}$$
+
+```{r}
 anova(fit.1)
 ```
 
-## The comparison!
+*F* = `r format(round(anova(fit.1)[1, 4], 1), big.mark = ",")`. Is that big? Compared to what?
+
+## Build the null {.smaller}
+
+Make a world where X does **nothing**. Run the study 2,000 times and keep each *F*.
 
 ```{r}
-anova(fit.1, fit.0)
+set.seed(9)
+null_F <- replicate(2000, {
+  x <- rnorm(50); y <- rnorm(50)       # y has nothing to do with x
+  glance(lm(y ~ x))$statistic })
+
+mean(null_F > 4.04)  # 4.04 = critical value for F(1, 48)
 ```
 
-## Model Comparisons {.smaller}
+```{r}
+#| fig-height: 2.5
+#| code-fold: true
+ggplot(tibble(null_F), aes(null_F)) + geom_histogram(aes(y = after_stat(density)), binwidth = .25, boundary = 0, fill = "grey70") +
+  stat_function(fun = \(x) df(x, 1, 48), colour = "red", linewidth = 1, xlim = c(.05, 12)) +
+  geom_vline(xintercept = 4.04, linetype = 2) + coord_cartesian(ylim = c(0, 1.5)) + labs(x = "F when nothing is going on")
+```
 
--   Model comparisons are redundant with nil/null hypotheses and coefficient tests right now, but they'll be more flexible down the road
--   Key is to start thinking about your implicit alternative models
--   The ultimate goal would be to create two models that represent two equally plausible theories
--   Theory A is made up of components XYZ, whereas theory B has QRS components. You can then ask which theory (model) is better.
--   A model embodies your hypothesis! It is the mathematical expression of your hypothesis!
+The red curve is the *F* distribution. It's just what happens when nothing is going on.
 
-## Regression coefficient
+## This is truly a question of model comparisons! {.smaller}
 
-$$\Large H_{0}: \beta_{1}= 0$$ $$\Large H_{1}: \beta_{1} \neq 0$$
+-   Every model you report implies that you are favoring that model over an alternative model, typically the null
 
-## What does the regression coefficient test?
+```{r}
+fit.0 <- lm(child ~ 1, data = galton.data)     # no predictors
+c(coef(fit.0), mean = mean(galton.data$child))
+anova(fit.0, fit.1)
+```
+
+Same *F*. A model embodies your hypothesis! The ultimate goal is two models that represent two equally plausible theories.
+
+## Test of the regression coefficient
+
+$$H_{0}: \beta_{1}= 0 \qquad t(n-2) = \frac{b_{1}}{se_{b}} \qquad se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-r_{xy}^2}{n-2}}}$$
+
+These are all the same question right now:
 
 -   Does X provide any predictive information?
+-   Is the average value the best guess (i.e., is $\bar{Y}$ equal to $\hat{Y}$)?
+-   Is the regression line flat? Are X and Y correlated?
 
--   Does X provide any explanatory power regarding the variability of Y?
+The formula says the SE shrinks when... what? Check it against the last few simulations.
 
--   Is the average value the best guess (i.e., is Y bar equal to the predicted value of Y?)
+## Confidence intervals {.smaller}
 
--   Is the regression line flat?
+Estimate plus or minus $t_{critical}$ \* se (about 1.96\*se in large samples)
 
--   Are X and Y correlated?
+What does "95%" promise? Run 100 studies where the true slope is .5:
 
-## Regression coefficient
-
-$$se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-r_{xy}^2}{n-2}}}$$ $$\Large t(n-2) = \frac{b_{1}}{se_{b}}$$
-
-## SE_b
-
--   standard errors for the slope coefficient
-
--   represent our uncertainty (noise) in our estimate of the regression coefficient
-
--   different from residual standard error/deviation (but proportional to)
-
--   much like previously we can take our estimate (b) and put confidence regions around it to get an estimate of what could be "possible" if we ran the study again
-
-## Intercept
-
--   more complex standard error calculation as the calculation depends on how far the X value (here zero) is away from the mean of X
-
-    -   farther from the mean, less information, thus more uncertainty
-
-## Confidence interval for coefficients
-
--   Same equation as we've been working with
--   Estimate plus or minus $t_{critical}$ \* se (about 1.96\*se in large samples)
-
-## Confidence bands for regression line
+```{r}
+set.seed(31)
+one_ci <- function(i) { x <- rnorm(40); y <- .5 * x + rnorm(40)
+  tidy(lm(y ~ x), conf.int = TRUE)[2, ] %>%
+    mutate(study = i, hit = conf.low < .5 & conf.high > .5) }
+cis <- map_dfr(1:100, one_ci)
+```
 
 ```{r}
 #| code-fold: true
-set.seed(123)
-px.1 <- rnorm(1000, 0, 1)
-pe.1 <- rnorm(1000, 0, 1)
-py.1 <- .5 + .55 * px.1 + pe.1
-pd.1 <- data.frame(px.1,py.1)
-px.2 <- rnorm(100, 0, 1)
-pe.2 <- rnorm(100, 0, 1)
-py.2 <- .5 + .55 * px.2 + pe.2
-pd.2 <- data.frame(px.2,py.2)
-p1 <- ggplot(pd.1, aes(x = px.1,y =  py.1)) +
-    geom_point() +    
-    geom_smooth(method = lm) +
-   scale_x_continuous(limits = c(-3, 3))  +
-  scale_y_continuous(limits = c(-3, 3))
-p2 <- ggplot(pd.2, aes(x=px.2, y=py.2)) +
-    geom_point() +    
-    geom_smooth(method=lm) +
-  scale_x_continuous(limits = c(-3, 3))  +
-  scale_y_continuous(limits = c(-3, 3))
-library(cowplot)
-plot_grid(p1, p2, ncol=2, labels = c("N = 1000", "N = 100"))
+#| fig-height: 3.1
+ggplot(cis, aes(study, estimate, ymin = conf.low, ymax = conf.high, colour = hit)) + geom_pointrange(size = .2) +
+  geom_hline(yintercept = .5) + scale_colour_manual(values = c("red", "grey50"), guide = "none") +
+  labs(y = "Slope", title = paste(sum(cis$hit), "of 100 intervals contain the truth"))
 ```
 
-## Confidence Bands
+## Confidence bands: where could the line be? {.smaller}
 
-$$\hat{Y}\pm t_{critical} * se_{residual}*\sqrt{\frac {1}{n}+\frac{(X-\bar{X})^2}{(n-1)s_{X}^2}}$$
+```{r}
+set.seed(5)
+lines <- map_dfr(1:60, \(i) { x <- rnorm(30); y <- .5 + .55 * x + rnorm(30)
+  tibble(i, b0 = coef(lm(y ~ x))[1], b1 = coef(lm(y ~ x))[2]) })
+```
 
-## Prediction band {.smaller}
-
--   We are predicting an individual *i*'s score, not the $\hat{Y}$ for a particular level of $X$. (A new $Y_i$ given $X$, rather than $\bar{Y}$ given $X$ )
--   Because there is greater variation in predicting an individual value rather than a collection of individual values (i.e., the mean) the prediction band is greater
--   Combines unknown variability in 1) the estimated mean (as reflected in se of b) 2) people's scores around the mean (residual standard error)
-
-$$\hat{Y}\pm t_{critical} * se_{residual}*\sqrt{1+ \frac {1}{n}+\frac{(X-\bar{X})^2}{(n-1)s_{X}^2}}$$
-
-------------------------------------------------------------------------
-
-```{r, warning=FALSE}
+```{r}
 #| code-fold: true
-temp_var <- predict(fit.1, interval="prediction")
-new_df <- cbind(galton.data, temp_var)
-pred <- ggplot(new_df, aes(y=child, x=parent))+
-       geom_point() +   
-  geom_smooth(method=lm,se=TRUE) +
- geom_ribbon(aes(ymin = lwr, ymax = upr), 
-               fill = "blue", alpha = 0.1)
+#| fig-width: 12
+#| fig-height: 5
+#| layout-ncol: 2
+set.seed(6); one <- tibble(x = rnorm(30), y = .5 + .55 * x + rnorm(30))
+ggplot() + geom_abline(data = lines, aes(intercept = b0, slope = b1), alpha = .3) + xlim(-3, 3) + ylim(-3, 3) +
+  labs(x = "x", y = "y", title = "60 studies, 60 lines")
+ggplot(one, aes(x, y)) + geom_point() + geom_smooth(method = lm, fullrange = TRUE) + xlim(-3, 3) + coord_cartesian(ylim = c(-3, 3)) +
+  labs(title = "One study and its confidence band")
 ```
 
-------------------------------------------------------------------------
+Why the bow tie? Every line goes near the middle of the data, so tilting it moves the ends the most.
 
-```{r, warning=FALSE, message=FALSE}
+## Prediction bands: where could a person be?
+
+-   Confidence band: where the *average* Y is at each X
+-   Prediction band: where *one new person* will land. Uncertainty about the line **plus** people's scatter around it (sigma)
+
+$$\hat{Y}\pm t_{critical} * \hat{\sigma}*\sqrt{{\color{red}1}+ \frac {1}{n}+\frac{(X-\bar{X})^2}{(n-1)s_{X}^2}}$$
+
+The red 1 is the only difference between the two formulas
+
+## Do the bands work? Test them on new people
+
+```{r}
+#| warning: false
+set.seed(64)
+old <- sample(nrow(galton.data), 464)  # fit on half of the families
+m   <- lm(child ~ parent, galton.data[old, ]);  new <- galton.data[-old, ]
+inside <- function(type) { b <- predict(m, new, interval = type)
+  mean(new$child > b[, "lwr"] & new$child < b[, "upr"]) }
+c(confidence = inside("confidence"),
+  prediction = inside("prediction")) %>% round(2)
+```
+
+## See the prediction band
+
+```{r}
 #| code-fold: true
-pred
+#| warning: false
+#| fig-height: 5.0
+cbind(galton.data, predict(fit.1, interval = "prediction")) %>% ggplot(aes(parent, child)) + geom_jitter(alpha = .3) +
+  geom_ribbon(aes(ymin = lwr, ymax = upr), fill = "blue", alpha = .15) + geom_smooth(method = lm)
 ```
 
-------------------------------------------------------------------------
+## Can you...
 
-## Can you... {.smaller}
+-   get an individual's predicted score & residual from an equation?
+-   take the output from `R` and write a regression equation?
+-   tell me if you have a "good" model?
+-   say what a confidence band and a prediction band each promise?
 
--   Can you get an individual's predicted score & residual from an equation?
--   Can you calculate b0 & b1?
--   Can you take the output from `R` and write a regression equation?
--   Can you tell me if you have a "good" model?
--   Is a coefficient meaningful? How do you know and can you calculate it?
--   Can you plot a regression, confidence band, and prediction band?
+## Part 2: more than one predictor {.center}
 
-```{r, echo = F, results='hide',warning=FALSE,message=FALSE}
-library(tidyverse)
-library(knitr)
-# function to display only part of the output
-hook_output <- knit_hooks$get("output")
-knit_hooks$set(output = function(x, options) {
-  lines <- options$output.lines
-  if (is.null(lines)) {
-    return(hook_output(x, options))  # pass to default hook
-  }
-  x <- unlist(strsplit(x, "\n"))
-  more <- "..."
-  if (length(lines)==1) {        # first n lines
-    if (length(x) > lines) {
-      # truncate the output, but add ....
-      x <- c(head(x, lines), more)
-    }
-  } else {
-    x <- c(more, x[lines], more)
-  }
-  # paste these lines together
-  x <- paste(c(x, ""), collapse = "\n")
-  hook_output(x, options)
-})
-```
-
-## Regression equation
-
-$$\large \hat{Y} = b_0 + b_1X_1 + b_2X_2 + \dots+b_kX_k$$
-
--   regression coefficients are "partial" regression coefficients
-
-    -   predicted change in $Y$ for a 1 unit change in $X$, *holding all other predictors constant*
-
-    -   similar to semi-partial correlation -- represents part of each $X$
-
-## Interpreting a multiple regression model
+## Multiple regression
 
 $$\large \hat{Y} = b_0 + b_1X_1 + b_2X_2 + \dots+b_kX_k$$
 
 -   Intercept is the value of $Y$ when all predictors = 0
--   Regression coefficients are the predicted change in $Y$ for a 1 unit change in $X$, *holding all other predictors constant*
+-   Regression coefficients are "partial" regression coefficients: the predicted change in $Y$ for a 1 unit change in $X$, *holding all other predictors constant*
 
-------------------------------------------------------------------------
+What does "holding constant" do? Let's build a world where we need it.
 
--   Residual in simple regression can be thought of as a measure of $Y$ that is left over after accounting for your IV
+## Build it: the ice cream problem {.smaller}
 
--   Partial correlation can be created by:
+Hot days sell ice cream **and** send people into the water. Ice cream does nothing to drownings.
 
-    1.  create a measure of $X_1$ that is independent of $X_2$
-    2.  create a measure of $Y$ that is independent of $X_2$
-    3.  correlate the new measures
-
-## Example {.smaller}
-
-```{r, message=FALSE}
-#| code-fold: true
-library(here)
-stress.data = read.csv(here("stress.csv"))
-library(psych)
-describe(stress.data$Stress)
+```{r}
+set.seed(99)
+n         <- 1000
+heat      <- rnorm(n)
+ice_cream <- .7 * heat + rnorm(n, 0, .7)
+drownings <- .6 * heat + 0 * ice_cream + rnorm(n, 0, .8)     # the truth: 0
 ```
 
-## Example {.smaller}
+```{r}
+round(coef(lm(drownings ~ ice_cream)), 2)
+round(coef(lm(drownings ~ ice_cream + heat)), 2)
+```
+
+With heat in the model, the ice cream slope goes to about 0: the truth we built in. Among days that are *equally hot*, ice cream tells us nothing.
+
+## "Controlling for"
+
+![](control.gif){.r-stretch}
+
+Taken from [\@nickchk](https://twitter.com/nickchk/status/1068215492458905600)
+
+## Do it by hand {.smaller}
+
+1.  Create a measure of $X_1$ that is independent of $X_2$
+2.  Create a measure of $Y$ that is independent of $X_2$
+3.  Relate the new measures
+
+```{r}
+# ice cream sales heat can't explain
+ice_left   <- resid(lm(ice_cream ~ heat))
+drown_left <- resid(lm(drownings ~ heat))  # drownings heat can't explain
+
+coef(lm(drown_left ~ ice_left))[2]
+coef(lm(drownings ~ ice_cream + heat))[2]
+```
+
+Identical. That is all "controlling for" means.
+
+## Real data: stress {.smaller}
+
+Is anxiety related to stress? Does it matter whether we account for social support?
+
+```{r}
+stress.data <- read.csv("stress.csv")
+mr.model <- lm(Stress ~ Support + Anxiety, data = stress.data)
+tidy(lm(Stress ~ Support, data = stress.data))
+tidy(mr.model)
+```
+
+What happened to the Support slope? Why?
+
+## Now the line is a plane
 
 ```{r}
 #| code-fold: true
-mr.model <- lm(Stress ~ Support + Anxiety, data = stress.data)
-tidy(mr.model)
+sheet <- function(m, x, z, ...) {      # draw a fitted model as a surface
+  d <- model.frame(m); a <- seq(min(d[[x]]), max(d[[x]]), length.out = 20); b <- seq(min(d[[z]]), max(d[[z]]), length.out = 20)
+  y <- outer(a, b, \(p, q) predict(m, setNames(data.frame(p, q), c(x, z))))
+  par(mar = c(1, 1, 0, 0)); persp(a, b, y, theta = 40, phi = 20, col = "lightblue", xlab = x, ylab = z, zlab = names(d)[1], ticktype = "detailed", ...)
+}
+sheet(mr.model, "Support", "Anxiety")
 ```
 
 ::: notes
 If a univariate regression is estimating the best-fit line, what is this estimating?
 :::
 
-## Visualizing multiple regression
+## Where do the numbers come from? {.smaller}
+
+Same as before: OLS minimizes $\sum (Y-\hat{Y})^2$
+
+$$b_{1}^* = \frac{r_{Y1}-r_{Y2}r_{12}}{1-r_{12}^2} \qquad b_{2}^* = \frac{r_{Y2}-r_{Y1}r_{12}}{1-r_{12}^2} \qquad b_{1} = b_{1}^*\frac{s_{Y}}{s_{X1}}$$
 
 ```{r}
-#| code-fold: true
-library(visreg)
-
-visreg2d(mr.model,"Support", "Anxiety", plot.type = "persp")
-
+r <- cor(stress.data[c("Stress", "Support", "Anxiety")])
+b_star <- (r["Stress", "Support"] - r["Stress", "Anxiety"] * r["Support", "Anxiety"]) /
+  (1 - r["Support", "Anxiety"]^2)
+c(by_hand = b_star * sd(stress.data$Stress) / sd(stress.data$Support),
+  from_lm = coef(mr.model)[["Support"]])
 ```
 
-## Calculating coefficients
+If $r_{12} = 0$, what does $b_1^*$ turn into?
 
-Just like with univariate regression, we calculate the OLS solution. As a reminder, this calculation will yield the estimate that reduces the sum of the squared deviations from the line:
-
-$$\large \hat{Y} = b_0 + b_{1}X_1 + b_{2}X_2$$ $$\large \text{minimize} \sum (Y-\hat{Y})^2 $$
-
-## Calculating the standardized partial regression coefficient
-
-$$b_{1}^* = \frac{r_{Y1}-r_{Y2}r_{12}}{1-r_{12}^2}$$
-
-$$b_{2}^* = \frac{r_{Y2}-r_{Y1}r_{12}}{1-r_{12}^2}$$
-
-## Original Metric
-
-$$b_{1} = b_{1}^*\frac{s_{Y}}{s_{X1}}$$
-
-$$b_{1}^* = b_{1}\frac{s_{X1}}{s_{Y}}$$
-
-$$b_{0} = \bar{Y} - b_{1}\bar{X_{1}} - b_{2}\bar{X_{2}}$$
-
-------------------------------------------------------------------------
-
-```{r, highlight.output = 11}
-#| code-fold: true
-mr.model <- lm(Stress ~ Support + Anxiety, data = stress.data)
-summary(mr.model)
-```
-
-------------------------------------------------------------------------
-
-```{r, highlight.output = 12:13}
-#| code-fold: true
-mr.model <- lm(Stress ~ Support + Anxiety, data = stress.data)
-summary(mr.model)
-```
-
-## "Controlling for"
-
-![](control.gif)
-
-Taken from [\@nickchk](https://twitter.com/nickchk/status/1068215492458905600)
-
-------------------------------------------------------------------------
-
-## Estimating model fit
-
-```{r, highlight.output = 18}
-#| code-fold: true
-mr.model <- lm(Stress ~ Support + Anxiety, data = stress.data)
-summary(mr.model)
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-library(broom)
-stress.data1 = augment(mr.model)
-stress.data1 %>%
-  ggplot(aes(x = Stress, y = .fitted)) + geom_point() + geom_smooth(method = "lm") + scale_x_continuous("Y (Stress)") + scale_y_continuous(expression(hat(Y))) + theme_bw(base_size = 20)
-```
-
-## Multiple correlation, R
-
-$$\large \hat{Y} = b_{0} + b_{1}X_{1} + b_{2}X_{2}$$
+## Multiple correlation, R {.smaller}
 
 -   $\hat{Y}$ is a linear combination of Xs
 -   $r_{Y\hat{Y}}$ = multiple correlation = R
 
-. . .
+$$R^2 = {b_{1}^*r_{Y1} + b_{2}^*r_{Y2}}$$
 
-$$\large R = \sqrt{b_{1}^*r_{Y1} + b_{2}^*r_{Y2}}$$ $$\large R^2 = {b_{1}^*r_{Y1} + b_{2}^*r_{Y2}}$$
-
-------------------------------------------------------------------------
-
-![](Slide7.jpeg)
+![](Slide7.jpeg){height="330"}
 
 ------------------------------------------------------------------------
 
-![](Slide8.jpeg)
+![](Slide8.jpeg){.r-stretch}
 
-## Significance tests
+## $R^2$ always goes up {.smaller}
 
--   $R^2$ (omnibus)
--   Regression coefficients
--   Increments to $R^2$
+Start with one real predictor. Then add junk: random numbers.
 
-## R-squared ($R^2$)
-
--   Same interpretation as before
-
--   Adding predictors into your model will increase $R^2$ – regardless of whether or not the predictor is significantly correlated with Y.
-
--   Adjusted/Shrunken $R^2$ takes into account the number of predictors in your model
-
-## Adjusted R-squared {.smaller}
-
-$$\large R_{A}^2 = 1 - \frac{Var_{res}}{Var_{total}}$$
-
-$$\large R_{A}^2 = 1 - \frac{\frac{SS_{res}}{n-p-1}}{\frac{SS_{total}}{n-1}}$$ $$\large R_{A}^2 = 1 - (1 -R^2)\frac{n-1}{n-p-1}$$
-
-## Adjusted R-squared {.smaller}
-
-$$\large R_{A}^2 = 1 - (1 -R^2)\frac{n-1}{n-p-1}$$
-
--   What happens if you add many IVs to your model that are uncorrelated with your DV?
-
--   What happens as you add more covariates to your model that are highly correlated with your key predictor, X?
-
-$$b_{1}^* = \frac{r_{Y1}-r_{Y2}r_{12}}{1-r_{12}^2}$$
-
-## ANOVA
-
-```{r, highlight.output = 19}
-#| code-fold: true
-summary(mr.model)
+```{r}
+set.seed(13)
+n <- 60; x <- rnorm(n); y <- .5 * x + rnorm(n)
+junk <- replicate(40, rnorm(n))
+r2 <- map_dfr(0:40, \(k) {
+  X <- cbind(x, junk[, seq_len(k)])
+  glance(lm(y ~ X)) %>%
+    transmute(k, `R-squared` = r.squared, Adjusted = adj.r.squared) })
 ```
 
-## ANOVA
-
-```{r, highlight.output = 5:6}
+```{r}
 #| code-fold: true
-anova(mr.model)
+#| fig-height: 3.1
+r2 %>% pivot_longer(-k) %>% ggplot(aes(k, value, colour = name)) + geom_line(linewidth = 1.2) +
+  labs(x = "Number of junk predictors", y = NULL, colour = NULL)
 ```
 
-## Test of individual regression coefficients {.smaller}
+## Adjusted R-squared
 
-$$\Large H_{0}: \beta_{X}= 0$$ $$\Large H_{1}: \beta_{X} \neq 0$$
+$$R_{A}^2 = 1 - \frac{SS_{res}/(n-p-1)}{SS_{total}/(n-1)} = 1 - (1 -R^2)\frac{n-1}{n-p-1}$$
 
-## Test of individual regression coefficients {.smaller}
+-   Takes into account the number of predictors in your model
+-   With 40 junk predictors and 60 people, the regular $R^2$ was `r sub("^0", "", sprintf("%.2f", tail(r2$"R-squared", 1)))`. Would you have been impressed?
 
-In the case of univariate regression:
-
-$$se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-r_{xy}^2}{n-2}}}$$
-
-In the case of multiple regression:
+## Standard errors with several predictors
 
 $$se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-R_{Y\hat{Y}}^2}{n-p-1}}} \sqrt{\frac {1}{1-R_{i.jkl...p}^2}}$$
 
--   As N increases...
--   As variance explained increases...
+What do larger *n*, a larger $R^2$, and more correlated predictors do?
 
-## Can you... {.smaller}
+## See it: correlated predictors
 
--   write out standardized and unstandardized regression equations?
--   interpret the coefficients of a multiple regression?
--   draw comparisons from ANOVA and regression?
--   calculate $R^2$?
-
-```{r, echo = F, warning = F, message = F}
-#| code-fold: true
-library(tidyverse)
-```
-
-## Warm Up {.smaller}
-
-```{r, echo = FALSE, message=FALSE}
-#| code-fold: true
-library(here)
-nhanes = read.csv(here("nhanes_small.csv"))
-
-summary(lm(Weight ~ Age + Poverty, data = nhanes))
-```
-
--   Interpret all coefficients
--   Interpret all significance tests of coefficients
--   Is it a good model?
-
-------------------------------------------------------------------------
-
-```{r, message=FALSE}
-#| code-fold: true
-stress.data = read.csv(here("stress.csv"))
-library(psych)
-describe(stress.data$Stress)
-```
-
-```{r, output.lines = c(9:19)}
-#| code-fold: true
-mr.model <- lm(Stress ~ Support + Anxiety, data = stress.data)
-summary(mr.model)
-```
-
-## Which variables to include {.smaller}
-
--   Your goal should be to match the population model (theoretically)
-
--   Including many variables will not bias parameter estimates but will use up residual degrees of freedom and can increase standard errors; in other words, putting too many variables in your model may make it *more difficult* to find a statistically significant result
-
--   But that's only the case if you add variables unrelated to Y or X; there are some cases in which adding the wrong variables can lead to spurious results. \[More on this in the diagnostics lecture: over control, under control, and colliders.\]
-
-## Hierarchical regression / Model Comparison {.smaller}
-
-**Model comparison:** Comparing how well two (or more) models fit the data in order to determine which model is better.
-
-If we're comparing nested models by incrementally adding or subtracting variables, this is known as hierarchical regression.
-
--   Multiple models are calculated
-
--   Each predictor (or set of predictors) is assessed in terms of what it adds (in terms of variance explained) at the time it is entered
-
--   Order is dependent on an *a priori* hypothesis
-
-------------------------------------------------------------------------
-
-![](Slide9.jpeg)
-
-## R-square change
-
--   distributed as an F
-
-$$F(p.new, N - 1 - p.all) = \frac {R_{m.2}^2- R_{m.1}^2} {1-R_{m.2}^2} (\frac {N-1-p.all}{p.new})$$
-
--   can also be written in terms of SSresiduals
-
-## Model comparisons
+Both slopes are really 1. Only the correlation between predictors changes.
 
 ```{r}
+set.seed(17)
+one_se <- function(r12, n = 100) {
+  x1 <- rnorm(n); x2 <- r12 * x1 + sqrt(1 - r12^2) * rnorm(n)
+  coef(lm(x1 + x2 + rnorm(n, 0, 3) ~ x1 + x2))[2] }
+map_dfr(c(0, .5, .8, .95), \(r) { b <- replicate(500, one_se(r))
+  tibble(r12 = r, mean_slope = mean(b), sd_of_slopes = sd(b)) }) %>%
+    round(2)
+```
 
+On average, still right. But any one study could be way off.
+
+## Which variables to include
+
+-   Your goal should be to match the population model (theoretically)
+-   Junk variables don't bias the other slopes, but they use up residual degrees of freedom and can increase standard errors
+-   **Leaving out** the wrong variable can bias them (ice cream!)
+-   So can **putting in** the wrong variable. That's the causal models lecture.
+
+## Hierarchical regression / model comparison {.smaller}
+
+-   Calculate several models. Each predictor (or set) is assessed in terms of what it adds at the time it is entered
+-   Order is dependent on an *a priori* hypothesis
+
+```{r}
 m.1 <- lm(Stress ~ Support, data = stress.data)
 m.2 <- lm(Stress ~ Support + Anxiety, data = stress.data)
 anova(m.1, m.2)
+c(R2_m1 = summary(m.1)$r.squared, R2_m2 = summary(m.2)$r.squared) %>% round(3)
 ```
 
-## Model comparisons
+------------------------------------------------------------------------
+
+![](Slide9.jpeg){.r-stretch}
+
+## R-square change
+
+$$F(p_{new}, N - 1 - p_{all}) = \frac {R_{m.2}^2- R_{m.1}^2} {1-R_{m.2}^2} \left(\frac {N-1-p_{all}}{p_{new}}\right)$$
+
+One new predictor: *F* for the change is the *t* for that predictor, squared
 
 ```{r}
-anova(m.1)
+c(F_change = anova(m.1, m.2)$F[2], t_squared = tidy(m.2)$statistic[3]^2)
 ```
 
-## Model comparisons
+## Read this together {.smaller}
 
 ```{r}
-anova(m.2)
+nhanes <- read.csv("nhanes_small.csv")
+summary(lm(Weight ~ Age + Poverty, data = nhanes))
 ```
 
-## Model comparisons
+-   Interpret all coefficients and their significance tests
+-   Is it a good model? What would sigma have to be for you to say yes?
 
-```{r}
-#| code-fold: true
-summary(m.2)
-```
+## Your turn
 
-## Model comparisons
+Build the ice cream world again, but let ice cream **really** cause drownings with a slope of .3.
 
-```{r, echo = FALSE}
-summary(m.1)
-```
+1.  What does the model without heat say? With heat?
+2.  Now measure heat badly: use `heat + rnorm(n)` in the model instead. Does "controlling for heat" still work?

@@ -4,6 +4,7 @@ subtitle: "(And some other stuff)"
 format:
   revealjs:
     slide-number: true
+    auto-stretch: false
     scrollable: true
     code-summary: Show the code
 execute:
@@ -38,6 +39,7 @@ one_factor <- function(loadings = NULL, latent = TRUE, resid = TRUE) {
     geom_text(data = items, aes(x, y, label = lab), size = 7) +
     coord_cartesian(xlim = c(-3, 3), ylim = c(-1.1, 3.9)) + theme_void()
 }
+theme_set(theme_bw(base_size = 20))
 ```
 
 ## What have we been doing?
@@ -130,6 +132,44 @@ one_factor()
 :::
 ::::
 
+## Build it: a world with a latent variable
+
+Depression causes three items. We never get to see `depression`, only the items.
+
+```{r}
+set.seed(500)
+n <- 2000
+depression <- rnorm(n)  # nobody will ever measure this
+items <- tibble(sad  = .9 * depression + rnorm(n, 0, sqrt(1 - .9^2)),
+                cry  = .8 * depression + rnorm(n, 0, sqrt(1 - .8^2)),
+                loss = .7 * depression + rnorm(n, 0, sqrt(1 - .7^2)))
+round(cor(items), 2)
+```
+
+No item causes another item. Why are they correlated? Multiply two loadings: .9 x .8 = ?
+
+## Take away the latent variable
+
+If depression is the *reason* they correlate, then holding it constant should leave nothing
+
+```{r}
+left_over <- map_dfc(items, \(y) resid(lm(y ~ depression)))
+round(cor(left_over), 2)
+```
+
+We can only do this because we made the data. SEM works backwards: from the correlations, guess the loadings.
+
+## Can it find the numbers we chose?
+
+```{r}
+library(broom)
+cfa1 <- cfa("dep =~ sad + cry + loss", data = items, std.lv = TRUE)
+tidy(cfa1) %>% filter(op == "=~") %>%
+  select(term, estimate, std.error) %>% mutate(truth = c(.9, .8, .7))
+```
+
+It never saw `depression`
+
 ## Remember Experimental Psych?
 
 -   How do we know that the green circle is actually the emotional component of depression?
@@ -153,6 +193,17 @@ one_factor()
 -   Take the variance-covariance matrix of your observed data
 -   Take the variance-covariance matrix implied by your model
 -   Do they match up?
+
+## Under the hood, for real
+
+What the items look like, and what the model says they *should* look like
+
+```{r}
+round(cov(items), 2)                      # observed
+round(fitted(cfa1)$cov, 2)                # implied by the model
+```
+
+Good fit = these two match. That's what all those fit indices are about.
 
 ## Factor loadings
 
@@ -214,6 +265,25 @@ You did. **You are in control!**
 -   Evaluating is holistic. Hypothesized model is "good" if it fits the data.
     -   Disconfirmatory procedure. Can never prove one model is "true", but I can rule out other crappier models
 
+## "Error-free"? Prove it {.smaller}
+
+True effect of depression on sleep problems: .5. We measure depression with three so-so items.
+
+```{r}
+set.seed(501)
+one_study <- function(n = 500) {
+  dep <- rnorm(n); item <- function() .6 * dep + rnorm(n, 0, .8)
+  d <- tibble(i1 = item(), i2 = item(), i3 = item(), sleep = .5 * dep + rnorm(n, 0, sqrt(.75)))
+  d$score <- as.numeric(scale(rowMeans(d[1:3])))
+  c(scale_score = coef(lm(sleep ~ score, d))[[2]],
+    latent = coef(sem("dep =~ i1 + i2 + i3 \n sleep ~ dep", d, std.lv = TRUE))[["sleep~dep"]])
+}
+sims <- replicate(200, one_study())
+rbind(average = rowMeans(sims), sd = apply(sims, 1, sd)) %>% round(2)
+```
+
+The average score is biased toward 0 (measurement error!). The latent variable gets it right, but wobbles more. No free lunch.
+
 ## The bad and the ugly
 
 -   Overfitting (wait until we get to machine learning tools!)
@@ -227,7 +297,7 @@ Let's say we have these data
 
 ```{r}
 #| echo: false
-#| fig-height: 5
+#| fig-height: 4.6
 set.seed(4)
 truth <- tibble(x = seq(0, 1, length.out = 200), y = sin(2 * pi * x))
 train <- tibble(x = seq(0, 1, length.out = 10), y = sin(2 * pi * x) + rnorm(10, 0, .25))
@@ -242,7 +312,7 @@ Idea for this example: Dennis Barbour
 
 ```{r}
 #| echo: false
-#| fig-height: 6
+#| fig-height: 5.1
 polyfit <- function(m) if (m == 0) lm(y ~ 1, train) else lm(y ~ poly(x, m), train)
 map_dfr(c(0, 1, 3, 9), \(m) mutate(truth, fit = predict(polyfit(m), truth), M = paste("M =", m))) %>%
   ggplot(aes(x, y)) + geom_line(colour = "seagreen") + geom_line(aes(y = fit), colour = "red", linewidth = 1) +
@@ -282,6 +352,7 @@ Is it one brain network or two? Which model is better?
 
 ## Fit measures: there are too many {.smaller}
 
+::: {style="font-size: 0.95em"}
 | Measure | What it is | Rule of thumb |
 |---|---|---|
 | Chi-squared test | Observed = model-implied matrix? Fine, but has problems (e.g., big N) | want *p* \> .05 |
@@ -290,6 +361,25 @@ Is it one brain network or two? Which model is better?
 | Root Mean Square Error of Approx. (RMSEA) | Compared to a "perfect" model; absolute fit | Smaller is better, \< .08 |
 | Standardized Root Mean Square Residual (SRMR) | Compared to a "perfect" model; absolute fit | Smaller is better, \< .08 |
 | Akaike and Bayesian Information Criteria (AIC, BIC) | Combo of model complexity and performance | Smallest wins; the value itself is meaningless |
+:::
+
+## Fit measures in action {.smaller}
+
+Now the truth has **two** factors that correlate .3. What if we insist on one?
+
+```{r}
+set.seed(502)
+two <- '  mood =~ .8*m1 + .8*m2 + .8*m3
+          body =~ .8*b1 + .8*b2 + .8*b3
+          mood ~~ .3*body '
+d <- simulateData(two, sample.nobs = 500, standardized = TRUE)
+one_f <- cfa("g =~ m1 + m2 + m3 + b1 + b2 + b3", d)
+two_f <- cfa("mood =~ m1 + m2 + m3 \n body =~ b1 + b2 + b3", d)
+sapply(list(one_factor = one_f, two_factors = two_f), fitMeasures,
+       c("chisq", "df", "pvalue", "cfi", "rmsea", "srmr", "bic")) %>% round(3)
+```
+
+`lavaan` can make data too. Where is the bad news?
 
 ## Part 2 {.center}
 
@@ -335,6 +425,20 @@ $$\text{knowns} = \frac{p(p+1)}{2}$$
 
 -   3 items: 6 knowns. One factor needs 6 parameters (3 loadings + 3 residuals, factor variance = 1), so *df* = 0 and fit is perfect no matter what
 -   4 items: 10 knowns, 8 parameters, *df* = 2. Now the model can be wrong!
+
+## See for yourself
+
+Three items that have **nothing** to do with one factor
+
+```{r}
+set.seed(503)
+# a chain: a -> b -> c
+junk <- tibble(a = rnorm(500), b = .5 * a + rnorm(500),
+               c = .5 * b + rnorm(500))
+fitMeasures(cfa("f =~ a + b + c", junk), c("chisq", "df", "cfi", "rmsea"))
+```
+
+"Perfect" fit. With *df* = 0 the model can't lose, so winning means nothing.
 
 ## Example: Singer's RVES {.smaller}
 
@@ -416,7 +520,8 @@ model <- '
 
 ```{r}
 fit <- sem(model, data = PoliticalDemocracy)
-fitMeasures(fit, c("chisq", "df", "pvalue", "cfi", "tli", "rmsea", "srmr"))
+fitMeasures(fit, c("chisq", "df", "pvalue", "cfi", "tli", "rmsea",
+                   "srmr"))
 ```
 
 Is this a good model?
@@ -424,7 +529,6 @@ Is this a good model?
 ## What do the paths say?
 
 ```{r}
-library(broom)
 tidy(fit) %>%
   filter(op %in% c("=~", "~")) %>%
   select(term, estimate, std.error, p.value, std.all) %>%
@@ -448,3 +552,25 @@ anova(fit, fit.simple)
 ```
 
 Which model do you prefer? What does each model claim about the world?
+
+## Fit can't tell you which way the arrows go
+
+```{r}
+set.seed(504)
+# truth: x -> m -> y
+x <- rnorm(1000); m <- .5 * x + rnorm(1000); y <- .5 * m + rnorm(1000)
+d <- tibble(x, m, y)
+rbind(right     = fitMeasures(sem("m ~ x \n y ~ m", d),
+                              c("chisq", "df", "pvalue", "cfi")),
+      backwards = fitMeasures(sem("m ~ y \n x ~ m", d),
+                              c("chisq", "df", "pvalue", "cfi"))) %>%
+                                round(3)
+```
+
+Same fit, opposite story. Sound familiar? (Causal models lecture!)
+
+## Your turn
+
+1.  Give the depression world a fourth item that has nothing to do with depression. What does its loading look like? What happens to fit?
+2.  Rerun the "error-free" slide with better items (.9). Is the latent variable still worth it?
+3.  Draw the political democracy model by hand, with every arrow

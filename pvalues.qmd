@@ -4,6 +4,7 @@ subtitle: "And the mess we've created"
 format:
   revealjs:
     slide-number: true
+    auto-stretch: false
     scrollable: true
     code-summary: Show the code
 execute:
@@ -138,6 +139,28 @@ pnorm(q = -2.18) * 2
 
 **If the null were true**, the probability that the average female applicant's score would be at least 2.18 standard errors away from the average male score (in either direction) is .03.
 
+## Or skip the formula and build the null world
+
+```{r}
+set.seed(330)
+# 10,000 studies where nothing is going on
+null_means <- replicate(10000, mean(rnorm(n = 9, mean = 5.3, sd = 3.3)))
+# how many are as extreme as ours?
+mean(abs(null_means - 5.3) >= abs(2.9 - 5.3))
+```
+
+## How often does nothing look like this?
+
+```{r}
+#| code-fold: true
+#| fig-height: 4.3
+tibble(null_means, extreme = abs(null_means - 5.3) >= 2.4) %>% ggplot(aes(null_means, fill = extreme)) + geom_histogram(binwidth = .2, boundary = 2.9) +
+  geom_vline(xintercept = 2.9, colour = "purple", linewidth = 1) + scale_fill_manual(values = c("grey25", "tomato"), guide = "none") +
+  labs(x = "Average rating in studies where the null is true") + theme_bw(base_size = 20)
+```
+
+A *p*-value is just a count: how often does **nothing** look like this?
+
 ## Step 6: Decision time {.smaller}
 
 :::: columns
@@ -175,6 +198,53 @@ pnorm(q = -2.18) * 2
 ![](img/pvalues/afraid-to-ask.jpg)
 :::
 ::::
+
+## What do *p*-values look like? {.smaller}
+
+```{r}
+set.seed(331)
+one_p <- function(effect, n = 30) {
+  t.test(rnorm(n, effect), rnorm(n))$p.value
+}
+ps <- tibble(`Nothing going on` = replicate(5000, one_p(0)),
+             `Real effect, d = .5` = replicate(5000, one_p(.5)))
+colMeans(ps < .05)
+```
+
+```{r}
+#| code-fold: true
+#| fig-width: 12
+#| fig-height: 3.0
+ps %>% pivot_longer(everything()) %>% ggplot(aes(value, fill = value < .05)) + geom_histogram(binwidth = .05, boundary = 0, colour = "white") +
+  facet_wrap(~name) + scale_fill_manual(values = c("grey40", "tomato"), guide = "none") + labs(x = "p") + theme_bw(base_size = 20)
+```
+
+When nothing is going on, every *p*-value is equally likely. *p* = .04 is no rarer than *p* = .84
+
+## Run the same study 10 times
+
+True effect *d* = .5, 30 people per group. Exactly the same study, over and over.
+
+```{r}
+set.seed(332)
+replicate(10, one_p(.5)) %>% round(3)
+```
+
+Which one is "the" *p*-value? Which one would get published?
+
+## $p(D|H_0)$ is not $p(H_0|D)$ {.smaller}
+
+1,000 labs test 1,000 ideas. 10% of the ideas are right. Everyone runs 30 people per group.
+
+```{r}
+set.seed(333)
+labs <- tibble(true_idea = rep(c(TRUE, FALSE), c(100, 900)),
+               p = map_dbl(true_idea, \(t) one_p(if (t) .5 else 0)))
+labs %>% count(true_idea, significant = p < .05)
+labs %>% filter(p < .05) %>% summarise(share_of_significant_results_that_are_wrong = mean(!true_idea))
+```
+
+Alpha was .05 the whole time. Why isn't the answer 5%?
 
 ## How did we get here? No one wanted this {.smaller}
 
@@ -244,15 +314,9 @@ Four quantities are interrelated:
 1.  Sample size
 2.  Effect size
 3.  Significance level ( $\alpha$ )
-4.  Power
+4.  Power: your ability to detect an effect *if it's actually there*
 
 We must specify a specific value for the alternative hypothesis to estimate and control Type II errors.
-
-## Power
-
-Your ability to detect an effect *if it's actually there*
-
--   What happens if you are underpowered?
 
 ## "Good" science? {.smaller}
 
@@ -320,11 +384,49 @@ Your ability to detect an effect *if it's actually there*
     -   Tests with or without covariates
     -   Data peeking
 
-## False positive psychology (Simmons et al., 2011)
+## False positive psychology (Simmons et al., 2011) {.smaller}
 
 Each time we see how a decision affected our result, we are rolling the dice again
 
 ![](img/pvalues/simmons-table1.png){fig-align="center"}
+
+## Let's roll the dice {.smaller}
+
+Nothing is going on. 20 people per group. How often can we "find" something?
+
+```{r}
+set.seed(334)
+one_study <- function(n = 20) {
+  g   <- rep(0:1, n)
+  # two outcomes, r = .5
+  dv1 <- rnorm(2 * n); dv2 <- .5 * dv1 + rnorm(2 * n, 0, sqrt(.75))
+  p   <- function(y, x) t.test(y[x == 0], y[x == 1])$p.value
+  a   <- p(dv1, g)
+  # try each DV, and the average
+  b   <- min(a, p(dv2, g), p((dv1 + dv2) / 2, g))
+  # not significant? add 10 per group
+  peek <- p(c(dv1, rnorm(20)), c(g, rep(0:1, 10)))
+  c(honest = a < .05, two_DVs = b < .05, peeking = min(a, peek) < .05,
+    both = min(b, peek) < .05)
+}
+rowMeans(replicate(5000, one_study()))
+```
+
+Nobody lied, and nobody made up data. They just had choices.
+
+## Just keep peeking
+
+Test after every 10 people. Stop as soon as *p* \< .05.
+
+```{r}
+set.seed(335)
+peek <- function(max_n) { y <- rnorm(max_n)
+  any(map_dbl(seq(10, max_n, 10), \(n) t.test(y[1:n])$p.value) < .05) }
+map_dbl(c(`10` = 10, `50` = 50, `100` = 100, `500` = 500),
+        \(m) mean(replicate(1000, peek(m))))
+```
+
+The more patient you are, the more "discoveries" you make about nothing
 
 ## Just replicate the study... {.center}
 
@@ -356,6 +458,20 @@ Duh
 ![](img/pvalues/effect-size-lie.jpg)
 :::
 ::::
+
+## Tiny effect, huge sample
+
+```{r}
+set.seed(336)
+big   <- tibble(x = rnorm(100000), y = .02 * x + rnorm(100000))
+small <- tibble(x = rnorm(20), y = .6 * x + rnorm(20))
+map_dfr(list(`N = 100,000` = big, `N = 20` = small), \(d) {
+  t <- cor.test(d$x, d$y)
+  tibble(r = t$estimate, low = t$conf.int[1], high = t$conf.int[2],
+         p = t$p.value) }, .id = "study")
+```
+
+Which one matters more? Which one are you more sure about? Those are different questions.
 
 ## Always plot your data
 
@@ -410,6 +526,12 @@ B. F. Skinner (1968), *A case history in scientific method*
 > "The most exciting phrase to hear in science, the one that heralds new discoveries, is not 'Eureka!', but 'That's funny...'"
 
 Isaac Asimov
+
+## Your turn
+
+1.  Change the "1,000 labs" slide so that half the ideas are right. Now make it 1%. What happens to the share of wrong findings?
+2.  Give everyone 200 people per group. Does that help more or less than using alpha = .005?
+3.  Invent a new researcher degree of freedom and add it to `one_study()`
 
 ## Wrapping up
 

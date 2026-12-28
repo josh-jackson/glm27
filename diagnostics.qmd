@@ -3,577 +3,411 @@ title: "Diagnostics"
 format:
   revealjs:
     slide-number: true
+    auto-stretch: false
     scrollable: true
     code-summary: Show the code
 execute:
   echo: true
+  message: false
+  warning: false
 editor: source
 ---
 
 ## Today
 
+```{r}
+#| include: false
+library(tidyverse)
+library(broom)
+theme_set(theme_bw(base_size = 20))
+a_data <- read.csv("anxiety.csv")
+model.1 <- lm(Anxiety ~ Support, a_data)
+model.2 <- lm(Anxiety ~ Support + Stress, a_data)
+```
+
 -   Assumptions of GLM regression models
--   Diagnostics (checking those assumptions)
+-   What happens when you break them (we'll break them on purpose)
+-   Diagnostics: how to tell if they're broken in your data
+-   Outliers
 
 ## BLUE
 
 **B**est **L**inear **U**nbiased **E**stimate of beta $(\beta)$
 
--   Unbiased
--   Efficient
--   Consistent
+-   **Unbiased**: right on average
+-   **Efficient**: as little study-to-study wobble as possible
+-   **Consistent**: closer to the truth as N grows
 
 ## Assumptions of regression
 
 1.  No measurement error
-
 2.  Correctly specified form
-
 3.  No omitted variables
-
 4.  Homoscedasticity
-
 5.  Independence among the residuals
-
 6.  Normally distributed residuals
 
-## What happens if we violate assumptions?
+If we violate them, two things can go wrong: *biased* **coefficients**, or *biased* **standard errors**
 
-1.  *Biased* regression **coefficients**
+## Build a crash test
 
-2.  *Biased* **standard errors**
-
-------------------------------------------------------------------------
-
-| Violated Regression Assumption | Coefficients | Standard Errors |
-|--------------------------------|--------------|-----------------|
-| 1\. Measured without error     | Biased       | Biased          |
-| 2\. Correctly specified form   | Biased       | Biased          |
-| 3\. Correctly specified model  | Biased       | Biased          |
-| 4\. Homoscedasticity           |              | Biased          |
-| 5\. Independent Errors         |              | Biased          |
-| 6\. Normality of the Errors    |              | Biased          |
-
-------------------------------------------------------------------------
-
-| Assumption                    | Detection                   |
-|-------------------------------|-----------------------------|
-| 1\. Measured without error    | Reliability                 |
-| 2\. Correctly specified form  | Residuals against predicted |
-| 3\. Correctly specified model | Theory, endogeneity test    |
-| 4\. Homoscedasticity          | Residuals against predicted |
-| 5\. Independent Errors        | Research Design             |
-| 6\. Normality of the Errors   | q-q plot or distribution    |
-
-------------------------------------------------------------------------
-
-```{r, messages = FALSE, warning= FALSE, results='hide', echo=FALSE, include=FALSE}
-library(here)
-```
-
-```{r, messages = F, warning = F}
-#| code-fold: true
-a_data <- read.csv(here("anxiety.csv"))
-library(broom)
-model.1 <- lm(Anxiety ~ Support, a_data)
-aug_1<- augment(model.1)
-aug_1
-```
-
-## Residuals
-
-Residuals are your best diagnostic tool for assessing your regression model. Not only can they tell you if you've violated assumptions, but they can point to specific cases that contribute to the violations. This may help you to:
-
--   Notice patterns, which may lead you to change your theory
--   Remove problematic cases
--   Improve your research design
-
-## What are residuals?
+Make a world where the true slope is .5, run 1,000 studies in it, and ask three questions
 
 ```{r}
-#| code-fold: true
-library(ggplot2)
-ggplot(aug_1, aes(x = Support, y = Anxiety)) +
-  #geom_smooth(method = "lm", se = FALSE, color = "lightgrey") +  # Plot regression slope
-  geom_segment(aes(xend = Support, yend = .fitted), alpha = .2) +  # alpha to fade lines
-  geom_point(size = 3) +
-  geom_point(aes(y = .fitted), shape = 1, size = 3) +
-  scale_y_continuous(limits = c(-10, 15)) +
-  labs(title = "Support Predicting Anxiety",
-       subtitle = "Univariate") + 
-  theme_bw(base_size = 20)
+crash_test <- function(world, sims = 1000) {
+  studies <- replicate(sims, {
+    m <- summary(lm(y ~ x, data = world()))$coefficients
+    c(slope = m[2, 1], se = m[2, 2]) })
+  tibble(average_slope = mean(studies["slope", ]),      # is it .5?
+         real_wobble   = sd(studies["slope", ]),  # what the SE should be
+         reported_SE   = mean(studies["se", ]),  # what R tells you it is
+         # is it 95%?
+         coverage      = mean(abs(studies["slope", ] - .5) < 1.98 *
+                              studies["se", ]))
+}
 ```
 
-## 1. Measurement Error
+## No violations
 
-Assumption 1: No measurement error in our independent variables
+```{r}
+n <- 100
+perfect <- function() tibble(x = rnorm(n), y = .5 * x + rnorm(n))
 
--   How does measurement error affect our coefficient estimates?
+set.seed(1); crash_test(perfect)
+```
 
--   How does measurement error affect the standard errors of the coefficients?
+Right on average, the reported SE matches the real wobble, and 95% intervals work 95% of the time. Now let's break things.
 
--   How can we check this assumption?
+## 1. Measurement error {.smaller}
 
-## Reliability Can Help!
+```{r}
+error_in_x <- function() {
+  tibble(true_x = rnorm(n), y = .5 * true_x + rnorm(n), x = true_x + rnorm(n))
+}
+error_in_y <- function() {
+  tibble(x = rnorm(n), true_y = .5 * x + rnorm(n), y = true_y + rnorm(n))
+}
 
-With one predictor, measurement error makes our estimate *UNDER*-estimate the true association, on average. (With several predictors, the bias can go in either direction.) This is because
+set.seed(2)
+bind_rows(`Error in X` = crash_test(error_in_x),
+          `Error in Y` = crash_test(error_in_y), .id = "world") %>%
+  mutate(across(where(is.numeric), \(v) round(v, 2)))
+```
+
+-   Error in X: the slope gets **cut in half** (here, reliability is .5). More people won't help.
+-   Error in Y: right on average, just noisier
+
+## Reliability can help!
 
 $$r_{xy} = \rho\sqrt{r_{xx}r_{yy}}$$
 
-Measurement error inflates our standard errors, because they add...error
+-   With one predictor, measurement error makes us *UNDER*-estimate the true association, on average
+-   With several predictors, the bias can go in either direction. Badly measured covariates don't control for much.
+-   There is ALWAYS measurement error. What do we do about this?
+    -   Better measures, more items, and (coming soon) latent variables
 
-There is ALWAYS measurement error. What do we do about this?
+## 2. Form {.smaller}
 
-## 2. Form
-
-Assumption 2: Correctly specified form
-
-```{r, echo = FALSE, fig.width = 10, fig.height = 5, message=FALSE, warning=FALSE}
-library(ggplot2)
-ggplot(data = aug_1, aes(x=.fitted, y=.resid)) + 
-  geom_hline(yintercept = 0) +
-  geom_point() + geom_smooth(method = "loess", se = FALSE) + 
-  theme_bw(base_size = 20)
+```{r}
+set.seed(3)
+curvy <- tibble(x = runif(200, -2, 3), y = x^2 + rnorm(200))
+aug   <- augment(lm(y ~ x, curvy))
 ```
 
-Don't use linear models on non-linear data! This will underestimate $R^2$
-
-## 3. Model
-
-Assumption 3: Correctly specified model
-
--   This is especially important for multiple regression.
-
--   Two problems:
-
-> "Over control" and your coefficient is no longer interpretable
-
-> "Under control" and your coefficient is no longer interpretable
-
-## 3. Model
-
-> "Over control" and your coefficient is no longer interpretable
-
-Cohen and Cohen (1983) discuss several problems associated with the inclusion of covariates/multiple independent predictors in a model. Those problems were:
-
-1.  Computational accuracy (not a problem now, because computers)
-2.  Sampling stability (tolerance)
-3.  Interpretation
-
-------------------------------------------------------------------------
-
-> "Over control" and your coefficient is no longer interpretable
-
-Including multiple predictors in your model requires adjusting for the overlap in these predictors.
-
-$$se_{b} = \frac{s_{Y}}{s_{X}}\sqrt{\frac {1-R_{Y\hat{Y}}^2}{n-p-1}}\sqrt{\frac{1}{1-R_{12}^2}}$$
-
-Tolerance (in a two-predictor regression) is:
-
-$$1-R_{12}^2$$
-
-------------------------------------------------------------------------
-
-If your two independent predictors are highly correlated, tolerance gets smaller.
-
--   As tolerance gets smaller, the standard error gets larger. This is referred to as *variance inflation*. The **variance inflation factor** is an index to assess this problem.
-
-$$\text{VIF} = \frac{1}{\text{Tolerance}} = \frac{1}{1-R^2_{12}}$$
-
--   As the standard error becomes larger, the CIs around coefficients become larger. When CIs around estimates are large, then we say the coefficients are *unstable.*
-
-------------------------------------------------------------------------
-
-VIF is not bounded, but generally large numbers (greater than 5 or 10, depending on who's giving you the heuristic) indicate a problem.
-
-```{r, message = F}
+```{r}
 #| code-fold: true
-library(car)
-model.2 <- lm(Anxiety ~ Support + Stress, a_data)
-vif(model.2)
+#| fig-width: 12
+#| fig-height: 4.2
+library(patchwork)
+(ggplot(aug, aes(x, y)) + geom_point(alpha = .5) + geom_smooth(method = lm, se = FALSE) + ggtitle("Data")) +
+  (ggplot(aug, aes(.fitted, .resid)) + geom_point(alpha = .5) + geom_smooth(se = FALSE) + geom_hline(yintercept = 0) + ggtitle("Residuals vs. fitted"))
 ```
 
-The lesson from tolerance is that, as you add predictors to your model, it is best to select predictors that are not correlated or minimally correlated with each other.
+Don't use linear models on non-linear data! Residuals should look like nothing. If you see a shape, the model missed something.
 
-What about interpretation?
+## 3. Omitted variables {.smaller}
 
-------------------------------------------------------------------------
-
--   What construct does an independent variable represent once the shared variance with other constructs has been removed?
-
--   Partialling changes the meaning and interpretation of a variable.
-
--   Partialling only takes variance away from the reliable $(r_{xx})$ part of a measurement.
-
-    -   If a scale has reliability .7 and correlates with another variable at .3, then partialling out the covariate removes .3 of the valid .7 variance or 9% out of 49%
-
-\[[Lynam et al., 2006](https://doi.org/10.1177/1073191106290562)\]
-
-## Lessons from \[Lynam et al., 2006\]
-
--   Heterogeneous measures run the risk of greater dissimilarity following partialling. They showed this empirically.
-
--   Partialling out sub-scales -- some correlations are even negative
-
--   **Nothing is a good substitute for good theory and reliable measurement.**
-
--   Always present zero-order correlations.
-
-## 3. Model
-
-Assumption 3: Correctly specified model
-
--   This is especially important for multiple regression.
-
--   Two problems:
-
-> "Over control" and your coefficient is no longer interpretable
-
-> **"Under control" and your coefficient is no longer interpretable**
-
-## Endogeneity
-
-> "Under control" and your coefficient is no longer interpretable
-
-**Endogeneity** is when your error term is associated with a predictor.
-
--   Typically when you leave out an important predictor.
-
-## {.smaller}
-
-If this is the true model:
-
-$$Y_i = b_0 + b_{1}X_{1} + b_{2}X_{2} + \epsilon_{i}$$
-
-But you only model this:
-
-$$Y_i = b_0 + b_{1}X_{1} + \epsilon_{i}$$
-
-The extra term is absorbed into the error so that
+If this is the true model: $Y_i = b_0 + b_{1}X_{1} + b_{2}X_{2} + \epsilon_{i}$, but you leave out $X_2$, it gets absorbed into the error:
 
 $$Y_i = b_0 + b_{1}X_{1} + (\epsilon_{i} + b_{2}X_{2})$$
 
-If $X_1$ and $X_2$ are correlated, and $X_2$ is associated with $Y_i$ above and beyond $X_1$, then the residual and predictor in the model you ran will be correlated! ( $r_{x_1,\epsilon} \neq 0$ )
+If $X_1$ and $X_2$ are correlated, your predictor is now related to your error. This is called **endogeneity**.
 
-## Conditioning on a collider
-
-Many ways this can happen but one common one is selecting a sample (clinical students, college students) that is associated with your variables of interest (e.g., emotion regulation, memory ability)
-
-![](collider.png)
-
-## 4. Homoscedasticity
-
-**Homogeneity of variance**
-
--   the variance of an outcome is the same across two (or more) groups
-
--   Levene's test
-
-**Homoscedasticity**
-
--   the variance of an outcome is the same across all levels of all continuous predictor variables
-
--   visual inspection of residuals by fitted values
-
-## 4. Homoscedasticity
-
-```{r,warning = FALSE, message= FALSE, fig.align='center'}
-#| code-fold: true
-ggplot(data = aug_1, aes(x=.fitted, y=.resid)) + 
-  geom_point() +
-  geom_hline(yintercept = 0) +
-  theme_bw(base_size = 20) +
-  geom_smooth(method = "lm")
+```{r}
+omitted <- function() tibble(z = rnorm(n), x = .6 * z + rnorm(n, 0, .8), y = .5 * x + .5 * z + rnorm(n))
+set.seed(4); crash_test(omitted)
 ```
 
-## 5. Independence among the errors
+Can we see it in the residuals?
 
-```{r independence, message = F}
-#| code-fold: true
-aug_1$ID <- c(1:118)
-ggplot(data = aug_1, 
-       aes(x=ID, y = .resid)) + 
-  geom_point() +  
-  geom_smooth(se = F) +
-  geom_hline(yintercept = 0) +
-  theme_bw(base_size = 20)
-
+```{r}
+d <- omitted(); round(cor(d$x, resid(lm(y ~ x, d))), 10)
 ```
 
-## 6. Normality of the errors
+Nope. OLS residuals are *always* uncorrelated with the predictors. Only theory can help. (Next deck: causal models.)
 
-```{r, fig.width = 10, echo = FALSE}
-#| code-fold: true
-ggplot(data = aug_1, aes(x= .resid)) + 
-  geom_density(fill = "#DD3E3E") +   
-  xlim(-10, 10) +
-  theme_bw(base_size = 20)
+## 4. Homoscedasticity {.smaller}
+
+The spread of the errors is the same everywhere (for groups: homogeneity of variance)
+
+```{r}
+# noisier at the extremes
+hetero <- function() tibble(x = rnorm(n),
+                            y = .5 * x + rnorm(n, 0, .3 + abs(x)))
+set.seed(5); crash_test(hetero)
 ```
-
-------------------------------------------------------------------------
 
 ```{r}
 #| code-fold: true
-ggplot(model.1) +
-  stat_qq(aes(sample = .stdresid)) +
-  geom_abline() +
-  labs(title = "Q-Q Plot",
-       subtitle = "for Normality of Errors") +
-  theme_bw(base_size = 20)
+#| fig-width: 12
+#| fig-height: 2.8
+set.seed(6)
+bind_rows(Fine = perfect(), Heteroscedastic = hetero(), .id = "world") %>% group_by(world) %>% group_modify(\(d, k) augment(lm(y ~ x, d))) %>%
+  ggplot(aes(.fitted, .resid)) + geom_point(alpha = .6) + geom_hline(yintercept = 0) + facet_wrap(~world, scales = "free_x")
 ```
+
+The slope is fine. The standard error is lying to you.
+
+## 5. Independence
+
+100 rows, but only 10 families of 10. Everyone in a family shares the same X and some of the same luck.
+
+```{r}
+clustered <- function() tibble(family = rep(1:10, each = 10),
+                               x = rnorm(10)[family], 
+                               y = .5 * x + rnorm(10, 0, .7)[family] +
+                                 rnorm(n, 0, .7))
+set.seed(7); crash_test(clustered)
+```
+
+You think you have 100 people. You have something closer to 10. This one is **bad**, and it's why we have multilevel models.
 
 ## 6. Normality of the errors
 
-```{r, message = F, fig.width=10}
+```{r}
+skewed <- function(n = 100) {                      # very skewed errors
+  tibble(x = rnorm(n), y = .5 * x + (rexp(n) - 1))
+}
+set.seed(8)
+crash_test(skewed)
+crash_test(\() skewed(n = 10))
+```
+
+Hardly matters, because of the central limit theorem. This is the assumption people worry about most!
+
+## The scoreboard {.smaller}
+
+::: {style="font-size: 0.8em"}
+| Violated assumption | Coefficients | Standard errors | How to spot it | What to do |
+|---|---|---|---|---|
+| 1\. Measured without error | Biased | OK, but around the wrong number | Reliability | SEM, better measures |
+| 2\. Correctly specified form | Biased | Biased | Residuals vs. predicted | Different model |
+| 3\. No omitted variables | Biased | OK, but around the wrong number | Theory | ¯`\_`(ツ)`_`/¯ |
+| 4\. Homoscedasticity | | Biased | Residuals vs. predicted | Bootstrap, robust SEs |
+| 5\. Independent errors | | Biased | Research design | Multilevel models |
+| 6\. Normality of the errors | | Small samples only | Q-Q plot | Usually nothing |
+:::
+
+Regression is **robust** to some violations (4, a bit; 6, a lot), and not at all to others
+
+## Can you spot it?
+
+One of these is a real violation. The other three are fine. Which one?
+
+```{r}
+#| echo: false
+#| fig-width: 12
+#| fig-height: 5.5
+set.seed(41)
+lineup <- map_dfr(1:4, \(i) { x <- rnorm(60); tibble(panel = i, x, y = .5 * x + rnorm(60, 0, if (i == 3) .25 + .9 * abs(x) else 1)) })
+lineup %>% group_by(panel) %>% group_modify(\(d, k) augment(lm(y ~ x, d))) %>%
+  ggplot(aes(.fitted, .std.resid)) + geom_point(size = 2, alpha = .6) + geom_hline(yintercept = 0) + facet_wrap(~panel, scales = "free_x")
+```
+
+::: notes
+Panel 3. The point: random data looks lumpy. Compare your residual plot to some you know are fine before you panic.
+:::
+
+## Real data: Anxiety ~ Support
+
+```{r}
 #| code-fold: true
-library(car)
-qqPlot(model.1)
+#| fig-width: 12
+#| fig-height: 5.0
+aug_1 <- augment(model.1) %>% mutate(ID = row_number())
+(ggplot(aug_1, aes(.fitted, .resid)) + geom_point() + geom_smooth(se = FALSE) + ggtitle("Form, spread")) +
+  (ggplot(aug_1, aes(ID, .resid)) + geom_point() + geom_smooth(se = FALSE) + ggtitle("Independence")) +
+  (ggplot(aug_1, aes(sample = .std.resid)) + stat_qq() + geom_abline() + ggtitle("Normality"))
 ```
 
-------------------------------------------------------------------------
+What do you think?
 
-| Assumption | Fix |
-|----|----|
-| 1\. Measured without error | SEM, factor scores, more data, better design |
-| 2\. Correctly specified form | Different model |
-| 3\. Correctly specified model | ¯`\_`(ツ)`_`/¯ & specificity analyses |
-| 4\. Homoscedasticity | Bootstraps, WLS, transformations |
-| 5\. Independent Errors | Use different analysis method |
-| 6\. Normality of the Errors | Additional IVs, different form |
+## Make your own lineup
 
-## Robustness
+Your model can make data that *does* meet the assumptions. Does the real one stand out?
 
-Regression models are considered **robust** meaning that even when you violate assumptions, you can still use the same models with some safety.
-
--   E.g., *t*-tests are robust to violations of normality, because we can fall back on the central limit theorem.
-
-Regression is robust to violations of *some* assumptions, primarily
-
--   Homoscedasticity
--   Normality of errors
-
-------------------------------------------------------------------------
-
-There's also an underlying assumption that our models are developed independent of the data.
-
--   Changing the model based on assumptions does violate the data-model-independence assumption, but it's unclear how this affects the inferences. In general, it's a good idea to validate the new model using a new dataset.
-
--   Changing the model based on the significance tests is *bad* and it's fairly clear how this affects our inferences.
-
-```{r, echo = F, results = 'hide', message=FALSE}
-library(tidyverse)
-library(here)
-a_data <- read.csv(here("anxiety.csv"))
-library(broom)
+```{r}
+set.seed(9)
+fakes <- simulate(model.1, nsim = 8)  # 8 datasets from the fitted model
 ```
 
-## Screening your data
-
-1)  Calculate univariate and bivariate descriptive stats
-
--   Check the min and max to make sure data were entered correctly
--   Check the class of the variable
-    -   is your grouping variable a factor or numeric?
--   Check for skew or compare the mean and median
--   Compare correlation matrices with pairwise and listwise deletion for bias in missingness.
--   Calculate reliability for your scales.
-
-## Screening your data
-
-2)  Plot univariate and bivariate distributions
-
--   Look for skew and outliers
-
--   Check correlation heat maps for expected and unexpected patterns in items
+```{r}
+#| code-fold: true
+#| fig-width: 12
+#| fig-height: 3.5
+bind_cols(real = a_data$Anxiety, fakes) %>% set_names(c("real", paste("fake", 1:8))) %>% mutate(Support = a_data$Support) %>%
+  pivot_longer(-Support, names_to = "set", values_to = "y") %>% group_by(set) %>% group_modify(\(d, k) augment(lm(y ~ Support, d))) %>%
+  ggplot(aes(.fitted, .resid)) + geom_point(alpha = .5, size = 1) + geom_smooth(se = FALSE) + facet_wrap(~set, ncol = 5, scales = "free_x")
+```
 
 ## Screening your data {.smaller}
 
-3)  Test assumptions of your model(s)
+1.  **Descriptives.** Check the min and max. Is your grouping variable a factor or numeric? Skew? Reliability of your scales? Does pairwise vs. listwise deletion change the correlations?
+2.  **Plot** univariate and bivariate distributions. Look for skew, outliers, and unexpected patterns.
+3.  **Test assumptions of your model(s)**
+    -   Residuals by fitted values and by predictors: form, homoscedasticity
+    -   Residuals by ID number, date, or another variable not in your model: independence
+    -   Q-Q plot: normality
+    -   VIF of each term
+4.  **Look for outliers**
 
--   Calculate the VIF of each term
--   Graph residuals by predictors to check for non-linearity. (This can't reveal endogeneity: OLS residuals are always uncorrelated with the predictors.)
--   Graph residuals by fitted values to check for homoscedasticity.
--   Graph residuals by ID number (or date, or another variable not in your model) to check for independence.
--   Graph the distribution of residuals or the Q-Q plot to check for normality.
+Changing the model based on assumptions: OK, but validate it in new data. Changing it based on the significance tests: *bad*.
 
-## Screening your data
+## Outliers {.center}
 
-4)  Look for univariate or multivariate **outliers**.
+## Three ways to be weird
 
--   Broadly defined as atypical or highly influential data point(s)
+1.  **Leverage**: how unusual is this case in terms of the *predictors*? (Doesn't depend on Y.)
+2.  **Distance**: how far is the case from its predicted value?
+3.  **Influence**: how much does the regression change if the case is removed?
 
--   Due to contamination (e.g. recording error) or accurate observation of a rare case
+$$\text{Influence} = \text{Leverage} \times \text{Distance}$$
 
--   Univariate vs. Multivariate
+## Add one weird person {.smaller}
 
-How do we typically describe or identify outliers?
-
-## {.smaller}
-
-Outliers can be described in terms of three different metrics. Each conveys a sense of the magnitude of outliery-ness the case exhibits. However, some metrics also describe the degree to which your inferences will change:
-
-1.  Leverage
-    -   How unusual is this case from the rest of the cases in terms of predictors?
-2.  Distance
-    -   How distant is the observed case from the predicted value?
-3.  Influence
-    -   How much does the regression coefficient change if the case is removed?
-
-## Outliers
-
-**Leverage** tells us how far observed values for a case are from mean values on the set of IVs (centroid).
-
--   Not dependent on Y values
-
--   High leverage cases have greater potential to influence regression results
-
-```{r, results='hide', echo = FALSE}
-model.1 <- lm(Anxiety ~ Support, a_data)
-aug_1<- augment(model.1)
-model.2 <- lm(Anxiety ~ Support + Stress, a_data)
-aug_2<- augment(model.2)
+```{r}
+set.seed(11)
+base <- tibble(x = rnorm(30), y = .5 * x + rnorm(30, 0, .7))
+weird <- tribble(~who, ~x, ~y,
+                 "Distance only", 0, 5,
+                 "Leverage only", 5, 2.5,
+                 "Both", 5, -3)
 ```
-
-## Leverage
-
-```{r,message = F, warning = F}
-#| code-fold: true
-library(car)
-leveragePlots(model.2)
-```
-
-## Outliers
-
-One common metric for describing leverage is **Mahalanobis Distance**, which is the multidimensional extension of Euclidean distance where vectors are non-orthogonal. Given a set of variables, $\mathbf{X}$ with means $\mathbf{\mu}$ and covariance $\Sigma$:
-
-$$\large D^2 = (x - \mu)' \Sigma^{-1} (x - \mu)$$
-
-## Outliers
-
-```{r message=FALSE, warning=FALSE}
-#| code-fold: true
-m = colMeans(a_data[c("Stress", "Support")], na.rm = T)
-cov = cov(a_data[c("Stress", "Support")])
-MD = mahalanobis(x = a_data[,c("Stress", "Support")], center = m, cov = cov)
-
-cutoff <- qchisq(p = 0.95, df = 2) # df = number of variables in MD
-cutoff
-
-## Display observations whose distance greater than cutoff value
-a_data[MD > cutoff ,]
-```
-
-------------------------------------------------------------------------
 
 ```{r}
 #| code-fold: true
-data.frame(x = 1:length(MD), MD = MD) %>%
-  ggplot(aes(x = x, y = MD)) +
-  geom_point() +
-  geom_segment(aes(xend = x, yend = 0)) +
-  scale_x_continuous("ID")+
-  ylim(c(0, 12)) +
-  theme_bw(base_size = 20)
+#| fig-width: 13
+#| fig-height: 4.2
+with_weird <- weird %>% mutate(who = fct_inorder(who)) %>% group_by(who) %>% group_modify(\(w, k) bind_rows(base, w) %>% mutate(added = row_number() == 31))
+ggplot(with_weird, aes(x, y)) + geom_smooth(data = base, method = lm, se = FALSE, colour = "grey60", fullrange = TRUE, linetype = 2) +
+  geom_smooth(method = lm, se = FALSE, fullrange = TRUE) + geom_point(aes(colour = added, size = added)) + facet_wrap(~who) +
+  scale_colour_manual(values = c("black", "red"), guide = "none") + scale_size_manual(values = c(1.5, 5), guide = "none")
 ```
 
-## Outliers
+Dashed: the line without them
 
--   **Distance** is the distance from prediction, or how far a case's observed value is from its predicted value
-
-    -   i.e., residual
-
-    -   In units of Y.
-
-What might be problematic about looking at residuals in order to identify outliers?
-
-## Distance
-
-Raw residuals come from a model that is influenced by the outliers, making it harder to detect the outliers in the first place. To avoid this issue, it is advisable to examine the **deleted residuals.**
-
--   This value represents the distance between the observed value and a predicted value *that is calculated from a regression model based on all data except the case at hand*
-
--   The leave-one-out procedure is often referred to as a "jack-knife" procedure.
-
-## Outliers
-
-**Influence** refers to how much a regression equation would change if the extreme case (outlier) is removed.
-
-$\text{Influence} = \text{Leverage} \times \text{Distance}$
-
-The most common are:
-
--   Cook's Distance (change in model fit)
--   DFFITS (change in model fit, standardized)
--   DFBETAS (change in coefficient estimate without the outlier)
-
-## Outliers
-
-**Cook’s Distance** is calculated by removing the $i$th data point from the model and recalculating the regression. It summarizes how much all the values in the regression model change when the $i$th observation is removed.
-
-$$CD_i = \frac{\sum_{j=1}^n(\hat{Y}_j-\hat{Y}_{j(i)})^2}{(p+1)MSE}$$
-
-## Cook's Distance
+## The numbers for that person {.smaller}
 
 ```{r}
+with_weird %>% group_by(who) %>%
+  group_modify(\(d, k) { m <- lm(y ~ x, d)
+    augment(m) %>% slice(31) %>%
+      transmute(slope = coef(m)[2], leverage = .hat, residual = .resid,
+                deleted_resid = rstudent(m)[31], cooks_d = .cooksd) }) %>%
+  mutate(across(everything(), \(v) round(v, 2)))
+```
+
+-   Slope without them: `r round(coef(lm(y ~ x, base))[2], 2)`
+-   The "Both" person pulls the line toward themselves, which hides their own residual. **Deleted residuals** fix this: predict each person from a model fit without them.
+
+## Influence, the names you'll see {.smaller}
+
+-   **Cook's distance**: how much do *all* predictions change without case *i*?
+
+-   **DFFITS**: how much does the predicted value for that case change?
+-   **DFBETAS**: how much does each coefficient change?
+-   **Mahalanobis distance**: leverage's cousin, distance from the center of all the predictors
+
+They all come from the same idea: leave one person out, refit. So do that:
+
+```{r}
+i <- 7
+coef(lm(Anxiety ~ Support, a_data)) - coef(lm(Anxiety ~ Support, a_data[-i, ]))
+dfbeta(model.1)[i, ]
+```
+
+## Cook's distance in our data {.smaller}
+
+```{r}
+#| fig-height: 3.8
 #| code-fold: true
-aug_1$ID = 1:nrow(aug_1)
-ggplot(aug_1, aes(x = ID, y = .cooksd)) +
-geom_point() +
-geom_text(aes(label = rownames(aug_1)), vjust = -1) +
-  theme_bw(base_size = 20)
+aug_1 %>% ggplot(aes(ID, .cooksd)) + geom_segment(aes(xend = ID, yend = 0)) + geom_point() +
+  geom_text(data = slice_max(aug_1, .cooksd, n = 4), aes(label = ID), vjust = -.6, size = 6) + labs(y = "Cook's distance")
 ```
-
-------------------------------------------------------------------------
-
-**DFFITS** indexes how much the predicted value for a case changes if you remove the case from the equation.
-
-**DFBETAs** index how much the estimate for a coefficient changes if you remove a case from the equation.
 
 ```{r}
-head(dffits(model.2))
-head(dfbeta(model.2))
-```
-
-------------------------------------------------------------------------
-
-```{r, echo = FALSE}
-aug_2$ID = 1:nrow(aug_2)
-aug_2$dfbetastress <- dfbeta(model.2)[,"Stress"]
-
-ggplot(data = aug_2, aes(x = ID, y = dfbetastress)) + geom_point() +
-geom_text(aes(label = rownames(aug_2), vjust = -1)) + cowplot::theme_cowplot(font_size = 20)
+top <- slice_max(aug_1, .cooksd, n = 4)$ID
+rbind(everyone = coef(model.1),
+      without_top_4 = coef(lm(Anxiety ~ Support, a_data[-top, ])))
 ```
 
 ## Recommendations
 
 -   Analyze data with/without outliers and see how results change
-
--   If you throw out cases you must believe it is not representative of the population of interest or have an appropriate explanation. You need to be able to **defend your decision** to the readers, your colleagues, and yourself. You also need to tell people what the hell you did
-
+-   If you throw out cases you must believe they are not representative of the population of interest or have an appropriate explanation. You need to be able to **defend your decision** to the readers, your colleagues, and yourself. You also need to tell people what the hell you did
 -   Don't throw out data just to be "safe". Data are hard to collect and outliers are expected!
 
-## Multicollinearity
+## What if you throw them out anyway?
 
-**Multicollinearity** occurs when predictor variables are highly related to each other.
+Nothing is going on, and nobody is a mistake. "Clean" the data only when *p* > .05:
 
--   This can be a simple relationship, such as when X1 is strongly correlated with X2. This is easy to recognize, interpret, and correct for.
+```{r}
+set.seed(12)
+false_alarm <- replicate(2000, {
+  d <- tibble(x = rnorm(40), y = rnorm(40))
+  m <- lm(y ~ x, d); p1 <- tidy(m)$p.value[2]
+  # drop "outliers"
+  p2 <- tidy(lm(y ~ x, d[abs(rstandard(m)) < 2, ]))$p.value[2]
+  c(honest = p1 < .05, flexible = p1 < .05 | p2 < .05) })
+rowMeans(false_alarm)
+```
 
--   Sometimes multicollinearity is difficult to detect, such as when X1 is not strongly correlated with X2, X3, or X4, but the combination of the latter three is a strong predictor of X1.
+And that's with only one rule for what counts as an outlier
 
-## Addressing Multicollinearity
+## Multicollinearity {.smaller}
 
--   Increase sample size
+Predictors that are highly related to each other. We saw this one already: slopes are still right on average, but standard errors blow up.
 
--   Remove a variable from your model
+$$\text{Tolerance} = 1-R^2_{12} \qquad \text{VIF} = \frac{1}{\text{Tolerance}}$$
 
--   Composite or factor scores: if variables are highly correlated because they index the same underlying construct, why not just use them to create a more precise measure of that construct?
+```{r}
+car::vif(model.2)
+1 / (1 - cor(a_data$Support, a_data$Stress)^2)       # by hand
+```
 
--   Centering (only helps when your model includes interaction or polynomial terms)
+-   VIF greater than 5 or 10 (depending on who you ask) indicates a problem
+-   It can be hard to detect: X1 may not be strongly correlated with X2, X3, or X4, but the three together predict X1
+-   What to do: more people, fewer variables, or combine them into one better measure. Centering only helps with interaction or polynomial terms.
 
 ## Suppression
 
-Multicollinearity is related to suppression. Normally our standardized partial regression coefficients fall between 0 and $r_{Y1}$. However, it is possible for $b_{Y1}$ to be larger than $r_{Y1}$. We refer to this phenomenon as **suppression.**
+Normally standardized partial coefficients fall between 0 and $r_{Y1}$. Sometimes adding a variable makes a slope *bigger*, or flips its sign.
 
--   A non-significant $r_{Y1}$ can become a significant $b_{Y1}$ when additional variables are added to the model.
+```{r}
+set.seed(13)
+# people who know more, worry more
+knowledge <- rnorm(1000); anxiety <- .6 * knowledge + rnorm(1000, 0, .8)
+exam <- .8 * knowledge - .5 * anxiety + rnorm(1000, 0, .5)
+coef(lm(exam ~ anxiety))[2]
+coef(lm(exam ~ anxiety + knowledge))[2]
+```
 
--   A *positive* $r_{Y1}$ can become a *negative* and significant $b_{Y1}$.
+Is this a fluke or the truth? Here it's the truth, because we built it. In your data, you need a theory.
+
+## Your turn
+
+Use `crash_test()`:
+
+1.  Break two assumptions at once. Which one does the damage?
+2.  Fix #5: keep one average per family and rerun. What happens to coverage?
+3.  How bad does heteroscedasticity have to be before coverage drops below 90%?

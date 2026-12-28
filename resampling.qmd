@@ -1,0 +1,355 @@
+---
+title: "Resampling"
+subtitle: "Bootstrapping and permutation"
+format:
+  revealjs:
+    slide-number: true
+    auto-stretch: false
+    scrollable: true
+    code-summary: Show the code
+execute:
+  echo: true
+  message: false
+  warning: false
+editor: source
+---
+
+## Where we are
+
+```{r}
+#| include: false
+library(tidyverse)
+library(broom)
+theme_set(theme_bw(base_size = 20))
+```
+
+All semester we've done this:
+
+1.  Make up a population
+2.  Draw 1,000 samples from it
+3.  Look at how much our estimate moves around
+
+That spread is the standard error. One small problem: in real life you have **one** sample, and you didn't make up the population.
+
+## Two ways out
+
+1.  **Theory.** Assume things (normality, big samples, equal variances) and use a formula. That's every standard error so far.
+2.  **Resampling.** Use your sample as a stand-in for the population, and draw from *that*
+
+-   Fewer assumptions about the shape of the population
+-   Works for statistics that have no handy formula
+
+Today: **bootstrapping** (how uncertain is my estimate?) and **permutation** (could this be nothing?)
+
+## Pull yourself up by your bootstraps
+
+Improve yourself/overcome (often impossible) obstacles without aid or assistance from anyone else. Use your own resources to improve your standing.
+
+![](bootstraps.png){.r-stretch}
+
+## Six friends
+
+Imagine we are trying to estimate the height of a cohort of friends. But you only have 6. Specifically, these 6 friends.
+
+![](friends.png){.r-stretch}
+
+```{r}
+heights <- c(Monica = 165, Rachel = 165, Ross = 178, Joey = 170,
+             Phoebe = 172, Chandler = 173)
+mean(heights)
+```
+
+## One bootstrap sample
+
+Randomly sample 6 friends **with replacement**: after you pick someone, they go back in the pile
+
+```{r}
+set.seed(5067)
+s <- sample(heights, size = 6, replace = TRUE)
+s
+mean(s)
+```
+
+Who got picked twice? Who's missing? What would happen *without* replacement?
+
+## Do it 10,000 times {.smaller}
+
+```{r}
+boot_means <- replicate(10000, mean(sample(heights, replace = TRUE)))
+
+quantile(boot_means, c(.025, .975))       # a 95% confidence interval
+sd(boot_means)                            # a standard error
+```
+
+```{r}
+#| code-fold: true
+#| fig-height: 3.3
+show_boot <- function(b, lab) ggplot(tibble(b), aes(b)) + geom_histogram(bins = 40, fill = "grey75", colour = "white") +
+  geom_vline(xintercept = quantile(b, c(.025, .975)), linetype = 2, linewidth = 1) + geom_vline(xintercept = mean(b), linewidth = 1) + labs(x = lab)
+show_boot(boot_means, "Mean height in each bootstrap sample")
+```
+
+## Same thing as a loop
+
+You'll see bootstraps written this way too. Learn to read a `for` loop.
+
+```{r}
+boot_means2 <- NULL  # an empty list to fill
+for (i in 1:10000) {  # do this 10,000 times
+  this_sample <- sample(heights, replace = TRUE)     #   resample
+  boot_means2 <- c(boot_means2, mean(this_sample))   #   save the mean
+}
+quantile(boot_means2, c(.025, .975))
+```
+
+## But does it work?
+
+We can only check in a world where we know the truth. Population: very skewed reaction times. We get 200 of them.
+
+```{r}
+set.seed(1)
+draw <- function(n) 200 + rexp(n, 1 / 300)          # true mean = 500
+
+# impossible in real life
+many_studies <- replicate(5000, mean(draw(200)))
+one_study    <- draw(200)  # what you actually have
+bootstrap    <- replicate(5000, mean(sample(one_study, replace = TRUE)))
+
+c(truth = sd(many_studies), formula = sd(one_study) / sqrt(200),
+  bootstrap = sd(bootstrap)) %>% round(1)
+```
+
+From one sample, we got close to what 5,000 studies would have told us
+
+## What it does and doesn't know {.smaller}
+
+```{r}
+#| code-fold: true
+#| fig-height: 4.4
+tibble(`5,000 real studies` = many_studies, `5,000 bootstraps of one study` = bootstrap) %>% pivot_longer(everything()) %>%
+  ggplot(aes(value, fill = name)) + geom_density(alpha = .5) + geom_vline(xintercept = 500) + geom_vline(xintercept = mean(one_study), linetype = 2) + labs(x = "Mean", fill = NULL) + theme(legend.position = "top")
+```
+
+Right **width**, wrong **center**. The bootstrap is centered on *your sample* (dashed), not on the truth (solid). It gives you uncertainty, not a better estimate.
+
+## Where it shines: anything goes {.smaller}
+
+What's the standard error of a median? Of a standard deviation? Of the 90th percentile? No need to look up a formula:
+
+```{r}
+boot_ci <- function(x, stat, B = 5000) {
+  b <- replicate(B, stat(sample(x, replace = TRUE)))
+  c(estimate = stat(x), se = sd(b), quantile(b, c(.025, .975)))
+}
+set.seed(2)
+rbind(mean   = boot_ci(one_study, mean),
+      median = boot_ci(one_study, median),
+      sd     = boot_ci(one_study, sd),
+      p90    = boot_ci(one_study, \(x) quantile(x, .9, names = FALSE))) %>% round(1)
+```
+
+The true values are 500, `r round(200 + 300*log(2))`, 300, and `r round(200 + 300*log(10))`. Did the intervals catch them?
+
+## Does 95% mean 95%?
+
+```{r}
+set.seed(3)
+coverage <- function(n) mean(replicate(1000, {
+  x  <- draw(n)
+  ci <- quantile(replicate(500, mean(sample(x, replace = TRUE))),
+                 c(.025, .975))
+  ci[1] < 500 & ci[2] > 500 }))
+c(n_6 = coverage(6), n_20 = coverage(20), n_100 = coverage(100))
+```
+
+Sorry, friends. The bootstrap is not a cure for small samples. If your sample is a bad stand-in for the population, so is everything you draw from it.
+
+## Bootstrapping a regression
+
+Resample **rows** (people), refit, keep what you want
+
+```{r}
+set.seed(4)
+one_boot <- function() {
+  d <- slice_sample(mtcars, prop = 1, replace = TRUE)
+  m <- lm(mpg ~ wt + disp, data = d)  # the code you would have run
+  c(b_wt = coef(m)[["wt"]], R2 = summary(m)$r.squared)
+}
+boots <- replicate(2000, one_boot())
+apply(boots, 1, quantile, c(.025, .975)) %>% round(2)
+# the usual way
+confint(lm(mpg ~ wt + disp, data = mtcars))["wt", ] %>% round(2)
+```
+
+`lm` never gives you a CI for $R^2$. Now you have one.
+
+## The `boot` package
+
+```{r}
+library(boot)
+rsq <- function(data, indices) {  # boot hands you the row numbers
+  summary(lm(mpg ~ wt + disp, data = data[indices, ]))$r.squared
+}
+set.seed(5)
+boot.ci(boot(mtcars, rsq, R = 5000), type = "perc")
+```
+
+## Verizon
+
+Verizon provides line service to both Verizon (ILEC) and non-Verizon (CLEC) customers. **Do non-Verizon customers wait longer?**
+
+```{r}
+Verizon <- read.csv("Verizon.csv")
+Verizon %>% group_by(Group) %>% summarise(n = n(), mean = mean(Time),
+                                          median = median(Time),
+                                          sd = sd(Time))
+```
+
+## Wait times
+
+```{r}
+#| code-fold: true
+#| fig-width: 12
+#| fig-height: 5.0
+ggplot(Verizon, aes(Time, fill = Group)) + geom_histogram(bins = 30, colour = "white") + facet_wrap(~Group, scales = "free_y") + guides(fill = "none")
+```
+
+Which *t*-test assumptions should we worry about?
+
+## Bootstrap the difference
+
+Resample separately within each group, then take the difference in means
+
+```{r}
+clec <- Verizon$Time[Verizon$Group == "CLEC"]
+ilec <- Verizon$Time[Verizon$Group == "ILEC"]
+set.seed(5067)
+difference <- replicate(10000, mean(sample(clec, replace = TRUE)) -
+                        mean(sample(ilec, replace = TRUE)))
+quantile(difference, c(.025, .5, .975)) %>% round(2)
+```
+
+## The bootstrap distribution
+
+```{r}
+#| code-fold: true
+#| fig-height: 3.7
+show_boot(difference, "Difference in mean wait (hours)")
+```
+
+Not symmetric! A formula with "plus or minus" can't give you this shape.
+
+## When to bootstrap {.smaller}
+
+**Useful when**
+
+-   Assumptions of the test are violated (e.g., normality, equal variances)
+-   You don't know the sampling distribution (e.g., the median, an indirect effect)
+-   Oddities in your data, like very unbalanced samples
+
+**Will NOT help you with**
+
+-   Dependence between observations (unless you resample whole clusters)
+-   Improperly specified models or forms
+-   Measurement error
+-   Unrepresentative samples, very small samples
+
+## Cousin: the jackknife
+
+Leave out one person at a time, instead of resampling. 6 friends = 6 samples of size 5.
+
+```{r}
+map_dbl(1:6, \(i) mean(heights[-i])) %>%
+  set_names(paste("no", names(heights))) %>% round(1)
+```
+
+-   Same idea as deleted residuals and Cook's distance
+-   Not used as much these days for standard errors, but "leave some out" comes back as **cross-validation**
+
+## Permutation: could this be nothing? {.center}
+
+## Permutation testing
+
+If the groups really don't differ, then the **labels don't matter**. So shuffle them!
+
+```{r}
+food <- tibble(name = c("Pappy's Smokehouse", "Mai Lee",
+                        "Adriana's on the Hill", "Salt & Smoke",
+                        "Chilli Spot", "BLK MKT"),
+               group = rep(c("A", "B"), each = 3), rating = c(7, 8, 8, 4,
+                   6, 7))
+diff_AB <- function(rating, group) mean(rating[group == "A"]) -
+  mean(rating[group == "B"])
+diff_AB(food$rating, food$group)                      # what we saw
+
+set.seed(6)
+sample(food$group)                                    # one shuffle
+diff_AB(food$rating, sample(food$group))
+```
+
+## All the shuffles {.smaller}
+
+With 6 restaurants there are only 20 ways to make two groups of 3. We can do them all.
+
+```{r}
+all_diffs <- combn(6, 3, \(a) mean(food$rating[a]) - mean(food$rating[-a]))
+sort(round(all_diffs, 2))
+mean(all_diffs >= 2)                 # one-tailed p-value
+```
+
+That's a *p*-value with no formula, no *t*, no normal distribution: if labels didn't matter, how often would we see a difference this big?
+
+What's the *smallest* p-value we could ever get with 6 restaurants?
+
+## Verizon again
+
+Too many shuffles to do them all, so take 5,000 at random
+
+```{r}
+observed <- mean(clec) - mean(ilec)
+set.seed(7)
+labels <- ifelse(Verizon$Group == "CLEC", "A", "B")
+null <- replicate(5000, diff_AB(Verizon$Time, sample(labels)))
+c(observed = observed, p_permutation = mean(null >= observed),
+  p_t_test = t.test(clec, ilec, var.equal = TRUE,
+                    alternative = "greater")$p.value) %>% round(4)
+```
+
+## What happens when labels don't matter
+
+```{r}
+#| code-fold: true
+#| fig-height: 3.5
+ggplot(tibble(null), aes(null)) + geom_histogram(bins = 40, fill = "grey75", colour = "white") + geom_vline(xintercept = observed, colour = "red", linewidth = 1.5) +
+  labs(x = "Difference in means when labels don't matter (red = what we saw)")
+```
+
+The usual *t*-test is about `r round(mean(null >= observed) / t.test(clec, ilec, var.equal = TRUE, alternative = "greater")$p.value)` times too confident here
+
+## Permute a regression slope
+
+Same trick. Shuffle Y, and any relationship with X is gone.
+
+```{r}
+set.seed(8)
+null_b <- replicate(5000, coef(lm(sample(mpg) ~ qsec, data = mtcars))[2])
+b      <- coef(lm(mpg ~ qsec, data = mtcars))[2]
+c(permutation = mean(abs(null_b) >= abs(b)),
+  lm = tidy(lm(mpg ~ qsec, data = mtcars))$p.value[2]) %>% round(3)
+```
+
+## Two kinds of shuffling {.smaller}
+
+| | Bootstrap | Permutation |
+|---|---|---|
+| Question | How uncertain is my estimate? | Could this be nothing? |
+| How | Resample people, with replacement | Shuffle labels, no replacement |
+| Centered on | Your estimate | Zero |
+| Gives you | SE, confidence interval | *p*-value |
+| Watch out for | Small samples | Observations that can't be swapped (time series, families) |
+
+## Your turn
+
+1.  Bootstrap the difference in **medians** for Verizon. Does the story change?
+2.  Make a world where two groups have the same mean but very different *n* and SD. How often does a *t*-test say *p* \< .05? A permutation test?
+3.  Write one sentence that says what a bootstrap CI does *not* protect you from

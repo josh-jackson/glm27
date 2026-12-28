@@ -1,808 +1,370 @@
 ---
 title: "Power"
+subtitle: "And what it takes to find an interaction"
 format:
   revealjs:
     slide-number: true
+    auto-stretch: false
     scrollable: true
     code-summary: Show the code
 execute:
   echo: true
+  message: false
+  warning: false
 editor: source
 ---
 
-
-
-## ANOVA vs Regression
-
-```{r, echo = F}
-library(tidyverse)
-set.seed(23)
-SD=120
-
-DV_Slow_N <- rnorm(20,mean=600,sd=SD) # draw 20 from normal distribution
-DV_Slow_C <- rnorm(20,mean=590,sd=SD) # draw 20 from normal distribution
-DV_Slow_U <- rnorm(20,mean=585,sd=SD) # draw 20 from normal distribution
-
-DV_Med_N <- rnorm(20,mean=550,sd=SD) # draw 20 from normal
-DV_Med_C <- rnorm(20,mean=450,sd=SD) # draw 20 from normal
-DV_Med_U <- rnorm(20,mean=300,sd=SD) # draw 20 from normal
-
-DV_Fast_N <- rnorm(20,mean=310,sd=SD) # draw 20 from normal
-DV_Fast_C <- rnorm(20,mean=305,sd=SD) # draw 20 from normal
-DV_Fast_U <- rnorm(20,mean=290,sd=SD) # draw 20 from normal
-
-# put DVs together in a data frame; specify Speed and Noise Values
-Data = data.frame(Time = c(DV_Slow_N,
-                           DV_Slow_C,
-                           DV_Slow_U,
-                           DV_Med_N,
-                           DV_Med_C,
-                           DV_Med_U,
-                           DV_Fast_N,
-                           DV_Fast_C,
-                           DV_Fast_U),
-                  Speed = rep(c("Slow", "Medium", "Fast"), each = 60),
-                  Noise = rep(rep(c("None", "Controllable", "Uncontrollable"), 
-                                  each = 20), 3)) #repeat each label 20 times, then repeat that whole sequence 3 times
-Data$Speed = factor(Data$Speed, levels = c("Slow", "Medium", "Fast")) # set order of levels as I want them presented
-Data$Noise = factor(Data$Noise, levels = c("None", "Controllable", "Uncontrollable")) # set order of levels as I want them presented
-```
-
-
-## ANOVA and regression
-
-Anova Interaction tests whether there are differences in differences.
-
-**Simple main effect** -- the effect of Factor A at a specific level of Factor B
-
-Regression Interaction tests whether slope changes. 
-
-**Simple slopes** -- the slope of Variable A at a specific level of Variable B
-
-
-
-
 ## Power
 
-The likelihood of finding an effect *if the effect actually exists.*
+```{r}
+#| include: false
+library(tidyverse)
+library(broom)
+theme_set(theme_bw(base_size = 20))
+```
 
+The likelihood of finding an effect *if the effect actually exists*
 
-When calculating power for the omnibus test, use the expected multiple $R^2$ value to calculate an effect size: $f^2 = \frac{R^2}{1-R^2}$
+You can look it up with a formula. Or you can:
 
+1.  Build a world where the effect exists
+2.  Run your study in it 1,000 times
+3.  Count how often *p* \< .05
 
-To estimate power for a single coefficient, you need to consider (1) how much variance is accounted for by just the variable and (2) how much variance you'll account for in Y overall. $f^2 = \frac{R^2_Y-R^2_{Y.X}}{1-R_Y^2}$
+That's it. That's a power analysis, for any design you can simulate.
 
+## A power analysis in four lines
 
-## Effect sizes (interactions)
+Treatment helps by half a standard deviation. 64 people per group.
 
-To start our discussion on powering interaction terms, we need to first consider the effect size of an interaction. 
+```{r}
+set.seed(305)
+one_p <- function(n, effect) {
+  tx <- rep(0:1, each = n)
+  y  <- effect * tx + rnorm(2 * n)
+  tidy(lm(y ~ tx))$p.value[2]
+}
+mean(replicate(1000, one_p(n = 64, effect = .5)) < .05)
+power.t.test(n = 64, delta = .5)$power                      # the formula
+```
 
-How big can we reasonably expect an interaction to be?
+## Power curves
 
-- Interactions are always partialled effects; that is, we examine the relationship between the product of variables X and Z only after we have controlled for X and controlled for Z. How does this affect the size of the relationship between XZ and Y?
+```{r}
+#| fig-height: 3.7
+#| code-fold: true
+set.seed(306)
+expand_grid(n = c(10, 20, 40, 80, 160, 320), effect = c(0, .2, .5, .8)) %>%
+  mutate(power = map2_dbl(n, effect, \(n, d) mean(replicate(400, one_p(n, d)) < .05))) %>%
+  ggplot(aes(n, power, colour = factor(effect))) + geom_line(linewidth = 1.2) + geom_point(size = 3) + geom_hline(yintercept = .8, linetype = 2) +
+  scale_x_log10(breaks = c(10, 20, 40, 80, 160, 320)) + labs(x = "People per group", colour = "True effect (SDs)")
+```
 
+What is the "power" when the true effect is 0? What do we call that?
 
+## What happens if you are underpowered? {.smaller}
 
-## Effect sizes (interactions)
+20 people per group, true effect = .3. Keep only the "significant" studies, the ones that get published.
 
-The effect of XZ and Y will get **smaller** as $X$ or $Z$ (or both) is related to the product
+```{r}
+set.seed(307)
+studies <- map_dfr(1:2000, \(i) { tx <- rep(0:1, each = 20); y <- .3 * tx + rnorm(40)
+  tidy(lm(y ~ tx))[2, ] })
+published <- filter(studies, p.value < .05)
 
-The semi-partial correlation is always smaller than or equal to the zero-order correlation. 
+c(power = nrow(published) / 2000, truth = .3,
+  average_of_all = mean(studies$estimate), average_published = mean(published$estimate),
+  wrong_direction = mean(published$estimate < 0)) %>% round(2)
+```
 
+You don't just miss things. When you do "find" something, it's far too big. This is a big part of why studies don't replicate.
 
+## Power with formulas
 
-## McClelland and Judd (1993)
+If you'd rather: turn $R^2$ into an effect size
+
+Omnibus test: $f^2 = \frac{R^2}{1-R^2}$
+
+A single coefficient, over and above the other predictors: $f^2 = \frac{R^2_Y-R^2_{Y.X}}{1-R_Y^2}$
+
+```{r}
+library(pwr)
+pwr.f2.test(u = 1, f2 = .02, power = .8)     # v = residual df you need
+```
+
+## Interactions: how big can they be?
+
+-   Interactions are always partialled effects: we examine the product XZ only after we have controlled for X and controlled for Z
+-   And most interactions we expect are fans, not cross-overs: the effect is weaker in one group, not reversed
+
+The treatment helps men by .5 and does **nothing** for women. How big is the main effect? How big is the interaction?
+
+## The famous "16 times" {.smaller}
+
+```{r}
+set.seed(308)
+power_2x2 <- function(N, main, inter, sims = 400) {
+  p <- replicate(sims, {
+    tx <- rep(c(-.5, .5), N / 2); g <- rep(c(-.5, .5), each = N / 2)
+    y  <- main * tx + inter * tx * g + rnorm(N)
+    tidy(lm(y ~ tx * g))$p.value[c(2, 4)] })
+  rowMeans(p < .05)
+}
+bind_rows(
+  `Main effect of .5, N = 128`                  = power_2x2(128,  .5, 0)[1],
+  `Interaction of .5 (same size), N = 128`      = power_2x2(128,  .5, .5)[2],
+  `Interaction of .5 (same size), N = 4 x 128`  = power_2x2(512,  .5, .5)[2],
+  `Interaction of .25 (half size), N = 16 x 128` = power_2x2(2048, .5, .25)[2]) %>%
+  pivot_longer(everything(), names_to = "Study", values_to = "Power")
+```
+
+## Why 4, and why 16?
+
+-   A main effect compares half the sample with the other half. An interaction compares differences between **quarters**, so its standard error is twice as big. Twice the SE needs $2^2 = 4$ times the people.
+-   If the interaction is also **half as big** as the main effect, that's another $2^2$. So $4 \times 4 = 16$ [(Gelman, 2018)](https://statmodeling.stat.columbia.edu/2018/03/15/need-16-times-sample-size-estimate-interaction-estimate-main-effect/).
+-   Three-way interactions? It gets worse the same way.
+
+## McClelland and Judd (1993) {.smaller}
 
 Is it more difficult to find interaction effects in experimental studies or observational studies?
 
-
-
 What factors make it relatively easier to find interactions in experimental work?
 
+::: incremental
+-   No measurement error of the IV (and error gets worse when you multiply two variables)
+-   Experimentalists can put everyone at the extremes, which increases the variability in X, Z, and XZ
+-   Experimentalists can force X and Z to be unrelated
+-   Cross-over interactions are more likely in experiments, and easier to detect than fans
+:::
 
+## Their simulation
 
-## Influencing power in experimental studies {.smaller}
-
-- No measurement error of IV 
-    * don't have to guess what condition a participant is in
-    * measurement error is exacerbated when two variables measured with error are multiplied by each other
-    
-- Experimentalists are more likely to find cross-over interactions; observational studies may be restricted to fan interactions
-    * cross-over interactions are easier to detect than fan interactions
-    
-
-
-## Influencing power in experimental studies {.smaller}
-
-- Experimentalists can concentrate scores on extreme ends on both X and Z
-    * in observational studies, data tend to cluster around the mean 
-    * increases variability in both X and Z, and in XZ
-
-- Experimentalists can also force orthogonality in X and Z
-
-- Experimentalists can study the full range of X in an experiment
-
-
-
-## McClelland and Judd's simulation
-
-For the experiment simulations, we used 2 X 2 factorial designs, with values of X and Z equal to +1 and -1 and an equal number of observations at each of the four combinations of X and Z values.
+Same truth in both: $b_X = b_Z = b_{XZ} = 1$, $N = 100$, $\sigma = 4$. Only the **design** differs.
 
 ```{r}
-X = rep(c(-1,1), each = 50)
-Z = rep(c(-1,1), times = 50)
-table(X,Z)
-```
-
-
-
-## McClelland and Judd's simulation
-
-For the field study simulations, they used values of X and Z that varied between the extreme values of +1 and -1. More specifically, in the field study simulations, values of X and Z were each sampled independently from a normal distribution with a mean of 0 and a standard deviation of 0.5. Values of X and Z were rounded to create equally spaced 9-point scales ranging from -1 to +1 because ranges in field studies are always finite and because ratings are often on scales with discrete intervals.
-
-
-## McClelland and Judd's simulation
-
-For field studies
-
-
-```{r}
-X = rnorm(n = 100, mean = 0, sd = .5)
-Z = rnorm(n = 100, mean = 0, sd = .5)
-X = round(X/.2)*.2
-Z = round(Z/.2)*.2
-
-psych::describe(data.frame(X,Z), fast = T)
-
-```
-
-
----------------
-
-For both: $\beta_0 = 0, \beta_X=\beta_Z=\beta_{XZ} = 1.$ $N = 100$ , and randomly sampled normally distributed errors ( $\mu = 0, \sigma = 4$ )
-
-```{r}
-Y = 0 + 1*X + 1*Z + 1*X*Z + rnorm(n = 100, mean = 0, sd = 4)
-summary(lm(Y ~ X*Z))
-```
-
--------------
-
-```{r}
-set.seed(0305)
-```
-
-
-```{r}
-#| code-fold: true
-# for experimental studies
-sim = 100
-ebeta_xz = numeric(length = 100)
-et_xz = numeric(length = 100)
-for(i in 1:sim){
-  # simulate data
-  X = rep(c(-1,1), each = 50)
-  Z = rep(c(-1,1), times = 50)
- 
-  
-   Y = 0 + 1*X + 1*Z + 1*X*Z + 
-    rnorm(n = 100, mean = 0, sd = 4)
-  #run model
-  model = lm(Y ~ X*Z)
-  coef = coef(summary(model))
-  #extract coefficients
-  beta = coef["X:Z", "Estimate"]
-  t_val = coef["X:Z", "t value"]
-  #save to vectors
-  ebeta_xz[i] = beta
-  et_xz[i] = t_val
+set.seed(309)
+experiment <- function() {
+  tibble(X = rep(c(-1, 1), each = 50), Z = rep(c(-1, 1), times = 50))
 }
-```
-
--------------
-
-```{r}
-#| code-fold: true
-# for observational studies
-
-obeta_xz = numeric(length = 100)
-ot_xz = numeric(length = 100)
-for(i in 1:sim){
-  # simulate data
-  X = rnorm(n = 100, mean=0, sd = .5)
-  Z = rnorm(n = 100, mean=0, sd = .5)
-  X = round(X/.2)*.2
-  Z = round(Z/.2)*.2
-  Y = 0 + 1*X + 1*Z + 1*X*Z + 
-    rnorm(n = 100, mean = 0, sd = 4)
-  #run model
-  model = lm(Y ~ X*Z)
-  coef = coef(summary(model))
-  #extract coefficients
-  beta = coef["X:Z", "Estimate"]
-  t_val = coef["X:Z", "t value"]
-  #save to vectors
-  obeta_xz[i] = beta
-  ot_xz[i] = t_val
+nine_point <- function(v) pmax(-1, pmin(1, round(v / .25) * .25))
+field <- function() {
+  tibble(X = nine_point(rnorm(100, 0, .5)),
+         Z = nine_point(rnorm(100, 0, .5)))
 }
+
+run <- function(design) {
+  d <- design() %>% mutate(Y = X + Z + X * Z + rnorm(100, 0, 4))
+  tidy(lm(Y ~ X * Z, d))[4, c("estimate", "p.value")]
+}
+sims <- bind_rows(Experiment    = map_dfr(1:1000, \(i) run(experiment)),
+                  `Field study` = map_dfr(1:1000, \(i) run(field)),
+                  .id = "Design")
 ```
 
-------------
+## Same truth, different odds of seeing it {.smaller}
 
 ```{r}
-#| code-fold: true
-mean(ebeta_xz)
-mean(obeta_xz)
-```
-
-```{r}
-#| code-fold: true
-data.frame(sim = rep(c("experimental", "observational"), each = 100),
-           estimate = c(ebeta_xz, obeta_xz)) %>%
-  ggplot(aes(x = estimate)) + 
-  geom_density(aes(fill = sim, color = sim), alpha = .3) +
-  scale_color_discrete("") + scale_fill_discrete("")+
-  theme_bw(base_size = 20) + theme(legend.position = "bottom")
-```
-
----------------
-
-```{r}
-#| code-fold: true
-mean(et_xz)
-mean(ot_xz)
+sims %>% group_by(Design) %>%
+  summarise(mean_estimate = mean(estimate), power = mean(p.value < .05))
 ```
 
 ```{r}
 #| code-fold: true
-data.frame(sim = rep(c("experimental", "observational"), each = 100),
-           t_val = c(et_xz, ot_xz)) %>%
-  ggplot(aes(x = t_val)) + 
-  geom_density(aes(fill = sim, color = sim), alpha = .3) +
-  geom_vline(aes(xintercept = qt(p = .975, df = 100-3-1)))+
-  scale_x_continuous("t statistic") +
-  scale_color_discrete("") + scale_fill_discrete("")+
-  theme_bw(base_size = 20) + theme(legend.position = "bottom")
+#| fig-height: 3.1
+ggplot(sims, aes(estimate, fill = Design)) + geom_density(alpha = .4) + geom_vline(xintercept = 1) + labs(x = "Estimated interaction (truth = 1)")
 ```
 
---------
+McClelland and Judd: 74% and 9%
+
+## What the designs look like
 
 ```{r}
 #| code-fold: true
-cv = qt(p = .975, df = 100-3-1)
-esig = et_xz > cv
-sum(esig)
-
-osig = ot_xz > cv
-sum(osig)
+#| fig-width: 12
+#| fig-height: 4.4
+set.seed(310)
+bind_rows(Experiment = experiment(), `Field study` = field(), .id = "Design") %>% mutate(XZ = X * Z) %>%
+  ggplot(aes(X, Z, colour = XZ)) + geom_jitter(width = .06, height = .06, size = 3) + facet_wrap(~Design) + scale_colour_gradient2(mid = "grey80", limits = c(-1, 1))
 ```
 
-In our simulation, `r sum(esig)`% of experimental studies were statistically significant, whereas only `r sum(osig)`% of observational studies were significant. Remember, we built our simulation based on data where there really is an interaction effect (i.e., the null is false). 
+Only the corners tell you about XZ. How many people in the field study are in a corner?
 
-McClelland and Judd: 74% and 9% 
+## Efficiency {.smaller}
 
+![](efficiency.png){.r-stretch}
 
-## Efficiency
+Efficiency = the ratio of the variance of XZ (controlling for X and Z) of a design to the best possible design (upper left corner). High efficiency is better; best efficiency is 1.
 
+## Efficiency {.smaller}
 
-![](efficiency.png)
+If the optimal design has N observations, then to have the same power, any other design needs N\*(1/efficiency). A design with .06 efficiency needs $\frac{1}{.06} = 16.67$ times the sample size.
 
+![](common.png){.r-stretch}
 
-Efficiency = the ratio of the variance of XZ (controlling for X and Z) of a design to the best possible design (upper left corner). High efficiency is better; best efficiency is 1. 
+## What NOT to do: median splits
 
+"I'll just split X and Z into high and low, like an experiment!"
 
-
-
-
-## Efficiency
-
-
-If the optimal design has N observations, then to have the same power, any other design needs to have N*(1/efficiency). 
-
-So a design with .06 efficiency needs $\frac{1}{.06} = 16.67$ times the sample size to detect the effect. 
-
-
-
-![](common.png)
-
-
-
-
-## Efficiency
-
-This particular point has been ["rediscovered"](https://statmodeling.stat.columbia.edu/2018/03/15/need-16-times-sample-size-estimate-interaction-estimate-main-effect/) as recently as 2018: 
-
-- __you need *16* times the sample size to detect an interaction as you need for a main effect of the same size.__
-
-
-- This generalizes to higher-order interactions as well. If you have a three-way interaction, you need 16*16 (256 times the number of people). 
-
-
-
-## Observational studies: What NOT to do
-
-Re-code X and Z into more extreme values (e.g., median splits)
-
-  * while this increases variance in X and Z, it also increases measurement error
-
-
-
-Collect a random sample and then only perform analyses on the sub sample with extreme values
-
-  * reduces sample size and also generalizability
-
-
-## Observational studies: What NOT to do
-
-What can be done?
-M&J suggest oversampling extremes and using weighted and unweighted samples
-
-
-
-## Experimental studies: What NOT to do
-
-Be mean to field researchers
-
-Forget about lack of external validity and generalizability
-
-Ignore power when comparing interaction between covariate and experimental predictors (ANCOVA or multiple regression with categorical and continuous predictors)
-
-
-
-## Polynomials
-
-Non-linear relationships
-
-Linear lines often make bad predictions -- very few processes that we study actually have linear relationships. For example, effort has diminishing returns (e.g., log functions), or small advantages early in life can have significant effects on mid-life outcomes (e.g., exponential functions). In cases where the direction of the effect is constant but changing in magnitude, the best way to handle the data is to transform a variable (usually the outcome) and run linear analyses.
-
-```{r, eval = F}
-
-log_y = log(y)
-lm(log_y ~ x)
-
+```{r}
+set.seed(311)
+split_test <- replicate(2000, {
+  X <- rnorm(200); Z <- rnorm(200)
+  Y <- X + Z + .3 * X * Z + rnorm(200, 0, 2)
+  hi <- function(v) as.numeric(v > median(v))
+  c(continuous   = tidy(lm(Y ~ X * Z))$p.value[4],
+    median_split = tidy(lm(Y ~ hi(X) * hi(Z)))$p.value[4]) })
+rowMeans(split_test < .05)
 ```
 
--------
+You throw away information, so you lose power. Also don't analyze only the extremes of a random sample: you lose people and generalizability. McClelland and Judd suggest *sampling* more people from the extremes.
 
-Other processes represent changes in the direction of relationship -- a small amount of anxiety is beneficial for performance on some tasks but too much is detrimental. When the shape of the effect includes change(s) in direction, then a **polynomial** term(s) may be more appropriate.
+## Now: curves {.center}
 
-Polynomials are often a poor approx. for a non-linear effect. Correctly testing for non-linear effects usually requires (a) a lot of data and (b) making a number of assumptions about the data. Polynomial regression can be a useful tool for *exploratory* analysis and in cases when data are limited in terms of quantity and/or quality.
+## Polynomials {.smaller}
 
-
-
-## Polynomial regression 
- 
-Polynomial regression is most often a form of hierarchical regression that systematically tests a series of higher order functions for a single variable.
+-   Very few processes that we study actually have linear relationships
+-   If the direction is constant but the size changes (diminishing returns), transform a variable, e.g. `lm(log(y) ~ x)`
+-   If the **direction** changes (a little anxiety helps, too much hurts), a **polynomial** may fit
 
 $$
 \begin{aligned}
-\large \textbf{Linear: } \hat{Y} &= b_0 + b_1X \\
-\large \textbf{Quadratic: } \hat{Y} &= b_0 + b_1X + b_2X^2 \\
-\large \textbf{Cubic: } \hat{Y} &= b_0 + b_1X + b_2X^2 + b_3X^3\\
+\textbf{Linear: } \hat{Y} &= b_0 + b_1X \\
+\textbf{Quadratic: } \hat{Y} &= b_0 + b_1X + b_2X^2 \\
+\textbf{Cubic: } \hat{Y} &= b_0 + b_1X + b_2X^2 + b_3X^3\\
 \end{aligned}
 $$
 
+## Build a curve {.smaller}
 
---------
-
-![](polynomials.jpeg)
-
-
---------
-
-
-How do you know if something is up?
-
-![](polynomial.png)
-
-https://online.stat.psu.edu/stat501/book/export/html/962
-
-
-## Can a team have too much talent? {.smaller}
-
-Researchers hypothesized that teams with too many talented players have poor intra-team coordination and perform worse than teams with a moderate amount of talent. They looked at 208 international football teams. Talent was the percentage of players during the 2010 and 2014 World Cup Qualifications phases who also had contracts with elite club teams. Performance was the number of points the team earned during these same qualification phases.
-
-```{r, message=F, echo=FALSE}
-library(here)
-football = read.csv(here("swaab.csv"))
+```{r}
+set.seed(312)
+anxiety     <- runif(150, 0, 10)
+# peaks at 5
+performance <- 20 + 12 * anxiety - 1.2 * anxiety^2 + rnorm(150, 0, 6)
+line  <- lm(performance ~ anxiety)
+curve <- lm(performance ~ anxiety + I(anxiety^2))
+c(R2_line = summary(line)$r.squared,
+  R2_curve = summary(curve)$r.squared) %>% round(2)
 ```
-
-Swaab, R.I., Schaerer, M, Anicich, E.M., Ronay, R., and Galinsky, A.D. (2014). [The too-much-talent effect: Team
-interdependence determines when more talent is too much or not enough.](https://doi.org/10.1177/0956797614537280) _Psychological Science, 25_(8), 1581-1591.
-
--------
-
-```{r, message = F, warning = F}
-#| code-fold: true
-head(football)
-```
-
-
-```{r, warning = F, message=FALSE}
-#| code-fold: true
-ggplot(football, aes(x = talent, y = points)) +
-  geom_point() + 
-  geom_smooth(se = F) +
-  theme_bw(base_size = 20)
-```
-
-
-
-
----
 
 ```{r}
 #| code-fold: true
-mod1 = lm(points ~ talent, data = football)
-library(broom)
-aug1 = augment(mod1)
-ggplot(aug1, aes(x = .fitted, y = .resid)) +
-  geom_point() + 
-  geom_smooth(se = F) +
-  theme_bw(base_size = 20)
+#| fig-width: 12
+#| fig-height: 2.9
+tibble(anxiety, performance, `Fitted line` = fitted(line), `Fitted curve` = fitted(curve)) %>% pivot_longer(starts_with("Fitted")) %>%
+  mutate(name = fct_rev(name)) %>%
+  ggplot(aes(anxiety, performance)) + geom_point(alpha = .4) + geom_line(aes(y = value), colour = "red", linewidth = 1.5) + facet_wrap(~name)
 ```
 
---------
+The line says anxiety doesn't matter
 
-```{r mod2}
-#| code-fold: true
-mod2 = lm(points ~ talent + I(talent^2), data = football)
-summary(mod2)
-```
-
----------
-
-```{r, message = F}
-#| code-fold: true
-library(sjPlot)
-plot_model(mod2, type = "pred", terms = "talent")
-```
-
-
-## Interpretation
-
-The intercept is the predicted value of $Y$ when $X = 0$
-
-$b_1$ coefficient is the *tangent to the curve* when $X = 0$. In other words, this is the rate of change when $X$ is equal to $0$. If $0$ is not a meaningful value on your $X$, you may want to center, as this will tell you the rate of change at the mean of $X$.
+## Check your residuals
 
 ```{r}
 #| code-fold: true
-football$talent_c = football$talent - mean(football$talent)
-mod2_c = lm(points ~ talent_c + I(talent_c^2), data = football)
+#| fig-width: 12
+#| fig-height: 4.4
+bind_rows(Line = augment(line), Curve = augment(curve), .id = "model") %>% mutate(model = fct_rev(model)) %>%
+  ggplot(aes(.fitted, .resid)) + geom_point(alpha = .5) + geom_smooth(se = FALSE) + facet_wrap(~model, scales = "free_x") + labs(x = "Fitted", y = "Residual")
 ```
 
+If you see a shape in the residuals, your model left something out
 
--------
+## Can a team have too much talent?
 
-```{r}
-summary(mod2_c)
-```
-
---------
+208 national football teams. Talent = % of players with contracts at elite clubs. Performance = points earned in World Cup qualification.
 
 ```{r}
-#| code-fold: true
-plot_model(mod2_c, type = "pred", terms = "talent_c")
-
-```
-
-
------------
-
-Or you can choose another value to center your predictor on, if there's a value that has a particular meaning or interpretation.
-
-```{r}
-#| code-fold: true
-football$talent_c50 = football$talent - 50
-mod2_50 = lm(points ~ talent_c50 + I(talent_c50^2), data = football)
-```
-
-
-
------------
-
-```{r}
-#| code-fold: true
-summary(mod2_50)
-```
-
--------
-
-```{r}
-#| code-fold: true
-plot_model(model = mod2_50, type = "pred", terms = "talent_c50")
-```
-
----------
-
-
-## Interpretation
-
-The $b_2$ coefficient indexes the acceleration, which is how much the slope is going to change. More specifically, $2 \times b_2$ is the acceleration: the rate of change in $b_1$ for a 1-unit change in X.
-
-You can use this to calculate the slope of the tangent line at any value of X you're interested in:
-$$\large b_1 + (2\times b_2\times X)$$
-
------------
-
-```{r}
-#| code-fold: true
+football <- read.csv("swaab.csv")
+mod2 <- lm(points ~ talent + I(talent^2), data = football)
 tidy(mod2)
 ```
 
+## Talent and points
 
-**At X = 10**
 ```{r}
-54.9 + (2*-.570*10)
+#| code-fold: true
+#| fig-height: 3.7
+ggplot(football, aes(talent, points)) + geom_point(alpha = .4) + geom_smooth(aes(colour = "Quadratic"), method = lm, formula = y ~ x + I(x^2)) +
+  geom_smooth(aes(colour = "Let the data decide (loess)"), se = FALSE) + labs(colour = NULL)
 ```
 
+Swaab et al. (2014). [The too-much-talent effect.](https://doi.org/10.1177/0956797614537280) *Psychological Science, 25*(8), 1581-1591.
 
-**At X = 70**
+## Interpretation
+
+-   $b_0$: predicted Y when X = 0
+-   $b_1$: the slope of the curve **right at** X = 0
+-   $b_2$: how fast the slope changes. The slope at any X is $b_1 + 2 b_2 X$
+
 ```{r}
-54.9 + (2*-.570*70)
+b <- coef(mod2)
+slope_at <- function(x) unname(b[2] + 2 * b[3] * x)
+c(at_10 = slope_at(10), at_50 = slope_at(50), at_70 = slope_at(70),
+  peak = unname(-b[2] / (2 * b[3])))
 ```
 
-
-
+How many teams are past the peak? Would you bet on "too much talent"?
 
 ## Polynomials are interactions
 
-A term for $X^2$ is a term for $X \times X$ or the multiplication of two independent variables holding the same values. 
+$$\hat{Y} = b_0 + b_1X + b_2(X \times X)$$
+
+-   An interaction: "how does the slope of X change as I move up in Z?"
+-   A polynomial: "how does the slope of X change as I move up in X?"
+-   So center for the same reasons, and keep the lower-order terms for the same reasons
+
+## A curve can fool you
+
+A true **diminishing returns** world. There is no peak, and nothing ever goes down.
 
 ```{r}
-
-football$talent_2 = football$talent*football$talent
-tidy(lm(points ~ talent + talent_2, data = football))
+set.seed(313)
+x <- runif(200, 0, 10); y <- 10 * log(x + 1) + rnorm(200, 0, 2)
+q <- lm(y ~ x + I(x^2)); b <- coef(q)
+c(p_quadratic = tidy(q)$p.value[3], "peak" = unname(-b[2] / (2 * b[3])))
 ```
 
+The quadratic term is wildly "significant." That doesn't mean Y turns around.
 
+A polynomial term should mostly be dictated by theory. If you don't have a good reason for thinking there will be a change in direction, then a polynomial is not right for you.
 
-## Polynomials are interactions
+## Three-way interactions {.smaller}
 
-Put another way:
+$$\hat{Y} = b_{0} + b_{1}X + b_{2}Z + b_{3}W + b_{4}XZ + b_{5}XW + b_{6}ZW + b_{7}XZW$$
 
-$$\large \hat{Y} = b_0 + b_1X + b_2X^2$$
+The *magnitude of one two-way interaction* depends on the levels of the third variable
 
-$$\large \hat{Y} = b_0 + \frac{b_1}{2}X + \frac{b_1}{2}X + b_2(X \times X)$$
-
-The interaction term in another model would be interpreted as "how does the slope of X change as I move up in Z?" -- here, we ask "how does the slope of X change as we move up in X?"
-
-
-## When should you use polynomial terms?
-
-You may choose to fit a polynomial term after looking at a scatterplot of the data or looking at residual plots. A U-shaped curve may be indicative that you need to fit a quadratic form -- although, as we discussed before, you may actually be measuring a different kind of non-linear relationship. 
-
-Polynomial terms should mostly be dictated by theory -- if you don't have a good reason for thinking there will be a change in sign, then a polynomial is not right for you.
-
-
-## Three-way interactions and beyond
-
-**Regression equation**
-
-
-$$\tiny \hat{Y} = b_{0} + b_{1}X + b_{2}Z + b_{3}W + b_{4}XZ + b_{5}XW + b_{6}ZW + b_{7}XZW$$
-The three-way interaction qualifies the three main effects (and any two-way interactions). 
-
-Like a two-way interaction, the three-way interaction is a conditional effect.  And it is symmetrical, meaning there are several equally correct ways of interpreting it.
-
-How do we describe a 3-way ANOVA?
-
--------
-
-A two-way  (A x B) interaction means that the magnitude of one main effect (e.g., A main effect) depends on levels of the other variable (B).  But, it is equally correct to say that the magnitude of the B main effect depends on levels of A. In regression, we refer to these as **conditional effects** and in ANOVA, they are called **simple main effects.**
-
-A three-way interaction means that the *magnitude of one two-way interaction (e.g., A x B) __depends__ on the levels of the remaining variable (C).*
-
---------
-
-A three-way interaction means that the *magnitude of one two-way interaction (e.g., A x B) __depends__ on the levels of the remaining variable (C).*
-
-It is equally correct to say that the magnitude of the A x C interaction depends on levels of B. Or, that the magnitude of the B x C interaction depends on levels of A. These are known as **simple interaction effects**.
-
------------
+```{r}
+set.seed(314)
+d <- tibble(bad_day = runif(400, 1, 5), talk = runif(400, 1, 5), group = rep(c("A", "B"), 200),
+            stress = 10 + 2 * bad_day - ifelse(group == "A", .8, 0) * (bad_day - 3) * (talk - 3) +
+              rnorm(400, 0, 2))
+```
 
 ```{r}
 #| code-fold: true
-set.seed(03032020)
-gender = sample(c("male", "female"), size = 150, replace = T)
-bad_day = sample(x = c(1:5), size = 150, replace = T)
-talk = round(2*(gender == "female") + .2*(bad_day) + rnorm(n = 150))
-talk = talk + 1
-talk[talk < 1] = 1
-talk[talk > 5] = 5
-stress = bad_day + talk - (bad_day*talk) + round(rnorm(n = 150, sd = 5))
-stress_m = bad_day + talk + (bad_day*talk)+ round(rnorm(n = 150, sd = 5))
-stress[gender == "male"] = stress_m[gender == "male"]
-stress = stress+1+abs(min(stress))
-
-stress_data = data.frame(gender, bad_day, talk, stress)
+#| fig-width: 12
+#| fig-height: 2.8
+d %>% mutate(Talk = ifelse(talk > 3, "Talks to a friend a lot", "Talks a little")) %>%
+  ggplot(aes(bad_day, stress, colour = Talk)) + geom_point(alpha = .2) + geom_smooth(method = lm, se = FALSE, linewidth = 1.5) + facet_wrap(~group, labeller = label_both) + labs(x = "How bad was your day?", colour = NULL)
 ```
 
+Talking helps after a bad day, but only in group A
 
-```{r}
-#| code-fold: true
-psych::describe(stress_data, fast = T)
-table(stress_data$gender)
-```
+## Before you go looking for one {.smaller}
 
------------
+-   Three-way (and higher) interactions are incredibly difficult to interpret
+-   Especially with small samples, they may be the result of a few outliers. If you stumbled upon one during exploratory analyses, **be careful.**
+-   Use at least one moderator with two groups, so you can look at the two-way interaction in each
+-   Simulate it first. If you can't build it, you don't have a hypothesis about it yet.
 
-```{r}
-#| code-fold: true
-mod_stress = lm(stress ~ bad_day*talk*gender, data = stress_data)
-summary(mod_stress)
-```
+![](interactions pic.jpeg){height="260"}
 
------------
+## Your turn
 
-```{r, message = F}
-#| code-fold: true
-library(reghelper)
-simple_slopes(mod_stress)
-```
+You plan a study: therapy lowers depression by .4 SD for people with good social support, and by .2 SD for people without.
 
----------
-
-```{r}
-#| code-fold: true
-patchwork::wrap_plots(plot_model(mod_stress, type = "int", mdrt.values = "meansd"), ncol = 2)
-```
-
-------------
-
-As a reminder, centering will change all but the highest-order terms in a model. 
-
-```{r}
-#| code-fold: true
-stress_data = stress_data %>%
-  mutate(bad_day_c = bad_day - mean(bad_day),
-         talk_c = talk - mean(talk))
-newmod = lm(stress ~ bad_day_c*talk_c*gender, data = stress_data)
-```
-
---------
-
-```{r}
-#| code-fold: true
-tidy(mod_stress)
-```
-
----------
-
-```{r}
-#| code-fold: true
-tidy(newmod)
-```
-
-
-## Four-way? 
-
-
-$$
-\begin{aligned}
-\hat{Y} &= b_0 + b_1X + b_{2}Z + b_{3}W + b_{4}Q + b_{5}XW\\
-&+ b_{6}ZW + b_{7}XZ + b_{8}QX + b_{9}QZ + b_{10}QW\\
-&+ b_{11}XZQ + b_{12}XZW + b_{13}XWQ + b_{14}ZWQ\\
-&+ b_{15}XZWQ\\
-\end{aligned}
-$$
-
-
-3-way (and higher) interactions are incredibly difficult to interpret, in part because they represent incredibly complicated processes. If you have a solid theoretical rationale for conducting a 3-way interaction, be sure you've collected enough subjects to power your test.
-
----
-
-
-![](interactions pic.jpeg)
- 
-
----------
-
-Especially with small samples, three-way interactions may be the result of a few outliers skewing a regression line. If you have stumbled upon a three-way interaction during exploratory analyses, **be careful.** This is far more likely to be a result of over-fitting than uncovering a true underlying process.
-
-Use at least one nominal moderator (ideally with only 2 levels), instead of all continuous moderators. This allows you to examine the 2-way interaction at each level of the nominal moderator, esp if one moderator is experimenter manipulated, which increases the likelihood of balanced conditions. 
-
-
-
----
-
-```{r, message = F, warning = F}
-#| code-fold: true
-library(car) 
-fit = lm(Time~Speed*Noise, data = Data)
-summary(aov(fit))
-Anova(fit, type = 2)
-```
-
----
-
-```{r}
-#| code-fold: true
-fit = lm(Time~Speed*Noise, data = Data)
-summary(fit)
-```
-
----
-
-```{r, message = F}
-#| code-fold: true
-library(emmeans)
-fit.grid = ref_grid(fit)
-pairs(fit.grid, adjust = "holm")
-```
-
----
-
-In `sjPlot()`, predicted values are the expected value of Y given all possible values of X, **at specific values of M**. If you don't give it all of M, it will choose every possible value.
-
-
-```{r pred2.plot, message = F, eval = F}
-#| code-fold: true
-library(sjPlot)
-plot_model(fit, type = "pred", 
-           terms = c("Noise", "Speed")) + 
-  theme_sjplot(base_size = 20) + 
-  theme(legend.position = "bottom")
-```
-
-
-```{r, ref.label = "pred2.plot", message = F, echo = F}
-
-```
-
-
----
-
-In `sjPlot()`, predicted values are the expected value of Y given all possible values of X, **at specific values of M**. If you don't specify levels of M, it will choose the lowest possible value.
-
-
-```{r pred.plot, message = F, eval = F}
-#| code-fold: true
-library(sjPlot)
-plot_model(fit, type = "pred", 
-           terms = c("Noise")) + 
-  theme_sjplot(base_size = 20) + 
-  theme(legend.position = "bottom")
-```
-
-
-
-
-```{r, ref.label = "pred.plot", message = F, echo = F}
-
-```
-
-
--------------
-
-In `sjPlot()`, predicted values are the expected value of Y given all possible values of X, **at specific values of M**. If you don't specify levels of M, it will choose the lowest possible value.
-
-
-```{r}
-#| code-fold: true
-library(sjPlot)
-plot_model(fit, type = "pred", 
-           terms = c("Noise", "Speed[Fast]")) + 
-  theme_sjplot(base_size = 20) + 
-  theme(legend.position = "bottom")
-```
-
-
-
-
-
-
----
-
-In `sjPlot()`, estimated marginal means are the expected value of Y given all possible values of X, **ignoring M**. 
-
-
-```{r}
-#| code-fold: true
-library(sjPlot)
-plot_model(fit, type = "emm", 
-           terms = c("Noise")) + 
-  theme_sjplot(base_size = 20) + 
-  theme(legend.position = "bottom")
-```
-
+1.  Simulate one study with 200 people and test the interaction
+2.  Find its power
+3.  How many people do you need for 80%? What would you do instead?

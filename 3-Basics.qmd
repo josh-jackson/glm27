@@ -3,367 +3,287 @@ title: "GLM basics II"
 format:
   revealjs:
     slide-number: true
+    auto-stretch: false
     scrollable: true
     code-summary: Show the code
 execute:
   echo: true
+  message: false
+  warning: false
 editor: source
 ---
 
 ## This time
 
-```{r, echo = FALSE}
+```{r}
+#| include: false
 library(tidyverse)
 library(broom)
+theme_set(theme_bw(base_size = 20))
 ```
 
 -   What is regression and why is it useful?
-
 -   Nuts and bolts
-
-    -   Equation
-
     -   Ordinary least squares
+    -   Where $b_0$ and $b_1$ come from
+    -   What residuals are (and aren't) related to
 
-    -   Interpretation
-
-## Regression {.smaller}
-
-Regression is a general data analytic system, meaning lots of things fall under the umbrella of regression. This system can handle a variety of forms of relations, although all forms have to be specified in a linear way. Usefully, we can incorporate IVs of all nature -- continuous, categorical, nominal, ordinal....
-
-The output of regression includes both effect sizes and, if using frequentist or Bayesian software, statistical significance. We can also incorporate multiple influences (IVs) and account for their intercorrelations.
-
-## Regression {.smaller}
+## Why regression? {.smaller}
 
 -   **Scientific** use: explaining the influence of one or more variables on some outcome.
-
     -   Does this intervention affect reaction time? Does self-esteem predict relationship quality?
-
 -   **Prediction** use: We can develop models based on what's happened in the past to predict what will happen in the future.
-
     -   Insurance premiums? Graduate school... success?
-
 -   **Adjustment**: Statistically control for known effects
-
     -   If everyone had the same level of SES, would abuse still be associated with criminal behavior?
 
-## Regression equation
-
-What is a regression equation?
-
--   Functional relationship
-
-    -   Ideally like a physical law $(E = mc^2)$
-
-    -   In practice, it's never as robust as that
-
-How do we uncover the relationship?
-
-## How does Y vary with X?
+## How does Y vary with X? {.smaller}
 
 -   The regression of Y (DV) on X (IV) corresponds to the line that gives the mean value of Y corresponding to each possible value of X
-
 -   "Our best guess" regardless of whether our model includes categories or continuous predictor variables
 
--   We will evaluate our guesses based on how far away we are from the mean. But how do we come up with those guesses in the first place?
+$$Y = b_{0} + b_{1}X +e \qquad\qquad \widehat{Y} = b_{0} + b_{1}X$$
 
-## Regression Equation
+-   $\widehat{Y}$ signifies the predicted score -- no error
+-   The difference between the observed and predicted score is the residual ( $e_i = Y_i - \hat{Y}_i$ )
 
-$$\Large Y = b_{0} + b_{1}X +e$$
+But how do we come up with those guesses in the first place?
 
-$$\Large \widehat{Y} = b_{0} + b_{1}X$$
-
-$\widehat{Y}$ signifies the predicted score -- no error
-
-The difference between the predicted and observed score is the residual ( $e_i$ )
-
-## OLS
-
--   How do we find the regression estimates?
--   Ordinary Least Squares (OLS) estimation
--   Minimizes deviations
-
-$$ min\sum(Y_{i}-\widehat{Y}_i)^{2} $$
-
--   Other estimation procedures possible (and necessary in some cases)
-
-------------------------------------------------------------------------
+## Ten people from a world we know {.smaller}
 
 ```{r}
-#| code-fold: true
 set.seed(123)
-x.1 <- rnorm(10, 0, 1)
-e.1 <- rnorm(10, 0, 2)
-y.1 <- .5 + .55 * x.1 + e.1
-d.1 <- data.frame(x.1,y.1)
-m.1 <- lm(y.1 ~ x.1, data = d.1)
-d1.f<- augment(m.1)
+x <- rnorm(10, 0, 1)
+y <- .5 + .55 * x + rnorm(10, 0, 2)
+d <- tibble(x, y)
+```
+
+```{r}
+#| fig-height: 3.8
+#| code-fold: true
+base <- ggplot(d, aes(x, y)) + geom_point(size = 3)
+base
+```
+
+Where would you draw the line? How would you defend it?
+
+## Score a line {.smaller}
+
+A good line leaves small residuals. Square them, add them up.
+
+```{r}
+ssr <- function(b0, b1) sum((d$y - (b0 + b1 * d$x))^2)
+
+ssr(b0 = 1.1, b1 = -.7)   # my guess
+ssr(b0 = .5,  b1 = .55)   # the truth
 ```
 
 ```{r}
 #| code-fold: true
-ggplot(d1.f , aes(x=x.1, y=y.1)) +
-    geom_point(size = 2) +
-  geom_smooth(method = lm, se = FALSE) +
-  theme_bw(base_size = 20)
+#| layout-ncol: 2
+draw <- function(b0, b1) base + geom_abline(intercept = b0, slope = b1, colour = "blue", linewidth = 1) +
+  geom_segment(aes(xend = x, yend = b0 + b1 * x), colour = "red") + ggtitle(paste("Sum of squares =", round(ssr(b0, b1), 1)))
+draw(1.1, -.7); draw(.5, .55)
 ```
 
-------------------------------------------------------------------------
+## Try every line
+
+You could try many different coefficients until you find the smallest sum of squared residuals. So let's do it.
 
 ```{r}
-#| code-fold: true
-ggplot(d1.f , aes(x=x.1, y=y.1)) +
-    geom_point(size = 2) +
-  geom_point(aes(y = .fitted), shape = 1, size = 2) +
-  theme_bw(base_size = 20)
+guesses <- expand_grid(b0 = seq(-3, 4, .05), b1 = seq(-3, 4, .05)) %>%
+  mutate(ss = map2_dbl(b0, b1, ssr))
+guesses %>% slice_min(ss)
 ```
-
-------------------------------------------------------------------------
 
 ```{r}
-#| code-fold: true
-ggplot(d1.f , aes(x=x.1, y=y.1)) +
-    geom_point(size = 2) +
-  geom_point(aes(y = .fitted), shape = 1, size = 2) +
-  geom_segment(aes( xend = x.1, yend = .fitted))+
-  theme_bw(base_size = 20)
+coef(lm(y ~ x, data = d))
 ```
 
-------------------------------------------------------------------------
+That is **ordinary least squares (OLS)**: $\min\sum(Y_{i}-\widehat{Y}_i)^{2}$
+
+## The valley
 
 ```{r}
+#| fig-height: 3.7
 #| code-fold: true
-ggplot(d1.f , aes(x=x.1, y=y.1)) +
-    geom_point(size = 2) +
-  geom_smooth(method = lm, se = FALSE) +
-  geom_point(aes(y = .fitted), shape = 1, size = 2) +
-  geom_segment(aes( xend = x.1, yend = .fitted))+
-  theme_bw(base_size = 20)
+best <- slice_min(guesses, ss)
+ggplot(guesses, aes(b0, b1, z = ss)) + geom_contour_filled(bins = 14, show.legend = FALSE) +
+  geom_point(data = best, colour = "white", size = 4) +
+  annotate("point", x = .5, y = .55, colour = "red", size = 4) +
+  labs(x = "Intercept", y = "Slope")
 ```
 
-## Compare with a bad fit
+White = the bottom of the valley (OLS). Red = the truth. Why aren't they the same?
+
+## Why can't the truth win?
+
+-   `lm()` finds the best line **for these ten people**
+-   The true line has a bigger sum of squares in this sample than the OLS line does. It always will (or tie).
+-   With more people, the two get closer
 
 ```{r}
-#| code-fold: true
-new.i = 1.1
-new.slope = -0.7
-d1.f$new.fitted = 1.1 -0.7*d1.f$x.1
-
-ggplot(d1.f , aes(x=x.1, y=y.1)) +
-    geom_point(size = 2) +
-  geom_abline(intercept = new.i, slope = new.slope, color = "blue", linewidth = 1) +
-  geom_point(aes(y = new.fitted), shape = 1, size = 2) +
-  geom_segment(aes( xend = x.1, yend = new.fitted))+
-  theme_bw(base_size = 20)
+set.seed(1)
+far_off <- function(n) { x <- rnorm(n)
+  abs(coef(lm(.5 + .55 * x + rnorm(n, 0, 2) ~ x))[2] - .55) }
+sapply(c(10, 100, 1000, 10000), \(n) mean(replicate(200, far_off(n)))) %>%
+  round(3)
 ```
 
-## What is error?
+Average miss with 10, 100, 1,000, and 10,000 people
 
-$$\Large Y = b_{0} + b_{1}X +e$$
+## The shortcut: regression coefficient, $b_{1}$
 
-$$\Large \hat{Y} = b_{0} + b_{1}X$$
+Luckily, there are simple calculations that will yield the OLS solution every time.
 
-$$\Large Y_i = \hat{Y_i} + e_i$$
+$$\large b_{1} = \frac{cov_{XY}}{s_{x}^{2}} = r_{xy} \frac{s_{y}}{s_{x}} \qquad\qquad b_0 = \bar{Y} - b_1\bar{X}$$
 
-$$\Large e_i = Y_i - \hat{Y_i}$$
+```{r}
+(b1 <- cor(d$x, d$y) * sd(d$y) / sd(d$x))
+(b0 <- mean(d$y) - b1 * mean(d$x))
+```
 
-## OLS
-
-The line that yields the smallest sum of squared deviations
-
-$$\Large \Sigma(Y_i - \hat{Y_i})^2$$ $$\Large = \Sigma(Y_i - (b_0+b_{1}X_i))^2$$ $$\Large = \Sigma(e_i)^2$$
-
-------------------------------------------------------------------------
-
-In order to find the OLS solution, you could try many different coefficients $(b_0 \text{ and } b_{1})$ until you find the one with the smallest sum squared deviation. Luckily, there are simple calculations that will yield the OLS solution every time.
-
-## Regression coefficient, $b_{1}$
-
-$$\large b_{1} = \frac{cov_{XY}}{s_{x}^{2}} = r_{xy} \frac{s_{y}}{s_{x}}$$
-
-$$\large r_{xy} = \frac{s_{xy}}{s_xs_y}$$
-
--   The regression coefficient (slope) equals the estimated change in Y for a 1-unit change in X
+The line must pass through ( $\bar{X}$, $\bar{Y}$ )
 
 ## Standardized regression {.smaller}
 
--   Regression using z-scores for Y and X
--   Correlation equals standardized regression coefficient
+-   Regression using z-scores for Y and X, so both have variance 1
 
-$$\large b_{1} = r_{xy} \frac{s_{y}}{s_{x}}$$
-
-$$ \large r_{xy} = b_1\frac{s_x}{s_y} $$
-
-If the variance of both X and Y is equal to 1 (as in z-scores):
-
-$$\large \beta_{1} = b_{1}^* = r_{xy}$$
-
-## Standardized regression equation {.smaller}
-
-$$\large Y = b_{1}^*X+e$$
-
-$$\large b_{1}^* = b_{1}\frac{s_x}{s_y}$$
-
-When $X = 0, Y = 0$. A one-standard deviation increase in X is associated with a $b_{1}^*$ standard deviation increase in Y. Our regression coefficient is equivalent to the correlation coefficient *when we have only one predictor in our model.*
-
-## Estimating the intercept, $b_0$ {.smaller}
-
--   Re-write equation to include the means of Y and X ( $\bar{X}$ & $\bar{Y}$ )
--   Intercept serves to adjust for differences in means between X and Y
-
-$$\Large \hat{Y} = \bar{Y} + r_{xy} \frac{s_{y}}{s_{x}}(X-\bar{X})$$
-
--   If standardized, intercept drops out. Otherwise, intercept is where the regression line crosses the y-axis at X = 0
--   Notice that when $X = \bar{X}$ the regression line goes through $\bar{Y}$. This is true for all regressions such that the regression line must pass through ( $\bar{X}$, $\bar{Y}$ )
-
-## Example {.smaller}
+$$b_{1} = r_{xy} \frac{s_{y}}{s_{x}} \quad\rightarrow\quad b_{1}^* = r_{xy}$$
 
 ```{r}
-#| code-fold: true
-library(psych)
+z <- d %>% mutate(across(everything(), \(v) as.numeric(scale(v))))
+round(coef(lm(y ~ x, data = z)), 3)
+cor(d$x, d$y)
+```
+
+-   A one-standard deviation increase in X is associated with a $b_{1}^*$ standard deviation increase in Y
+-   Equal to the correlation coefficient *when we have only one predictor in our model*
+-   Where did the intercept go?
+
+## Stretch it and see
+
+What happens to $b_1$, and to $r$, if I measure X in different units?
+
+```{r}
+set.seed(8)
+hours <- rnorm(200, 7, 1); mood <- 20 + 5 * hours + rnorm(200, 0, 10)
+minutes <- hours * 60
+c(b_hours = coef(lm(mood ~ hours))[[2]],
+  b_minutes = coef(lm(mood ~ minutes))[[2]],
+  r_hours = cor(mood, hours), r_minutes = cor(mood, minutes)) %>% round(3)
+```
+
+## Real data: Galton's families {.smaller}
+
+```{r}
 galton.data <- psychTools::galton
-head(galton.data)
-describe(galton.data, fast = T)
-cor(galton.data)
-```
-
-------------------------------------------------------------------------
-
-If we regress child height onto parents':
-
-```{r}
-r = cor(galton.data)[2,1]
-m_parent = mean(galton.data$parent)
-m_child = mean(galton.data$child)
-s_parent = sd(galton.data$parent)
-s_child = sd(galton.data$child)
-
-(b1 = r*(s_child/s_parent))
-(b0 = m_child - b1*m_parent)
-```
-
-How will this change if we regress parent height onto child height?
-
-------------------------------------------------------------------------
-
-```{r}
-(b1 = r*(s_child/s_parent))
-(b0 = m_child - b1*m_parent)
-```
-
-```{r}
-(b1 = r*(s_parent/s_child))
-(b0 = m_parent - b1*m_child)
-```
-
-## In `R`
-
-```{r}
-#| code-fold: true
+psych::describe(galton.data, fast = TRUE)
 fit.1 <- lm(child ~ parent, data = galton.data)
-summary(fit.1)
+tidy(fit.1)
 ```
+
+What do you predict for a child whose parents average 72 inches? Is that taller or shorter than the parents?
+
+## Regression to the mean {.smaller}
+
+```{r}
+#| fig-height: 4.4
+#| code-fold: true
+ggplot(galton.data, aes(parent, child)) + geom_jitter(alpha = .3, width = .2, height = .2) +
+  geom_smooth(method = lm, se = FALSE, linewidth = 1.5) + geom_abline(linetype = 2) + coord_equal()
+```
+
+Dashed line = child exactly as tall as parents. Tall parents have tall children, but not *as* tall. That's where the name "regression" comes from.
+
+## Do you need genes to explain that?
+
+Build a world with no biology. Two exams, both = ability + luck.
+
+```{r}
+set.seed(42)
+ability <- rnorm(5000, 70, 8)
+exam1   <- ability + rnorm(5000, 0, 8)
+exam2   <- ability + rnorm(5000, 0, 8)
+
+top <- exam1 > 90                       # the stars of exam 1
+c(exam1 = mean(exam1[top]), exam2 = mean(exam2[top]))
+```
+
+-   Nobody got lazy. The stars of exam 1 were good **and** lucky; only the good part repeats.
+-   What would you conclude if we had "treated" the *worst* students between the exams?
 
 ## Reversed
 
-```{r}
-#| code-fold: true
-summary(lm(parent ~ child, data = galton.data))
-```
-
-------------------------------------------------------------------------
+How will this change if we regress parent height onto child height?
 
 ```{r}
-#| code-fold: true
-ggplot(galton.data, aes(x=parent, y=child)) +
-    geom_point() +    
-    geom_smooth(method=lm,   # Add linear regression line
-                se=FALSE) +
-  theme_bw(base_size = 20)
+r <- cor(galton.data$parent, galton.data$child)
+s_parent <- sd(galton.data$parent); s_child <- sd(galton.data$child)
+
+r * (s_child / s_parent)    # child on parent
+r * (s_parent / s_child)    # parent on child
 ```
 
-## Data, predicted, and residuals
+Neither slope is 1 divided by the other. The two lines answer different questions.
+
+## Residuals {.smaller}
 
 ```{r}
-#| code-fold: true
-library(broom)
-model_info = augment(fit.1)
-head(model_info)
+model_info <- augment(fit.1)
+head(model_info %>% select(child, parent, .fitted, .resid), 3)
+round(c(mean = mean(model_info$.resid), sd = sd(model_info$.resid)), 3)
 ```
 
-------------------------------------------------------------------------
+-   What is left over in Y that is *not* explained by our model
+-   The average is 0, just like the average deviation from the mean is 0
+-   Sigma ( $\sigma$ ) is the SD of residuals: how much is left over in Y that we cannot explain by our model
 
-```{r}
-describe(model_info)
-```
+## What are residuals related to?
 
--   The average of the residuals is 0, just like average deviation from the mean is 0.
-
-## Residuals
-
--   Dispersion of residuals can be thought of as what is left over in Y that is *not* explained by our model. As residuals get smaller on average, so will the SD of the residuals.
-
--   Sigma ( $\sigma$ ) is the SD of residuals. It can be thought of as how much is left over in Y that we cannot explain by our model.
-
-------------------------------------------------------------------------
+Before we look, guess: is $e$ correlated with X? With $\hat{Y}$? With Y?
 
 ```{r}
 #| code-fold: true
-model_info %>% ggplot(aes(x = parent, y = .fitted)) +
-  geom_point() + geom_smooth(se = F, method = "lm") + ggtitle(expression(paste("X is related to ", hat(Y))))+
-  scale_x_continuous("X") + scale_y_continuous(expression(hat(Y))) + theme_bw(base_size = 30)
+#| fig-width: 12
+#| fig-height: 4.5
+model_info %>% select(X = parent, `Y-hat` = .fitted, Y = child, e = .resid) %>%
+  pivot_longer(-e) %>% mutate(name = fct_relevel(name, "X", "Y-hat")) %>%
+  ggplot(aes(value, e)) + geom_point(alpha = .2) + geom_smooth(method = lm, se = FALSE) +
+  facet_wrap(~name, scales = "free_x")
 ```
 
-------------------------------------------------------------------------
+## Why? {.smaller}
+
+-   $X$ and $\hat{Y}$ represent the *same* information ( $|r_{\hat{Y},X}| = 1$ ). We use our model ( $X$ ) to make a prediction ( $\hat{Y}$ ).
+-   OLS takes everything it can out of $Y$ using $X$. If the residuals still went up with $X$, a steeper line would have done better.
+-   Y is related to $e$ (unless the fit is perfect), because $e$ is part of Y
+
+## The residuals vs. the real errors {.smaller}
+
+**We** know the true errors in a simulated world. Does OLS always make its residuals unrelated to X, even when the truth isn't?
 
 ```{r}
-#| code-fold: true
-model_info %>% ggplot(aes(x = parent, y = .resid)) +
-  geom_point() + geom_smooth(se = F, method = "lm") + ggtitle("X is always unrelated to e")+
-  scale_x_continuous("X") + scale_y_continuous("e") + theme_bw(base_size = 30)
+set.seed(6)
+x <- rnorm(1000)
+e <- .8 * x + rnorm(1000)          # in this world, error IS related to X
+y <- 1 + 2 * x + e                 # true slope = 2
+fit <- lm(y ~ x)
+
+c(true_errors = cor(x, e), residuals = cor(x, resid(fit))) %>% round(2)
+coef(fit)[2]
 ```
 
-------------------------------------------------------------------------
+The residuals look perfectly clean, and the slope is wrong. Residuals can't warn you about what your model left out. Hold that thought until diagnostics.
 
-```{r}
-#| code-fold: true
-model_info %>% ggplot(aes(x = child, y = .fitted)) +
-  geom_point() + geom_smooth(se = F, method = "lm") + ggtitle(expression(paste("Y can be related to ", hat(Y))))+
-  scale_x_continuous("Y") + scale_y_continuous(expression(hat(Y))) + theme_bw(base_size = 30)
-```
+## Summary
 
-------------------------------------------------------------------------
+-   OLS picks the line with the smallest sum of squared residuals
+-   $b_1 = r\,(s_y/s_x)$, and the line goes through both means
+-   $X$ and $\hat{Y}$ are the same information, and residuals are unrelated to both
+-   Regression to the mean needs nothing but noise
 
-```{r}
-#| code-fold: true
-model_info %>% ggplot(aes(x = child, y = .resid)) +
-  geom_point() + geom_smooth(se = F, method = "lm") + ggtitle("Y is related to e (unless the fit is perfect)")+
-  scale_x_continuous("Y") + scale_y_continuous("e") + theme_bw(base_size = 25)
-```
+## Your turn
 
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-model_info %>% ggplot(aes(x = .fitted, y = .resid)) +
-  geom_point() + geom_smooth(se = F, method = "lm") + ggtitle(expression(paste(hat(Y), " is always unrelated to e")))+
-  scale_y_continuous("e") + scale_x_continuous(expression(hat(Y))) + theme_bw(base_size = 30)
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-model_info %>% rename(y = child, x = parent) %>% select(x,y,.fitted,.resid) %>% pivot_longer(everything(), names_to = "key", values_to = "value") %>%
-  ggplot(aes(value, fill = key)) + geom_histogram(bins = 25) + guides(fill = "none")+
-  facet_wrap(~key, scales = "free") + theme_bw(base_size = 20)
-```
-
-------------------------------------------------------------------------
-
-## Residuals Summary {.smaller}
-
--   Residuals are not correlated with $X$ and $\hat{Y}$ because those two are perfectly correlated with one another (that is, $|r_{\text{fitted,x}}| = 1$ )
--   $X$ and $\hat{Y}$ represent the *same* information. We use our model ( $X$ ) to make a prediction ( $\hat{Y}$ ). These predictions are entirely based on the model.
--   There is no correlation between residuals with $X$ and $\hat{Y}$ because they are created by subtracting them out of $Y$. That is, ( $\epsilon = Y - \hat{Y}$ )
--   Sigma ( $\sigma$ ; the SD of residuals) can be thought of as how much is left over in $Y$ after we take out all of the information our model provides.
+1.  Write `ssr()` with **absolute** residuals instead of squared ones. Does the best line change?
+2.  Add one wild person to the ten ( `x = 2, y = -15` ). Which version moves more?

@@ -1,0 +1,219 @@
+---
+title: "Causal models"
+subtitle: "Which variables belong in your regression?"
+format:
+  revealjs:
+    slide-number: true
+    auto-stretch: false
+    scrollable: true
+    code-summary: Show the code
+execute:
+  echo: true
+  message: false
+  warning: false
+editor: source
+---
+
+## "We controlled for..."
+
+```{r}
+#| include: false
+library(tidyverse)
+library(broom)
+theme_set(theme_bw(base_size = 20))
+# draw a three-variable diagram: arrows is a list of c(from, to)
+draw <- function(arrows, title) {
+  at <- tibble(v = c("X", "Y", "Z"), x = c(0, 2, 1), y = c(0, 0, 1.4))
+  e <- tibble(from = sapply(arrows, `[`, 1), to = sapply(arrows, `[`, 2)) %>%
+    left_join(at, by = c(from = "v")) %>% left_join(at, by = c(to = "v"), suffix = c("", "2")) %>%
+    mutate(len = sqrt((x2 - x)^2 + (y2 - y)^2), dx = (x2 - x) / len * .27, dy = (y2 - y) / len * .27)
+  ggplot(at, aes(x, y)) +
+    geom_segment(data = e, aes(x + dx, y + dy, xend = x2 - dx, yend = y2 - dy), linewidth = 1.3, arrow = arrow(length = unit(.17, "in"), type = "closed")) +
+    geom_point(size = 20, shape = 21, fill = "lightblue") + geom_text(aes(label = v), size = 9) +
+    coord_equal(xlim = c(-.35, 2.35), ylim = c(-.35, 1.75)) + theme_void(base_size = 24) + ggtitle(title)
+}
+```
+
+Whenever people see a correlation they ask, "did you control for ...?" So which variables should you control for?
+
+-   Everything you measured?
+-   Whatever was significant?
+-   Whatever raises $R^2$?
+-   Whatever reviewer 2 wants?
+
+None of these. It depends on what **causes** what, and your data can't tell you that.
+
+## Draw your assumptions
+
+-   Arrows = causes. This is a **DAG** (directed acyclic graph).
+-   For any third variable Z, there are three basic patterns
+
+```{r}
+#| echo: false
+#| fig-width: 13
+#| fig-height: 3.8
+library(patchwork)
+draw(list(c("Z", "X"), c("Z", "Y"), c("X", "Y")), "Confounder") + draw(list(c("X", "Z"), c("Z", "Y"), c("X", "Y")), "Mediator") +
+  draw(list(c("X", "Z"), c("Y", "Z"), c("X", "Y")), "Collider")
+```
+
+Same three variables, same regression. The right answer is different every time.
+
+## 1. Confounder: control for it
+
+Family income (Z) affects both music lessons (X) and grades (Y). Lessons do nothing.
+
+```{r}
+set.seed(1); n <- 5000
+income  <- rnorm(n)
+lessons <- .6 * income + rnorm(n)
+grades  <- .5 * income + 0 * lessons + rnorm(n)
+
+c(alone = coef(lm(grades ~ lessons))[[2]],
+  with_income = coef(lm(grades ~ lessons + income))[[2]]) %>% round(2)
+```
+
+Controlling for income gets us to the truth (0)
+
+## 2. Mediator: don't control for it (usually) {.smaller}
+
+Therapy (X) improves sleep (Z), and sleep improves mood (Y). That's *how* therapy works.
+
+```{r}
+set.seed(2)
+therapy <- rep(0:1, n / 2)
+sleep   <- 1 * therapy + rnorm(n)
+mood    <- .5 * sleep + rnorm(n)  # total effect of therapy: 1 * .5 = .5
+
+c(alone = coef(lm(mood ~ therapy))[[2]],
+  with_sleep = coef(lm(mood ~ therapy + sleep))[[2]]) %>% round(2)
+```
+
+"Therapy doesn't work, controlling for sleep." Therapy works! You controlled away the reason. This is one version of **over-control**.
+
+## 3. Collider: DON'T control for it
+
+Talent (X) and looks (Y) are unrelated. Either one can make you famous (Z).
+
+```{r}
+set.seed(3)
+talent <- rnorm(n)
+looks  <- rnorm(n)
+fame   <- talent + looks + rnorm(n)
+
+c(alone = coef(lm(looks ~ talent))[[2]],
+  with_fame = coef(lm(looks ~ talent + fame))[[2]]) %>% round(2)
+```
+
+We made up a relationship by "controlling". And it's hugely significant.
+
+## See the collider
+
+```{r}
+#| code-fold: true
+#| fig-width: 11
+#| fig-height: 3.5
+tibble(talent, looks, famous = ifelse(fame > quantile(fame, .9), "Famous", "Not famous")) %>% ggplot(aes(talent, looks, colour = famous)) +
+  geom_point(alpha = .4) + geom_smooth(method = lm, se = FALSE, linewidth = 2) + geom_smooth(aes(group = 1), method = lm, se = FALSE, colour = "black", linetype = 2) +
+  scale_colour_manual(values = c("red", "grey60")) + labs(colour = NULL)
+```
+
+"Why are the good-looking actors so bad at acting?" If you're famous and can't act, you must have something else going for you.
+
+## You can do this without touching a covariate {.smaller}
+
+**Selecting** your sample on a collider does the same thing: clinical samples, college students, people who answered the second survey
+
+```{r}
+got_in <- talent + looks > 1           # only study people who got in
+c(everyone = cor(talent, looks), selected = cor(talent[got_in], looks[got_in])) %>% round(2)
+```
+
+![](collider.png){height="290"}
+
+## Can't the data tell me which one it is? {.smaller}
+
+Three different worlds, one correlation matrix
+
+```{r}
+set.seed(4); N <- 1e5; e <- function(s) rnorm(N, 0, s); r <- .5
+s <- sqrt(1 - r^2)
+# X <- Z -> Y
+fork <- tibble(Z = e(1), X = r * Z + e(s), Y = r * Z + e(s))
+# X -> Z -> Y
+pipe <- tibble(X = e(1), Z = r * X + e(s), Y = r * Z + e(s))
+# X <- Z <- Y
+back <- tibble(Y = e(1), Z = r * Y + e(s), X = r * Z + e(s))
+map_dfr(list(confounder = fork, mediator = pipe, backwards = back), \(d)
+  tibble(XY = cor(d$X, d$Y), XZ = cor(d$X, d$Z), YZ = cor(d$Y, d$Z),
+         b_controlling_Z = coef(lm(Y ~ X + Z, d))[2]), .id = "world") %>%
+  mutate(across(where(is.numeric), \(v) round(v, 2)))
+```
+
+Identical. No statistic, *p*-value, or $R^2$ will tell you which world you live in.
+
+## $R^2$ won't save you
+
+Which model would you pick for the effect of talent on looks?
+
+```{r}
+list(right = lm(looks ~ talent), wrong = lm(looks ~ talent + fame)) %>%
+  map_dfr(glance, .id = "model") %>% select(model, r.squared, sigma, AIC)
+```
+
+Prediction and explanation are different jobs. The collider is a great *predictor*. It wrecks the *explanation*.
+
+## Partialling changes what a variable means {.smaller}
+
+-   What construct does a variable represent once the shared variance with other constructs has been removed? What is "depression, controlling for anxiety"?
+-   Partialling only takes variance away from the reliable part of a measure, so what's left is noisier
+
+```{r}
+set.seed(5)
+distress <- rnorm(n)
+measure  <- function() .8 * distress + rnorm(n, 0, .6)      # reliability = .64, same construct
+dep1 <- measure(); dep2 <- measure(); anx <- measure()
+c(reliability = cor(dep1, dep2), after_partialling = cor(resid(lm(dep1 ~ anx)),
+                                                         resid(lm(dep2 ~ anx)))) %>% round(2)
+```
+
+-   **Nothing is a good substitute for good theory and reliable measurement.** Always present zero-order correlations. [(Lynam et al., 2006)](https://doi.org/10.1177/1073191106290562)
+
+## Every slope needs its own model
+
+$$\hat{Y} = b_0 + b_1\text{lessons} + b_2\text{income}$$
+
+-   We added income so that $b_1$ makes sense
+-   That does **not** mean $b_2$ is "the effect of income"! For income, lessons could be a mediator
+-   Reading every row of a regression table as a causal effect is called the **Table 2 fallacy**
+
+## So, what do I control for?
+
+1.  Say which effect you want: X on Y
+2.  Draw what you think causes what, including things you didn't measure
+3.  Control for common causes of X and Y
+4.  Leave out things that X causes, and things caused by both
+5.  Not sure? Show the results under more than one drawing, and say so
+6.  Or randomize X: nothing causes a coin flip
+
+Good reads: [Wysocki et al. (2022)](https://doi.org/10.1177/25152459221095823); [Cinelli et al. (2022)](https://doi.org/10.1177/00491241221099552)
+
+## Practice: control for it? {.smaller}
+
+The effect of X on Y. Should Z go in the model?
+
+| X | Y | Z |
+|---|---|---|
+| Exercise | Depression | Age |
+| Parental divorce | Child's grades | Household income *after* the divorce |
+| Extraversion | Job success | Being in a sample of CEOs |
+| Social media use | Loneliness | Loneliness last year |
+| Random assignment to a drug | Blood pressure | Side effects |
+
+Draw it first. For which ones would reasonable people disagree?
+
+## Your turn
+
+1.  Pick one row. Make up numbers for the arrows and simulate 5,000 people.
+2.  Regress Y on X with and without Z. Which gives you the number you put in?
+3.  Add an unmeasured cause of both Z and Y. Now what?

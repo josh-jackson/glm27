@@ -3,10 +3,13 @@ title: "What are models?"
 format:
   revealjs:
     slide-number: true
+    auto-stretch: false
     scrollable: true
     code-summary: Show the code
 execute:
   echo: true
+  message: false
+  warning: false
 editor: source
 ---
 
@@ -72,6 +75,75 @@ $$y = b_0 + b_{1}X$$
 -   How do we compensate?
 
 $y = b_0 + b_{1}X + e$
+
+## Where does $e$ come from? Let's build a world
+
+Real data: we see $Y$ and $X$, and have to guess $b_0$, $b_1$ and $e$.
+
+Fake data: **we** pick $b_0$, $b_1$ and $e$, then make $Y$.
+
+In our world, everyone starts at a mood of 20, and each hour of sleep adds 5 points.
+
+$$\text{mood} = 20 + 5 \times \text{sleep} + e$$
+
+## Step 1: pick the truth, make the people {.smaller}
+
+```{r}
+library(tidyverse)
+set.seed(3890)
+
+n     <- 100
+sleep <- rnorm(n, mean = 7, sd = 1.2)   # 100 people's sleep
+e     <- rnorm(n, mean = 0, sd = 10)    # everything else about their day
+mood  <- 20 + 5 * sleep + e             # THE MODEL
+
+world <- tibble(sleep, e, mood)
+head(world, 4)
+```
+
+Every row is one person. Which columns would we get to see in a real study?
+
+## Step 2: look at it
+
+```{r}
+#| fig-height: 4.3
+#| code-fold: true
+ggplot(world, aes(sleep, mood)) + geom_point(size = 2, alpha = .6) +
+  geom_abline(intercept = 20, slope = 5, colour = "red", linewidth = 1) +
+  theme_bw(base_size = 20)
+```
+
+The red line is the truth. We only know it because we made it.
+
+## Step 3: can a model find the truth?
+
+```{r}
+lm(mood ~ sleep, data = world)
+```
+
+`lm()` never saw the 20 or the 5. How did it do? Why isn't it exactly right?
+
+## What if there were no error?
+
+```{r}
+#| fig-height: 3.7
+#| code-fold: true
+no_error <- 20 + 5 * sleep
+tibble(sleep, `With error` = mood, `No error` = no_error) %>%
+  pivot_longer(-sleep, values_to = "mood") %>%
+  ggplot(aes(sleep, mood)) + geom_point(alpha = .6) + facet_wrap(~name) + theme_bw(base_size = 20)
+```
+
+With no error, two people would be enough to find the line. Error is why we need statistics.
+
+## This is how we'll learn everything this semester
+
+1.  **Build it.** Pick the truth and make data from it
+2.  **Fit it.** See whether the model finds what we put in
+3.  **Repeat it.** Do it 1,000 times to see how much the answer bounces around
+4.  **Break it.** Violate an assumption and watch what goes wrong
+
+If you can simulate it, you understand it.
 
 ## Models
 

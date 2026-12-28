@@ -3,24 +3,33 @@ title: "Bayes"
 format:
   revealjs:
     slide-number: true
+    auto-stretch: false
     scrollable: true
     code-summary: Show the code
 execute:
   echo: true
+  message: false
+  warning: false
 editor: source
 ---
 
-## Reassurance, before we get to the three steps
+## Reassurance
 
--   Not drastically different!
--   You get to keep everything you like
--   Your models stay the same!!
+```{r}
+#| include: false
+library(tidyverse)
+library(broom)
+theme_set(theme_bw(base_size = 20))
+library(brms)
+library(tidybayes)
+library(patchwork)
+galton.data <- psychTools::galton
+```
 
-## GLM
+-   Not drastically different! You get to keep everything you like
+-   Our good friend that gives us 99% of the models psychologists use, the general(ized) linear model, is exactly the same
 
--   Our good friend that gives us 99% of the models psychologists use (general(ized) linear model), is exactly the same
-
-$$\Large Y = b_{0} + b_{1}X +e$$
+$$Y = b_{0} + b_{1}X +e$$
 
 -   No need to think about setting up new t-tests, ANOVAs, regressions, etc. ALL THE SAME.
 
@@ -28,803 +37,382 @@ $$\Large Y = b_{0} + b_{1}X +e$$
 
 What are Bayesian models?
 
-1.  "Normal" regression with a different algorithm.
+1.  "Normal" regression with a different algorithm
+2.  Results that represent a distribution rather than a point estimate and some uncertainty
+3.  Priors that incorporate existing knowledge
 
-2.  Results that represent a distribution rather than a point estimate and some uncertainty.
+## 1. A different estimation algorithm
 
-3.  Priors that incorporate existing knowledge.
+You already know that there's more than one way to get a slope
 
-## 1. Be comfortable with a different estimation algorithm
+-   Least squares: find the line with the smallest $\sum(Y_{i}-\hat{Y})^{2}$
+-   Maximum likelihood: hike to the top of the hill
+-   Bayes: wander around the hill, and write down everywhere you've been
 
--   What do you mean by estimation algorithm?
-
-::: incremental
--   OLS i.e. $min\sum(Y_{i}-\hat{Y})^{2}$
--   Fun fact, R uses QR decomposition, Newton Raphson, Fisher Scoring, SVD, etc -- not this equation.
--   Another fun fact, more advanced stats use yet another algorithm (e.g., maximum likelihood)
-:::
-
-## Standard way
+## Three algorithms, one slope
 
 ```{r}
-#| code-fold: true
-
-library(tidyverse)
-galton.data <- psychTools::galton
-```
-
-```{r, echo = FALSE}
-galton.data %>% 
-  ggplot(aes(x = parent, y = child)) +
-  geom_jitter(alpha = 1/2) 
-
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-fit.1 <- lm(child ~ parent, data = galton.data)
-summary(fit.1)
-```
-
-## Fisher Scoring
-
-```{r}
-#| code-fold: true
+fit.1   <- lm(child ~ parent, data = galton.data)  # least squares
+# maximum likelihood
 fit.1.g <- glm(child ~ parent, family = gaussian, data = galton.data)
-summary(fit.1.g)
 ```
-
-## Maximum likelihood
-
-```{r, echo = FALSE}
-library(lavaan)
-
-l1 <- 'child ~ parent'
-fit <- sem(l1, data = galton.data, meanstructure = TRUE)
-summary(fit)
-```
-
-## Bayesian way
 
 ```{r}
-#| code-fold: true
-library(brms)
-fit.1.bayesian <- brm(child ~ parent, data = galton.data, backend = "cmdstanr", file = "fit.1.b")
+fit.1.bayesian <- brm(child ~ parent, data = galton.data,
+                      backend = "cmdstanr", file = "fit.1.b")
 ```
+
+```{r}
+rbind(lm = tidy(fit.1)[2, 2:3], glm = tidy(fit.1.g)[2, 2:3],
+      brm = setNames(fixef(fit.1.bayesian)["parent", 1:2],
+                     c("estimate", "std.error"))) %>% round(3)
+```
+
+Step 1 is easy: Bayes gives you basically the same results. So why use it?
+
+## How to read `brm` output {.smaller}
 
 ```{r}
 summary(fit.1.bayesian)
 ```
 
-------------------------------------------------------------------------
+-   `Estimate`, `Est.Error`, 95% `CI`: what you're used to
+-   `Rhat`: did the chains agree? Want 1.00. `ESS`: how many independent draws it's worth. Want hundreds, at least.
+
+## Bayes with no math at all {.center}
+
+Just simulation. Like everything else this semester.
+
+## A coin we don't trust
+
+We flip it 10 times and get **2 heads**. What's $p$, the probability of heads?
+
+If we knew $p$, we could say how likely 2 heads is:
+
+```{r}
+dbinom(2, size = 10, prob = c(.1, .2, .5, .8)) %>% round(3)
+```
+
+But we *don't* know $p$. That's what we want to estimate. So:
+
+1.  Guess lots of values of $p$
+2.  For each guess, make fake data
+3.  **Keep the guesses that made data like ours**
+
+## Do it {.smaller}
+
+```{r}
+set.seed(700)
+guesses <- tibble(p = runif(100000),                # 1. guess: anything goes
+                  heads = rbinom(100000, 10, p))    # 2. make fake data
+keepers <- filter(guesses, heads == 2)              # 3. keep the matches
+c(kept = nrow(keepers), mean = mean(keepers$p),
+  quantile(keepers$p, c(.025, .975))) %>% round(2)
+```
 
 ```{r}
 #| code-fold: true
-plot(conditional_effects(fit.1.bayesian), points = TRUE)
+#| fig-width: 12
+#| fig-height: 3.1
+(ggplot(guesses, aes(p)) + geom_histogram(binwidth = .02, boundary = 0, fill = "grey60") + ggtitle("Before the data: the prior")) +
+  (ggplot(keepers, aes(p)) + geom_histogram(binwidth = .02, boundary = 0, fill = "#562457") + ggtitle("After the data: the posterior") + xlim(0, 1))
 ```
 
-## Step 1 is easy
-
--   Bayes gives you basically the same results
-
-::: incremental
--   So why use it? Many reasons, but the most direct is manipulating, visualizing, and extrapolating from results
-:::
-
-## 2. Think of results in terms of distributions {.smaller}
-
--   What are results?
-
-::: incremental
--   Estimate and an SE
--   Indicates a "best guess" ie mean/median/mode and the imprecision related to it
--   If this guess is far away from zero (and imprecision not large), then it is significant
--   We know that if we repeated this again we won't get the same answer (estimate), but likely in between our CIs
--   How do we convey the "best guess?"
-:::
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-
-library(tidybayes)
-
-fit.1.bayesian %>% 
-spread_draws(b_Intercept, b_parent) %>% 
-select(b_parent) %>% 
-  mode_hdi(.width = c(.95)) %>%  
-ggplot(aes(y = as.factor(.width), x = b_parent, xmin = .lower, xmax = .upper)) +
-  geom_pointinterval() + ylab("")
-
-```
-
-------------------------------------------------------------------------
-
--   The problem is they obscure information
-
-```{r}
-#| code-fold: true
-fit.1.bayesian %>% 
-spread_draws(b_Intercept, b_parent) %>% 
-ggplot(aes(x = b_parent)) +
-  stat_halfeye()
-```
-
-## Posterior distribution (ie results)
-
--   Is made up of a series of educated guesses (via our algorithm), each of which is consistent with the data.
-
--   In aggregate, these guesses provide us not with a best guess and an SD (as with Maximum Likelihood), but a more complete sense of each parameter we are trying to estimate.
-
--   We can assume this distribution (typically normal) with standard estimation, but with bayes it can be flexible!
-
-## Posterior distribution (ie results)
-
-Is made up of a series of educated guesses. Each dot represents a particular guess. Guesses that occur more often are considered more likely.
-
-```{r}
-#| code-fold: true
-fit.1.bayesian %>% 
-spread_draws(b_Intercept, b_parent) %>% 
-ggplot(aes(x = b_parent)) +
-  stat_dotsinterval()
-```
-
-## How does the algorithm work?
-
--   Played a role in developing the thermonuclear bomb with one of the earliest computers. Published in 1953 but ignored within stats b/c it was published within a physics/chemistry journal. Took about until 1990 for desktop computers to run fast enough to do at home.
-
--   Many variants, but the general idea is a) propose an estimate value + noise N(0, $\sigma$ ) then b) see how "likely" the data is given the estimate, c) based on some criteria (better or worse than some value) either accept or reject the estimate and d) repeat
-
-## What do you mean by likely?
-
-You've done this before. Three parameters in a binomial distribution (# successes, \# of trials, probability of success). Often you would fix #trials and probability of success to see what \# successes are most/least likely.
-
-```{r}
-#| code-fold: true
-data.frame(heads = 0:10, prob = dbinom(x = 0:10, size = 10, prob = .5)) %>% 
-  ggplot(aes(x = factor(heads), y = prob)) +
-  geom_col(fill = "#562457") +
-  geom_text(aes(label = round(prob, 2), y = prob + .01),
-            position = position_dodge(.9),
-            size = 5, 
-            vjust = 0) +
-  labs(title = "Binomial Distribution of Coin Flips",
-       subtitle = "n = 10, p = .5",
-       x = "Number of Successes (Heads)",
-       y = "Probability") +
-  theme_classic(base_size = 16)
-```
-
-------------------------------------------------------------------------
-
--   But we often don't know what P is. That is the parameter we want to estimate. But we collected data! So we can look at what p is consistent (or not) with our data (2 successes in 10 trials).
--   This is basically what our current ML algorithms do.
-
-```{r}
-#| code-fold: true
-p <- seq(0.01, 0.99, by = 0.01)
-likelihood <- dbinom(2, size = 10, prob = p)
-plot(p, likelihood)
-
-```
-
-------------------------------------------------------------------------
-
--   The Bayesian (MCMC) algorithm tries out a bunch of parameter values. The ones that are *more likely* will appear more often.
--   What do I mean by "appear" more often? The algorithm lands on that just as our coin flipping example finds .2 to be most likely.
-
-```{r}
-#| code-fold: true
-
-fit.1.bayesian %>% 
-spread_draws(b_Intercept, b_parent) %>% 
-ggplot(aes(x = b_parent)) +
-  stat_dotsinterval()
-```
-
-------------------------------------------------------------------------
-
-Our posterior is literally made up of educated guesses by the algorithm
-
-```{r}
-
-tidy_draws(fit.1.bayesian)
-```
-
-## More intuition
-
--   Think of the algorithm as picking out marbles from a sack, with replacement, to figure out the distribution of colors.
-
--   Or us doing `rnorm` with me hiding what the mean and SD are, but then figuring out what the mean and SD are through counting the samples.
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-
-sack <- as_tibble(rnorm(1000000, mean = 100, sd = 15))
-ggplot(sack, aes(x=value)) + 
-  geom_density()
-```
+That's it. That's Bayesian statistics.
 
 ## Bayesian analysis is just counting {.smaller}
 
--   Bayesian analysis counts all ways that something can happen (according to assumptions/model). Assumptions with more ways that are consistent with data are more plausible.
+-   Count all the ways that something can happen (according to your assumptions/model). Assumptions with more ways to produce your data are more plausible.
+-   This is not very different from the standard approach. Maximum likelihood also tries all the values, and then tells you which *one* is most likely.
+-   Where Bayes differs is that we keep the whole pile, not just a "best estimate"
 
--   This method is not demonstrably different than standard approaches. Standard likelihood approaches use the values that are most consistent with the data as an estimate. They try out all possible numbers and then tell you which *one* is most likely.
+```{r}
+mean(keepers$p < .5)           # how sure are we that the coin favors tails?
+mean(keepers$p > .15 & keepers$p < .25)
+```
 
--   Where Bayes differs is that we will focus beyond just a "best estimate"
+Try getting *that* from a *p*-value
 
-## Visualizing uncertainty
+## By hand, with five guesses
 
-Our posterior (ie different educated guesses at the correct parameters; distribution of plausible values) is highlighting that there is no ONE result, that there are many possible results that are consistent with the data.
+Same coin, 2 heads in 10 flips, but only five values of $p$ allowed. Multiply, then divide by the total.
+
+```{r}
+tibble(p = c(.1, .3, .5, .7, .9),
+       prior      = c(.1, .2, .4, .2, .1),  # probably close to fair
+       likelihood = dbinom(2, 10, p),
+       multiplied = prior * likelihood,
+       posterior  = multiplied / sum(multiplied)) %>% round(3)
+```
+
+Our favorite before the data was .5. What's our favorite now?
+
+## What if we knew something? {.smaller}
+
+Coins are usually close to fair. Guess near .5 more often:
+
+```{r}
+set.seed(701)
+posterior <- function(prior, heads, flips) {
+  prior[rbinom(length(prior), flips, prior) == heads]
+}
+no_idea <- runif(4e5)
+fairish <- rbeta(4e5, 20, 20)
+sapply(list(`no idea, 2/10` = posterior(no_idea, 2, 10),
+            `fairish, 2/10` = posterior(fairish, 2, 10),
+            `no idea, 40/200` = posterior(no_idea, 40, 200),
+            `fairish, 40/200` = posterior(fairish, 40, 200)),
+       \(p) c(mean = mean(p), quantile(p, c(.025, .975)))) %>% round(2)
+```
+
+With little data, the prior matters. With a lot of data, not so much.
+
+## Prior, likelihood, posterior
 
 ```{r}
 #| code-fold: true
-fit.1.bayesian %>% 
-spread_draws(b_Intercept, b_parent) %>% 
-ggplot(aes(x = b_parent)) +
-  stat_dotsinterval()
+#| fig-width: 12
+#| fig-height: 5.0
+expand_grid(p = seq(0, 1, .002), prior = c("No idea", "Fairish"), n = c(10, 200)) %>%
+  mutate(Prior = if_else(prior == "No idea", 1, dbeta(p, 20, 20)), Likelihood = dbinom(n * .2, n, p), Posterior = Prior * Likelihood) %>%
+  pivot_longer(Prior:Posterior) %>% group_by(prior, n, name) %>% mutate(value = value / max(value), name = factor(name, c("Prior", "Likelihood", "Posterior"))) %>%
+  ggplot(aes(p, value, fill = name)) + geom_area(position = "identity", alpha = .5) + facet_grid(prior ~ n, labeller = labeller(n = \(x) paste(x, "flips, 20% heads"))) +
+  scale_y_continuous(NULL, breaks = NULL) + labs(fill = NULL)
+```
+
+The posterior is always a compromise between the two
+
+## In symbols {.smaller}
+
+$$p(\theta | data) = \frac{p(data | \theta) \times p(\theta )}{p(data)}$$
+
+| | | In our simulation |
+|---|---|---|
+| $p(\theta)$ | **prior** | the guesses |
+| $p(data|\theta)$ | **likelihood** | how often a guess makes data like ours |
+| $p(\theta | data)$ | **posterior** | the keepers |
+| $p(data)$ | normalizing constant | share of guesses we kept. Can be ignored. |
+
+Remember $p(D|H_0)$ is not $p(H_0|D)$? This is how you get from one to the other.
+
+## A smarter way to guess {.smaller}
+
+We threw away 90% of our guesses. With 5 parameters we'd throw away nearly all of them. So don't guess blindly, **wander**:
+
+::: incremental
+1.  Start somewhere
+2.  Propose a small step
+3.  Is the new spot more likely? Go. Less likely? Go anyway sometimes, in proportion to how much worse it is
+4.  Write down where you are. Repeat.
+:::
+
+This is **MCMC**. Invented in 1953 by people working on the thermonuclear bomb, with one of the earliest computers. Ignored within stats because it was published in a chemistry journal. Took until about 1990 for desktop computers to be fast enough to do at home.
+
+## MCMC in 10 lines
+
+```{r}
+set.seed(702)
+# likelihood x flat prior
+height <- function(p) if (p < 0 | p > 1) 0 else dbinom(2, 10, p) * 1
+spot <- .9  # a terrible start
+walk <- numeric(5000)
+for (i in 1:5000) {
+  proposal <- spot + rnorm(1, 0, .15)
+  if (runif(1) < height(proposal) / height(spot)) spot <- proposal
+  walk[i] <- spot
+}
+after_100 <- walk[-(1:100)]
+c(mean = mean(after_100), quantile(after_100, c(.025, .975))) %>% round(2)
+```
+
+## Where did it walk?
+
+```{r}
+#| code-fold: true
+#| fig-width: 12
+#| fig-height: 5.0
+(ggplot(tibble(step = 1:300, p = walk[1:300]), aes(step, p)) + geom_line() + ylim(0, 1) + ggtitle("First 300 steps")) +
+  (ggplot(tibble(p = walk[-(1:100)]), aes(p)) + geom_histogram(binwidth = .02, boundary = 0, fill = "#562457") + xlim(0, 1) + ggtitle("Everywhere we've been"))
+```
+
+Same answer as before. `brm` does a fancier version of this.
+
+## 2. Think of results in terms of distributions {.smaller}
+
+The usual result is an estimate and an SE: a "best guess", and how imprecise it is
+
+Our posterior is a **pile of educated guesses**, each one consistent with the data
+
+```{r}
+draws <- spread_draws(fit.1.bayesian, b_Intercept, b_parent, sigma)
+draws %>% select(.draw, b_Intercept, b_parent, sigma) %>% head(4)
+nrow(draws)
+```
+
+Each row is a whole regression line. Your results are now a **dataset**, and you know what to do with datasets.
+
+## See it
+
+```{r}
+#| code-fold: true
+#| fig-width: 12
+#| fig-height: 4.4
+(ggplot(draws, aes(b_parent)) + stat_dotsinterval(quantiles = 100) + labs(y = NULL, title = "100 educated guesses")) +
+  (ggplot(galton.data, aes(parent, child)) + geom_jitter(alpha = .15) + geom_abline(data = slice_sample(draws, n = 100), aes(intercept = b_Intercept, slope = b_parent), alpha = .2, colour = "#562457") + ggtitle("100 educated lines"))
+```
+
+There is no ONE result. There are many possible results that are consistent with the data.
+
+## Ask it anything
+
+```{r}
+draws %>% summarise(slope = mean(b_parent),
+                    low   = quantile(b_parent, .025),
+                    high  = quantile(b_parent, .975),
+                    `above 0`    = mean(b_parent > 0),
+                    `above .6`   = mean(b_parent > .6),
+                    `.55 to .75` = mean(b_parent > .55 & b_parent < .75))
+```
+
+Just counting rows. "Given our data and model, there's a 95% chance that the slope is between..." You **can't** say that about a confidence interval. That one is about the procedure: 95% of the intervals catch the truth (remember the 100 studies?)
+
+## CIs around a particular value {.smaller}
+
+What's the average height of children whose parents are 72 inches? Back in week 3 you needed this:
+
+$$  \hat{Y}\pm t_{critical} * se_{residual}*\sqrt{\frac {1}{n}+\frac{(X-\bar{X})^2}{(n-1)s_{X}^2}}  $$
+
+Now:
+
+```{r}
+draws <- draws %>%
+  mutate(mean_at_72   = b_Intercept + b_parent * 72,           # confidence band
+         person_at_72 = mean_at_72 + rnorm(n(), 0, sigma))     # prediction band
+low_high <- list(low = \(x) quantile(x, .025), high = \(x) quantile(x, .975))
+draws %>% summarise(across(c(mean_at_72, person_at_72), low_high)) %>% round(1)
+predict(fit.1, data.frame(parent = 72), interval = "confidence") %>% round(1)
 ```
 
 ## Some positives of focusing on uncertainty
 
-1.  Do not need to assume normal or multivariate normal. Uncertainty does not need to be symmetric.
+1.  Uncertainty does not need to be normal or symmetric
+2.  Groups can have different amounts of variability. One can better account for and/or probe situations where a certain group has a lot or little variability.
+3.  Easy to calculate uncertainty for *anything* you can compute from the draws: a difference, a ratio, a probability, a predicted score
 
-2.  Differences (say across groups) in uncertainty are allowed. Do not need to assume groups have same standard errors. One can better account for and/or probe situations where a certain group has a lot or little variability.
-
-3.  Easy to calculate uncertainty
-
-## CIs around a particular value
-
-With your current knowledge, calculate a 95% CI around parent = 72 inches, to tell you what is possible for the sample mean at that height.
-
-$$  \hat{Y}\pm t_{critical} * se_{residual}*\sqrt{\frac {1}{n}+\frac{(X-\bar{X})^2}{(n-1)s_{X}^2}}  $$
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-fit.1.bayesian %>% 
-spread_draws(b_Intercept, b_parent) %>% 
-  select(b_Intercept,b_parent) %>% 
-  mutate(mu_at_72 = b_Intercept + (b_parent * 72)) %>%  ggplot(aes(x = mu_at_72)) +
-  stat_halfeye() +
-  xlab(expression(mu["C-height at parent 72"])) 
-
-```
-
-## 3. Be comfortable integrating prior knowledge {.smaller}
+## 3. Integrating prior knowledge {.smaller}
 
 -   Priors insert knowledge you have outside of your data into your model
-
--   This can seem "subjective" as opposed to the more "objective" way of letting the data speak.
+-   This can seem "subjective" as opposed to the more "objective" way of letting the data speak
 
 ::: incremental
--   We will mostly not "tip the scales" towards an outcome we want.
--   Most of the time the prior knowledge constrains plausible or implausible *range* of values e.g. we know an effect size of a million is very unlikely.
+-   We will mostly not "tip the scales" towards an outcome we want
+-   Most of the time the prior constrains plausible or implausible *ranges*, e.g., we know an effect size of a million is very unlikely
 -   Often priors don't matter...
 :::
 
-------------------------------------------------------------------------
+## What do our priors believe?
 
--   Take our height example where we are fitting $\Large Child = b_{0} + b_{1}Parent +e$
+Child height = $b_0 + b_1$(parent height, centered) + e. Before we see any data:
 
--   We need to put priors on each parameter we want to estimate, here $b_{0}$ & $b_{1}$ (and e).
+-   $b_0 \sim N(68, 5)$: average height is probably between 58 and 78 inches
+-   $b_1 \sim N(0, 5)$: probably no association, but open to strong effects either way
 
--   $b_{0}$ is the intercept and reflects average child height when parent height is centered.
-
--   We know, roughly, what the average height of adults is, so we can create a distribution, say \~N(66 (5.5 ft), 5). That means we are pretty sure (95%) the average height is between \~4'8 and 6'4
-
-------------------------------------------------------------------------
+Sounds reasonable. **Simulate from it** and see:
 
 ```{r}
-#| code-fold: true
-p.0 <-
-  tibble(x = seq(from = 40, to = 100, by = .1)) %>% 
-  
-  ggplot(aes(x = x, y = dnorm(x, mean = 66, sd = 5))) +
-  geom_line() +
-  scale_x_continuous(breaks = seq(from = 40, to = 100, by = 10)) +
-  labs(title = "b0 ~ dnorm(66, 5)",
-       y = "density")
-
-p.0
-```
-
-------------------------------------------------------------------------
-
--   We could argue that the $b_{1}$ parameter (which indexes the strength of association between parent and child height) is positive. But we don't want to stack the deck.
-
--   Let's center it around zero, saying that the most plausible estimate is no association, but that we are willing to entertain some strong effects in either direction.
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-p.1 <-
-  tibble(x = seq(from = -15, to = 15, by = .1)) %>% 
-  
-  ggplot(aes(x = x, y = dnorm(x, mean = 0, sd = 5))) +
-  geom_line() +
-  scale_x_continuous(breaks = seq(from = -15, to = 15, by = 3)) +
-  labs(title = "b1 ~ dnorm(0, 5)",
-       y = "density")
-
-p.1
-```
-
-## Okay so what does this mean?
-
-It means, *BEFORE WE SEE THE DATA* we are comfortable with different regression lines.
-
-```{r, echo = FALSE}
-
-pp <-
-  tibble(n = 1:100,
-         a = rnorm(100, mean = 68, sd = 5),
-         b = rnorm(100, mean = 0,   sd = 5)) %>% 
-  expand(nesting(n, a, b), height = range(galton.data$parent)) %>%   
-  mutate(c.height = a + b * (height - mean(galton.data$parent))) 
-
-g.pp <- pp %>% 
-  ggplot(aes(x = height, y = c.height, group = n)) +
-  geom_line(alpha = 1/10) +
-  coord_cartesian(ylim = c(36, 96)) 
-
-g.pp
-
-
-```
-
-## Okay so why is this important?
-
--   A model that makes impossible predictions prior to seeing the data isn't too useful. Why waste the effort? We often know what values are likely, given what we know about effect sizes
-
--   This is exactly what we do with standard "frequentist" methods. They have implicit priors such that all values, from negative infinity to positive infinity are equally likely.
-
--   If we use priors from a uniform distribution we will get essentially the same results as a frequentist method.
-
-## Tying it together {.smaller}
-
-1.  Be comfortable with a different estimation algorithm
-2.  Think of results in terms of distributions
-3.  Be comfortable integrating prior knowledge
-
-$$p(\theta | data) = \frac{p(data | \theta) \times p(\theta )}{p(data)}$$
-
-P(θ\|data) is the posterior probability.
-
-P(θ) is the prior probability.
-
-p(data\| $\theta$ ) is the likelihood.
-
-p(data) can be ignored, it is just a normalizing constant
-
-## Combining the three components
-
-Priors influencing Posterior
-
-```{r, message = FALSE, echo = FALSE}
-library(gridExtra)
-library(tidyverse)
-sequence_length <- 1e3
-
-d <-
-  tibble(probability = seq(from = 0, to = 1, length.out = sequence_length)) %>% 
-  tidyr::expand(probability, row = c("flat", "stepped", "Laplace")) %>% 
-  arrange(row, probability) %>% 
-  mutate(prior = ifelse(row == "flat", 1,
-                        ifelse(row == "stepped", rep(0:1, each = sequence_length / 2),
-                               exp(-abs(probability - .5) / .25) / ( 2 * .25))),
-         likelihood = dbinom(x = 6, size = 9, prob = probability)) %>% 
-  group_by(row) %>% 
-  mutate(posterior = prior * likelihood / sum(prior * likelihood)) %>% 
-  pivot_longer(c(prior, likelihood, posterior), names_to = "key", values_to = "value") %>% 
-  ungroup() %>% 
-  mutate(key = factor(key, levels = c("prior", "likelihood", "posterior")),
-         row = factor(row, levels = c("flat", "stepped", "Laplace"))) 
-
-p1 <-
-  d %>%
-  filter(key == "prior") %>% 
-  ggplot(aes(x = probability, y = value)) +
-  geom_line() +
-  scale_x_continuous(NULL, breaks = c(0, .5, 1)) +
-  scale_y_continuous(NULL, breaks = NULL) +
-  labs(subtitle = "prior") +
-  theme(panel.grid       = element_blank(),
-        strip.background = element_blank(),
-        strip.text       = element_blank()) +
-  facet_wrap(row ~ ., scales = "free_y", ncol = 1)
-
-p2 <-
-  d %>%
-  filter(key == "likelihood") %>% 
-  ggplot(aes(x = probability, y = value)) +
-  geom_line() +
-  scale_x_continuous(NULL, breaks = c(0, .5, 1)) +
-  scale_y_continuous(NULL, breaks = NULL) +
-  labs(subtitle = "likelihood") +
-  theme(panel.grid       = element_blank(),
-        strip.background = element_blank(),
-        strip.text       = element_blank()) +
-  facet_wrap(row ~ ., scales = "free_y", ncol = 1)
-
-p3 <-
-  d %>%
-  filter(key == "posterior") %>% 
-  ggplot(aes(x = probability, y = value)) +
-  geom_line() +
-  scale_x_continuous(NULL, breaks = c(0, .5, 1)) +
-  scale_y_continuous(NULL, breaks = NULL) +
-  labs(subtitle = "posterior") +
-  theme(panel.grid       = element_blank(),
-        strip.background = element_blank(),
-        strip.text       = element_blank()) +
-  facet_wrap(row ~ ., scales = "free_y", ncol = 1)
-
-library(gridExtra)
-
-grid.arrange(p1, p2, p3, ncol = 3)
-```
-
-## Sample size influence
-
-```{r, echo = FALSE}
-
-bernoulli_likelihood <- function(theta, data) {
-  # `theta` = success probability parameter ranging from 0 to 1
-  # `data` = the vector of data (i.e., a series of 0s and 1s)
-  n   <- length(data)
-  return(theta^sum(data) * (1 - theta)^(n - sum(data)))
+set.seed(703)
+prior_lines <- function(sd_slope) {
+  tibble(b0 = rnorm(100, 68, 5), b1 = rnorm(100, 0, sd_slope),
+         prior = paste0("b1 ~ N(0, ", sd_slope, ")"))
 }
-  
-small_data <- rep(0:1, times = c(3, 1))
-
-s <- tibble(theta =   seq(from = 0,     to = 1, by = .001),
-       Prior = c(seq(from = 0,     to = 1, length.out = 501),
-                 seq(from = 0.998, to = 0, length.out = 500))) %>% 
-  mutate(Prior      = Prior / sum(Prior),
-         Likelihood = bernoulli_likelihood(theta = theta,
-                                           data  = small_data)) %>% 
-  mutate(marginal_likelihood = sum(Prior * Likelihood)) %>% 
-  mutate(Posterior           = (Prior * Likelihood) / marginal_likelihood) %>% 
-  select(theta, Prior, Likelihood, Posterior) %>% 
-  pivot_longer(-theta, names_to = "key", values_to = "value") %>% 
-  mutate(key = factor(key, levels = c("Prior", "Likelihood", "Posterior")))  
-
-small <- ggplot(s, aes(x = theta, ymin = 0, ymax = value)) +
-  geom_ribbon(fill = "grey67") +
-  scale_x_continuous(breaks = seq(from = 0, to = 1, by = .2)) +
-  labs(x = expression(theta),
-       y = "probability density") +
-  theme(panel.grid = element_blank()) +
-  facet_wrap(~key, scales = "free_y", ncol = 1)
-
-
-large_data <- rep(0:1, times = c(30, 10))
-
-l <- tibble(theta =   seq(from = 0,     to = 1, by = .001),
-       Prior = c(seq(from = 0,     to = 1, length.out = 501),
-                 seq(from = 0.998, to = 0, length.out = 500))) %>% 
-  mutate(Prior      = Prior / sum(Prior),
-         Likelihood = bernoulli_likelihood(theta = theta,
-                                           data  = large_data)) %>% 
-  mutate(marginal_likelihood = sum(Prior * Likelihood)) %>% 
-  mutate(Posterior           = (Prior * Likelihood) / marginal_likelihood) %>% 
-  select(theta, Prior, Likelihood, Posterior) %>% 
-  pivot_longer(-theta, names_to = "key", values_to = "value") %>% 
-  mutate(key = factor(key, levels = c("Prior", "Likelihood", "Posterior"))) 
-  
- large <- ggplot(l, aes(x = theta, ymin = 0, ymax = value)) +
-  geom_ribbon(fill = "grey67") +
-  scale_x_continuous(breaks = seq(from = 0, to = 1, by = .2)) +
-  labs(x = expression(theta),
-       y = "probability density") +
-  theme(panel.grid = element_blank()) +
-  facet_wrap(~key, scales = "free_y", ncol = 1)
-library(patchwork)
-(small | large)
 ```
 
-## Going from prior to posterior
-
-What is our regression estimate again?
+## Would you believe these?
 
 ```{r}
 #| code-fold: true
-fit.1.bayesian %>% 
-spread_draws(b_Intercept, b_parent) %>% 
-select(b_parent) %>% 
-  mode_hdi(.width = c(.95))
+#| fig-width: 12
+#| fig-height: 4.4
+bind_rows(prior_lines(5), prior_lines(.5)) %>% ggplot() + geom_abline(aes(intercept = b0, slope = b1), alpha = .3) + facet_wrap(~fct_rev(prior)) +
+  geom_hline(yintercept = c(24, 107), linetype = 2, colour = "red") + xlim(-4.5, 4.5) + ylim(10, 125) + labs(x = "Parent height (centered)", y = "Child height")
 ```
 
-## Going from prior to posterior
+Red: roughly the shortest and tallest adults ever. Which prior knows something about people?
 
-With a prior for b1 of N(0, .5)
+## Fit it with priors {.smaller}
+
+```{r}
+galton.data <- galton.data %>% mutate(parent.c = parent - mean(parent))
+fit.2 <- brm(child ~ 1 + parent.c, family = gaussian,
+             prior = c(prior(normal(68, 5), class = Intercept),
+                       prior(normal(0, 5), class = b),
+                       prior(cauchy(0, 1), class = sigma)),
+             data = galton.data, backend = "cmdstanr",
+             iter = 1000, warmup = 500, chains = 2, cores = 2,
+             file = "fit.2")
+round(fixef(fit.2), 2)
+```
+
+Same slope as `lm`. 928 people easily outvote that silly prior.
+
+-   Standard "frequentist" methods act as if they have priors too: every value from negative infinity to infinity is equally likely
+
+## From prior to posterior
 
 ```{r}
 #| code-fold: true
-fit.1.bayesian %>% 
-spread_draws(b_Intercept, b_parent) %>% 
-  ggplot(aes(x = b_parent)) +
-  stat_slab() +
-  stat_function(data = data.frame(x = c(-2, 2)), aes(x), fun = dnorm, n = 100, args = list(0, .5)) 
+#| fig-height: 3.7
+ggplot() + stat_function(fun = \(x) dnorm(x, 0, 5) / dnorm(0, 0, 5), geom = "area", fill = "grey70", alpha = .6, xlim = c(-10, 10), n = 500) +
+  geom_density(data = spread_draws(fit.2, b_parent.c), aes(b_parent.c, after_stat(scaled)), fill = "#562457") + labs(x = "Slope", y = NULL) +
+  annotate("text", x = c(-5, 3), y = c(.8, .9), label = c("prior", "posterior"), size = 7)
 ```
 
-## Going from prior to posterior
+We went from "could be almost anything" to "somewhere around .65"
 
--   plausible lines prior to data --\> plausible lines after data
+## Did it converge?
 
-```{r, echo = FALSE}
-library(modelr)
-pp <-
-  tibble(n = 1:100,
-         a = rnorm(100, mean = 68, sd = 5),
-         b = rnorm(100, mean = 0,   sd = .5)) %>% 
-  expand(nesting(n, a, b), height = range(galton.data$parent)) %>%   
-  mutate(c.height = a + b * (height - mean(galton.data$parent))) 
-
-g.pp <- pp %>% 
-  ggplot(aes(x = height, y = c.height, group = n)) +
-  geom_line(alpha = 3/10) +
-  coord_cartesian(ylim = c(48, 89)) +
-  xlab("parent_height")
-
-
-
-g.pp2<- galton.data %>% 
-data_grid(parent = seq_range(parent, n = 101)) %>% 
- add_epred_draws(fit.1.bayesian, ndraws = 200) %>% 
-  ggplot(aes(x = parent, y = child)) +
-  geom_line(aes(y = .epred, group = .draw), alpha = .05) +
-  geom_point(data = galton.data, size = 1) +
-  xlab("parent_height")
-
-
-(g.pp | g.pp2)
+```{r}
+#| fig-height: 4.3
+plot(fit.2)
 ```
 
-## What is confusing: {.smaller}
+Right side: want fuzzy caterpillars, chains on top of each other. That's our wandering, for real.
+
+## Does it work? {.smaller}
+
+If the prior is right, a 95% credible interval has the truth in it 95% of the time. Check:
+
+```{r}
+set.seed(704)
+hits <- replicate(2000, {
+  truth <- rbeta(1, 20, 20)  # a coin from our "fairish" world
+  heads <- rbinom(1, 10, truth)
+  # the posterior, exactly
+  ci    <- qbeta(c(.025, .975), 20 + heads, 20 + 10 - heads)
+  mle   <- heads / 10
+  c(in_interval = ci[1] < truth & truth < ci[2],
+    bayes_error = abs((20 + heads) / 50 - truth), usual_error = abs(mle -
+        truth)) })
+rowMeans(hits) %>% round(3)
+```
+
+With only 10 flips, a sensible prior gets us much closer to the truth than the data alone
+
+::: notes
+qbeta is a shortcut that works for coins: the exact version of "keep the guesses that match." This is the same shrinkage as in multilevel models.
+:::
+
+## What is confusing {.smaller}
 
 ::: incremental
 -   Is it a philosophically different framework? We can talk about how it is p(H0\|d) vs p(d\|H0) but it really doesn't matter. Becoming a Bayesian just means using the algorithm, and again, most of us don't have strong algo preferences
--   Technically we don't have P-values, but Bayesian has analogues. Technically there isn't NHST (because no null distribution to create sampling distribution) but you can easily do it.\
+-   Technically we don't have *p*-values, but Bayesian has analogues. Technically there isn't NHST (because no null distribution to create sampling distribution) but you can easily do it.
 -   Why don't we do this already? Isn't frequentist better? Historical accident due to computation limitations
 -   Bayes Factors. Mostly garbage (imho) as they can be easily manipulated. But they have their place. BFs =/= Bayesian.
 :::
 
-## First Bayes example
+## Your turn
 
-```{r}
-#| code-fold: true
-
-library(tidyverse)
-galton.data <- psychTools::galton
-```
-
-```{r, echo = FALSE}
-galton.data %>% 
-  ggplot(aes(x = parent, y = child)) +
-  geom_jitter(alpha = 1/2) 
-
-```
-
-## Model we want to fit
-
-$$ child_i \sim Normal( \mu_i , \sigma )\ $$
-
-$$\mu_i = \beta_0 + \beta_1  parent_i $$
-
-## Regression with brms
-
-```{r}
-#| code-fold: true
-library(brms)
-fit.1.bayesian <- brm(child ~ parent, data = galton.data,
-                      backend = "cmdstanr",
-                      file = "fit.1.b")
-```
-
-------------------------------------------------------------------------
-
-```{r}
-summary(fit.1.bayesian)
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-library(tidybayes)
-fit.1.bayesian %>% 
-spread_draws(b_Intercept, b_parent) %>% 
-ggplot(aes(x = b_parent)) +
-  stat_halfeye()
-```
-
-------------------------------------------------------------------------
-
-## Prior for intercept
-
-```{r}
-#| code-fold: true
-
-  tibble(x = seq(from = 0, to = 100, by = .1)) %>% 
-  ggplot(aes(x = x, y = dnorm(x, mean = 68, sd = 5))) +
-  geom_line() +
-  scale_x_continuous(breaks = seq(from = 0, to = 100, by = 10)) +
-  labs(title = "b0 ~ dnorm(68, 5)",
-       y = "density")
-
-```
-
-## Prior for regression coefficient
-
-```{r}
-#| code-fold: true
-  tibble(x = seq(from = -15, to = 15, by = .1)) %>% 
-  ggplot(aes(x = x, y = dnorm(x, mean = 0, sd = 5))) +
-  geom_line() +
-  scale_x_continuous(breaks = seq(from = -15, to = 15, by = 3)) +
-  labs(title = "b1 ~ dnorm(0, 5)",
-       y = "density")
-```
-
-## Prior for sigma
-
-```{r}
-#| code-fold: true
-p.s <- ggplot(data.frame(x = c(0, 10)), aes(x)) +
-  stat_function(fun = dcauchy, n = 200, args = list(0, 1)) +
-  labs(title = "sigma ~ HalfCauchy(0,1)")
-p.s
-```
-
--   We know that variances are going to be positive.
-
--   What is an upper bound possibility?
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-tibble(n = 1:100,
-         a = rnorm(100, mean = 68, sd = 5),
-         b = rnorm(100, mean = 0,   sd = 5)) %>% 
-  expand(nesting(n, a, b), height = range(galton.data$parent)) %>% 
-  mutate(c.height = a + b * (height - mean(galton.data$parent))) %>% 
-   ggplot(aes(x = height, y = c.height, group = n)) +
-  geom_line(alpha = 1/10) +
-  coord_cartesian(ylim = c(36, 96)) 
-```
-
-------------------------------------------------------------------------
-
-```{r}
-
-galton.data <- galton.data %>% 
-  mutate(parent.c = parent - mean(parent))
-
-fit.2 <- 
-  brm(family = gaussian,
-      child ~ 1 + parent.c,
-      prior = c(prior(normal(68, 5), class = Intercept),
-                prior(normal(0, 5), class = b),
-                prior(cauchy(0, 1), class = sigma)),
-      data = galton.data, 
-      backend = "cmdstanr",
-      iter = 1000, warmup = 500, chains = 2, cores = 2, 
-      file = "fit.2")
-```
-
-------------------------------------------------------------------------
-
-```{r}
-plot(fit.2)
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-plot(conditional_effects(fit.2), points = TRUE)
-
-```
-
-## What is in the brms object?
-
-The posterior!
-
-```{r}
-#| code-fold: true
-as_draws(fit.2)
-```
-
-## What is in the brms object?
-
-```{r}
-#| code-fold: true
-library(tidybayes)
-get_variables(fit.2)
-
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-fit.2 %>% 
-spread_draws(b_Intercept, b_parent.c) %>%  
-  select(b_parent.c) %>% 
-  mean_qi(.width = c(.5, .89, .95, .99))
-```
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-  fit.2 %>% 
-  spread_draws(b_parent.c) %>% 
-  mean_qi(.width = c(.50, .89, .95, .99)) %>%  
-ggplot(aes(y = as.factor(.width), x = b_parent.c, xmin = .lower, xmax = .upper)) + geom_pointinterval() 
-```
-
-## Prior and posterior plotted together
-
-```{r}
-#| code-fold: true
-fit.2 %>% 
-  spread_draws(b_parent.c) %>% 
-  ggplot(aes(x = b_parent.c)) +
-  stat_slab() +
-  stat_function(data = data.frame(x = c(-10, 10)), aes(x), fun = dnorm, n = 100, args = list(0, 5)) 
-```
-
-## Predicted/fitted values
-
-::::: columns
-::: {.column width="50%"}
-If we examine an expected/predicted mean at a certain value across all of our samples we directly compute our uncertainty. In contrast to frequentist where we have to use an ugly equation, which has big assumptions.
-:::
-
-::: {.column width="50%"}
-```{r}
-#| code-fold: true
-fit.2 %>% 
-  spread_draws(b_Intercept,b_parent.c) %>% 
-  select(b_Intercept,b_parent.c) %>% 
-  mutate(mu_at_64 = b_Intercept + (b_parent.c * -4.3))
-```
-:::
-:::::
-
-## Predicted/fitted values
-
-We can calculate not only the mean but also the dispersion. In lm land we had to use a funky equation to calculate the CI around some predicted value of X. Now we can use samples. It is just counting up where the xx% of samples fall.
-
-```{r}
-#| code-fold: true
-fit.2 %>% 
-  spread_draws(b_Intercept,b_parent.c) %>% 
-  select(b_Intercept,b_parent.c) %>% 
-  mutate(mu_at_64 = b_Intercept + (b_parent.c * -4.3)) %>% 
-  ggplot(aes(x = mu_at_64)) +
-  stat_slab() +
-  scale_y_continuous(NULL, breaks = NULL) +
-  xlab(expression(mu["Child-height at parent 64"])) 
-
-```
-
-## Predicted/fitted values
-
--   What did we do? We calculated the value of our DV when our predictor = 4.3 units under the mean (64 inches). (Basically a slice of the regression band from a few slides ago)
-
--   How did we do it? We fed our model an X that we were interested in to calculate a Y-hat.
-
--   We will be using this idea A. LOT. This isn't Bayesian specific. Instead it is a way you should think about all models. It is often VERY useful to use (e.g., getting group values when using dummies, testing contrasts, etc).
+1.  Your friend gets 9 heads in 10 flips. Use `posterior()` with a prior you believe. How sure are you that the coin is unfair?
+2.  Pick a slope from your own research. Write a prior for it, simulate 100 lines, and look. Would you believe any of them?
+3.  Using `draws`, what's the probability that a child with 72-inch parents is taller than 72 inches?
