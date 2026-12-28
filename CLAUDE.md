@@ -11,6 +11,7 @@ Quarto website: lectures are revealjs decks with live R code, homework are Quart
 - `pvalues.qmd` and `8-sem.qmd` were rebuilt in Dec 2026 from Keynote PDFs; figures in `img/`.
 - Data: CSVs in the top folder, served on the site; decks and homework use local copies, never links to old repos.
 - `*.rds` fits are gitignored (kept on this Mac, originals in Box). Never delete them; don't refit long models without asking.
+- Live site: <https://josh-jackson.github.io/glm27/>.
 - `_site/` is rendered locally and committed; `.github/workflows/publish.yml` uploads it to GitHub Pages on push to main (no build on GitHub).
 
 ## Conventions

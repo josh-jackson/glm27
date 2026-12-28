@@ -36,6 +36,6 @@ You hypothesize that while you think there might be this 7 factor latent structu
 
 -   Sketch out the 2 models that you will create to test this hypothesis. Use a pen and paper or power point to create these figures. Don't use R.
 
--   Now actually run the models in R.
+-   Now actually run the models in R. (Hint: a higher order factor is written just like any other factor, but its "items" are the latent factors, e.g., `general =~ authority + exhibitionism + ...`)
 
 -   Describe what you find. Which of these hypotheses do you think is most supported? How do you know?

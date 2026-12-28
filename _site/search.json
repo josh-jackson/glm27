@@ -1411,7 +1411,7 @@
     "href": "2-hw.html#question-1",
     "title": "Homework 2",
     "section": "Question 1",
-    "text": "Question 1\nRun a model to test the question:\n\nDo male and female penguins have different length flippers?\n\n\nYes or no, is the flipper length of male penguins significantly different from the flipper length of female penguins? How do you know?\nWhat is the (mean) flipper length for males and females, respectively?\nIs this a good model? How do you know?\nUsing the output, write the formal equation (see Slide 26 if confused)\nInterpret the intercept and the regression coefficient\nIf you were back in your OG Psych Stats days, what would we call this statistical test?\nMake a figure to illustrate this relationship. In it, you should include a summary metric (e.g., the mean or median) as well as information about the distribution of data, the raw data, or both. Look at slides for inspiration!"
+    "text": "Question 1\nRun a model to test the question:\n\nDo male and female penguins have different length flippers?\n\n\nYes or no, is the flipper length of male penguins significantly different from the flipper length of female penguins? How do you know?\nWhat is the (mean) flipper length for males and females, respectively?\nIs this a good model? How do you know?\nUsing the output, write the formal equation (see “Regression equation” in the GLM basics slides if confused)\nInterpret the intercept and the regression coefficient\nIf you were back in your OG Psych Stats days, what would we call this statistical test?\nMake a figure to illustrate this relationship. In it, you should include a summary metric (e.g., the mean or median) as well as information about the distribution of data, the raw data, or both. Look at slides for inspiration!"
   },
   {
     "objectID": "2-hw.html#question-2",
@@ -1957,7 +1957,7 @@
     "href": "10-hw.html#questions",
     "title": "Homework: Resampling",
     "section": "Questions",
-    "text": "Questions\n\nIn a few sentences, describe the difference between a theoretical probability distribution and an empirical distribution. In your answer, make sure to discuss how bootstrapping fits into this.\nYou are interested in the correlation between the Penn Matrix Reasoning Task (PMAT) and the List Sorting task, and you are wondering if the correlation is significantly different from 0. Use bootstrapping to create a more precise estimate of the correlation, as well as answer if it is different from 0. Create a figure illustrating your findings.\nRun a permutation test to see if Neuroticism is different for men and women. Create a figure illustrating your findings.\nReflect on the Yarkoni & Westfall paper, as well as our discussion in class. In 4-6 sentences, what were YOUR takeaways? Did you change your mind on something? Did you start thinking about scientific research in a different way? Were you convinced or unconvinced in either direction? We want to hear what you got out of the paper and subsequent discussion!"
+    "text": "Questions\n\nIn a few sentences, describe the difference between a theoretical probability distribution and an empirical distribution. In your answer, make sure to discuss how bootstrapping fits into this.\nYou are interested in the correlation between the Penn Matrix Reasoning Task (PMAT) and the List Sorting task, and you are wondering if the correlation is significantly different from 0. Use bootstrapping to get a confidence interval around the correlation, and use it to answer whether the correlation is different from 0. Create a figure illustrating your findings.\nRun a permutation test to see if Neuroticism is different for men and women. Create a figure illustrating your findings.\nReflect on the Yarkoni & Westfall paper, as well as our discussion in class. In 4-6 sentences, what were YOUR takeaways? Did you change your mind on something? Did you start thinking about scientific research in a different way? Were you convinced or unconvinced in either direction? We want to hear what you got out of the paper and subsequent discussion!"
   },
   {
     "objectID": "2-Basics.html#thinking-in-terms-of-models",
@@ -2622,7 +2622,7 @@
     "href": "6-hw.html#question-5",
     "title": "Homework 5",
     "section": "Question 5",
-    "text": "Question 5\nCreate a new model that examines if happiness can be explained by school success and your intervention. Do not transform any variables.\n\nInterpret the intercept and each of the lower order coefficients. Be precise.\nConceptually interpret the interaction(s)\nCreate a single figure illustrating the interaction relationships"
+    "text": "Question 5\nCreate a new model that examines if happiness can be explained by school success, your intervention, and the interaction between the two. The groups are stored as 1, 2, 3, so tell R that they are categories: factor(interventionGroup). Do not transform any other variables.\n\nInterpret the intercept and each of the lower order coefficients. Be precise.\nConceptually interpret the interaction(s)\nCreate a single figure illustrating the interaction relationships"
   },
   {
     "objectID": "6-hw.html#question-6",

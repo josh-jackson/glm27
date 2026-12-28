@@ -13,7 +13,7 @@ Data: You will use the same Human Connectome Project dataset you worked with in 
 
 1. In a few sentences, describe the difference between a theoretical probability distribution and an empirical distribution. In your answer, make sure to discuss how bootstrapping fits into this. 
 
-2. You are interested in the correlation between the Penn Matrix Reasoning Task (PMAT) and the List Sorting task, and you are wondering if the correlation is significantly different from 0. Use bootstrapping to create a more precise estimate of the correlation, as well as answer if it is different from 0. Create a figure illustrating your findings.
+2. You are interested in the correlation between the Penn Matrix Reasoning Task (PMAT) and the List Sorting task, and you are wondering if the correlation is significantly different from 0. Use bootstrapping to get a confidence interval around the correlation, and use it to answer whether the correlation is different from 0. Create a figure illustrating your findings.
 
 3. Run a permutation test to see if Neuroticism is different for men and women. Create a figure illustrating your findings.
 
