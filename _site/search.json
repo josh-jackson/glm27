@@ -2832,7 +2832,7 @@
     "href": "4-Basics.html#where-we-are",
     "title": "How good is the model?",
     "section": "Where we are",
-    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a line\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared error\n\n\n4. Today\nHow good is the model?\nHow far off are our predictions?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nWarm-up. lm() gives you the best line for your data. Name two reasons you still might not trust it.\n\nThe points could be far from the line (how far off). A new sample could give a different line (how sure). Those are different problems, and they have different numbers."
+    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a line\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared error\n\n\n4. Today\nHow good is the model?\nHow far off are our predictions?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”"
   },
   {
     "objectID": "4-Basics.html#today",
@@ -2846,7 +2846,7 @@
     "href": "4-Basics.html#part-1-how-far-off-are-we",
     "title": "How good is the model?",
     "section": "Part 1: How far off are we?",
-    "text": "Part 1: How far off are we?\nThe people around the line"
+    "text": "Part 1: How far off are we?"
   },
   {
     "objectID": "4-Basics.html#which-one-has-better-fit",
@@ -2888,14 +2888,14 @@
     "href": "4-Basics.html#r-is-a-correlation",
     "title": "How good is the model?",
     "section": "R is a correlation",
-    "text": "R is a correlation\n\n\nShow the code\nggplot(g, aes(.fitted, child)) + geom_jitter(alpha = .3, width = .05, height = .3) + geom_smooth(method = lm, se = FALSE) +\n  labs(x = \"What we predicted\", y = \"What they were\")\n\n\n\n\n\n\n\n\n\n\n\nShow the code\nc(pred_vs_actual = cor(g$child, g$.fitted), parent_vs_child = cor(g$child, g$parent),\n  R = sqrt(summary(fit.1)$r.squared)) %&gt;% round(3)\n\n\n pred_vs_actual parent_vs_child               R \n          0.459           0.459           0.459 \n\n\nWith one predictor, all three are the same. The better our guesses line up with people, the better the model."
+    "text": "R is a correlation\n\n\nShow the code\nggplot(g, aes(.fitted, child)) + geom_jitter(alpha = .3, width = .05, height = .3) + geom_smooth(method = lm, se = FALSE) +\n  labs(x = \"What we predicted\", y = \"What they were\")\n\n\n\n\n\n\n\n\n\n\n\nShow the code\nc(pred_vs_actual = cor(g$child, g$.fitted), parent_vs_child = cor(g$child, g$parent),\n  R = sqrt(summary(fit.1)$r.squared)) %&gt;% round(3)\n\n\n pred_vs_actual parent_vs_child               R \n          0.459           0.459           0.459 \n\n\n\nWith one predictor, all three are the same. The better our guesses line up with people, the better the model."
   },
   {
     "objectID": "4-Basics.html#r2-is-eta-squared",
     "href": "4-Basics.html#r2-is-eta-squared",
     "title": "How good is the model?",
     "section": "\\(R^2\\) is eta squared",
-    "text": "\\(R^2\\) is eta squared\nThe traffic data again, coded two ways.\n\n\nShow the code\ntraffic &lt;- read_csv(\"exampleData.csv\", show_col_types = FALSE) %&gt;% na.omit() %&gt;%\n  mutate(tx.effect = ifelse(tx == 0, -1, 1))\ndummy  &lt;- lm(traffic.risk ~ tx, data = traffic)\neffect &lt;- lm(traffic.risk ~ tx.effect, data = traffic)\nss &lt;- anova(dummy)$`Sum Sq`\nc(eta_squared = ss[1] / sum(ss), R2 = summary(dummy)$r.squared) %&gt;% round(4)\n\n\neta_squared          R2 \n     0.0834      0.0834 \n\n\n\n\nShow the code\nbind_rows(dummy = glance(dummy), effect = glance(effect), .id = \"coding\") %&gt;%\n  select(coding, r.squared, sigma, statistic, p.value)\n\n\n# A tibble: 2 × 5\n  coding r.squared sigma statistic    p.value\n  &lt;chr&gt;      &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;      &lt;dbl&gt;\n1 dummy     0.0834 0.779      24.4 0.00000138\n2 effect    0.0834 0.779      24.4 0.00000138\n\n\nNew coding, new coefficients, same fit. And the p-value for the whole model is the one from the t-test."
+    "text": "\\(R^2\\) is eta squared\nThe traffic data again, coded two ways.\n\n\nShow the code\ntraffic &lt;- read_csv(\"exampleData.csv\", show_col_types = FALSE) %&gt;% na.omit() %&gt;%\n  mutate(tx.effect = ifelse(tx == 0, -1, 1))\ndummy  &lt;- lm(traffic.risk ~ tx, data = traffic)\neffect &lt;- lm(traffic.risk ~ tx.effect, data = traffic)\nss &lt;- anova(dummy)$`Sum Sq`\nc(eta_squared = ss[1] / sum(ss), R2 = summary(dummy)$r.squared) %&gt;% round(4)\n\n\neta_squared          R2 \n     0.0834      0.0834 \n\n\n\n\nShow the code\nbind_rows(dummy = glance(dummy), effect = glance(effect), .id = \"coding\") %&gt;%\n  select(coding, r.squared, sigma, statistic, p.value)\n\n\n# A tibble: 2 × 5\n  coding r.squared sigma statistic    p.value\n  &lt;chr&gt;      &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;      &lt;dbl&gt;\n1 dummy     0.0834 0.779      24.4 0.00000138\n2 effect    0.0834 0.779      24.4 0.00000138\n\n\n\nNew coding, new coefficients, same fit. And the p-value for the whole model is the one from the t-test."
   },
   {
     "objectID": "4-Basics.html#going-backwards-from-r2",
@@ -2909,7 +2909,7 @@
     "href": "4-Basics.html#sigma-the-size-of-a-typical-miss",
     "title": "How good is the model?",
     "section": "Sigma: the size of a typical miss",
-    "text": "Sigma: the size of a typical miss\n\\[\\hat{\\sigma} = \\sqrt{\\frac{SS_{\\text{Residual}}}{df_{\\text{Residual}}}} = \\sqrt{\\frac{\\Sigma(Y_i -\\hat{Y_i})^2}{N-2}}\\]\n\nThe standard deviation of Y not accounted for by the model, in original units (unlike \\(R^2\\) )\nSo many names: residual standard error, residual standard deviation, standard error of the estimate, \\(\\sqrt{MSE}\\). We will call it sigma.\n\n\n\nShow the code\nc(sigma = summary(fit.1)$sigma, by_hand = sqrt(SSresid / (nrow(g) - 2)), sd_of_Y = sd(g$child))\n\n\n   sigma  by_hand  sd_of_Y \n2.238547 2.238547 2.517941 \n\n\nKnowing the parents takes our typical miss from 2.52 inches to 2.24"
+    "text": "Sigma: the size of a typical miss\n\\[\\hat{\\sigma} = \\sqrt{\\frac{SS_{\\text{Residual}}}{df_{\\text{Residual}}}} = \\sqrt{\\frac{\\Sigma(Y_i -\\hat{Y_i})^2}{N-2}}\\]\n\nThe standard deviation of Y not accounted for by the model, in original units (unlike \\(R^2\\) )\nSo many names: residual standard error, residual standard deviation, standard error of the estimate, \\(\\sqrt{MSE}\\). We will call it sigma.\nSquared, it’s the mean square error (MSE): the variance around the line, just like \\(MS_{within}\\) was the variance around the group means\n\n\n\nShow the code\nc(sigma = summary(fit.1)$sigma, by_hand = sqrt(SSresid / (nrow(g) - 2)), sd_of_Y = sd(g$child))\n\n\n   sigma  by_hand  sd_of_Y \n2.238547 2.238547 2.517941 \n\n\nKnowing the parents takes our typical miss from 2.52 inches to 2.24"
   },
   {
     "objectID": "4-Basics.html#mean-square-error-mse",
@@ -2944,14 +2944,14 @@
     "href": "4-Basics.html#two-sides-of-the-same-coin",
     "title": "How good is the model?",
     "section": "Two sides of the same coin",
-    "text": "Two sides of the same coin\nKeep the slope and the Xs the same. Slowly turn sigma down from 4 to 0.\n\n\nShow the code\nset.seed(20200116)\nx &lt;- rnorm(1000)\nmap_dfr(seq(4, .01, by = -.1), \\(s) { m &lt;- lm(.5 + .55 * x + rnorm(1000, 0, s) ~ x)\n  tibble(R2 = summary(m)$r.squared, sigma = summary(m)$sigma) }) %&gt;%\n  ggplot(aes(R2, sigma)) + geom_line(linewidth = 1) + labs(x = expression(R^2), y = expression(hat(sigma)))\n\n\n\n\n\n\n\n\n\nAs sigma goes down, \\(R^2\\) goes up. One is in original units, the other is standardized."
+    "text": "Two sides of the same coin\nKeep the slope and the Xs the same. Slowly turn sigma down from 4 to 0.\n\n\nShow the code\nset.seed(20200116)\nx &lt;- rnorm(1000)\nmap_dfr(seq(4, .01, by = -.1), \\(s) { m &lt;- lm(.5 + .55 * x + rnorm(1000, 0, s) ~ x)\n  tibble(R2 = summary(m)$r.squared, sigma = summary(m)$sigma) }) %&gt;%\n  ggplot(aes(R2, sigma)) + geom_line(linewidth = 1) + labs(x = expression(R^2), y = expression(hat(sigma)))\n\n\n\n\n\n\n\n\n\n\nAs sigma goes down, \\(R^2\\) goes up. One is in original units, the other is standardized."
   },
   {
     "objectID": "4-Basics.html#r2-can-be-tricky",
     "href": "4-Basics.html#r2-can-be-tricky",
     "title": "How good is the model?",
     "section": "\\(R^2\\) can be tricky",
-    "text": "\\(R^2\\) can be tricky\nSame slope, same sigma. The only difference is how spread out the Xs are.\n\n\nShow the code\nset.seed(77)\nspread &lt;- function(sd_x) { x &lt;- rnorm(5000, 0, sd_x)\n  m &lt;- lm(.5 * x + rnorm(5000) ~ x)\n  c(slope = coef(m)[[2]], sigma = summary(m)$sigma,\n    R2 = summary(m)$r.squared) }\nround(rbind(narrow = spread(.5), wide = spread(3)), 2)\n\n\n       slope sigma   R2\nnarrow  0.51     1 0.06\nwide    0.49     1 0.69\n\n\n\n\\(R^2\\) and sigma are two sides of the same coin; one is standardized, one is in original units\nWhat does this mean for a study of only top students?"
+    "text": "\\(R^2\\) can be tricky\nSame slope, same sigma. The only difference is how spread out the Xs are.\n\n\nShow the code\nset.seed(77)\nspread &lt;- function(sd_x) { x &lt;- rnorm(5000, 0, sd_x)\n  m &lt;- lm(.5 * x + rnorm(5000) ~ x)\n  c(slope = coef(m)[[2]], sigma = summary(m)$sigma,\n    R2 = summary(m)$r.squared) }\nround(rbind(narrow = spread(.5), wide = spread(3)), 2)\n\n\n       slope sigma   R2\nnarrow  0.51     1 0.06\nwide    0.49     1 0.69\n\n\nWhat does this mean for a study of only top students?"
   },
   {
     "objectID": "4-Basics.html#check-yourself",
@@ -2965,7 +2965,7 @@
     "href": "4-Basics.html#part-2-how-sure-are-we",
     "title": "How good is the model?",
     "section": "Part 2: How sure are we?",
-    "text": "Part 2: How sure are we?\nThe line itself"
+    "text": "Part 2: How sure are we?"
   },
   {
     "objectID": "4-Basics.html#if-we-did-it-again",
@@ -3021,7 +3021,7 @@
     "href": "4-Basics.html#move-zero-and-the-intercept-gets-surer",
     "title": "How good is the model?",
     "section": "Move zero, and the intercept gets surer",
-    "text": "Move zero, and the intercept gets surer\nCenter the parents, so zero is the average parent:\n\n\nShow the code\nlm(child ~ I(parent - mean(parent)), data = galton.data) %&gt;% tidy() %&gt;%\n  mutate(term = c(\"(Intercept)\", \"parent, centered\")) %&gt;% select(term, estimate, std.error)\n\n\n# A tibble: 2 × 3\n  term             estimate std.error\n  &lt;chr&gt;               &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)        68.1      0.0735\n2 parent, centered    0.646    0.0411\n\n\nThe slope and its standard error didn’t move. The intercept is now the predicted height of a child with average parents, right where we have the most data."
+    "text": "Move zero, and the intercept gets surer\nCenter the parents, so zero is the average parent:\n\n\nShow the code\nlm(child ~ I(parent - mean(parent)), data = galton.data) %&gt;% tidy() %&gt;%\n  mutate(term = c(\"(Intercept)\", \"parent, centered\")) %&gt;% select(term, estimate, std.error)\n\n\n# A tibble: 2 × 3\n  term             estimate std.error\n  &lt;chr&gt;               &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)        68.1      0.0735\n2 parent, centered    0.646    0.0411\n\n\n\nThe slope and its standard error didn’t move. The intercept is now the predicted height of a child with average parents, right where we have the most data."
   },
   {
     "objectID": "4-Basics.html#confidence-intervals",
@@ -3056,14 +3056,14 @@
     "href": "4-Basics.html#why-f-and-not-just-the-correlation",
     "title": "How good is the model?",
     "section": "Why F, and not just the correlation?",
-    "text": "Why F, and not just the correlation?\nYou could test the whole model with a test of the correlation. It would be quite logical to do so.\n\n\nShow the code\nct &lt;- cor.test(galton.data$parent, galton.data$child)\nc(t_from_correlation = ct$statistic[[1]], t_from_slope = tidy(fit.1)$statistic[2],\n  sqrt_F = sqrt(anova(fit.1)$`F value`[1])) %&gt;% round(3)\n\n\nt_from_correlation       t_from_slope             sqrt_F \n            15.711             15.711             15.711 \n\n\nMathematically the same ( \\(F = t^2\\) with one predictor). But F compares amounts of variance, so it still works when the model has five predictors, or when we compare two models."
+    "text": "Why F, and not just the correlation?\nYou could test the whole model with a test of the correlation. It would be quite logical to do so.\n\n\nShow the code\nct &lt;- cor.test(galton.data$parent, galton.data$child)\nc(t_from_correlation = ct$statistic[[1]], t_from_slope = tidy(fit.1)$statistic[2],\n  sqrt_F = sqrt(anova(fit.1)$`F value`[1])) %&gt;% round(3)\n\n\nt_from_correlation       t_from_slope             sqrt_F \n            15.711             15.711             15.711 \n\n\n\nMathematically the same ( \\(F = t^2\\) with one predictor). But F compares amounts of variance, so it still works when the model has five predictors, or when we compare two models."
   },
   {
     "objectID": "4-Basics.html#build-the-null",
     "href": "4-Basics.html#build-the-null",
     "title": "How good is the model?",
     "section": "Build the null",
-    "text": "Build the null\nMake a world where X does nothing. Run the study 2,000 times and keep each F.\n\n\nShow the code\nset.seed(9)\nnull_F &lt;- replicate(2000, {\n  x &lt;- rnorm(50); y &lt;- rnorm(50)       # y has nothing to do with x\n  glance(lm(y ~ x))$statistic })\n\nmean(null_F &gt; 4.04)  # 4.04 = critical value for F(1, 48)\n\n\n[1] 0.0465\n\n\n\n\nShow the code\nggplot(tibble(null_F), aes(null_F)) + geom_histogram(aes(y = after_stat(density)), binwidth = .25, boundary = 0, fill = \"grey70\") +\n  stat_function(fun = \\(x) df(x, 1, 48), colour = \"red\", linewidth = 1, xlim = c(.05, 12)) +\n  geom_vline(xintercept = 4.04, linetype = 2) + coord_cartesian(ylim = c(0, 1.5)) + labs(x = \"F when nothing is going on\")\n\n\n\n\n\n\n\n\n\nThe red curve is the F distribution. It’s just what happens when nothing is going on."
+    "text": "Build the null\nMake a world where X does nothing. Run the study 2,000 times and keep each F.\n\n\nShow the code\nset.seed(9)\nnull_F &lt;- replicate(2000, {\n  x &lt;- rnorm(50); y &lt;- rnorm(50)       # y has nothing to do with x\n  glance(lm(y ~ x))$statistic })\n\nc(share_past_cutoff = mean(null_F &gt; 4.04))  # 4.04 = critical value for F(1, 48)\n\n\nshare_past_cutoff \n           0.0465 \n\n\n\n\nShow the code\nggplot(tibble(null_F), aes(null_F)) + geom_histogram(aes(y = after_stat(density)), binwidth = .25, boundary = 0, fill = \"grey70\") +\n  stat_function(fun = \\(x) df(x, 1, 48), colour = \"red\", linewidth = 1, xlim = c(.05, 12)) +\n  geom_vline(xintercept = 4.04, linetype = 2) + coord_cartesian(ylim = c(0, 1.5)) + labs(x = \"F when nothing is going on\")\n\n\n\n\n\n\n\n\n\nRed curve: the F distribution. Dashed line: the cutoff for p &lt; .05.\n\nThe red curve is the F distribution. It’s just what happens when nothing is going on."
   },
   {
     "objectID": "4-Basics.html#every-test-is-a-comparison-of-two-models",
@@ -3098,7 +3098,7 @@
     "href": "4-Basics.html#part-3-what-will-the-next-person-do",
     "title": "How good is the model?",
     "section": "Part 3: What will the next person do?",
-    "text": "Part 3: What will the next person do?\nThe line and the people at once"
+    "text": "Part 3: What will the next person do?"
   },
   {
     "objectID": "4-Basics.html#confidence-bands-where-could-the-line-be",
@@ -3126,7 +3126,7 @@
     "href": "4-Basics.html#do-the-bands-work-test-them-on-new-people",
     "title": "How good is the model?",
     "section": "Do the bands work? Test them on new people",
-    "text": "Do the bands work? Test them on new people\n\n\nShow the code\nset.seed(64)\nold &lt;- sample(nrow(galton.data), 464)  # fit on half of the families\nm   &lt;- lm(child ~ parent, galton.data[old, ]);  new &lt;- galton.data[-old, ]\ninside &lt;- function(type) { b &lt;- predict(m, new, interval = type)\n  mean(new$child &gt; b[, \"lwr\"] & new$child &lt; b[, \"upr\"]) }\nc(confidence = inside(\"confidence\"),\n  prediction = inside(\"prediction\")) %&gt;% round(2)\n\n\nconfidence prediction \n      0.07       0.94"
+    "text": "Do the bands work? Test them on new people\nFit the model on half of the families. What share of the other half lands inside each band?\n\n\nShow the code\nset.seed(64)\nold &lt;- sample(nrow(galton.data), 464)  # fit on half of the families\nm   &lt;- lm(child ~ parent, galton.data[old, ]);  new &lt;- galton.data[-old, ]\ninside &lt;- function(type) { b &lt;- predict(m, new, interval = type)\n  mean(new$child &gt; b[, \"lwr\"] & new$child &lt; b[, \"upr\"]) }\nc(confidence = inside(\"confidence\"),\n  prediction = inside(\"prediction\")) %&gt;% round(2)\n\n\nconfidence prediction \n      0.07       0.94"
   },
   {
     "objectID": "4-Basics.html#see-the-prediction-band",
@@ -3147,14 +3147,14 @@
     "href": "4-Basics.html#can-you",
     "title": "How good is the model?",
     "section": "Can you…",
-    "text": "Can you…\n\nget a person’s predicted score and residual from an equation?\ncalculate \\(b_0\\) and \\(b_1\\) from means, SDs, and a correlation?\ntake the output from R and write a regression equation?\ntell me if you have a “good” model?\nsay whether a coefficient is meaningful, how you know, and how it’s calculated?\nplot a regression line, its confidence band, and its prediction band?\n\nIf one of these is a no, that’s your question for next class."
+    "text": "Can you…\n\nget a person’s predicted score and residual from an equation?\ncalculate \\(b_0\\) and \\(b_1\\) from means, SDs, and a correlation?\ntake the output from R and write a regression equation?\ntell me if you have a “good” model?\nsay whether a coefficient is meaningful, how you know, and how it’s calculated?\nplot a regression line, its confidence band, and its prediction band?"
   },
   {
     "objectID": "4-Basics.html#summary",
     "href": "4-Basics.html#summary",
     "title": "How good is the model?",
-    "section": "Summary",
-    "text": "Summary\n\nHow far off? Sigma (in units of Y) and \\(R^2\\) (as a proportion). About people.\nHow sure? The standard error, and everything built on it: t, p, confidence intervals. About the line.\nMore people make you surer. They don’t make people easier to predict.\nA test compares two models: one with X, and one without\n\nNext time: the same questions, with more than one predictor."
+    "section": "summary()",
+    "text": "summary()\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 23.94153    2.81088   8.517   &lt;2e-16 ***\nparent       0.64629    0.04114  15.711   &lt;2e-16 ***\n\nResidual standard error: 2.239 on 926 degrees of freedom\nMultiple R-squared:  0.2105,    Adjusted R-squared:  0.2096 \nF-statistic: 246.8 on 1 and 926 DF,  p-value: &lt; 2.2e-16\n\n\n\n\n\nNumber\nPart of the question\n\n\n\n\nEstimate\nHow do I interpret the model? (question 2)\n\n\nResidual standard error, R-squared\nHow far off are we?\n\n\nStd. Error, t value, p\nHow sure are we about this slope?\n\n\nF-statistic\nIs the whole model better than no model?"
   },
   {
     "objectID": "4-Basics.html#words-from-today",
@@ -4170,5 +4170,12 @@
     "title": "GLM basics on one page",
     "section": "Interpreting the coefficients",
     "text": "Interpreting the coefficients\nBefore you write anything, ask: what does zero mean for my X, and what is one unit of it?\n\nIntercept: “The predicted Y when every X is zero is …”\nSlope: “For a one unit change in X, there is a predicted change of … in Y, holding the other predictors constant.”\n\n\n\n\n\n\n\n\n\n\nX is\nZero is\nOne unit is\nSo the slope is\n\n\n\n\nhours of sleep\nno sleep\none more hour\npoints per hour\n\n\nhours of sleep, centered\nthe average night\none more hour\npoints per hour (same as above)\n\n\na group, coded 0 and 1\nthe group coded 0\ngoing from one group to the other\nthe difference between the means\n\n\na group, coded -1 and 1\nhalfway between the groups\nfrom the middle to one group\nhalf the difference\n\n\na z-score\nthe average person\none SD\nY units per SD"
+  },
+  {
+    "objectID": "4-Basics.html#summary-1",
+    "href": "4-Basics.html#summary-1",
+    "title": "How good is the model?",
+    "section": "Summary",
+    "text": "Summary\n\nHow far off? Sigma (in units of Y) and \\(R^2\\) (as a proportion). About people.\nHow sure? The standard error, and everything built on it: t, p, confidence intervals. About the line.\nMore people make you surer. They don’t make people easier to predict.\nA test compares two models: one with X, and one without\n\nNext time: the same questions, with more than one predictor."
   }
 ]

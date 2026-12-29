@@ -35,12 +35,6 @@ fit.1 <- lm(child ~ parent, data = galton.data)
 
 : {tbl-colwidths="[12,42,46]"}
 
-**Warm-up.** `lm()` gives you the best line for your data. Name two reasons you still might not trust it.
-
-::: fragment
-The points could be far from the line (**how far off**). A new sample could give a different line (**how sure**). Those are different problems, and they have different numbers.
-:::
-
 ## Today {.smaller}
 
 This splits in two, plus a payoff.
@@ -56,8 +50,6 @@ This splits in two, plus a payoff.
 By the end you can read every line of `summary(lm())`, and say which part of the question each number answers.
 
 ## Part 1: How far off are we? {.center}
-
-The **people** around the line
 
 ## Which one has better fit? {.smaller}
 
@@ -141,7 +133,9 @@ c(pred_vs_actual = cor(g$child, g$.fitted), parent_vs_child = cor(g$child, g$par
   R = sqrt(summary(fit.1)$r.squared)) %>% round(3)
 ```
 
+::: notes
 With one predictor, all three are the same. The better our guesses line up with people, the better the model.
+:::
 
 ## $R^2$ is eta squared {.smaller}
 
@@ -161,7 +155,9 @@ bind_rows(dummy = glance(dummy), effect = glance(effect), .id = "coding") %>%
   select(coding, r.squared, sigma, statistic, p.value)
 ```
 
+::: notes
 New coding, new coefficients, **same fit**. And the *p*-value for the whole model is the one from the *t*-test.
+:::
 
 ## Going backwards from $R^2$ {.smaller}
 
@@ -183,27 +179,13 @@ $$\hat{\sigma} = \sqrt{\frac{SS_{\text{Residual}}}{df_{\text{Residual}}}} = \sqr
 
 -   The standard deviation of Y not accounted for by the model, in original units (unlike $R^2$ )
 -   So many names: residual standard error, residual standard deviation, standard error of the estimate, $\sqrt{MSE}$. We will call it **sigma**.
+-   Squared, it's the **mean square error (MSE)**: the variance around the line, just like $MS_{within}$ was the variance around the group means
 
 ```{r}
 c(sigma = summary(fit.1)$sigma, by_hand = sqrt(SSresid / (nrow(g) - 2)), sd_of_Y = sd(g$child))
 ```
 
 Knowing the parents takes our typical miss from `r round(sd(g$child), 2)` inches to `r round(summary(fit.1)$sigma, 2)`
-
-## Mean square error (MSE) {.smaller}
-
--   Sigma, squared: the **variance** of the data around the regression line
--   Just like $MS_{within}$, which was the variance around the group means
--   Measures the discrepancy between the data and the model
-
-```{r}
-c(MSE = SSresid / (nrow(g) - 2), sigma_squared = summary(fit.1)$sigma^2,
-  anova_table = anova(fit.1)$`Mean Sq`[2], sigma = sqrt(SSresid / (nrow(g) - 2))) %>% round(2)
-```
-
-Both measure error. Sigma is a little more useful because it's in inches, not squared inches.
-
-Sigma depends on how well the model does **and** on the units, so compare it with the SD of Y before you call it big or small.
 
 ## Why N - 2? Let's find out
 
@@ -268,7 +250,9 @@ map_dfr(seq(4, .01, by = -.1), \(s) { m <- lm(.5 + .55 * x + rnorm(1000, 0, s) ~
   ggplot(aes(R2, sigma)) + geom_line(linewidth = 1) + labs(x = expression(R^2), y = expression(hat(sigma)))
 ```
 
+::: notes
 As sigma goes down, $R^2$ goes up. One is in original units, the other is standardized.
+:::
 
 ## $R^2$ can be tricky
 
@@ -283,8 +267,7 @@ spread <- function(sd_x) { x <- rnorm(5000, 0, sd_x)
 round(rbind(narrow = spread(.5), wide = spread(3)), 2)
 ```
 
--   $R^2$ and sigma are two sides of the same coin; one is standardized, one is in original units
--   What does this mean for a study of only top students?
+What does this mean for a study of only top students?
 
 ## Check yourself
 
@@ -298,8 +281,6 @@ A model of exam scores (0 to 100) has $R^2$ = .30 and sigma = 8.
 :::
 
 ## Part 2: How sure are we? {.center}
-
-The **line** itself
 
 ## If we did it again
 
@@ -407,7 +388,9 @@ lm(child ~ I(parent - mean(parent)), data = galton.data) %>% tidy() %>%
   mutate(term = c("(Intercept)", "parent, centered")) %>% select(term, estimate, std.error)
 ```
 
+::: notes
 The slope and its standard error didn't move. The intercept is now the predicted height of a child with average parents, right where we have the most data.
+:::
 
 ## Confidence intervals {.smaller}
 
@@ -481,7 +464,9 @@ c(t_from_correlation = ct$statistic[[1]], t_from_slope = tidy(fit.1)$statistic[2
   sqrt_F = sqrt(anova(fit.1)$`F value`[1])) %>% round(3)
 ```
 
+::: notes
 Mathematically the same ( $F = t^2$ with one predictor). But *F* compares **amounts of variance**, so it still works when the model has five predictors, or when we compare two models.
+:::
 
 ## Build the null {.smaller}
 
@@ -493,7 +478,7 @@ null_F <- replicate(2000, {
   x <- rnorm(50); y <- rnorm(50)       # y has nothing to do with x
   glance(lm(y ~ x))$statistic })
 
-mean(null_F > 4.04)  # 4.04 = critical value for F(1, 48)
+c(share_past_cutoff = mean(null_F > 4.04))  # 4.04 = critical value for F(1, 48)
 ```
 
 ```{r}
@@ -504,7 +489,11 @@ ggplot(tibble(null_F), aes(null_F)) + geom_histogram(aes(y = after_stat(density)
   geom_vline(xintercept = 4.04, linetype = 2) + coord_cartesian(ylim = c(0, 1.5)) + labs(x = "F when nothing is going on")
 ```
 
+Red curve: the *F* distribution. Dashed line: the cutoff for *p* < .05.
+
+::: notes
 The red curve is the *F* distribution. It's just what happens when nothing is going on.
+:::
 
 ## Every test is a comparison of two models {.smaller}
 
@@ -559,8 +548,6 @@ The restricted model leaves more unexplained. Is the drop worth one more predict
 
 ## Part 3: What will the next person do? {.center}
 
-The **line** and the **people** at once
-
 ## Confidence bands: where could the line be? {.smaller}
 
 ```{r}
@@ -610,6 +597,8 @@ The red 1 is the only difference between the two formulas
 
 ## Do the bands work? Test them on new people
 
+Fit the model on half of the families. What share of the other half lands inside each band?
+
 ```{r}
 #| warning: false
 set.seed(64)
@@ -631,7 +620,7 @@ cbind(galton.data, predict(fit.1, interval = "prediction")) %>% ggplot(aes(paren
   geom_ribbon(aes(ymin = lwr, ymax = upr), fill = "blue", alpha = .15) + geom_smooth(method = lm)
 ```
 
-## The printout, decoded {.smaller}
+## `summary()` {.smaller}
 
 ```{r}
 #| echo: false
@@ -655,8 +644,6 @@ cat(o[!grepl("^---|^Signif", o)], sep = "\n")
 -   tell me if you have a "good" model?
 -   say whether a coefficient is meaningful, how you know, and how it's calculated?
 -   plot a regression line, its confidence band, and its prediction band?
-
-If one of these is a no, that's your question for next class.
 
 ## Summary
 
