@@ -613,7 +613,7 @@
     "href": "multiple.html#words-from-today",
     "title": "What about more predictors?",
     "section": "Words from today",
-    "text": "Words from today\n\n\n\n\n\n\n\nWord\nIn plain English\n\n\n\n\nPartial slope\nthe change in Y for one unit of X, comparing people who are the same on the other Xs\n\n\nAdjusted \\(R^2\\)\n\\(R^2\\) with a penalty for every predictor you add\n\n\nMulticollinearity\npredictors that overlap so much the model can’t separate them\n\n\nVIF\nhow much that overlap inflates a slope’s variance\n\n\nHierarchical regression\nadding predictors in steps, and testing what each step adds"
+    "text": "Words from today\n\n\n\n\n\n\n\nWord\nIn plain English\n\n\n\n\nSlope, with several predictors\nthe change in Y for one unit of X, comparing people who are the same on the other Xs\n\n\nAdjusted \\(R^2\\)\n\\(R^2\\) with a penalty for every predictor you add\n\n\nMulticollinearity\npredictors that overlap so much the model can’t separate them\n\n\nVIF\nhow much that overlap inflates a slope’s variance\n\n\nHierarchical regression\nadding predictors in steps, and testing what each step adds"
   },
   {
     "objectID": "multiple.html#the-four-basics-on-one-slide",
@@ -634,7 +634,7 @@
     "href": "lectures.html",
     "title": "Lectures",
     "section": "",
-    "text": "Every lecture answers one question. Dates are in the syllabus.\n\nGLM basics\nThe most important unit. Everything later asks these same questions of a bigger model. Keep GLM basics on one page open while you work.\n\nWhat are models?\nHow do I interpret the model?\nWhere do the numbers come from?\nHow good is the model?\nWhat about more predictors?\n\n\n\nInteractions\n\nInteractions: What if the slope depends on something else?\nInteractions II: groups, curves, and factorial designs: What does “it depends” look like?\nReview: Can you tell what world the data came from?\n\n\n\nInference\n\np-values: What does p &lt; .05 tell you?\nFalse positives, power, and replication: Why don’t studies replicate?\nResampling: bootstrapping and permutation: What if you don’t have a formula?\n\n\n\nBigger models\n\nLogistic regression: What if Y is yes or no?\nStructural equation modeling: What if you can’t measure the thing you care about?\nMultilevel models: What if observations come in bunches?\nBayes: What if we could say how likely each answer is?\nMachine learning: Will it work on people it has never met?"
+    "text": "What are models?\nHow do I interpret the model?\nWhere do the numbers come from?\nHow good is the model?\nWhat about more predictors?\nInteractions\nInteractions II\nReview\np-values\nFalse positives, power, and replication\nResampling\nLogistic regression\nStructural equation modeling\nMultilevel models\nBayes\nMachine learning"
   },
   {
     "objectID": "hw-04-5.html",

@@ -375,7 +375,7 @@ summary(lm(Weight ~ Age + Poverty, data = nhanes))
 
 | Word | In plain English |
 |---|---|
-| Partial slope | the change in Y for one unit of X, comparing people who are the same on the other Xs |
+| Slope, with several predictors | the change in Y for one unit of X, comparing people who are the same on the other Xs |
 | Adjusted $R^2$ | $R^2$ with a penalty for every predictor you add |
 | Multicollinearity | predictors that overlap so much the model can't separate them |
 | VIF | how much that overlap inflates a slope's variance |

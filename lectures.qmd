@@ -3,12 +3,6 @@ title: "Lectures"
 editor: source
 ---
 
-Every lecture answers one question. Dates are in the [syllabus](syllabus.qmd#schedule).
-
-### GLM basics
-
-The most important unit. Everything later asks these same questions of a bigger model. Keep [**GLM basics on one page**](basics-guide.qmd) open while you work.
-
 1.  [What are models?](1-intro.qmd)
 
 2.  [How do I interpret the model?](2-Basics.qmd)
@@ -19,30 +13,24 @@ The most important unit. Everything later asks these same questions of a bigger 
 
 5.  [What about more predictors?](multiple.qmd)
 
-### Interactions
+6.  [Interactions](5-interact.qmd)
 
-6.  [Interactions](5-interact.qmd): What if the slope depends on something else?
+7.  [Interactions II](6-interact.qmd)
 
-7.  [Interactions II: groups, curves, and factorial designs](6-interact.qmd): What does "it depends" look like?
+8.  [Review](review.qmd)
 
-8.  [Review](review.qmd): Can you tell what world the data came from?
+9.  [p-values](pvalues.qmd)
 
-### Inference
+10. [False positives, power, and replication](power.qmd)
 
-9.  [p-values](pvalues.qmd): What does *p* < .05 tell you?
+11. [Resampling](resampling.qmd)
 
-10. [False positives, power, and replication](power.qmd): Why don't studies replicate?
+12. [Logistic regression](9-logistic.qmd)
 
-11. [Resampling: bootstrapping and permutation](resampling.qmd): What if you don't have a formula?
+13. [Structural equation modeling](8-sem.qmd)
 
-### Bigger models
+14. [Multilevel models](7-mlm.qmd)
 
-12. [Logistic regression](9-logistic.qmd): What if Y is yes or no?
+15. [Bayes](10-bayes.qmd)
 
-13. [Structural equation modeling](8-sem.qmd): What if you can't measure the thing you care about?
-
-14. [Multilevel models](7-mlm.qmd): What if observations come in bunches?
-
-15. [Bayes](10-bayes.qmd): What if we could say how likely each answer is?
-
-16. [Machine learning](12-ml.qmd): Will it work on people it has never met?
+16. [Machine learning](12-ml.qmd)
