@@ -18,6 +18,7 @@ Read this first; update it after each completed task. Planning notes are in the 
 3. Homework: rename files to match their numbers, add 2027 due dates.
 
 ## Session log
+- 2026-12-28: 7 classes of basics, no check-in/guest/catch-up/wrap-up days, 3 days each for Bayes and ML. Compared every deck with its 2026 original and put back what the rewrites had dropped (mostly in the four basics decks). Not published.
 - 2026-12-28: schedule rebuilt on past pace (6 classes of basics, 4 of interactions with review); diagnostics and causal models taken out of the course. Not published.
 - 2026-12-28: lectures reorganized; GLM basics rebuilt with scaffolding; syllabus, homework page and quiz order updated. Published with the PI's OK.
 - 2026-12-28: syllabus rewritten as a web page for 2027; draft published with the PI's OK.

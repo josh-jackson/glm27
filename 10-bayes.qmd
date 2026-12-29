@@ -284,9 +284,22 @@ draws %>% summarise(slope = mean(b_parent),
 
 Just counting rows. "Given our data and model, there's a 95% chance that the slope is between..." You **can't** say that about a confidence interval. That one is about the procedure: 95% of the intervals catch the truth (remember the 100 studies?)
 
+## What else is in there? {.smaller}
+
+Think of a sack of marbles. You can't see inside, so you pull one out, write down the color, put it back, and repeat. Do it enough and you know what's in the sack. The draws are our marbles.
+
+Feed the model an X, and get a whole distribution of predictions:
+
+```{r}
+fitted(fit.1.bayesian, newdata = data.frame(parent = c(64, 68, 72))) %>% round(2)
+```
+
+-   Each row is a slice through the 100 lines, at one value of X
+-   This isn't only Bayesian. **Feeding a model an X you care about** works for any model: group means when you have dummy codes, contrasts, simple slopes.
+
 ## CIs around a particular value {.smaller}
 
-What's the average height of children whose parents are 72 inches? Back in week 3 you needed this:
+What's the average height of children whose parents are 72 inches? Back in GLM basics you needed this:
 
 $$  \hat{Y}\pm t_{critical} * se_{residual}*\sqrt{\frac {1}{n}+\frac{(X-\bar{X})^2}{(n-1)s_{X}^2}}  $$
 
@@ -346,6 +359,21 @@ bind_rows(prior_lines(5), prior_lines(.5)) %>% ggplot() + geom_abline(aes(interc
 ```
 
 Red: roughly the shortest and tallest adults ever. Which prior knows something about people?
+
+## A prior for sigma {.smaller}
+
+Sigma needs a prior too. What do we know before we see any data?
+
+-   It can't be negative
+-   Can it be 10 inches? Then children of the same parents' height would commonly differ by a foot or two. Unlikely.
+
+```{r}
+#| code-fold: true
+#| fig-height: 2.4
+ggplot() + stat_function(fun = \(x) 2 * dcauchy(x, 0, 1), xlim = c(0, 15), geom = "area", fill = "grey70") + labs(x = "Sigma (inches)", y = NULL)
+```
+
+`cauchy(0, 1)`: mostly small values, but a long tail in case we're wrong. `brm` cuts off the negative half for you.
 
 ## Fit it with priors {.smaller}
 

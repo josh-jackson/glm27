@@ -100,6 +100,17 @@ ggplot(f, aes(x, y)) + geom_point(size = 3) + geom_smooth(method = lm, se = FALS
 
 Blue: how far the model moved us from the mean. Red: how far we still are. (Horizontal line = mean of Y.)
 
+## You've seen this before {.smaller}
+
+-   With groups, you called it SS total = SS between + SS within
+-   Now it's SS total = SS model + SS residual (or error). Same thing.
+
+It works for variances too:
+
+$$s^2_Y = s^2_{\hat{Y}} + s^2_{e} \qquad\rightarrow\qquad 1 = \frac{s^2_{\hat{Y}}}{s^2_Y} + \frac{s^2_{e}}{s^2_Y}$$
+
+Splitting up variance shows us which sources of variability are large and important. Later we'll split the model and residual parts into smaller pieces.
+
 ## $R^2$: the share we explain
 
 $$\frac{SS_{Model}}{SS_{Y}} = R^2$$
@@ -115,6 +126,56 @@ c(SSY = SSY, sum = SSmodel + SSresid, R2 = SSmodel / SSY,
   r_squared = cor(g$child, g$.fitted)^2) %>% round(3)
 ```
 
+## R is a correlation {.smaller}
+
+```{r}
+#| code-fold: true
+#| fig-height: 3.4
+ggplot(g, aes(.fitted, child)) + geom_jitter(alpha = .3, width = .05, height = .3) + geom_smooth(method = lm, se = FALSE) +
+  labs(x = "What we predicted", y = "What they were")
+```
+
+```{r}
+c(pred_vs_actual = cor(g$child, g$.fitted), parent_vs_child = cor(g$child, g$parent),
+  R = sqrt(summary(fit.1)$r.squared)) %>% round(3)
+```
+
+With one predictor, all three are the same. The better our guesses line up with people, the better the model.
+
+## $R^2$ is eta squared {.smaller}
+
+The traffic data again, coded two ways.
+
+```{r}
+traffic <- read_csv("exampleData.csv", show_col_types = FALSE) %>% na.omit() %>%
+  mutate(tx.effect = ifelse(tx == 0, -1, 1))
+dummy  <- lm(traffic.risk ~ tx, data = traffic)
+effect <- lm(traffic.risk ~ tx.effect, data = traffic)
+ss <- anova(dummy)$`Sum Sq`
+c(eta_squared = ss[1] / sum(ss), R2 = summary(dummy)$r.squared) %>% round(4)
+```
+
+```{r}
+bind_rows(dummy = glance(dummy), effect = glance(effect), .id = "coding") %>%
+  select(coding, r.squared, sigma, statistic, p.value)
+```
+
+New coding, new coefficients, **same fit**. And the *p*-value for the whole model is the one from the *t*-test.
+
+## Going backwards from $R^2$ {.smaller}
+
+If you know $R^2$ and the total, you can get everything else:
+
+$$SS_{Model} = R^2({SS_{Y})} \qquad\qquad SS_{Residual} = (1- R^2){SS_{Y}}$$
+
+```{r}
+r2 <- summary(fit.1)$r.squared
+c(SS_model = r2 * SSY, SS_residual = (1 - r2) * SSY) %>% round(1)
+summary(aov(fit.1))
+```
+
+Check your two numbers against the `Sum Sq` column.
+
 ## Sigma: the size of a typical miss {.smaller}
 
 $$\hat{\sigma} = \sqrt{\frac{SS_{\text{Residual}}}{df_{\text{Residual}}}} = \sqrt{\frac{\Sigma(Y_i -\hat{Y_i})^2}{N-2}}$$
@@ -127,6 +188,21 @@ c(sigma = summary(fit.1)$sigma, by_hand = sqrt(SSresid / (nrow(g) - 2)), sd_of_Y
 ```
 
 Knowing the parents takes our typical miss from `r round(sd(g$child), 2)` inches to `r round(summary(fit.1)$sigma, 2)`
+
+## Mean square error (MSE) {.smaller}
+
+-   Sigma, squared: the **variance** of the data around the regression line
+-   Just like $MS_{within}$, which was the variance around the group means
+-   Measures the discrepancy between the data and the model
+
+```{r}
+c(MSE = SSresid / (nrow(g) - 2), sigma_squared = summary(fit.1)$sigma^2,
+  anova_table = anova(fit.1)$`Mean Sq`[2], sigma = sqrt(SSresid / (nrow(g) - 2))) %>% round(2)
+```
+
+Both measure error. Sigma is a little more useful because it's in inches, not squared inches.
+
+Sigma depends on how well the model does **and** on the units, so compare it with the SD of Y before you call it big or small.
 
 ## Why N - 2? Let's find out
 
@@ -176,6 +252,22 @@ worlds %>% group_by(sigma) %>%
 ```
 
 What did sigma do to the slope? To $R^2$?
+
+## Two sides of the same coin {.smaller}
+
+Keep the slope and the Xs the same. Slowly turn sigma down from 4 to 0.
+
+```{r}
+#| code-fold: true
+#| fig-height: 3.8
+set.seed(20200116)
+x <- rnorm(1000)
+map_dfr(seq(4, .01, by = -.1), \(s) { m <- lm(.5 + .55 * x + rnorm(1000, 0, s) ~ x)
+  tibble(R2 = summary(m)$r.squared, sigma = summary(m)$sigma) }) %>%
+  ggplot(aes(R2, sigma)) + geom_line(linewidth = 1) + labs(x = expression(R^2), y = expression(hat(sigma)))
+```
+
+As sigma goes down, $R^2$ goes up. One is in original units, the other is standardized.
 
 ## $R^2$ can be tricky
 
@@ -290,6 +382,30 @@ map_dfr(c(50, 500, 5000), \(n) { m <- lm(mood ~ sleep, sleep_world(sigma = 10, n
   mutate(across(everything(), \(v) round(v, 2)))
 ```
 
+## The standard error formula {.smaller}
+
+$$se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-r_{xy}^2}{n-2}}}$$
+
+```{r}
+r <- cor(galton.data$parent, galton.data$child); n <- nrow(galton.data)
+sd(galton.data$child) / sd(galton.data$parent) * sqrt((1 - r^2) / (n - 2))
+tidy(fit.1) %>% select(term, estimate, std.error)
+```
+
+-   The better the model ( $r^2$ up), the smaller it is. The more people ( *n* up), the smaller it is.
+-   **The intercept's is much bigger.** It depends on how far zero is from the mean of X. Nobody here has parents who are 0 inches tall, so we have almost no information there.
+
+## Move zero, and the intercept gets surer {.smaller}
+
+Center the parents, so zero is the average parent:
+
+```{r}
+lm(child ~ I(parent - mean(parent)), data = galton.data) %>% tidy() %>%
+  mutate(term = c("(Intercept)", "parent, centered")) %>% select(term, estimate, std.error)
+```
+
+The slope and its standard error didn't move. The intercept is now the predicted height of a child with average parents, right where we have the most data.
+
 ## Confidence intervals {.smaller}
 
 Estimate plus or minus $t_{critical}$ \* se (about 1.96\*se in large samples)
@@ -311,6 +427,21 @@ ggplot(cis, aes(study, estimate, ymin = conf.low, ymax = conf.high, colour = hit
   geom_hline(yintercept = 5) + scale_colour_manual(values = c("red", "grey50"), guide = "none") +
   labs(y = "Slope", title = paste(sum(cis$hit), "of 100 intervals contain the truth"))
 ```
+
+## What are we testing? {.smaller}
+
+Null hypothesis significance testing is about making decisions:
+
+-   these two means are / are not different
+-   this correlation is / is not different from 0
+-   this variable does / does not go with that one
+
+A regression runs several of these at once:
+
+1.  A test of **each coefficient**: is this slope zero?
+2.  The **omnibus test**: does the whole model fit better than nothing?
+
+But don't stop at "is it significant?" All models are wrong. We also want to know if ours is a *good* representation of the world, and better than another one.
 
 ## Is the slope different from zero? {.smaller}
 
@@ -336,6 +467,18 @@ anova(fit.1)
 ```
 
 *F* = `r format(round(anova(fit.1)[1, 4], 1), big.mark = ",")`. Is that big? Compared to what?
+
+## Why *F*, and not just the correlation? {.smaller}
+
+You could test the whole model with a test of the correlation. It would be quite logical to do so.
+
+```{r}
+ct <- cor.test(galton.data$parent, galton.data$child)
+c(t_from_correlation = ct$statistic[[1]], t_from_slope = tidy(fit.1)$statistic[2],
+  sqrt_F = sqrt(anova(fit.1)$`F value`[1])) %>% round(3)
+```
+
+Mathematically the same ( $F = t^2$ with one predictor). But *F* compares **amounts of variance**, so it still works when the model has five predictors, or when we compare two models.
 
 ## Build the null {.smaller}
 
@@ -372,6 +515,36 @@ anova(fit.0, fit.1)
 
 Same *F*. A model embodies your hypothesis! The ultimate goal is two models that represent two equally plausible theories.
 
+## Full vs. restricted models {.smaller}
+
+::: panel-tabset
+### No predictors
+
+```{r}
+summary(fit.0)
+```
+
+### One predictor
+
+```{r}
+summary(fit.1)
+```
+
+### What's left over
+
+```{r}
+c(restricted = sum(resid(fit.0)^2), full = sum(resid(fit.1)^2)) %>% round(1)
+```
+
+The restricted model leaves more unexplained. Is the drop worth one more predictor? That's what the *F* tests.
+:::
+
+## Why bother comparing models?
+
+-   Right now it's redundant with the test of the slope. It gets more flexible down the road.
+-   Start thinking about your **implicit** alternative model. If you don't name one, it's "nothing is going on."
+-   Theory A has parts X, Y, and Z. Theory B has parts Q, R, and S. Which one is better? That's a more interesting question than "is it zero?"
+
 ## Check yourself
 
 1.  A slope is 3.0 with a standard error of 1.0. About where is the 95% confidence interval? Is the slope significantly different from 0?
@@ -406,6 +579,22 @@ ggplot(one, aes(x, y)) + geom_point() + geom_smooth(method = lm, fullrange = TRU
 ```
 
 Why the bow tie? Every line goes near the middle of the data, so tilting it moves the ends the most.
+
+## More people, narrower band {.smaller}
+
+```{r}
+#| code-fold: true
+#| fig-width: 12
+#| fig-height: 3.6
+set.seed(123)
+map_dfr(c(100, 1000), \(n) tibble(n, x = rnorm(n), y = .5 + .55 * x + rnorm(n))) %>%
+  ggplot(aes(x, y)) + geom_point(alpha = .3) + geom_smooth(method = lm) + facet_wrap(~n, labeller = label_both) +
+  coord_cartesian(xlim = c(-3, 3), ylim = c(-3, 3))
+```
+
+$$\hat{Y}\pm t_{critical} * \hat{\sigma}*\sqrt{\frac {1}{n}+\frac{(X-\bar{X})^2}{(n-1)s_{X}^2}}$$
+
+Two things make it wider: fewer people ( $n$ ), and being far from the mean of X ( $X - \bar{X}$ ).
 
 ## Prediction bands: where could a person be?
 
@@ -454,6 +643,17 @@ cat(o[!grepl("^---|^Signif", o)], sep = "\n")
 | `Residual standard error`, `R-squared` | How far off are we? |
 | `Std. Error`, `t value`, *p* | How sure are we about this slope? |
 | `F-statistic` | Is the whole model better than no model? |
+
+## Can you... {.smaller}
+
+-   get a person's predicted score and residual from an equation?
+-   calculate $b_0$ and $b_1$ from means, SDs, and a correlation?
+-   take the output from R and write a regression equation?
+-   tell me if you have a "good" model?
+-   say whether a coefficient is meaningful, how you know, and how it's calculated?
+-   plot a regression line, its confidence band, and its prediction band?
+
+If one of these is a no, that's your question for next class.
 
 ## Summary
 

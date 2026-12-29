@@ -260,6 +260,46 @@
 </ol>
 <p>By the end you can explain least squares without a formula, and say what a residual is and isn’t related to.</p>
 </section>
+<section id="what-is-regression-and-why-is-it-useful" class="slide level2 smaller">
+<h2>What is regression, and why is it useful?</h2>
+<p>A general system for data analysis. It takes Xs of any kind (continuous, categorical, ordinal), several at once, and accounts for how they overlap. It gives you effect sizes <strong>and</strong> significance.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 62%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>We use it to</th>
+<th>For example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Explain:</strong> what influences an outcome?</td>
+<td>Does this intervention change reaction time? Does self-esteem predict relationship quality?</td>
+</tr>
+<tr class="even">
+<td><strong>Predict:</strong> what will happen next?</td>
+<td>Insurance premiums. Success in graduate school.</td>
+</tr>
+<tr class="odd">
+<td><strong>Adjust:</strong> take out what we already know about</td>
+<td>If everyone had the same SES, would abuse still be associated with criminal behavior?</td>
+</tr>
+</tbody>
+</table>
+<p>Same <code>lm()</code> each time. The goal changes what you care about in the output.</p>
+</section>
+<section id="what-is-a-regression-equation" class="slide level2">
+<h2>What is a regression equation?</h2>
+<ul>
+<li>A functional relationship between Y and X</li>
+<li>Ideally it’s like a physical law: <span class="math inline">\(E = mc^2\)</span>. Plug in the mass, get the energy, every time.</li>
+<li>In psychology it’s never that good. That’s why there’s an <span class="math inline">\(e\)</span>.</li>
+</ul>
+<p>How do we uncover the relationship?</p>
+</section>
 <section id="part-1-what-makes-a-line-best" class="slide level2 center">
 <h2>Part 1: What makes a line “best”?</h2>
 </section>
@@ -275,6 +315,14 @@
 <li>The difference between the observed and predicted score is the residual ( <span class="math inline">\(e_i = Y_i - \hat{Y}_i\)</span> )</li>
 </ul>
 <p>But how do we come up with the line in the first place?</p>
+</section>
+<section id="what-is-error" class="slide level2">
+<h2>What is error?</h2>
+<p><span class="math display">\[Y = b_{0} + b_{1}X +e\]</span></p>
+<p><span class="math display">\[\hat{Y} = b_{0} + b_{1}X\]</span></p>
+<p>Put the second into the first:</p>
+<p><span class="math display">\[Y_i = \hat{Y_i} + e_i \qquad\rightarrow\qquad e_i = Y_i - \hat{Y_i}\]</span></p>
+<p>Every score is the guess plus how far off the guess was.</p>
 </section>
 <section id="ten-people-from-a-world-we-know" class="slide level2 smaller">
 <h2>Ten people from a world we know</h2>
@@ -333,12 +381,32 @@
 </div>
 </div>
 </section>
+<section id="one-residual-at-a-time" class="slide level2 smaller">
+<h2>One residual at a time</h2>
+<p>Filled circles are people. Open circles are our guesses for them: always <strong>on</strong> the line, at that person’s X. The red lines are the residuals.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">augment</span>(<span class="fu">lm</span>(mood <span class="sc">~</span> extra, d)) <span class="sc">%&gt;%</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(extra, mood)) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb8-2"><a aria-label="2"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> extra, <span class="at">yend =</span> .fitted), <span class="at">colour =</span> <span class="st">"red"</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb8-3"><a aria-label="3"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> .fitted), <span class="at">shape =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="3-Basics_files/figure-revealjs/unnamed-chunk-6-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Find the person our model does worst with. What is their residual, roughly?</p>
+</section>
 <section id="why-square-them" class="slide level2">
 <h2>Why square them?</h2>
 <p>Couldn’t we just add up the residuals?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>flat <span class="ot">&lt;-</span> <span class="fu">lm</span>(mood <span class="sc">~</span> <span class="dv">1</span>, d); best_line <span class="ot">&lt;-</span> <span class="fu">lm</span>(mood <span class="sc">~</span> extra, d)</span>
-<span id="cb8-2"><a aria-label="2"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">flat =</span> <span class="fu">sum</span>(<span class="fu">resid</span>(flat)), <span class="at">best =</span> <span class="fu">sum</span>(<span class="fu">resid</span>(best_line))), <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>flat <span class="ot">&lt;-</span> <span class="fu">lm</span>(mood <span class="sc">~</span> <span class="dv">1</span>, d); best_line <span class="ot">&lt;-</span> <span class="fu">lm</span>(mood <span class="sc">~</span> extra, d)</span>
+<span id="cb9-2"><a aria-label="2"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">flat =</span> <span class="fu">sum</span>(<span class="fu">resid</span>(flat)), <span class="at">best =</span> <span class="fu">sum</span>(<span class="fu">resid</span>(best_line))), <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>flat best 
    0    0 </code></pre>
@@ -353,9 +421,9 @@
 <h2>Try every line</h2>
 <p>You could try many different coefficients until you find the smallest sum of squared residuals. So let’s do it.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>guesses <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(<span class="at">b0 =</span> <span class="fu">seq</span>(<span class="dv">35</span>, <span class="dv">75</span>, .<span class="dv">5</span>), <span class="at">b1 =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="dv">20</span>, .<span class="dv">5</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb10-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">ss =</span> <span class="fu">map2_dbl</span>(b0, b1, ssr))</span>
-<span id="cb10-3"><a aria-label="3"></a>guesses <span class="sc">%&gt;%</span> <span class="fu">slice_min</span>(ss)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>guesses <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(<span class="at">b0 =</span> <span class="fu">seq</span>(<span class="dv">35</span>, <span class="dv">75</span>, .<span class="dv">5</span>), <span class="at">b1 =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="dv">20</span>, .<span class="dv">5</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">ss =</span> <span class="fu">map2_dbl</span>(b0, b1, ssr))</span>
+<span id="cb11-3"><a aria-label="3"></a>guesses <span class="sc">%&gt;%</span> <span class="fu">slice_min</span>(ss)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 3
      b0    b1    ss
@@ -364,7 +432,7 @@
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(mood <span class="sc">~</span> extra, <span class="at">data =</span> d))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(mood <span class="sc">~</span> extra, <span class="at">data =</span> d))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)       extra 
   50.719114    6.465882 </code></pre>
@@ -372,21 +440,30 @@
 </div>
 <p>That is <strong>ordinary least squares (OLS)</strong>: <span class="math inline">\(\min\sum(Y_{i}-\widehat{Y}_i)^{2}\)</span></p>
 </section>
+<section id="the-same-thing-in-symbols" class="slide level2">
+<h2>The same thing in symbols</h2>
+<p>The line that yields the smallest sum of squared deviations:</p>
+<p><span class="math display">\[\Sigma(Y_i - \hat{Y_i})^2\]</span></p>
+<p><span class="math display">\[= \Sigma(Y_i - (b_0+b_{1}X_i))^2\]</span></p>
+<p><span class="math display">\[= \Sigma(e_i)^2\]</span></p>
+<p>Y and X are our data, so they can’t move. The only things we get to change are <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span>.</p>
+<p>Other estimation procedures are possible, and sometimes necessary. We’ll meet maximum likelihood and Bayes later.</p>
+</section>
 <section id="the-valley" class="slide level2">
 <h2>The valley</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>best <span class="ot">&lt;-</span> <span class="fu">slice_min</span>(guesses, ss)</span>
-<span id="cb14-2"><a aria-label="2"></a><span class="fu">ggplot</span>(guesses, <span class="fu">aes</span>(b0, b1, <span class="at">z =</span> ss)) <span class="sc">+</span> <span class="fu">geom_contour_filled</span>(<span class="at">bins =</span> <span class="dv">14</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb14-3"><a aria-label="3"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> best, <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
-<span id="cb14-4"><a aria-label="4"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="dv">55</span>, <span class="at">y =</span> <span class="dv">5</span>, <span class="at">colour =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
-<span id="cb14-5"><a aria-label="5"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Intercept"</span>, <span class="at">y =</span> <span class="st">"Slope"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>best <span class="ot">&lt;-</span> <span class="fu">slice_min</span>(guesses, ss)</span>
+<span id="cb15-2"><a aria-label="2"></a><span class="fu">ggplot</span>(guesses, <span class="fu">aes</span>(b0, b1, <span class="at">z =</span> ss)) <span class="sc">+</span> <span class="fu">geom_contour_filled</span>(<span class="at">bins =</span> <span class="dv">14</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb15-3"><a aria-label="3"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> best, <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb15-4"><a aria-label="4"></a>  <span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="dv">55</span>, <span class="at">y =</span> <span class="dv">5</span>, <span class="at">colour =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb15-5"><a aria-label="5"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Intercept"</span>, <span class="at">y =</span> <span class="st">"Slope"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="3-Basics_files/figure-revealjs/unnamed-chunk-9-1.png" width="960"></p>
+<p><img data-src="3-Basics_files/figure-revealjs/unnamed-chunk-10-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -401,12 +478,12 @@
 <li>With more people, the two get closer</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb15-2"><a aria-label="2"></a>far_off <span class="ot">&lt;-</span> <span class="cf">function</span>(n) { extra <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fl">1.2</span>)</span>
-<span id="cb15-3"><a aria-label="3"></a>  mood <span class="ot">&lt;-</span> <span class="dv">55</span> <span class="sc">+</span> <span class="dv">5</span> <span class="sc">*</span> extra <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">10</span>)</span>
-<span id="cb15-4"><a aria-label="4"></a>  <span class="fu">abs</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(mood <span class="sc">~</span> extra))[<span class="dv">2</span>] <span class="sc">-</span> <span class="dv">5</span>) }</span>
-<span id="cb15-5"><a aria-label="5"></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">10000</span>), \(n) <span class="fu">mean</span>(<span class="fu">replicate</span>(<span class="dv">200</span>, <span class="fu">far_off</span>(n)))) <span class="sc">%&gt;%</span></span>
-<span id="cb15-6"><a aria-label="6"></a>  <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb16-2"><a aria-label="2"></a>far_off <span class="ot">&lt;-</span> <span class="cf">function</span>(n) { extra <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fl">1.2</span>)</span>
+<span id="cb16-3"><a aria-label="3"></a>  mood <span class="ot">&lt;-</span> <span class="dv">55</span> <span class="sc">+</span> <span class="dv">5</span> <span class="sc">*</span> extra <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">10</span>)</span>
+<span id="cb16-4"><a aria-label="4"></a>  <span class="fu">abs</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(mood <span class="sc">~</span> extra))[<span class="dv">2</span>] <span class="sc">-</span> <span class="dv">5</span>) }</span>
+<span id="cb16-5"><a aria-label="5"></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">10000</span>), \(n) <span class="fu">mean</span>(<span class="fu">replicate</span>(<span class="dv">200</span>, <span class="fu">far_off</span>(n)))) <span class="sc">%&gt;%</span></span>
+<span id="cb16-6"><a aria-label="6"></a>  <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2.64 0.68 0.20 0.06</code></pre>
 </div>
@@ -431,27 +508,52 @@
 <p>Nobody tries every line. There are simple calculations that land at the bottom of the valley every time.</p>
 <p><span class="math display">\[\large b_{1} = \frac{cov_{XY}}{s_{x}^{2}} = r_{xy} \frac{s_{y}}{s_{x}} \qquad\qquad b_0 = \bar{Y} - b_1\bar{X}\]</span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>(b1 <span class="ot">&lt;-</span> <span class="fu">cor</span>(d<span class="sc">$</span>extra, d<span class="sc">$</span>mood) <span class="sc">*</span> <span class="fu">sd</span>(d<span class="sc">$</span>mood) <span class="sc">/</span> <span class="fu">sd</span>(d<span class="sc">$</span>extra))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>(b1 <span class="ot">&lt;-</span> <span class="fu">cor</span>(d<span class="sc">$</span>extra, d<span class="sc">$</span>mood) <span class="sc">*</span> <span class="fu">sd</span>(d<span class="sc">$</span>mood) <span class="sc">/</span> <span class="fu">sd</span>(d<span class="sc">$</span>extra))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 6.465882</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>(b0 <span class="ot">&lt;-</span> <span class="fu">mean</span>(d<span class="sc">$</span>mood) <span class="sc">-</span> b1 <span class="sc">*</span> <span class="fu">mean</span>(d<span class="sc">$</span>extra))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>(b0 <span class="ot">&lt;-</span> <span class="fu">mean</span>(d<span class="sc">$</span>mood) <span class="sc">-</span> b1 <span class="sc">*</span> <span class="fu">mean</span>(d<span class="sc">$</span>extra))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 50.71911</code></pre>
 </div>
 </div>
 <p>In words: the slope is the <strong>correlation</strong>, put into the <strong>units</strong> of Y per X. And the line always passes through both means, ( <span class="math inline">\(\bar{X}\)</span>, <span class="math inline">\(\bar{Y}\)</span> ).</p>
 </section>
+<section id="slope-and-correlation" class="slide level2 smaller">
+<h2>Slope and correlation</h2>
+<p><span class="math display">\[r_{xy} = \frac{cov_{XY}}{s_xs_y} \qquad\qquad b_{1} = r_{xy} \frac{s_{y}}{s_{x}} \qquad\qquad r_{xy} = b_1\frac{s_x}{s_y}\]</span></p>
+<p>You can always get from one to the other if you know the SDs.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">c</span>(<span class="at">cov_way =</span> <span class="fu">cov</span>(d<span class="sc">$</span>extra, d<span class="sc">$</span>mood) <span class="sc">/</span> <span class="fu">var</span>(d<span class="sc">$</span>extra), <span class="at">cor_way =</span> b1,</span>
+<span id="cb22-2"><a aria-label="2"></a>  <span class="at">r =</span> <span class="fu">cor</span>(d<span class="sc">$</span>extra, d<span class="sc">$</span>mood), <span class="at">r_from_b =</span> b1 <span class="sc">*</span> <span class="fu">sd</span>(d<span class="sc">$</span>extra) <span class="sc">/</span> <span class="fu">sd</span>(d<span class="sc">$</span>mood)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> cov_way  cor_way        r r_from_b 
+   6.466    6.466    0.774    0.774 </code></pre>
+</div>
+</div>
+<p>If the slope is 0, what is the correlation? If the correlation is .5, what is the slope?</p>
+</section>
+<section id="where-does-the-intercept-come-from" class="slide level2 smaller">
+<h2>Where does the intercept come from?</h2>
+<p>Rewrite the equation using the means:</p>
+<p><span class="math display">\[\hat{Y} = \bar{Y} + r_{xy} \frac{s_{y}}{s_{x}}(X-\bar{X})\]</span></p>
+<p>Start from the mean of Y. Move up or down depending on how far X is from <em>its</em> mean.</p>
+<ul>
+<li>When <span class="math inline">\(X = \bar{X}\)</span>, the last part is zero and <span class="math inline">\(\hat{Y} = \bar{Y}\)</span>. That’s why the line must go through both means, in every regression.</li>
+<li>When <span class="math inline">\(r = 0\)</span>, the last part is always zero, so our guess for everyone is <span class="math inline">\(\bar{Y}\)</span></li>
+<li>The intercept adjusts for the difference in means between X and Y. It’s where the line crosses at X = 0.</li>
+</ul>
+</section>
 <section id="change-the-units-and-see" class="slide level2">
 <h2>Change the units and see</h2>
 <p>What happens to <span class="math inline">\(b_1\)</span>, and to <span class="math inline">\(r\)</span>, if I measure X in different units?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">8</span>)</span>
-<span id="cb21-2"><a aria-label="2"></a>hours <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">200</span>, <span class="dv">7</span>, <span class="dv">1</span>); mood <span class="ot">&lt;-</span> <span class="dv">20</span> <span class="sc">+</span> <span class="dv">5</span> <span class="sc">*</span> hours <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">200</span>, <span class="dv">0</span>, <span class="dv">10</span>)</span>
-<span id="cb21-3"><a aria-label="3"></a>minutes <span class="ot">&lt;-</span> hours <span class="sc">*</span> <span class="dv">60</span></span>
-<span id="cb21-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">b_hours =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(mood <span class="sc">~</span> hours))[[<span class="dv">2</span>]],</span>
-<span id="cb21-5"><a aria-label="5"></a>  <span class="at">b_minutes =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(mood <span class="sc">~</span> minutes))[[<span class="dv">2</span>]],</span>
-<span id="cb21-6"><a aria-label="6"></a>  <span class="at">r_hours =</span> <span class="fu">cor</span>(mood, hours), <span class="at">r_minutes =</span> <span class="fu">cor</span>(mood, minutes)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">8</span>)</span>
+<span id="cb24-2"><a aria-label="2"></a>hours <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">200</span>, <span class="dv">7</span>, <span class="dv">1</span>); mood <span class="ot">&lt;-</span> <span class="dv">20</span> <span class="sc">+</span> <span class="dv">5</span> <span class="sc">*</span> hours <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">200</span>, <span class="dv">0</span>, <span class="dv">10</span>)</span>
+<span id="cb24-3"><a aria-label="3"></a>minutes <span class="ot">&lt;-</span> hours <span class="sc">*</span> <span class="dv">60</span></span>
+<span id="cb24-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">b_hours =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(mood <span class="sc">~</span> hours))[[<span class="dv">2</span>]],</span>
+<span id="cb24-5"><a aria-label="5"></a>  <span class="at">b_minutes =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(mood <span class="sc">~</span> minutes))[[<span class="dv">2</span>]],</span>
+<span id="cb24-6"><a aria-label="6"></a>  <span class="at">r_hours =</span> <span class="fu">cor</span>(mood, hours), <span class="at">r_minutes =</span> <span class="fu">cor</span>(mood, minutes)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  b_hours b_minutes   r_hours r_minutes 
     4.981     0.083     0.480     0.480 </code></pre>
@@ -463,13 +565,13 @@
 <p>So we could get rid of units altogether: turn Y and X into z-scores, so both have an SD of 1</p>
 <p><span class="math display">\[b_{1} = r_{xy} \frac{s_{y}}{s_{x}} \quad\rightarrow\quad b_{1}^* = r_{xy}\]</span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>z <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), \(v) <span class="fu">as.numeric</span>(<span class="fu">scale</span>(v))))</span>
-<span id="cb23-2"><a aria-label="2"></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(mood <span class="sc">~</span> extra, <span class="at">data =</span> z)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>z <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), \(v) <span class="fu">as.numeric</span>(<span class="fu">scale</span>(v))))</span>
+<span id="cb26-2"><a aria-label="2"></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(mood <span class="sc">~</span> extra, <span class="at">data =</span> z)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)       extra 
       0.000       0.774 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a><span class="fu">cor</span>(d<span class="sc">$</span>extra, d<span class="sc">$</span>mood)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">cor</span>(d<span class="sc">$</span>extra, d<span class="sc">$</span>mood)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.773589</code></pre>
 </div>
@@ -478,6 +580,14 @@
 <li>The slope sentence still works. “One unit” is now one SD: a one SD increase in X goes with a <span class="math inline">\(b_{1}^*\)</span> SD change in Y</li>
 <li>Equal to the correlation coefficient <em>when we have only one predictor in our model</em></li>
 <li>Where did the intercept go? (What does zero mean now?)</li>
+</ul>
+</section>
+<section id="the-standardized-equation" class="slide level2">
+<h2>The standardized equation</h2>
+<p><span class="math display">\[Y = b_{1}^*X+e \qquad\qquad b_{1}^* = b_{1}\frac{s_x}{s_y}\]</span></p>
+<ul>
+<li>No intercept: when <span class="math inline">\(X = 0\)</span>, <span class="math inline">\(\hat{Y} = 0\)</span>. Someone average on X is predicted to be average on Y.</li>
+<li><span class="math inline">\(b_1^*\)</span> and <span class="math inline">\(r\)</span> are the same number only with one predictor. With two or more, they come apart.</li>
 </ul>
 </section>
 <section id="check-yourself-1" class="slide level2 scrollable">
@@ -497,15 +607,15 @@
 <section id="real-data-galtons-families" class="slide level2 smaller">
 <h2>Real data: Galton’s families</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>galton.data <span class="ot">&lt;-</span> psychTools<span class="sc">::</span>galton</span>
-<span id="cb27-2"><a aria-label="2"></a>psych<span class="sc">::</span><span class="fu">describe</span>(galton.data, <span class="at">fast =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>galton.data <span class="ot">&lt;-</span> psychTools<span class="sc">::</span>galton</span>
+<span id="cb30-2"><a aria-label="2"></a>psych<span class="sc">::</span><span class="fu">describe</span>(galton.data, <span class="at">fast =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       vars   n  mean   sd median  min  max range  skew kurtosis   se
 parent    1 928 68.31 1.79   68.5 64.0 73.0     9 -0.04     0.05 0.06
 child     2 928 68.09 2.52   68.2 61.7 73.7    12 -0.09    -0.35 0.08</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>fit<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">lm</span>(child <span class="sc">~</span> parent, <span class="at">data =</span> galton.data)</span>
-<span id="cb29-2"><a aria-label="2"></a><span class="fu">tidy</span>(fit<span class="fl">.1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>fit<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">lm</span>(child <span class="sc">~</span> parent, <span class="at">data =</span> galton.data)</span>
+<span id="cb32-2"><a aria-label="2"></a><span class="fu">tidy</span>(fit<span class="fl">.1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
   term        estimate std.error statistic  p.value
@@ -516,18 +626,49 @@ child     2 928 68.09 2.52   68.2 61.7 73.7    12 -0.09    -0.35 0.08</code></pr
 </div>
 <p>What do you predict for a child whose parents average 72 inches? Is that taller or shorter than the parents?</p>
 </section>
+<section id="galton-by-hand" class="slide level2 smaller">
+<h2>Galton by hand</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>r        <span class="ot">&lt;-</span> <span class="fu">cor</span>(galton.data<span class="sc">$</span>parent, galton.data<span class="sc">$</span>child)</span>
+<span id="cb34-2"><a aria-label="2"></a>m_parent <span class="ot">&lt;-</span> <span class="fu">mean</span>(galton.data<span class="sc">$</span>parent); m_child <span class="ot">&lt;-</span> <span class="fu">mean</span>(galton.data<span class="sc">$</span>child)</span>
+<span id="cb34-3"><a aria-label="3"></a>s_parent <span class="ot">&lt;-</span> <span class="fu">sd</span>(galton.data<span class="sc">$</span>parent);   s_child <span class="ot">&lt;-</span> <span class="fu">sd</span>(galton.data<span class="sc">$</span>child)</span>
+<span id="cb34-4"><a aria-label="4"></a>(b1 <span class="ot">&lt;-</span> r <span class="sc">*</span> (s_child <span class="sc">/</span> s_parent))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6462906</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>(b0 <span class="ot">&lt;-</span> m_child <span class="sc">-</span> b1 <span class="sc">*</span> m_parent)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 23.94153</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept) 23.94153    2.81088   8.517   &lt;2e-16 ***
+parent       0.64629    0.04114  15.711   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 2.239 on 926 degrees of freedom
+Multiple R-squared:  0.2105,    Adjusted R-squared:  0.2096 
+F-statistic: 246.8 on 1 and 926 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>Find both of your numbers in the printout.</p>
+</section>
 <section id="regression-to-the-mean" class="slide level2 smaller">
 <h2>Regression to the mean</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="fu">ggplot</span>(galton.data, <span class="fu">aes</span>(parent, child)) <span class="sc">+</span> <span class="fu">geom_jitter</span>(<span class="at">alpha =</span> .<span class="dv">3</span>, <span class="at">width =</span> .<span class="dv">2</span>, <span class="at">height =</span> .<span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb31-2"><a aria-label="2"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span> <span class="fu">geom_abline</span>(<span class="at">linetype =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="fu">ggplot</span>(galton.data, <span class="fu">aes</span>(parent, child)) <span class="sc">+</span> <span class="fu">geom_jitter</span>(<span class="at">alpha =</span> .<span class="dv">3</span>, <span class="at">width =</span> .<span class="dv">2</span>, <span class="at">height =</span> .<span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb39-2"><a aria-label="2"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span> <span class="fu">geom_abline</span>(<span class="at">linetype =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="3-Basics_files/figure-revealjs/unnamed-chunk-15-1.png" width="960"></p>
+<p><img data-src="3-Basics_files/figure-revealjs/unnamed-chunk-19-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -538,13 +679,13 @@ child     2 928 68.09 2.52   68.2 61.7 73.7    12 -0.09    -0.35 0.08</code></pr
 <h2>Do you need genes to explain that?</h2>
 <p>Build a world with no biology. Two exams, both = ability + luck.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb32-2"><a aria-label="2"></a>ability <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">5000</span>, <span class="dv">70</span>, <span class="dv">8</span>)</span>
-<span id="cb32-3"><a aria-label="3"></a>exam1   <span class="ot">&lt;-</span> ability <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">5000</span>, <span class="dv">0</span>, <span class="dv">8</span>)</span>
-<span id="cb32-4"><a aria-label="4"></a>exam2   <span class="ot">&lt;-</span> ability <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">5000</span>, <span class="dv">0</span>, <span class="dv">8</span>)</span>
-<span id="cb32-5"><a aria-label="5"></a></span>
-<span id="cb32-6"><a aria-label="6"></a>top <span class="ot">&lt;-</span> exam1 <span class="sc">&gt;</span> <span class="dv">90</span>                       <span class="co"># the stars of exam 1</span></span>
-<span id="cb32-7"><a aria-label="7"></a><span class="fu">c</span>(<span class="at">exam1 =</span> <span class="fu">mean</span>(exam1[top]), <span class="at">exam2 =</span> <span class="fu">mean</span>(exam2[top]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb40-2"><a aria-label="2"></a>ability <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">5000</span>, <span class="dv">70</span>, <span class="dv">8</span>)</span>
+<span id="cb40-3"><a aria-label="3"></a>exam1   <span class="ot">&lt;-</span> ability <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">5000</span>, <span class="dv">0</span>, <span class="dv">8</span>)</span>
+<span id="cb40-4"><a aria-label="4"></a>exam2   <span class="ot">&lt;-</span> ability <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">5000</span>, <span class="dv">0</span>, <span class="dv">8</span>)</span>
+<span id="cb40-5"><a aria-label="5"></a></span>
+<span id="cb40-6"><a aria-label="6"></a>top <span class="ot">&lt;-</span> exam1 <span class="sc">&gt;</span> <span class="dv">90</span>                       <span class="co"># the stars of exam 1</span></span>
+<span id="cb40-7"><a aria-label="7"></a><span class="fu">c</span>(<span class="at">exam1 =</span> <span class="fu">mean</span>(exam1[top]), <span class="at">exam2 =</span> <span class="fu">mean</span>(exam2[top]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   exam1    exam2 
 94.66113 81.57358 </code></pre>
@@ -559,16 +700,21 @@ child     2 928 68.09 2.52   68.2 61.7 73.7    12 -0.09    -0.35 0.08</code></pr
 <h2>Reversed</h2>
 <p>How will this change if we regress parent height onto child height?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>r <span class="ot">&lt;-</span> <span class="fu">cor</span>(galton.data<span class="sc">$</span>parent, galton.data<span class="sc">$</span>child)</span>
-<span id="cb34-2"><a aria-label="2"></a>s_parent <span class="ot">&lt;-</span> <span class="fu">sd</span>(galton.data<span class="sc">$</span>parent); s_child <span class="ot">&lt;-</span> <span class="fu">sd</span>(galton.data<span class="sc">$</span>child)</span>
-<span id="cb34-3"><a aria-label="3"></a></span>
-<span id="cb34-4"><a aria-label="4"></a>r <span class="sc">*</span> (s_child <span class="sc">/</span> s_parent)    <span class="co"># child on parent</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(child <span class="sc">~</span> parent, <span class="at">data =</span> galton.data))      <span class="co"># child on parent</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.6462906</code></pre>
+<pre><code>(Intercept)      parent 
+ 23.9415302   0.6462906 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>r <span class="sc">*</span> (s_parent <span class="sc">/</span> s_child)    <span class="co"># parent on child</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>b1_rev <span class="ot">&lt;-</span> r <span class="sc">*</span> (s_parent <span class="sc">/</span> s_child)                <span class="co"># parent on child, by hand</span></span>
+<span id="cb44-2"><a aria-label="2"></a><span class="fu">c</span>(<span class="at">b0 =</span> m_parent <span class="sc">-</span> b1_rev <span class="sc">*</span> m_child, <span class="at">b1 =</span> b1_rev)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.3256475</code></pre>
+<pre><code>        b0         b1 
+46.1353499  0.3256475 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(parent <span class="sc">~</span> child, <span class="at">data =</span> galton.data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept)       child 
+ 46.1353499   0.3256475 </code></pre>
 </div>
 </div>
 <p>Neither slope is 1 divided by the other. The two lines answer different questions.</p>
@@ -579,8 +725,8 @@ child     2 928 68.09 2.52   68.2 61.7 73.7    12 -0.09    -0.35 0.08</code></pr
 <section id="residuals" class="slide level2 smaller">
 <h2>Residuals</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>model_info <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit<span class="fl">.1</span>)</span>
-<span id="cb38-2"><a aria-label="2"></a><span class="fu">head</span>(model_info <span class="sc">%&gt;%</span> <span class="fu">select</span>(child, parent, .fitted, .resid), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>model_info <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit<span class="fl">.1</span>)</span>
+<span id="cb48-2"><a aria-label="2"></a><span class="fu">head</span>(model_info <span class="sc">%&gt;%</span> <span class="fu">select</span>(child, parent, .fitted, .resid), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 4
   child parent .fitted .resid
@@ -589,7 +735,7 @@ child     2 928 68.09 2.52   68.2 61.7 73.7    12 -0.09    -0.35 0.08</code></pr
 2  61.7   68.5    68.2  -6.51
 3  61.7   65.5    66.3  -4.57</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">mean =</span> <span class="fu">mean</span>(model_info<span class="sc">$</span>.resid), <span class="at">sd =</span> <span class="fu">sd</span>(model_info<span class="sc">$</span>.resid)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">mean =</span> <span class="fu">mean</span>(model_info<span class="sc">$</span>.resid), <span class="at">sd =</span> <span class="fu">sd</span>(model_info<span class="sc">$</span>.resid)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> mean    sd 
 0.000 2.237 </code></pre>
@@ -607,19 +753,59 @@ child     2 928 68.09 2.52   68.2 61.7 73.7    12 -0.09    -0.35 0.08</code></pr
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>model_info <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="at">X =</span> parent, <span class="st">`</span><span class="at">Y-hat</span><span class="st">`</span> <span class="ot">=</span> .fitted, <span class="at">Y =</span> child, <span class="at">e =</span> .resid) <span class="sc">%&gt;%</span></span>
-<span id="cb42-2"><a aria-label="2"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>e) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">name =</span> <span class="fu">fct_relevel</span>(name, <span class="st">"X"</span>, <span class="st">"Y-hat"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb42-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(value, e)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb42-4"><a aria-label="4"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>name, <span class="at">scales =</span> <span class="st">"free_x"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a>model_info <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="at">X =</span> parent, <span class="st">`</span><span class="at">Y-hat</span><span class="st">`</span> <span class="ot">=</span> .fitted, <span class="at">Y =</span> child, <span class="at">e =</span> .resid) <span class="sc">%&gt;%</span></span>
+<span id="cb52-2"><a aria-label="2"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>e) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">name =</span> <span class="fu">fct_relevel</span>(name, <span class="st">"X"</span>, <span class="st">"Y-hat"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb52-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(value, e)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb52-4"><a aria-label="4"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>name, <span class="at">scales =</span> <span class="st">"free_x"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="3-Basics_files/figure-revealjs/unnamed-chunk-19-1.png" width="1152"></p>
+<p><img data-src="3-Basics_files/figure-revealjs/unnamed-chunk-23-1.png" width="1152"></p>
 </figure>
 </div>
 </div>
 </div>
+</section>
+<section id="and-the-predictions" class="slide level2 smaller">
+<h2>And the predictions?</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>model_info <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="at">X =</span> parent, <span class="at">Y =</span> child, <span class="st">`</span><span class="at">Y-hat</span><span class="st">`</span> <span class="ot">=</span> .fitted) <span class="sc">%&gt;%</span> <span class="fu">pivot_longer</span>(<span class="sc">-</span><span class="st">`</span><span class="at">Y-hat</span><span class="st">`</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb53-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(value, <span class="st">`</span><span class="at">Y-hat</span><span class="st">`</span>)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb53-3"><a aria-label="3"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>name, <span class="at">scales =</span> <span class="st">"free_x"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="3-Basics_files/figure-revealjs/unnamed-chunk-24-1.png" width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>X and <span class="math inline">\(\hat{Y}\)</span>: a perfect line. The prediction is just X, stretched and moved.</li>
+<li>Y and <span class="math inline">\(\hat{Y}\)</span>: related, but not perfectly. How closely is how good our model is. That’s next time.</li>
+</ul>
+</section>
+<section id="all-four-side-by-side" class="slide level2 smaller">
+<h2>All four, side by side</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a>model_info <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="at">Y =</span> child, <span class="at">X =</span> parent, <span class="st">`</span><span class="at">Y-hat</span><span class="st">`</span> <span class="ot">=</span> .fitted, <span class="at">e =</span> .resid) <span class="sc">%&gt;%</span> <span class="fu">pivot_longer</span>(<span class="fu">everything</span>()) <span class="sc">%&gt;%</span></span>
+<span id="cb54-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(value)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">25</span>, <span class="at">fill =</span> <span class="st">"grey60"</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>name, <span class="at">scales =</span> <span class="st">"free"</span>, <span class="at">nrow =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="3-Basics_files/figure-revealjs/unnamed-chunk-25-1.png" width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Y is more spread out than <span class="math inline">\(\hat{Y}\)</span>. Where did the rest of the spread go?</p>
 </section>
 <section id="why" class="slide level2 smaller">
 <h2>Why?</h2>
@@ -633,18 +819,18 @@ child     2 928 68.09 2.52   68.2 61.7 73.7    12 -0.09    -0.35 0.08</code></pr
 <h2>The residuals vs.&nbsp;the real errors</h2>
 <p><strong>We</strong> know the true errors in a simulated world. Does OLS always make its residuals unrelated to X, even when the truth isn’t?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">6</span>)</span>
-<span id="cb43-2"><a aria-label="2"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>)</span>
-<span id="cb43-3"><a aria-label="3"></a>e <span class="ot">&lt;-</span> .<span class="dv">8</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>)          <span class="co"># in this world, error IS related to X</span></span>
-<span id="cb43-4"><a aria-label="4"></a>y <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> e                 <span class="co"># true slope = 2</span></span>
-<span id="cb43-5"><a aria-label="5"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x)</span>
-<span id="cb43-6"><a aria-label="6"></a></span>
-<span id="cb43-7"><a aria-label="7"></a><span class="fu">c</span>(<span class="at">true_errors =</span> <span class="fu">cor</span>(x, e), <span class="at">residuals =</span> <span class="fu">cor</span>(x, <span class="fu">resid</span>(fit))) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">6</span>)</span>
+<span id="cb55-2"><a aria-label="2"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>)</span>
+<span id="cb55-3"><a aria-label="3"></a>e <span class="ot">&lt;-</span> .<span class="dv">8</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>)          <span class="co"># in this world, error IS related to X</span></span>
+<span id="cb55-4"><a aria-label="4"></a>y <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> e                 <span class="co"># true slope = 2</span></span>
+<span id="cb55-5"><a aria-label="5"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x)</span>
+<span id="cb55-6"><a aria-label="6"></a></span>
+<span id="cb55-7"><a aria-label="7"></a><span class="fu">c</span>(<span class="at">true_errors =</span> <span class="fu">cor</span>(x, e), <span class="at">residuals =</span> <span class="fu">cor</span>(x, <span class="fu">resid</span>(fit))) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>true_errors   residuals 
        0.62        0.00 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a><span class="fu">coef</span>(fit)[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a><span class="fu">coef</span>(fit)[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       x 
 2.786046 </code></pre>

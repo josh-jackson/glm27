@@ -206,7 +206,7 @@ Before you look: what direction will $\gamma_{01}$ be? $\gamma_{10}$?
 
 ## 4. Variance decomposition {.smaller}
 
-In standard regression everything we don't know goes into one big bucket called $\varepsilon$. In MLM we break it into several buckets, the $U$s and what's left.
+In standard regression everything we don't know goes into one big bucket called $\varepsilon$. In MLM we break it into several buckets, the $U$s and what's left. A smaller error bucket means more powerful tests.
 
 ```{r}
 set.seed(401)

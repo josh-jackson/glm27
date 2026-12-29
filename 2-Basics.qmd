@@ -58,6 +58,13 @@ $$Y = b_0 + b_{1}X + e$$
 -   Models imply our theory about how the data are generated (ie how the world works)
 -   *"All models are wrong but some are useful"* - George Box
 
+## The general linear model (GLM)
+
+-   It can be very simple, as in a treatment/control experiment, or very complex, as in trying to understand academic achievement
+-   The majority of our models fall under this umbrella (often called regression models)
+-   Models **translate our hypotheses into math**
+-   We use them to get information we want (means, standard errors) and to test hypotheses about how variables relate
+
 ## A world you've already met {.smaller}
 
 The sleep and mood world from day 1. Same people, same truth.
@@ -97,6 +104,14 @@ mu
 set.seed(9); mu + rnorm(5, 0, 10)     # prediction plus error
 set.seed(9); rnorm(5, mu, 10)         # draw from a normal around the prediction
 ```
+
+## Parts of the model
+
+$$Y_i = b_{0} + b_{1}X_i + e_i \qquad\qquad \text{mood}_i = b_{0} + b_{1}\text{sleep}_i + e_i$$
+
+-   Look for the little $i$. Each **person** has their own Y, their own X, and their own error.
+-   The **model** has only one $b_0$ and one $b_1$. These are the regression parameters.
+-   $b_0$ is the intercept. $b_1$ is the relationship between your model of the world and the DV: it *is* the line.
 
 ## Check yourself
 
@@ -168,6 +183,12 @@ summary(aov(mood ~ nap, data = d.2))
 summary(lm(mood ~ nap, data = d.2))
 ```
 :::
+
+## What each one gives you
+
+-   All three are the same model: Y \~ X. The *p*-value is the same, and ANOVA and regression have the same sums of squares.
+-   Yet they print different information. The *t*-test shows group means, ANOVA shows sums of squares, regression shows the estimates.
+-   Which is most useful depends on your question. We focus on regression because it is the most flexible: *t*-tests and ANOVAs are narrower, special forms of it.
 
 ## Is that a coincidence?
 
@@ -275,6 +296,36 @@ ggplot(example.data, aes(factor(tx), traffic.risk)) +
 
 Say both sentences to your neighbor. Then work out both group means without any code.
 
+## Same data, three tests again {.smaller}
+
+Before you click: what will match?
+
+::: panel-tabset
+### t-test
+
+```{r}
+t.test(traffic.risk ~ tx, data = example.data, var.equal = TRUE)
+```
+
+### ANOVA
+
+```{r}
+summary(aov(traffic.risk ~ tx, data = example.data))
+```
+
+### Regression
+
+```{r}
+summary(mod.1)
+```
+
+### anova(lm)
+
+```{r}
+anova(mod.1)
+```
+:::
+
 ## Did you get the means?
 
 ```{r}
@@ -298,6 +349,23 @@ augment(mod.1) %>% select(traffic.risk, tx, .fitted, .resid) %>% head(4)
 -   `.resid` is the **residual**: how far off we are for that person, $Y_{i} - \hat{Y}_{i}$
 
 Pick one row and get `.resid` yourself. Next up: how `lm()` makes these small.
+
+## What if the groups are words? {.smaller}
+
+Most data come with labels, not 0s and 1s. R makes the numbers for you.
+
+```{r}
+example.data <- example.data %>%
+  mutate(tx.r = factor(tx, levels = c(0, 1), labels = c("control", "treatment")))
+example.data %>% select(tx, tx.r, traffic.risk) %>% head(3)
+```
+
+```{r}
+tidy(mod.1) %>% select(term, estimate, p.value)
+tidy(lm(traffic.risk ~ tx.r, data = example.data)) %>% select(term, estimate, p.value)
+```
+
+`tx.rtreatment`: treatment got the 1. The group missing from the printout is zero.
 
 ## The numbers we pick for groups matter
 
@@ -332,7 +400,30 @@ Use the two sentences to explain all four numbers
 | Slope | difference between groups | distance from the grand mean to the group coded 1 |
 | Good for | comparing to a specific group | comparing to an "average person" |
 
-What would you get with -.5 and .5?
+
+## Effect coding with real data {.smaller}
+
+```{r}
+example.data <- example.data %>% mutate(tx.effect = ifelse(tx == 0, -1, 1))
+mod.1.eff <- lm(traffic.risk ~ tx.effect, data = example.data)
+tidy(mod.1) %>% select(term, estimate, std.error, p.value)       # dummy
+tidy(mod.1.eff) %>% select(term, estimate, std.error, p.value)   # effect
+```
+
+-   Both the intercept and the slope changed. Where did each new number come from?
+-   The two rules never change: the intercept is the prediction when X is zero, and the slope is the predicted change for one unit of X
+
+## Contrast coding {.smaller}
+
+As our models get more complex, our coding schemes can too. What happens with -.5 and .5?
+
+```{r}
+example.data %>% mutate(tx.con = ifelse(tx == 0, -.5, .5)) %>%
+  lm(traffic.risk ~ tx.con, data = .) %>% tidy() %>% select(term, estimate, p.value)
+```
+
+-   Zero is halfway between the groups (like effect coding), and one unit takes you from one group to the other (like dummy coding). You get both.
+-   With more than 2 groups, one X isn't enough. Three groups need two Xs, four need three. Then these choices really start to matter.
 
 ## Same model, different numbers
 
@@ -369,6 +460,18 @@ cat(o[9:length(o)][!grepl("^---|^Signif", o[9:length(o)])], sep = "\n")
 ::::
 
 Until question 3, two things you know from intro stats will do: $R^2$ is the share of the differences in Y that go with X (eta squared), and *p* is the same *p* as in the *t*-test.
+
+## Asking an `lm` object directly {.smaller}
+
+R makes all of this every time you run `lm()`. You can ask for one piece at a time:
+
+```{r}
+coefficients(mod.1)                # b0 and b1
+head(fitted.values(mod.1), 4)      # predictions
+head(residuals(mod.1), 4)          # how far off
+summary(mod.1)$r.squared           # R-squared
+summary(mod.1)$sigma               # SD of the residuals
+```
 
 ## Getting things out of `lm` objects
 

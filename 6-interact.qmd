@@ -239,6 +239,22 @@ c(at_10 = slope_at(10), at_50 = slope_at(50), at_70 = slope_at(70),
 
 How many teams are past the peak? Would you bet on "too much talent"?
 
+## The slope is a tangent line {.smaller}
+
+```{r}
+#| code-fold: true
+#| fig-height: 3.4
+a <- coef(mod2); curve_y <- \(x) a[1] + a[2] * x + a[3] * x^2
+tangents <- tibble(at = c(10, 50, 70), slope = a[2] + 2 * a[3] * at, y = curve_y(at))
+ggplot() + stat_function(fun = curve_y, xlim = c(0, 100), linewidth = 1.2) +
+  geom_segment(data = tangents, aes(x = at - 12, xend = at + 12, y = y - 12 * slope, yend = y + 12 * slope), colour = "red", linewidth = 1.2) +
+  geom_point(data = tangents, aes(at, y), size = 4) + labs(x = "Talent", y = "Predicted points")
+```
+
+-   Each red line touches the curve at one spot. Its slope is the slope of X **right there**.
+-   $2 \times b_2$ is the acceleration: how much that slope changes for each 1-unit change in X
+-   $b_1$ is the tangent at X = 0. Center X, and it's the tangent at the mean. Or center at any value you care about.
+
 ## Polynomials are interactions
 
 $$\hat{Y} = b_0 + b_1X + b_2(X \times X)$$
@@ -351,6 +367,19 @@ tidy(fit) %>% mutate(across(where(is.numeric), \(x) round(x, 3)))
 
 Pick one row. Which means from the table do you add and subtract to get it?
 
+## Same idea, two vocabularies {.smaller}
+
+| | ANOVA says | Regression says |
+|---|---|---|
+| The interaction tests | **differences in differences** | whether the **slope changes** |
+| Looking at one level of the other variable | **simple main effect:** the effect of A at one level of B | **simple slope:** the slope of X at one value of Z |
+| Averaging over the other variable | **main effect:** marginal means | |
+
+: {tbl-colwidths="[28,38,34]"}
+
+-   A marginal mean **ignores** the other factor. A conditional mean is **at a specific level** of it.
+-   Plotting functions make you choose too. Check whether yours shows predictions at specific values of the moderator, or averaged over it.
+
 ## Follow-up comparisons {.smaller}
 
 ```{r}
@@ -409,6 +438,21 @@ d %>% mutate(Talk = ifelse(talk > 3, "Talks to a friend a lot", "Talks a little"
 ```
 
 Talking helps after a bad day, but only in group A
+
+## Reading a three-way {.smaller}
+
+-   It qualifies everything below it: the three main effects **and** the two-way interactions
+-   It's symmetrical. "A x B depends on C," "A x C depends on B," and "B x C depends on A" are all correct. Pick the one that matches your question.
+-   The two-way interaction at one level of the third variable is a **simple interaction effect**
+-   Centering changes every term except the highest one
+
+**Four-way?** Count the terms:
+
+$$\hat{Y} = b_0 + b_1X + b_{2}Z + b_{3}W + b_{4}Q + b_{5}XW + b_{6}ZW + b_{7}XZ$$
+$$+\, b_{8}QX + b_{9}QZ + b_{10}QW + b_{11}XZQ$$
+$$+\, b_{12}XZW + b_{13}XWQ + b_{14}ZWQ + b_{15}XZWQ$$
+
+Good luck.
 
 ## Before you go looking for one {.smaller}
 

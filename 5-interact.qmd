@@ -160,6 +160,24 @@ Is $b_0$ a higher-order or lower-order term?
 Ask what values $b_0$ depends on -- both intercept and slope. May be helpful to use paper to represent the plane.
 :::
 
+## Three ways to think about $b_3$ {.smaller}
+
+The higher-order term is all of these at once:
+
+1.  The **change in the slope** of X for each unit of Z
+2.  How much the regression plane **curves** (with no interaction, it's a flat sheet)
+3.  The linear effect of the **product**, X times Z, controlling for X and Z
+
+Way 3 means you can make the product yourself and use it like any other predictor:
+
+```{r}
+product <- stress * support
+round(coef(lm(joint ~ stress + support + product)), 2)
+round(coef(lm(joint ~ stress * support)), 2)
+```
+
+They're the same!
+
 ## Real data {.smaller}
 
 Outcome: Stress. Predictors: trait Anxiety and Social Support.
@@ -194,6 +212,13 @@ $$\hat{Stress} = `r C[1]` + `r C[2]`(\text{Anx}) + `r C[3]`(10) + `r C[4]`(\text
 
 -   **Simple slope**: the equation (or just the slope) for Y on X at a level of Z
 -   Which variable is the "predictor" (X) and which is the "moderator" (Z)?
+
+## Simple slope or conditional effect? {.smaller}
+
+-   **Simple slope:** the slope of X at a value of Z that **you** choose (Support = 5, Support = 10)
+-   **Conditional effect:** the lower-order slope in the printout. It's the simple slope at the one value the model chose for you: Z = 0.
+
+So the *p*-value next to $b_1$ is a test at Z = 0. If nobody has a zero, that test is meaningless. If you move zero, it can go from significant to not, with the same data and the same model.
 
 ## Interaction shapes
 
@@ -244,7 +269,7 @@ plot_model(imodel, type = "int", mdrt.values = "meansd") + theme_bw(base_size = 
 
 Say it in one sentence, with no statistics words
 
-## Are the simple slopes different from 0?
+## Are the simple slopes different from 0? {.smaller}
 
 $$\hat{Y} = (b_{0} + b_{2}Z) + (b_{1} + b_{3}Z)X \qquad t = \frac{b_{1} + b_{3}Z}{se_{b@z}}$$
 
@@ -253,7 +278,7 @@ library(reghelper)
 simple_slopes(imodel, levels = list(Support = c(4, 6, 8, 10, 12)))
 ```
 
-If you don't list levels, this function will test simple slopes at the mean and 1 SD above and below the mean
+Each *t* has $N - p - 1$ degrees of freedom. If you don't list levels, this function will test simple slopes at the mean and 1 SD above and below the mean
 
 ## Where does that standard error come from?
 
@@ -282,7 +307,7 @@ Studies that overestimate one underestimate the other
 -   $b_0$ is the expected value when all predictors are 0, but this may never happen in real life
 -   $b_1$ is the slope of X when Z is equal to 0, but this may never happen either
 
-**Centering** (subtracting the mean) moves 0 to somewhere useful
+**Centering** (subtracting the mean) moves 0 to somewhere useful. It's a linear transformation, so the correlations between your variables don't change.
 
 ```{r}
 stress.data <- stress.data %>%

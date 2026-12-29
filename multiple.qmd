@@ -101,6 +101,19 @@ coef(lm(drownings ~ ice_cream + heat))[2]
 
 Identical. That is all "controlling for" means.
 
+## Partial and semi-partial correlations {.smaller}
+
+What you just did has a name. Take $X_2$ out of both, then correlate what's left: a **partial correlation**. Take it out of X only: a **semi-partial** (or part) correlation.
+
+```{r}
+c(plain        = cor(ice_cream, drownings),
+  semi_partial = cor(ice_left, drownings),
+  partial      = cor(ice_left, drown_left)) %>% round(2)
+```
+
+-   A regression slope is a "partial" coefficient: it represents the part of $X_1$ that the other predictors don't have
+-   Square the semi-partial, and you get how much $R^2$ goes up when you add that predictor
+
 ## Real data: stress {.smaller}
 
 Is anxiety related to stress? Does it matter whether we account for social support?
@@ -113,6 +126,14 @@ tidy(mr.model)
 ```
 
 What happened to the Support slope? Why?
+
+## The whole printout {.smaller}
+
+```{r}
+summary(mr.model)
+```
+
+Write the equation. Then say both slopes, including the last part of the sentence.
 
 ## Now the line is a plane
 
@@ -159,6 +180,23 @@ c(by_hand = b_star * sd(stress.data$Stress) / sd(stress.data$Support),
 
 If $r_{12} = 0$, what does $b_1^*$ turn into?
 
+## Back and forth between units {.smaller}
+
+$$b_{1} = b_{1}^*\frac{s_{Y}}{s_{X1}} \qquad b_{1}^* = b_{1}\frac{s_{X1}}{s_{Y}} \qquad b_{0} = \bar{Y} - b_{1}\bar{X_{1}} - b_{2}\bar{X_{2}}$$
+
+```{r}
+stress.z <- stress.data %>% select(Stress, Support, Anxiety) %>% scale() %>% as.data.frame()
+rbind(original     = coef(mr.model),
+      standardized = coef(lm(Stress ~ Support + Anxiety, data = stress.z))) %>% round(2)
+```
+
+```{r}
+b <- coef(mr.model); m <- colMeans(stress.data[c("Stress", "Support", "Anxiety")])
+m[["Stress"]] - b[["Support"]] * m[["Support"]] - b[["Anxiety"]] * m[["Anxiety"]]     # the intercept
+```
+
+Can you compare the two original slopes to say which predictor matters more? What about the standardized ones?
+
 ## Multiple correlation, R {.smaller}
 
 -   $\hat{Y}$ is a linear combination of Xs
@@ -171,6 +209,24 @@ $$R^2 = {b_{1}^*r_{Y1} + b_{2}^*r_{Y2}}$$
 ------------------------------------------------------------------------
 
 ![](Slide8.jpeg){.r-stretch}
+
+## See R {.smaller}
+
+```{r}
+#| code-fold: true
+#| fig-height: 3.4
+augment(mr.model) %>% ggplot(aes(Stress, .fitted)) + geom_point() + geom_smooth(method = "lm", se = FALSE) +
+  labs(x = "Y (Stress)", y = expression(hat(Y)))
+```
+
+```{r}
+b_s <- coef(lm(Stress ~ Support + Anxiety, data = stress.z))[-1]
+c(cor_squared = cor(stress.data$Stress, fitted(mr.model))^2,
+  formula     = sum(b_s * r["Stress", c("Support", "Anxiety")]),
+  from_lm     = summary(mr.model)$r.squared) %>% round(3)
+```
+
+However many predictors you have, they get combined into **one** guess per person.
 
 ## $R^2$ always goes up {.smaller}
 
@@ -199,6 +255,32 @@ $$R_{A}^2 = 1 - \frac{SS_{res}/(n-p-1)}{SS_{total}/(n-1)} = 1 - (1 -R^2)\frac{n-
 
 -   Takes into account the number of predictors in your model
 -   With 40 junk predictors and 60 people, the regular $R^2$ was `r sub("^0", "", sprintf("%.2f", tail(r2$"R-squared", 1)))`. Would you have been impressed?
+
+## Three kinds of significance tests {.smaller}
+
+| Test | Question | Where |
+|---|---|---|
+| Omnibus ( $R^2$ ) | Is the whole model better than nothing? | last line of `summary()` |
+| Each coefficient | Is **this** slope zero, holding the others constant? $H_0: \beta_X = 0$ | rows of `summary()` |
+| Increment to $R^2$ | Did adding these predictors help? | `anova(small, big)` |
+
+: {tbl-colwidths="[24,48,28]"}
+
+With one predictor, all three were the same test. Now they can disagree.
+
+## The ANOVA table {.smaller}
+
+```{r}
+anova(mr.model)
+```
+
+One row per predictor. Careful: `anova()` goes **in order**. Support goes first and gets everything it can; Anxiety gets credit only for what's left. Switch them:
+
+```{r}
+anova(lm(Stress ~ Anxiety + Support, data = stress.data))
+```
+
+The residual row doesn't change. Why not?
 
 ## Part 3: What if the predictors overlap? {.center}
 
@@ -275,11 +357,36 @@ c(R2_m1 = summary(m.1)$r.squared, R2_m2 = summary(m.2)$r.squared) %>% round(3)
 
 ![](Slide9.jpeg){.r-stretch}
 
+## Look inside both models {.smaller}
+
+These are **nested** models: the small one is the big one with something left out.
+
+::: panel-tabset
+### ANOVA tables
+
+```{r}
+anova(m.1)
+anova(m.2)
+```
+
+### Small model
+
+```{r}
+summary(m.1)
+```
+
+### Big model
+
+```{r}
+summary(m.2)
+```
+:::
+
 ## R-square change
 
 $$F(p_{new}, N - 1 - p_{all}) = \frac {R_{m.2}^2- R_{m.1}^2} {1-R_{m.2}^2} \left(\frac {N-1-p_{all}}{p_{new}}\right)$$
 
-One new predictor: *F* for the change is the *t* for that predictor, squared
+You can write it with $SS_{Residual}$ too: how much did the leftover shrink? One new predictor: *F* for the change is the *t* for that predictor, squared.
 
 ```{r}
 c(F_change = anova(m.1, m.2)$F[2], t_squared = tidy(m.2)$statistic[3]^2)
@@ -293,6 +400,15 @@ summary(lm(Weight ~ Age + Poverty, data = nhanes))
 ```
 
 **What does it say?** All three coefficients, in sentences (kilograms). **How far off?** What would sigma have to be for you to call it good? **How sure?** Which slopes are clearly not zero?
+
+## Can you... {.smaller}
+
+-   write out standardized and unstandardized regression equations?
+-   interpret the coefficients of a multiple regression?
+-   draw comparisons between ANOVA and regression?
+-   calculate $R^2$?
+-   say what happens to adjusted $R^2$ when you add predictors that have nothing to do with Y?
+-   say what happens to the slope of X, and its standard error, when you add covariates that are highly correlated with X?
 
 ## Summary
 

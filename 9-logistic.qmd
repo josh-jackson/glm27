@@ -305,7 +305,7 @@ summary(death.3)
 b <- coef(death.3)
 ```
 
--   `Intelligence_Self` = `r round(b[2], 3)`: change in the *log odds* for 1 more point. Only the sign is easy to read.
+-   `Intelligence_Self` = `r round(b[2], 3)`: change in the *log odds* for 1 more point. Only the sign is easy to read. With more predictors, add "holding the others constant," as always.
 -   $e^{`r round(b[2], 2)`}$ = `r round(exp(b[2]), 2)`: each point multiplies the odds of not dying early by `r round(exp(b[2]), 2)`, an `r round(100 * (exp(b[2]) - 1))`% increase in the **odds**, not in the probability
 -   *p* = `r round(tidy(death.3)$p.value[2], 3)`. You know how to think about that by now.
 -   Null deviance: how badly you do with no predictors. Residual deviance: how badly you do now. The difference is the model test:

@@ -38,7 +38,7 @@ All semester we've done this:
 2.  Draw 1,000 samples from it
 3.  Look at how much our estimate moves around
 
-That spread is the standard error. One small problem: in real life you have **one** sample, and you didn't make up the population.
+That spread is the standard error. One small problem: in real life you have **one** sample, giving you a single estimate, and you didn't make up the population.
 
 ## Two ways out
 
@@ -261,7 +261,7 @@ Not symmetric! A formula with "plus or minus" can't give you this shape.
 -   Dependence between observations (unless you resample whole clusters)
 -   Improperly specified models or forms
 -   Measurement error
--   Unrepresentative samples, very small samples
+-   Unrepresentative samples, very small samples, outliers (they get resampled too)
 
 ## Cousin: the jackknife
 

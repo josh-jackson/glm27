@@ -587,24 +587,42 @@ mean           0.25          0.44            0.20            0.24
 </div>
 <p>Just counting rows. “Given our data and model, there’s a 95% chance that the slope is between…” You <strong>can’t</strong> say that about a confidence interval. That one is about the procedure: 95% of the intervals catch the truth (remember the 100 studies?)</p>
 </section>
+<section id="what-else-is-in-there" class="slide level2 smaller">
+<h2>What else is in there?</h2>
+<p>Think of a sack of marbles. You can’t see inside, so you pull one out, write down the color, put it back, and repeat. Do it enough and you know what’s in the sack. The draws are our marbles.</p>
+<p>Feed the model an X, and get a whole distribution of predictions:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="fu">fitted</span>(fit.<span class="fl">1.</span>bayesian, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">parent =</span> <span class="fu">c</span>(<span class="dv">64</span>, <span class="dv">68</span>, <span class="dv">72</span>))) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     Estimate Est.Error  Q2.5 Q97.5
+[1,]    65.30      0.20 64.92 65.69
+[2,]    67.89      0.07 67.74 68.04
+[3,]    70.47      0.17 70.14 70.81</code></pre>
+</div>
+</div>
+<ul>
+<li>Each row is a slice through the 100 lines, at one value of X</li>
+<li>This isn’t only Bayesian. <strong>Feeding a model an X you care about</strong> works for any model: group means when you have dummy codes, contrasts, simple slopes.</li>
+</ul>
+</section>
 <section id="cis-around-a-particular-value" class="slide level2 smaller">
 <h2>CIs around a particular value</h2>
-<p>What’s the average height of children whose parents are 72 inches? Back in week 3 you needed this:</p>
+<p>What’s the average height of children whose parents are 72 inches? Back in GLM basics you needed this:</p>
 <p><span class="math display">\[  \hat{Y}\pm t_{critical} * se_{residual}*\sqrt{\frac {1}{n}+\frac{(X-\bar{X})^2}{(n-1)s_{X}^2}}  \]</span></p>
 <p>Now:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>draws <span class="ot">&lt;-</span> draws <span class="sc">%&gt;%</span></span>
-<span id="cb31-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">mean_at_72   =</span> b_Intercept <span class="sc">+</span> b_parent <span class="sc">*</span> <span class="dv">72</span>,           <span class="co"># confidence band</span></span>
-<span id="cb31-3"><a aria-label="3"></a>         <span class="at">person_at_72 =</span> mean_at_72 <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="dv">0</span>, sigma))     <span class="co"># prediction band</span></span>
-<span id="cb31-4"><a aria-label="4"></a>low_high <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">low =</span> \(x) <span class="fu">quantile</span>(x, .<span class="dv">025</span>), <span class="at">high =</span> \(x) <span class="fu">quantile</span>(x, .<span class="dv">975</span>))</span>
-<span id="cb31-5"><a aria-label="5"></a>draws <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">c</span>(mean_at_72, person_at_72), low_high)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>draws <span class="ot">&lt;-</span> draws <span class="sc">%&gt;%</span></span>
+<span id="cb33-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">mean_at_72   =</span> b_Intercept <span class="sc">+</span> b_parent <span class="sc">*</span> <span class="dv">72</span>,           <span class="co"># confidence band</span></span>
+<span id="cb33-3"><a aria-label="3"></a>         <span class="at">person_at_72 =</span> mean_at_72 <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="dv">0</span>, sigma))     <span class="co"># prediction band</span></span>
+<span id="cb33-4"><a aria-label="4"></a>low_high <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">low =</span> \(x) <span class="fu">quantile</span>(x, .<span class="dv">025</span>), <span class="at">high =</span> \(x) <span class="fu">quantile</span>(x, .<span class="dv">975</span>))</span>
+<span id="cb33-5"><a aria-label="5"></a>draws <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">c</span>(mean_at_72, person_at_72), low_high)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
   mean_at_72_low mean_at_72_high person_at_72_low person_at_72_high
            &lt;dbl&gt;           &lt;dbl&gt;            &lt;dbl&gt;             &lt;dbl&gt;
 1           70.1            70.8               66              74.9</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a><span class="fu">predict</span>(fit<span class="fl">.1</span>, <span class="fu">data.frame</span>(<span class="at">parent =</span> <span class="dv">72</span>), <span class="at">interval =</span> <span class="st">"confidence"</span>) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a><span class="fu">predict</span>(fit<span class="fl">.1</span>, <span class="fu">data.frame</span>(<span class="at">parent =</span> <span class="dv">72</span>), <span class="at">interval =</span> <span class="st">"confidence"</span>) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   fit  lwr  upr
 1 70.5 70.1 70.8</code></pre>
@@ -640,11 +658,11 @@ mean           0.25          0.44            0.20            0.24
 </ul>
 <p>Sounds reasonable. <strong>Simulate from it</strong> and see:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">703</span>)</span>
-<span id="cb35-2"><a aria-label="2"></a>prior_lines <span class="ot">&lt;-</span> <span class="cf">function</span>(sd_slope) {</span>
-<span id="cb35-3"><a aria-label="3"></a>  <span class="fu">tibble</span>(<span class="at">b0 =</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">68</span>, <span class="dv">5</span>), <span class="at">b1 =</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">0</span>, sd_slope),</span>
-<span id="cb35-4"><a aria-label="4"></a>         <span class="at">prior =</span> <span class="fu">paste0</span>(<span class="st">"b1 ~ N(0, "</span>, sd_slope, <span class="st">")"</span>))</span>
-<span id="cb35-5"><a aria-label="5"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">703</span>)</span>
+<span id="cb37-2"><a aria-label="2"></a>prior_lines <span class="ot">&lt;-</span> <span class="cf">function</span>(sd_slope) {</span>
+<span id="cb37-3"><a aria-label="3"></a>  <span class="fu">tibble</span>(<span class="at">b0 =</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">68</span>, <span class="dv">5</span>), <span class="at">b1 =</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">0</span>, sd_slope),</span>
+<span id="cb37-4"><a aria-label="4"></a>         <span class="at">prior =</span> <span class="fu">paste0</span>(<span class="st">"b1 ~ N(0, "</span>, sd_slope, <span class="st">")"</span>))</span>
+<span id="cb37-5"><a aria-label="5"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="would-you-believe-these" class="slide level2">
@@ -652,31 +670,53 @@ mean           0.25          0.44            0.20            0.24
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a><span class="fu">bind_rows</span>(<span class="fu">prior_lines</span>(<span class="dv">5</span>), <span class="fu">prior_lines</span>(.<span class="dv">5</span>)) <span class="sc">%&gt;%</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">geom_abline</span>(<span class="fu">aes</span>(<span class="at">intercept =</span> b0, <span class="at">slope =</span> b1), <span class="at">alpha =</span> .<span class="dv">3</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span><span class="fu">fct_rev</span>(prior)) <span class="sc">+</span></span>
-<span id="cb36-2"><a aria-label="2"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">107</span>), <span class="at">linetype =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">"red"</span>) <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="fl">4.5</span>, <span class="fl">4.5</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">10</span>, <span class="dv">125</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Parent height (centered)"</span>, <span class="at">y =</span> <span class="st">"Child height"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a><span class="fu">bind_rows</span>(<span class="fu">prior_lines</span>(<span class="dv">5</span>), <span class="fu">prior_lines</span>(.<span class="dv">5</span>)) <span class="sc">%&gt;%</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">geom_abline</span>(<span class="fu">aes</span>(<span class="at">intercept =</span> b0, <span class="at">slope =</span> b1), <span class="at">alpha =</span> .<span class="dv">3</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span><span class="fu">fct_rev</span>(prior)) <span class="sc">+</span></span>
+<span id="cb38-2"><a aria-label="2"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">107</span>), <span class="at">linetype =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">"red"</span>) <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="fl">4.5</span>, <span class="fl">4.5</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">10</span>, <span class="dv">125</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Parent height (centered)"</span>, <span class="at">y =</span> <span class="st">"Child height"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="10-bayes_files/figure-revealjs/unnamed-chunk-20-1.png" width="1152"></p>
+<p><img data-src="10-bayes_files/figure-revealjs/unnamed-chunk-21-1.png" width="1152"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>Red: roughly the shortest and tallest adults ever. Which prior knows something about people?</p>
 </section>
+<section id="a-prior-for-sigma" class="slide level2 smaller">
+<h2>A prior for sigma</h2>
+<p>Sigma needs a prior too. What do we know before we see any data?</p>
+<ul>
+<li>It can’t be negative</li>
+<li>Can it be 10 inches? Then children of the same parents’ height would commonly differ by a foot or two. Unlikely.</li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">stat_function</span>(<span class="at">fun =</span> \(x) <span class="dv">2</span> <span class="sc">*</span> <span class="fu">dcauchy</span>(x, <span class="dv">0</span>, <span class="dv">1</span>), <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">15</span>), <span class="at">geom =</span> <span class="st">"area"</span>, <span class="at">fill =</span> <span class="st">"grey70"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Sigma (inches)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="10-bayes_files/figure-revealjs/unnamed-chunk-22-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><code>cauchy(0, 1)</code>: mostly small values, but a long tail in case we’re wrong. <code>brm</code> cuts off the negative half for you.</p>
+</section>
 <section id="fit-it-with-priors" class="slide level2 smaller">
 <h2>Fit it with priors</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>galton.data <span class="ot">&lt;-</span> galton.data <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">parent.c =</span> parent <span class="sc">-</span> <span class="fu">mean</span>(parent))</span>
-<span id="cb37-2"><a aria-label="2"></a>fit<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">brm</span>(child <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> parent.c, <span class="at">family =</span> gaussian,</span>
-<span id="cb37-3"><a aria-label="3"></a>             <span class="at">prior =</span> <span class="fu">c</span>(<span class="fu">prior</span>(<span class="fu">normal</span>(<span class="dv">68</span>, <span class="dv">5</span>), <span class="at">class =</span> Intercept),</span>
-<span id="cb37-4"><a aria-label="4"></a>                       <span class="fu">prior</span>(<span class="fu">normal</span>(<span class="dv">0</span>, <span class="dv">5</span>), <span class="at">class =</span> b),</span>
-<span id="cb37-5"><a aria-label="5"></a>                       <span class="fu">prior</span>(<span class="fu">cauchy</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">class =</span> sigma)),</span>
-<span id="cb37-6"><a aria-label="6"></a>             <span class="at">data =</span> galton.data, <span class="at">backend =</span> <span class="st">"cmdstanr"</span>,</span>
-<span id="cb37-7"><a aria-label="7"></a>             <span class="at">iter =</span> <span class="dv">1000</span>, <span class="at">warmup =</span> <span class="dv">500</span>, <span class="at">chains =</span> <span class="dv">2</span>, <span class="at">cores =</span> <span class="dv">2</span>,</span>
-<span id="cb37-8"><a aria-label="8"></a>             <span class="at">file =</span> <span class="st">"fit.2"</span>)</span>
-<span id="cb37-9"><a aria-label="9"></a><span class="fu">round</span>(<span class="fu">fixef</span>(fit<span class="fl">.2</span>), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>galton.data <span class="ot">&lt;-</span> galton.data <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">parent.c =</span> parent <span class="sc">-</span> <span class="fu">mean</span>(parent))</span>
+<span id="cb40-2"><a aria-label="2"></a>fit<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">brm</span>(child <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> parent.c, <span class="at">family =</span> gaussian,</span>
+<span id="cb40-3"><a aria-label="3"></a>             <span class="at">prior =</span> <span class="fu">c</span>(<span class="fu">prior</span>(<span class="fu">normal</span>(<span class="dv">68</span>, <span class="dv">5</span>), <span class="at">class =</span> Intercept),</span>
+<span id="cb40-4"><a aria-label="4"></a>                       <span class="fu">prior</span>(<span class="fu">normal</span>(<span class="dv">0</span>, <span class="dv">5</span>), <span class="at">class =</span> b),</span>
+<span id="cb40-5"><a aria-label="5"></a>                       <span class="fu">prior</span>(<span class="fu">cauchy</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">class =</span> sigma)),</span>
+<span id="cb40-6"><a aria-label="6"></a>             <span class="at">data =</span> galton.data, <span class="at">backend =</span> <span class="st">"cmdstanr"</span>,</span>
+<span id="cb40-7"><a aria-label="7"></a>             <span class="at">iter =</span> <span class="dv">1000</span>, <span class="at">warmup =</span> <span class="dv">500</span>, <span class="at">chains =</span> <span class="dv">2</span>, <span class="at">cores =</span> <span class="dv">2</span>,</span>
+<span id="cb40-8"><a aria-label="8"></a>             <span class="at">file =</span> <span class="st">"fit.2"</span>)</span>
+<span id="cb40-9"><a aria-label="9"></a><span class="fu">round</span>(<span class="fu">fixef</span>(fit<span class="fl">.2</span>), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>          Estimate Est.Error  Q2.5 Q97.5
 Intercept    68.09      0.07 67.95 68.23
@@ -693,14 +733,14 @@ parent.c      0.65      0.04  0.57  0.73</code></pre>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">stat_function</span>(<span class="at">fun =</span> \(x) <span class="fu">dnorm</span>(x, <span class="dv">0</span>, <span class="dv">5</span>) <span class="sc">/</span> <span class="fu">dnorm</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">5</span>), <span class="at">geom =</span> <span class="st">"area"</span>, <span class="at">fill =</span> <span class="st">"grey70"</span>, <span class="at">alpha =</span> .<span class="dv">6</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="dv">10</span>), <span class="at">n =</span> <span class="dv">500</span>) <span class="sc">+</span></span>
-<span id="cb39-2"><a aria-label="2"></a>  <span class="fu">geom_density</span>(<span class="at">data =</span> <span class="fu">spread_draws</span>(fit<span class="fl">.2</span>, b_parent.c), <span class="fu">aes</span>(b_parent.c, <span class="fu">after_stat</span>(scaled)), <span class="at">fill =</span> <span class="st">"#562457"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Slope"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb39-3"><a aria-label="3"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">3</span>), <span class="at">y =</span> <span class="fu">c</span>(.<span class="dv">8</span>, .<span class="dv">9</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"prior"</span>, <span class="st">"posterior"</span>), <span class="at">size =</span> <span class="dv">7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">stat_function</span>(<span class="at">fun =</span> \(x) <span class="fu">dnorm</span>(x, <span class="dv">0</span>, <span class="dv">5</span>) <span class="sc">/</span> <span class="fu">dnorm</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">5</span>), <span class="at">geom =</span> <span class="st">"area"</span>, <span class="at">fill =</span> <span class="st">"grey70"</span>, <span class="at">alpha =</span> .<span class="dv">6</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="dv">10</span>), <span class="at">n =</span> <span class="dv">500</span>) <span class="sc">+</span></span>
+<span id="cb42-2"><a aria-label="2"></a>  <span class="fu">geom_density</span>(<span class="at">data =</span> <span class="fu">spread_draws</span>(fit<span class="fl">.2</span>, b_parent.c), <span class="fu">aes</span>(b_parent.c, <span class="fu">after_stat</span>(scaled)), <span class="at">fill =</span> <span class="st">"#562457"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Slope"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb42-3"><a aria-label="3"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">3</span>), <span class="at">y =</span> <span class="fu">c</span>(.<span class="dv">8</span>, .<span class="dv">9</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"prior"</span>, <span class="st">"posterior"</span>), <span class="at">size =</span> <span class="dv">7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="10-bayes_files/figure-revealjs/unnamed-chunk-22-1.png" width="960"></p>
+<p><img data-src="10-bayes_files/figure-revealjs/unnamed-chunk-24-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -710,11 +750,11 @@ parent.c      0.65      0.04  0.57  0.73</code></pre>
 <section id="did-it-converge" class="slide level2">
 <h2>Did it converge?</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a><span class="fu">plot</span>(fit<span class="fl">.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a><span class="fu">plot</span>(fit<span class="fl">.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="10-bayes_files/figure-revealjs/unnamed-chunk-23-1.png" width="960"></p>
+<p><img data-src="10-bayes_files/figure-revealjs/unnamed-chunk-25-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -725,17 +765,17 @@ parent.c      0.65      0.04  0.57  0.73</code></pre>
 <h2>Does it work?</h2>
 <p>If the prior is right, a 95% credible interval has the truth in it 95% of the time. Check:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">704</span>)</span>
-<span id="cb41-2"><a aria-label="2"></a>hits <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, {</span>
-<span id="cb41-3"><a aria-label="3"></a>  truth <span class="ot">&lt;-</span> <span class="fu">rbeta</span>(<span class="dv">1</span>, <span class="dv">20</span>, <span class="dv">20</span>)  <span class="co"># a coin from our "fairish" world</span></span>
-<span id="cb41-4"><a aria-label="4"></a>  heads <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="dv">10</span>, truth)</span>
-<span id="cb41-5"><a aria-label="5"></a>  <span class="co"># the posterior, exactly</span></span>
-<span id="cb41-6"><a aria-label="6"></a>  ci    <span class="ot">&lt;-</span> <span class="fu">qbeta</span>(<span class="fu">c</span>(.<span class="dv">025</span>, .<span class="dv">975</span>), <span class="dv">20</span> <span class="sc">+</span> heads, <span class="dv">20</span> <span class="sc">+</span> <span class="dv">10</span> <span class="sc">-</span> heads)</span>
-<span id="cb41-7"><a aria-label="7"></a>  mle   <span class="ot">&lt;-</span> heads <span class="sc">/</span> <span class="dv">10</span></span>
-<span id="cb41-8"><a aria-label="8"></a>  <span class="fu">c</span>(<span class="at">in_interval =</span> ci[<span class="dv">1</span>] <span class="sc">&lt;</span> truth <span class="sc">&amp;</span> truth <span class="sc">&lt;</span> ci[<span class="dv">2</span>],</span>
-<span id="cb41-9"><a aria-label="9"></a>    <span class="at">bayes_error =</span> <span class="fu">abs</span>((<span class="dv">20</span> <span class="sc">+</span> heads) <span class="sc">/</span> <span class="dv">50</span> <span class="sc">-</span> truth), <span class="at">usual_error =</span> <span class="fu">abs</span>(mle <span class="sc">-</span></span>
-<span id="cb41-10"><a aria-label="10"></a>        truth)) })</span>
-<span id="cb41-11"><a aria-label="11"></a><span class="fu">rowMeans</span>(hits) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">704</span>)</span>
+<span id="cb44-2"><a aria-label="2"></a>hits <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, {</span>
+<span id="cb44-3"><a aria-label="3"></a>  truth <span class="ot">&lt;-</span> <span class="fu">rbeta</span>(<span class="dv">1</span>, <span class="dv">20</span>, <span class="dv">20</span>)  <span class="co"># a coin from our "fairish" world</span></span>
+<span id="cb44-4"><a aria-label="4"></a>  heads <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="dv">10</span>, truth)</span>
+<span id="cb44-5"><a aria-label="5"></a>  <span class="co"># the posterior, exactly</span></span>
+<span id="cb44-6"><a aria-label="6"></a>  ci    <span class="ot">&lt;-</span> <span class="fu">qbeta</span>(<span class="fu">c</span>(.<span class="dv">025</span>, .<span class="dv">975</span>), <span class="dv">20</span> <span class="sc">+</span> heads, <span class="dv">20</span> <span class="sc">+</span> <span class="dv">10</span> <span class="sc">-</span> heads)</span>
+<span id="cb44-7"><a aria-label="7"></a>  mle   <span class="ot">&lt;-</span> heads <span class="sc">/</span> <span class="dv">10</span></span>
+<span id="cb44-8"><a aria-label="8"></a>  <span class="fu">c</span>(<span class="at">in_interval =</span> ci[<span class="dv">1</span>] <span class="sc">&lt;</span> truth <span class="sc">&amp;</span> truth <span class="sc">&lt;</span> ci[<span class="dv">2</span>],</span>
+<span id="cb44-9"><a aria-label="9"></a>    <span class="at">bayes_error =</span> <span class="fu">abs</span>((<span class="dv">20</span> <span class="sc">+</span> heads) <span class="sc">/</span> <span class="dv">50</span> <span class="sc">-</span> truth), <span class="at">usual_error =</span> <span class="fu">abs</span>(mle <span class="sc">-</span></span>
+<span id="cb44-10"><a aria-label="10"></a>        truth)) })</span>
+<span id="cb44-11"><a aria-label="11"></a><span class="fu">rowMeans</span>(hits) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>in_interval bayes_error usual_error 
       0.953       0.055       0.124 </code></pre>

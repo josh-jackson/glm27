@@ -272,6 +272,15 @@
 <li><em>“All models are wrong but some are useful”</em> - George Box</li>
 </ul>
 </section>
+<section id="the-general-linear-model-glm" class="slide level2">
+<h2>The general linear model (GLM)</h2>
+<ul>
+<li>It can be very simple, as in a treatment/control experiment, or very complex, as in trying to understand academic achievement</li>
+<li>The majority of our models fall under this umbrella (often called regression models)</li>
+<li>Models <strong>translate our hypotheses into math</strong></li>
+<li>We use them to get information we want (means, standard errors) and to test hypotheses about how variables relate</li>
+</ul>
+</section>
 <section id="a-world-youve-already-met" class="slide level2 smaller">
 <h2>A world you’ve already met</h2>
 <p>The sleep and mood world from day 1. Same people, same truth.</p>
@@ -322,6 +331,15 @@
 <pre><code>[1] 37.33204 41.83542 53.58465 57.22395 69.36307</code></pre>
 </div>
 </div>
+</section>
+<section id="parts-of-the-model" class="slide level2">
+<h2>Parts of the model</h2>
+<p><span class="math display">\[Y_i = b_{0} + b_{1}X_i + e_i \qquad\qquad \text{mood}_i = b_{0} + b_{1}\text{sleep}_i + e_i\]</span></p>
+<ul>
+<li>Look for the little <span class="math inline">\(i\)</span>. Each <strong>person</strong> has their own Y, their own X, and their own error.</li>
+<li>The <strong>model</strong> has only one <span class="math inline">\(b_0\)</span> and one <span class="math inline">\(b_1\)</span>. These are the regression parameters.</li>
+<li><span class="math inline">\(b_0\)</span> is the intercept. <span class="math inline">\(b_1\)</span> is the relationship between your model of the world and the DV: it <em>is</em> the line.</li>
+</ul>
 </section>
 <section id="check-yourself" class="slide level2 scrollable">
 <h2>Check yourself</h2>
@@ -437,6 +455,14 @@ F-statistic: 17.16 on 1 and 98 DF,  p-value: 7.308e-05</code></pre>
 </div>
 </div>
 </div>
+</section>
+<section id="what-each-one-gives-you" class="slide level2">
+<h2>What each one gives you</h2>
+<ul>
+<li>All three are the same model: Y ~ X. The <em>p</em>-value is the same, and ANOVA and regression have the same sums of squares.</li>
+<li>Yet they print different information. The <em>t</em>-test shows group means, ANOVA shows sums of squares, regression shows the estimates.</li>
+<li>Which is most useful depends on your question. We focus on regression because it is the most flexible: <em>t</em>-tests and ANOVAs are narrower, special forms of it.</li>
+</ul>
 </section>
 <section id="is-that-a-coincidence" class="slide level2">
 <h2>Is that a coincidence?</h2>
@@ -605,10 +631,89 @@ F-statistic: 17.16 on 1 and 98 DF,  p-value: 7.308e-05</code></pre>
 </div>
 <p>Say both sentences to your neighbor. Then work out both group means without any code.</p>
 </section>
+<section id="same-data-three-tests-again" class="slide level2 smaller">
+<h2>Same data, three tests again</h2>
+<p>Before you click: what will match?</p>
+<div class="panel-tabset">
+<ul id="tabset-2" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-2-1">t-test</a></li><li><a href="#tabset-2-2">ANOVA</a></li><li><a href="#tabset-2-3">Regression</a></li><li><a href="#tabset-2-4">anova(lm)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">t.test</span>(traffic.risk <span class="sc">~</span> tx, <span class="at">data =</span> example.data, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Two Sample t-test
+
+data:  traffic.risk by tx
+t = 4.9394, df = 268, p-value = 1.381e-06
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ 0.2893360 0.6728755
+sample estimates:
+mean in group 0 mean in group 1 
+       2.650641        2.169535 </code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">aov</span>(traffic.risk <span class="sc">~</span> tx, <span class="at">data =</span> example.data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+tx            1   14.8  14.800    24.4 1.38e-06 ***
+Residuals   268  162.6   0.607                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-2-3">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a><span class="fu">summary</span>(mod<span class="fl">.1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = traffic.risk ~ tx, data = example.data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1.65064 -0.59811 -0.02668  0.54475  2.54475 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  2.65064    0.07637  34.707  &lt; 2e-16 ***
+tx          -0.48111    0.09740  -4.939 1.38e-06 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.7789 on 268 degrees of freedom
+Multiple R-squared:  0.08344,   Adjusted R-squared:  0.08002 
+F-statistic:  24.4 on 1 and 268 DF,  p-value: 1.381e-06</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-2-4">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a><span class="fu">anova</span>(mod<span class="fl">.1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Response: traffic.risk
+           Df Sum Sq Mean Sq F value    Pr(&gt;F)    
+tx          1  14.80 14.7999  24.398 1.381e-06 ***
+Residuals 268 162.57  0.6066                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 <section id="did-you-get-the-means" class="slide level2">
 <h2>Did you get the means?</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>example.data <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(tx) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(traffic.risk))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>example.data <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(tx) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(traffic.risk))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 2
      tx  mean
@@ -627,7 +732,7 @@ F-statistic: 17.16 on 1 and 98 DF,  p-value: 7.308e-05</code></pre>
 <p>Plug a person’s X into the equation:</p>
 <p><span class="math display">\[\hat{Y}_{i} = 2.65 - 0.48 X_{i}\]</span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">augment</span>(mod<span class="fl">.1</span>) <span class="sc">%&gt;%</span> <span class="fu">select</span>(traffic.risk, tx, .fitted, .resid) <span class="sc">%&gt;%</span> <span class="fu">head</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a><span class="fu">augment</span>(mod<span class="fl">.1</span>) <span class="sc">%&gt;%</span> <span class="fu">select</span>(traffic.risk, tx, .fitted, .resid) <span class="sc">%&gt;%</span> <span class="fu">head</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 4
   traffic.risk    tx .fitted .resid
@@ -644,6 +749,42 @@ F-statistic: 17.16 on 1 and 98 DF,  p-value: 7.308e-05</code></pre>
 </ul>
 <p>Pick one row and get <code>.resid</code> yourself. Next up: how <code>lm()</code> makes these small.</p>
 </section>
+<section id="what-if-the-groups-are-words" class="slide level2 smaller">
+<h2>What if the groups are words?</h2>
+<p>Most data come with labels, not 0s and 1s. R makes the numbers for you.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>example.data <span class="ot">&lt;-</span> example.data <span class="sc">%&gt;%</span></span>
+<span id="cb40-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">tx.r =</span> <span class="fu">factor</span>(tx, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"treatment"</span>)))</span>
+<span id="cb40-3"><a aria-label="3"></a>example.data <span class="sc">%&gt;%</span> <span class="fu">select</span>(tx, tx.r, traffic.risk) <span class="sc">%&gt;%</span> <span class="fu">head</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+     tx tx.r      traffic.risk
+  &lt;dbl&gt; &lt;fct&gt;            &lt;dbl&gt;
+1     1 treatment         1.86
+2     1 treatment         1   
+3     1 treatment         3.29</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a><span class="fu">tidy</span>(mod<span class="fl">.1</span>) <span class="sc">%&gt;%</span> <span class="fu">select</span>(term, estimate, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  term        estimate   p.value
+  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)    2.65  3.80e-101
+2 tx            -0.481 1.38e-  6</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a><span class="fu">tidy</span>(<span class="fu">lm</span>(traffic.risk <span class="sc">~</span> tx.r, <span class="at">data =</span> example.data)) <span class="sc">%&gt;%</span> <span class="fu">select</span>(term, estimate, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  term          estimate   p.value
+  &lt;chr&gt;            &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)      2.65  3.80e-101
+2 tx.rtreatment   -0.481 1.38e-  6</code></pre>
+</div>
+</div>
+<p><code>tx.rtreatment</code>: treatment got the 1. The group missing from the printout is zero.</p>
+</section>
 <section id="the-numbers-we-pick-for-groups-matter" class="slide level2">
 <h2>The numbers we pick for groups matter</h2>
 <p>“Nap” and “treatment” don’t come with numbers. We chose 0 and 1. There are infinite ways to do it, and only a few meaningful ones:</p>
@@ -657,16 +798,16 @@ F-statistic: 17.16 on 1 and 98 DF,  p-value: 7.308e-05</code></pre>
 <h2>Dummy vs.&nbsp;effect coding</h2>
 <p>We know the truth here: control mean = 10, treatment mean = 14</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
-<span id="cb32-2"><a aria-label="2"></a>d <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">dummy =</span> <span class="fu">rep</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">each =</span> <span class="dv">500</span>),</span>
-<span id="cb32-3"><a aria-label="3"></a>            <span class="at">effect =</span> <span class="fu">ifelse</span>(dummy <span class="sc">==</span> <span class="dv">0</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>),</span>
-<span id="cb32-4"><a aria-label="4"></a>            <span class="at">y =</span> <span class="dv">10</span> <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> dummy <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>, <span class="dv">0</span>, <span class="dv">3</span>))</span>
-<span id="cb32-5"><a aria-label="5"></a><span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> dummy, d))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
+<span id="cb46-2"><a aria-label="2"></a>d <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">dummy =</span> <span class="fu">rep</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">each =</span> <span class="dv">500</span>),</span>
+<span id="cb46-3"><a aria-label="3"></a>            <span class="at">effect =</span> <span class="fu">ifelse</span>(dummy <span class="sc">==</span> <span class="dv">0</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>),</span>
+<span id="cb46-4"><a aria-label="4"></a>            <span class="at">y =</span> <span class="dv">10</span> <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> dummy <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>, <span class="dv">0</span>, <span class="dv">3</span>))</span>
+<span id="cb46-5"><a aria-label="5"></a><span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> dummy, d))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)       dummy 
   10.185077    4.001838 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> effect, d))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> effect, d))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)      effect 
   12.185996    2.000919 </code></pre>
@@ -712,13 +853,58 @@ F-statistic: 17.16 on 1 and 98 DF,  p-value: 7.308e-05</code></pre>
 </tr>
 </tbody>
 </table>
-<p>What would you get with -.5 and .5?</p>
+</section>
+<section id="effect-coding-with-real-data" class="slide level2 smaller">
+<h2>Effect coding with real data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a>example.data <span class="ot">&lt;-</span> example.data <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">tx.effect =</span> <span class="fu">ifelse</span>(tx <span class="sc">==</span> <span class="dv">0</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb50-2"><a aria-label="2"></a>mod.<span class="fl">1.</span>eff <span class="ot">&lt;-</span> <span class="fu">lm</span>(traffic.risk <span class="sc">~</span> tx.effect, <span class="at">data =</span> example.data)</span>
+<span id="cb50-3"><a aria-label="3"></a><span class="fu">tidy</span>(mod<span class="fl">.1</span>) <span class="sc">%&gt;%</span> <span class="fu">select</span>(term, estimate, std.error, p.value)       <span class="co"># dummy</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 4
+  term        estimate std.error   p.value
+  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)    2.65     0.0764 3.80e-101
+2 tx            -0.481    0.0974 1.38e-  6</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a><span class="fu">tidy</span>(mod.<span class="fl">1.</span>eff) <span class="sc">%&gt;%</span> <span class="fu">select</span>(term, estimate, std.error, p.value)   <span class="co"># effect</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 4
+  term        estimate std.error   p.value
+  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)    2.41     0.0487 8.15e-137
+2 tx.effect     -0.241    0.0487 1.38e-  6</code></pre>
+</div>
+</div>
+<ul>
+<li>Both the intercept and the slope changed. Where did each new number come from?</li>
+<li>The two rules never change: the intercept is the prediction when X is zero, and the slope is the predicted change for one unit of X</li>
+</ul>
+</section>
+<section id="contrast-coding" class="slide level2 smaller">
+<h2>Contrast coding</h2>
+<p>As our models get more complex, our coding schemes can too. What happens with -.5 and .5?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a>example.data <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">tx.con =</span> <span class="fu">ifelse</span>(tx <span class="sc">==</span> <span class="dv">0</span>, <span class="sc">-</span>.<span class="dv">5</span>, .<span class="dv">5</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb54-2"><a aria-label="2"></a>  <span class="fu">lm</span>(traffic.risk <span class="sc">~</span> tx.con, <span class="at">data =</span> .) <span class="sc">%&gt;%</span> <span class="fu">tidy</span>() <span class="sc">%&gt;%</span> <span class="fu">select</span>(term, estimate, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  term        estimate   p.value
+  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)    2.41  8.15e-137
+2 tx.con        -0.481 1.38e-  6</code></pre>
+</div>
+</div>
+<ul>
+<li>Zero is halfway between the groups (like effect coding), and one unit takes you from one group to the other (like dummy coding). You get both.</li>
+<li>With more than 2 groups, one X isn’t enough. Three groups need two Xs, four need three. Then these choices really start to matter.</li>
+</ul>
 </section>
 <section id="same-model-different-numbers" class="slide level2">
 <h2>Same model, different numbers</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>fit.d <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> dummy, d); fit.e <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> effect, d)</span>
-<span id="cb36-2"><a aria-label="2"></a><span class="fu">all.equal</span>(<span class="fu">fitted</span>(fit.d), <span class="fu">fitted</span>(fit.e))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a aria-label="1"></a>fit.d <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> dummy, d); fit.e <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> effect, d)</span>
+<span id="cb56-2"><a aria-label="2"></a><span class="fu">all.equal</span>(<span class="fu">fitted</span>(fit.d), <span class="fu">fitted</span>(fit.e))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
@@ -785,6 +971,35 @@ F-statistic: 53.19 on 1 and 98 DF,  p-value: 7.905e-11</code></pre>
 </table>
 </div></div>
 <p>Until question 3, two things you know from intro stats will do: <span class="math inline">\(R^2\)</span> is the share of the differences in Y that go with X (eta squared), and <em>p</em> is the same <em>p</em> as in the <em>t</em>-test.</p>
+</section>
+<section id="asking-an-lm-object-directly" class="slide level2 smaller">
+<h2>Asking an <code>lm</code> object directly</h2>
+<p>R makes all of this every time you run <code>lm()</code>. You can ask for one piece at a time:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a><span class="fu">coefficients</span>(mod<span class="fl">.1</span>)                <span class="co"># b0 and b1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept)          tx 
+  2.6506410  -0.4811057 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a><span class="fu">head</span>(<span class="fu">fitted.values</span>(mod<span class="fl">.1</span>), <span class="dv">4</span>)      <span class="co"># predictions</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       1        2        3        4 
+2.169535 2.169535 2.169535 2.169535 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a aria-label="1"></a><span class="fu">head</span>(<span class="fu">residuals</span>(mod<span class="fl">.1</span>), <span class="dv">4</span>)          <span class="co"># how far off</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         1          2          3          4 
+-0.3123924 -1.1695353  1.1161790 -0.1695353 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a aria-label="1"></a><span class="fu">summary</span>(mod<span class="fl">.1</span>)<span class="sc">$</span>r.squared           <span class="co"># R-squared</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.08344007</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a aria-label="1"></a><span class="fu">summary</span>(mod<span class="fl">.1</span>)<span class="sc">$</span>sigma               <span class="co"># SD of the residuals</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7788522</code></pre>
+</div>
+</div>
 </section>
 <section id="getting-things-out-of-lm-objects" class="slide level2">
 <h2>Getting things out of <code>lm</code> objects</h2>

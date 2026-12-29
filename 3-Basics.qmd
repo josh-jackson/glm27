@@ -49,6 +49,28 @@ theme_set(theme_bw(base_size = 20))
 
 By the end you can explain least squares without a formula, and say what a residual is and isn't related to.
 
+## What is regression, and why is it useful? {.smaller}
+
+A general system for data analysis. It takes Xs of any kind (continuous, categorical, ordinal), several at once, and accounts for how they overlap. It gives you effect sizes **and** significance.
+
+| We use it to | For example |
+|---|---|
+| **Explain:** what influences an outcome? | Does this intervention change reaction time? Does self-esteem predict relationship quality? |
+| **Predict:** what will happen next? | Insurance premiums. Success in graduate school. |
+| **Adjust:** take out what we already know about | If everyone had the same SES, would abuse still be associated with criminal behavior? |
+
+: {tbl-colwidths="[38,62]"}
+
+Same `lm()` each time. The goal changes what you care about in the output.
+
+## What is a regression equation?
+
+-   A functional relationship between Y and X
+-   Ideally it's like a physical law: $E = mc^2$. Plug in the mass, get the energy, every time.
+-   In psychology it's never that good. That's why there's an $e$.
+
+How do we uncover the relationship?
+
 ## Part 1: What makes a line "best"? {.center}
 
 ## The line is a set of guesses {.smaller}
@@ -62,6 +84,18 @@ $$Y = b_{0} + b_{1}X +e \qquad\qquad \widehat{Y} = b_{0} + b_{1}X$$
 -   The difference between the observed and predicted score is the residual ( $e_i = Y_i - \hat{Y}_i$ )
 
 But how do we come up with the line in the first place?
+
+## What is error?
+
+$$Y = b_{0} + b_{1}X +e$$
+
+$$\hat{Y} = b_{0} + b_{1}X$$
+
+Put the second into the first:
+
+$$Y_i = \hat{Y_i} + e_i \qquad\rightarrow\qquad e_i = Y_i - \hat{Y_i}$$
+
+Every score is the guess plus how far off the guess was.
 
 ## Ten people from a world we know {.smaller}
 
@@ -102,6 +136,20 @@ draw <- function(b0, b1) base + geom_abline(intercept = b0, slope = b1, colour =
 draw(60, -3); draw(55, 5)
 ```
 
+## One residual at a time {.smaller}
+
+Filled circles are people. Open circles are our guesses for them: always **on** the line, at that person's X. The red lines are the residuals.
+
+```{r}
+#| code-fold: true
+#| fig-height: 3.6
+augment(lm(mood ~ extra, d)) %>% ggplot(aes(extra, mood)) + geom_smooth(method = lm, se = FALSE) +
+  geom_segment(aes(xend = extra, yend = .fitted), colour = "red") + geom_point(size = 3) +
+  geom_point(aes(y = .fitted), shape = 1, size = 4)
+```
+
+Find the person our model does worst with. What is their residual, roughly?
+
 ## Why square them?
 
 Couldn't we just add up the residuals?
@@ -129,6 +177,20 @@ coef(lm(mood ~ extra, data = d))
 ```
 
 That is **ordinary least squares (OLS)**: $\min\sum(Y_{i}-\widehat{Y}_i)^{2}$
+
+## The same thing in symbols
+
+The line that yields the smallest sum of squared deviations:
+
+$$\Sigma(Y_i - \hat{Y_i})^2$$
+
+$$= \Sigma(Y_i - (b_0+b_{1}X_i))^2$$
+
+$$= \Sigma(e_i)^2$$
+
+Y and X are our data, so they can't move. The only things we get to change are $b_0$ and $b_1$.
+
+Other estimation procedures are possible, and sometimes necessary. We'll meet maximum likelihood and Bayes later.
 
 ## The valley
 
@@ -185,6 +247,31 @@ $$\large b_{1} = \frac{cov_{XY}}{s_{x}^{2}} = r_{xy} \frac{s_{y}}{s_{x}} \qquad\
 
 In words: the slope is the **correlation**, put into the **units** of Y per X. And the line always passes through both means, ( $\bar{X}$, $\bar{Y}$ ).
 
+## Slope and correlation {.smaller}
+
+$$r_{xy} = \frac{cov_{XY}}{s_xs_y} \qquad\qquad b_{1} = r_{xy} \frac{s_{y}}{s_{x}} \qquad\qquad r_{xy} = b_1\frac{s_x}{s_y}$$
+
+You can always get from one to the other if you know the SDs.
+
+```{r}
+c(cov_way = cov(d$extra, d$mood) / var(d$extra), cor_way = b1,
+  r = cor(d$extra, d$mood), r_from_b = b1 * sd(d$extra) / sd(d$mood)) %>% round(3)
+```
+
+If the slope is 0, what is the correlation? If the correlation is .5, what is the slope?
+
+## Where does the intercept come from? {.smaller}
+
+Rewrite the equation using the means:
+
+$$\hat{Y} = \bar{Y} + r_{xy} \frac{s_{y}}{s_{x}}(X-\bar{X})$$
+
+Start from the mean of Y. Move up or down depending on how far X is from *its* mean.
+
+-   When $X = \bar{X}$, the last part is zero and $\hat{Y} = \bar{Y}$. That's why the line must go through both means, in every regression.
+-   When $r = 0$, the last part is always zero, so our guess for everyone is $\bar{Y}$
+-   The intercept adjusts for the difference in means between X and Y. It's where the line crosses at X = 0.
+
 ## Change the units and see
 
 What happens to $b_1$, and to $r$, if I measure X in different units?
@@ -214,6 +301,13 @@ cor(d$extra, d$mood)
 -   Equal to the correlation coefficient *when we have only one predictor in our model*
 -   Where did the intercept go? (What does zero mean now?)
 
+## The standardized equation
+
+$$Y = b_{1}^*X+e \qquad\qquad b_{1}^* = b_{1}\frac{s_x}{s_y}$$
+
+-   No intercept: when $X = 0$, $\hat{Y} = 0$. Someone average on X is predicted to be average on Y.
+-   $b_1^*$ and $r$ are the same number only with one predictor. With two or more, they come apart.
+
 ## Check yourself
 
 Height in inches predicts weight in pounds, and the slope is 4. We switch height to feet (12 inches).
@@ -237,6 +331,23 @@ tidy(fit.1)
 ```
 
 What do you predict for a child whose parents average 72 inches? Is that taller or shorter than the parents?
+
+## Galton by hand {.smaller}
+
+```{r}
+r        <- cor(galton.data$parent, galton.data$child)
+m_parent <- mean(galton.data$parent); m_child <- mean(galton.data$child)
+s_parent <- sd(galton.data$parent);   s_child <- sd(galton.data$child)
+(b1 <- r * (s_child / s_parent))
+(b0 <- m_child - b1 * m_parent)
+```
+
+```{r}
+#| echo: false
+o <- capture.output(summary(fit.1)); cat(o[9:length(o)], sep = "\n")
+```
+
+Find both of your numbers in the printout.
 
 ## Regression to the mean {.smaller}
 
@@ -271,11 +382,10 @@ c(exam1 = mean(exam1[top]), exam2 = mean(exam2[top]))
 How will this change if we regress parent height onto child height?
 
 ```{r}
-r <- cor(galton.data$parent, galton.data$child)
-s_parent <- sd(galton.data$parent); s_child <- sd(galton.data$child)
-
-r * (s_child / s_parent)    # child on parent
-r * (s_parent / s_child)    # parent on child
+coef(lm(child ~ parent, data = galton.data))      # child on parent
+b1_rev <- r * (s_parent / s_child)                # parent on child, by hand
+c(b0 = m_parent - b1_rev * m_child, b1 = b1_rev)
+coef(lm(parent ~ child, data = galton.data))
 ```
 
 Neither slope is 1 divided by the other. The two lines answer different questions.
@@ -307,6 +417,32 @@ model_info %>% select(X = parent, `Y-hat` = .fitted, Y = child, e = .resid) %>%
   ggplot(aes(value, e)) + geom_point(alpha = .2) + geom_smooth(method = lm, se = FALSE) +
   facet_wrap(~name, scales = "free_x")
 ```
+
+## And the predictions? {.smaller}
+
+```{r}
+#| code-fold: true
+#| fig-width: 12
+#| fig-height: 4
+model_info %>% select(X = parent, Y = child, `Y-hat` = .fitted) %>% pivot_longer(-`Y-hat`) %>%
+  ggplot(aes(value, `Y-hat`)) + geom_point(alpha = .2) + geom_smooth(method = lm, se = FALSE) +
+  facet_wrap(~name, scales = "free_x")
+```
+
+-   X and $\hat{Y}$: a perfect line. The prediction is just X, stretched and moved.
+-   Y and $\hat{Y}$: related, but not perfectly. How closely is how good our model is. That's next time.
+
+## All four, side by side {.smaller}
+
+```{r}
+#| code-fold: true
+#| fig-width: 12
+#| fig-height: 4.2
+model_info %>% select(Y = child, X = parent, `Y-hat` = .fitted, e = .resid) %>% pivot_longer(everything()) %>%
+  ggplot(aes(value)) + geom_histogram(bins = 25, fill = "grey60") + facet_wrap(~name, scales = "free", nrow = 1)
+```
+
+Y is more spread out than $\hat{Y}$. Where did the rest of the spread go?
 
 ## Why? {.smaller}
 
