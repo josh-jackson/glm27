@@ -1,5 +1,6 @@
 ---
-title: "GLM basics"
+title: "One model, many tests"
+subtitle: "GLM basics 1: What does the model say?"
 format:
   revealjs:
     slide-number: true
@@ -13,89 +14,158 @@ execute:
 editor: source
 ---
 
+## Four classes, four questions {.smaller}
+
+```{r}
+#| include: false
+library(tidyverse)
+library(broom)
+theme_set(theme_bw(base_size = 20))
+```
+
+Everything later in this course (interactions, multilevel models, logistic regression, Bayes) asks these same questions of a bigger model.
+
+| | The question | The big idea |
+|---|---|---|
+| **1. Today** | **What does the model say?** | **Turn $b_0$ and $b_1$ into a sentence** |
+| 2 | Where do the numbers come from? | The best line has the smallest squared misses |
+| 3 | How good is the model? | How far off are we, and how sure are we? |
+| 4 | What if there's more than one predictor? | "Holding the others constant" |
+
+: {tbl-colwidths="[12,42,46]"}
+
+If you get lost this month, come back to this table and ask which question we're on.
+
+## Today
+
+**The question: what does the model say?**
+
+1.  A model is a recipe for making data
+2.  Groups are Xs too
+3.  Turning numbers into sentences
+
+By the end you can look at $b_0$ and $b_1$ from any one-predictor model and say what each one means, in words your roommate would understand.
+
+## Part 1: A model is a recipe {.center}
+
 ## Thinking in terms of models
 
 -   Our DV (henceforth Y) is what we are trying to understand
--   We hypothesize it has some relationship with our IV(s) (henceforth Xs), with what is left over described as error (E)
+-   We hypothesize it has some relationship with our IV(s) (henceforth Xs), with what is left over described as error (e)
 
 $$Y = b_0 + b_{1}X + e$$
 
 -   Models imply our theory about how the data are generated (ie how the world works)
--   So let's generate some
+-   *"All models are wrong but some are useful"* - George Box
 
-## Build it: a continuous X {.smaller}
+## A world you've already met {.smaller}
+
+The sleep and mood world from day 1. Same people, same truth.
 
 ```{r}
 library(tidyverse)
 library(broom)
-set.seed(123)
+set.seed(3890)
 
-x   <- rnorm(100, 0, 1)
-e   <- rnorm(100, 0, 2)
-y   <- .5 + .55 * x + e     # truth: b0 = .5, b1 = .55
-d.1 <- tibble(x, y)
+sleep <- rnorm(100, mean = 7, sd = 1.2)
+e     <- rnorm(100, mean = 0, sd = 10)
+mood  <- 20 + 5 * sleep + e          # truth: b0 = 20, b1 = 5
+d.1   <- tibble(sleep, mood)
 ```
 
 ```{r}
-#| fig-height: 3.4
+#| fig-height: 3.0
 #| code-fold: true
-ggplot(d.1, aes(x, y)) + geom_point(size = 2) +
-  geom_smooth(method = lm, se = FALSE) + theme_bw(base_size = 20)
+ggplot(d.1, aes(sleep, mood)) + geom_point(size = 2) +
+  geom_smooth(method = lm, se = FALSE)
 ```
+
+## The recipe, written two ways {#regression-equation .smaller}
+
+**Regression equation:** each person's score is a prediction plus their own error
+
+$$Y_i = b_{0} + b_{1}X_i +e_i$$
+
+**The same thing as a recipe for making data:** draw each person from a normal distribution around their prediction
+
+$$Y_i \sim Normal(\mu_i, \sigma) \qquad \mu_i = b_0 + b_1X_i$$
+
+```{r}
+sleep_5 <- c(5, 6, 7, 8, 9)           # five people
+mu      <- 20 + 5 * sleep_5           # their predictions
+mu
+set.seed(9); mu + rnorm(5, 0, 10)     # prediction plus error
+set.seed(9); rnorm(5, mu, 10)         # draw from a normal around the prediction
+```
+
+## Check yourself
+
+In the sleep world ( $\text{mood} = 20 + 5 \times \text{sleep} + e$ ):
+
+1.  What mood do we predict for someone who slept 8 hours?
+2.  Two people both slept 8 hours. Do they have the same prediction? The same mood?
+
+::: fragment
+**Answers.** (1) 20 + 5 × 8 = 60. (2) Same prediction, almost surely different moods. That difference is $e$.
+:::
+
+## Part 2: Groups are Xs too {.center}
 
 ## Build it: a categorical X
 
-Nominal/categorical data does not have any inherent numbers associated with it. Think control/tx, eye color, etc. So we give it numbers: 0 = control, 1 = treatment.
+Now X is a group: did you take a nap today? "Nap" isn't a number, so we give it one: 0 = no nap, 1 = nap.
 
 ```{r}
 set.seed(123)
-tx  <- rep(c(0, 1), times = 50)
-e   <- rnorm(100, 0, 1)
-y   <- .5 + .85 * tx + e    # truth: control mean = .5, treatment adds .85
-d.2 <- tibble(tx, y)
+nap  <- rep(c(0, 1), times = 50)
+e    <- rnorm(100, 0, 10)
+mood <- 55 + 8 * nap + e       # truth: no-nap mean = 55, a nap adds 8
+d.2  <- tibble(nap, mood)
 ```
 
-Same recipe! What is the true mean of the treatment group?
+Same recipe! What is the true mean of the nap group?
 
-------------------------------------------------------------------------
+## Two pictures of the same data
 
 ```{r}
 #| code-fold: true
 #| layout-ncol: 2
-#| fig-height: 6
-ggplot(d.2, aes(factor(tx), y)) + geom_violin(aes(fill = factor(tx)), alpha = .3, show.legend = FALSE) +
+#| fig-height: 5.2
+ggplot(d.2, aes(factor(nap), mood)) + geom_violin(aes(fill = factor(nap)), alpha = .3, show.legend = FALSE) +
   geom_boxplot(width = .2) + geom_jitter(width = .1, alpha = .5) +
-  labs(x = "Treatment", title = "How we usually draw it") + theme_bw(base_size = 22)
+  labs(x = "Nap", title = "How we usually draw it")
 
-ggplot(d.2, aes(tx, y)) + geom_point(size = 2, alpha = .5) + geom_smooth(method = lm, se = FALSE) +
-  labs(x = "Treatment", title = "How the model sees it") + theme_bw(base_size = 22)
+ggplot(d.2, aes(nap, mood)) + geom_point(size = 2, alpha = .5) + geom_smooth(method = lm, se = FALSE) +
+  labs(x = "Nap", title = "How the model sees it")
 ```
 
 What do these visualizations have in common?
 
 ::: fragment
-**LINES!** Most of what we are going to do is represent the relationship between variables with lines (or planes or hyperplanes once we get into 2 or more variables)
+**LINES!** Most of what we do is represent relationships with lines (or planes, once we have 2 or more predictors).
 :::
 
 ## Three tests, one model {.smaller}
+
+Click through the tabs. Which numbers show up more than once?
 
 ::: panel-tabset
 ### t-test
 
 ```{r}
-t.test(y ~ tx, var.equal = TRUE, data = d.2)
+t.test(mood ~ nap, var.equal = TRUE, data = d.2)
 ```
 
 ### ANOVA
 
 ```{r}
-summary(aov(y ~ tx, data = d.2))
+summary(aov(mood ~ nap, data = d.2))
 ```
 
 ### Regression
 
 ```{r}
-summary(lm(y ~ tx, data = d.2))
+summary(lm(mood ~ nap, data = d.2))
 ```
 :::
 
@@ -106,9 +176,9 @@ Make 500 new datasets. Run a t-test and a regression on each.
 ```{r}
 set.seed(1)
 one_study <- function() {
-  d <- tibble(tx = rep(0:1, 20), y = .5 + .5 * tx + rnorm(40))
-  c(t_test     = t.test(y ~ tx, data = d, var.equal = TRUE)$p.value,
-    regression = tidy(lm(y ~ tx, data = d))$p.value[2])
+  d <- tibble(nap = rep(0:1, 20), mood = 55 + 8 * nap + rnorm(40, 0, 10))
+  c(t_test     = t.test(mood ~ nap, data = d, var.equal = TRUE)$p.value,
+    regression = tidy(lm(mood ~ nap, data = d))$p.value[2])
 }
 sims <- as_tibble(t(replicate(500, one_study())))
 max(abs(sims$t_test - sims$regression))
@@ -118,93 +188,125 @@ The biggest difference between the two *p*-values, in 500 tries, is zero (give o
 
 ## Different names, same thing {.smaller}
 
--   Different terms referring to the same thing is one of the major stumbling blocks of stats
--   Each gave us different information. Depending on what you are interested in, some information may be more pertinent.
--   We will focus on the regression model (glm) as it is most flexible
+Different terms for the same thing are one of the major stumbling blocks of stats. Keep this slide handy.
 
-::: {.fragment .smaller}
-| | Also called |
+| We'll say | Also called |
 |---|---|
 | Y | DV, outcome, response, criterion |
 | X | IV, predictor, explanatory variable |
-| $b_1$ | regression coefficient, weight, slope, $\beta$ |
+| $b_1$ | slope, regression coefficient, weight, $\beta$ |
 | $b_0$ | intercept, $\beta_0$ |
-| $e$ | error, residual |
-| $\hat{Y}$ | prediction, fitted value |
+| $e$ | error; in real data, residual |
+| $\hat{Y}$ ("Y-hat") | prediction, fitted value |
+
+And *t*-test, ANOVA, and regression are all names for `lm()`. We use regression because it is the most flexible.
+
+## Check yourself
+
+1.  You compare the anxiety of 30 people who got therapy with 30 who didn't. What is Y? What is X? What numbers does X take?
+2.  Your friend says, "I can't use regression, I have groups." What do you tell them?
+
+::: fragment
+**Answers.** (1) Y = anxiety, X = therapy, coded 0 and 1. (2) Give the groups numbers. A *t*-test is a regression with a 0/1 predictor.
 :::
 
-## Regression equation
+## Part 3: Turning numbers into sentences {.center}
 
-$$Y_i = b_{0} + b_{1}X_i +e_i$$
+## The two sentences
 
-The same thing, written as a recipe for making data:
+These work for every model in this course, with small additions.
 
-$$Y_i \sim Normal(\mu_i, \sigma) \qquad \mu_i = b_0 + b_1X_i$$
+> **Intercept ( $b_0$ ):** "The predicted **Y** when **X** is **zero**."
+
+> **Slope ( $b_1$ ):** "For a **one unit** change in **X**, there is a predicted change of $b_1$ in **Y**."
+
+To fill in the bold parts, ask two things:
+
+1.  **What does zero mean** for my X?
+2.  **What is one unit** of my X?
+
+## Worked example 1: a continuous X {.smaller}
 
 ```{r}
-set.seed(5)
-x <- rnorm(5); b0 <- .5; b1 <- .55; sigma <- 2
-
-mu <- b0 + b1 * x
-set.seed(9); mu + rnorm(5, 0, sigma)   # mean plus error
-set.seed(9); rnorm(5, mu, sigma)  # draw from a normal around the mean
+tidy(lm(mood ~ sleep, data = d.1)) %>% select(term, estimate)
 ```
 
-## Regression models
+1.  **Zero** = no sleep at all. **One unit** = one hour.
+2.  Intercept: the predicted mood for someone who slept 0 hours is `r round(coef(lm(mood ~ sleep, d.1))[1], 1)`
+3.  Slope: for each extra hour of sleep, predicted mood is `r round(coef(lm(mood ~ sleep, d.1))[2], 1)` points higher
 
--   These models are a way to convey the relationship between two (or more) variables. They translate our hypotheses into math.
--   We can use these models to get information we may be interested in (e.g. means, SEs) and test hypotheses about the relationship among variables
--   *"All models are wrong but some are useful (and some are better than others)"* - George Box
+Is that intercept useful? Did anyone in our data sleep 0 hours?
 
-## Real data {.smaller}
+::: fragment
+Not very. It's where the line happens to hit zero. (The truth was 20 and 5. How did we do?)
+:::
 
-Now nobody tells us the truth. Does treatment (`tx`) change people's traffic risk?
+## Worked example 2: a group X {.smaller}
+
+```{r}
+tidy(lm(mood ~ nap, data = d.2)) %>% select(term, estimate)
+d.2 %>% group_by(nap) %>% summarise(mean = mean(mood))
+```
+
+1.  **Zero** = the no-nap group. **One unit** = going from no nap to nap.
+2.  Intercept: the predicted mood for people who didn't nap. That's **their mean**.
+3.  Slope: nappers' predicted mood is `r round(coef(lm(mood ~ nap, d.2))[2], 1)` points higher. That's **the difference between the means**.
+
+Same two sentences. All that changed is what "zero" and "one unit" mean.
+
+## Your turn: real data {.smaller}
+
+Now nobody tells us the truth. Does treatment (`tx`: 0 = control, 1 = treatment) change people's traffic risk?
 
 ```{r}
 example.data <- read_csv("exampleData.csv") %>% na.omit()
-head(example.data, 4)
+mod.1 <- lm(traffic.risk ~ tx, data = example.data)
+tidy(mod.1) %>% select(term, estimate)
 ```
 
 ```{r}
 #| code-fold: true
-#| fig-height: 2.6
+#| fig-height: 2.0
 ggplot(example.data, aes(factor(tx), traffic.risk)) +
   geom_violin(aes(fill = factor(tx)), alpha = .3, show.legend = FALSE) +
   geom_boxplot(width = .2) + geom_jitter(width = .1, alpha = .3) +
-  labs(x = "Treatment", y = "Traffic risk") + theme_bw(base_size = 20)
+  labs(x = "Treatment", y = "Traffic risk")
 ```
 
-## What do the estimates tell us?
+Say both sentences to your neighbor. Then work out both group means without any code.
 
-$$T.risk_i = b_{0} + b_{1}TX_i + e_i$$
-
-```{r}
-mod.1 <- lm(traffic.risk ~ tx, data = example.data)
-tidy(mod.1)
-```
+## Did you get the means?
 
 ```{r}
 example.data %>% group_by(tx) %>% summarise(mean = mean(traffic.risk))
 ```
 
-Can you find both means in the regression output?
+-   Control = the intercept
+-   Treatment = the intercept **plus** the slope
 
-## How to interpret regression estimates
+## A model is a prediction machine {.smaller}
 
--   Intercept ( $b_0$ ) is the predicted Y when X is zero. Here: the mean of the group coded 0
--   Slope ( $b_1$ ) is rise over run, scaled as 1 unit on the x axis
--   **"For a one unit change in X, there is a b1 predicted change in Y."**
--   Here, a one unit change in X is going from control to treatment, so $b_1$ is the difference in means
--   The entire class will go over different ways to interpret these estimates/parameters/coefficients
+Plug a person's X into the equation:
+
+$$\hat{Y}_{i} = `r round(coef(mod.1)[1], 2)` - `r abs(round(coef(mod.1)[2], 2))` X_{i}$$
+
+```{r}
+augment(mod.1) %>% select(traffic.risk, tx, .fitted, .resid) %>% head(4)
+```
+
+-   `.fitted` is the prediction, $\hat{Y}$
+-   `.resid` is the **residual**: how far off we are for that person, $Y_{i} - \hat{Y}_{i}$
+
+Pick one row and get `.resid` yourself. Next class is all about making these small.
 
 ## The numbers we pick for groups matter
 
--   Nominal/categorical variables do not have any inherent numbers associated with them so we need to assign them numbers
--   There are infinite ways to do it, only a few meaningful ones
+"Nap" and "treatment" don't come with numbers. We chose 0 and 1. There are infinite ways to do it, and only a few meaningful ones:
+
 -   **Dummy coding** (0, 1): the R default
 -   **Effect coding** (-1, 1): common for factorial ANOVA designs
 
-What will change if we switch?
+What will change if we switch? Use the two questions: what does **zero** mean now? What is **one unit**?
 
 ## Dummy vs. effect coding
 
@@ -219,12 +321,13 @@ coef(lm(y ~ dummy, d))
 coef(lm(y ~ effect, d))
 ```
 
-Use "predicted Y when X is zero" and "a one unit change in X" to explain all four numbers
+Use the two sentences to explain all four numbers
 
-## Dummy vs. effect coding
+## Dummy vs. effect coding: answers {.smaller}
 
 | | Dummy (0, 1) | Effect (-1, 1) |
 |---|---|---|
+| Zero is | the group coded 0 | halfway between the groups |
 | Intercept | mean of the group coded 0 | "grand mean," the mean of the means |
 | Slope | difference between groups | distance from the grand mean to the group coded 1 |
 | Good for | comparing to a specific group | comparing to an "average person" |
@@ -235,128 +338,41 @@ What would you get with -.5 and .5?
 
 ```{r}
 fit.d <- lm(y ~ dummy, d); fit.e <- lm(y ~ effect, d)
-c(R2_dummy = glance(fit.d)$r.squared, R2_effect = glance(fit.e)$r.squared)
 all.equal(fitted(fit.d), fitted(fit.e))
 ```
 
--   The "fit" is exactly the same because it is the same model. Only the interpretation of your coefficients changes.
+-   Both make exactly the same predictions, because it is the same model. Only the meaning of the coefficients changes.
 -   You can recreate any test you want regardless of coding scheme. As a result, we often leave the default coding in place.
 
-## Standard errors
+## The whole printout, and when you'll understand it {.smaller}
 
--   These coefficients are "best guesses" at some population parameter we want to make inferences about
--   If we ran the study again, we'd get a different guess
--   How different? That is what the standard error tells us
-
-Usually we can't run the study again. In our own world, we can.
-
-## Repeat it: 1,000 studies
-
+:::: columns
+::: {.column width="53%"}
 ```{r}
-set.seed(11)
-one_slope <- function(n = 50) {
-  tx <- rep(0:1, n / 2)
-  y  <- 3 - .5 * tx + rnorm(n, 0, 1)     # the true difference is -.5
-  coef(lm(y ~ tx))[2]
-}
-one_slope(); one_slope(); one_slope()    # three studies, three answers
-slopes <- replicate(1000, one_slope())
+#| echo: false
+o <- capture.output(summary(lm(mood ~ sleep, d.1)))
+cat(o[9:length(o)][!grepl("^---|^Signif", o[9:length(o)])], sep = "\n")
 ```
+:::
 
-## The sampling distribution
+::: {.column width="47%"}
+| On the printout | Class |
+|---|---|
+| `Estimate` | **today** |
+| how `lm` found it | 2 |
+| `Residual standard error` | 3 |
+| `R-squared` | 3 |
+| `Std. Error`, `t value`, *p* | 3 |
+| `F-statistic` | 3 |
+| more rows under `sleep` | 4 |
+:::
+::::
 
-```{r}
-#| fig-height: 4.3
-#| code-fold: true
-ggplot(tibble(slopes), aes(slopes)) + geom_histogram(bins = 40, fill = "grey60", colour = "white") +
-  geom_vline(xintercept = -.5, colour = "red", linewidth = 1) +
-  labs(x = "Estimated difference between groups, 1,000 studies") + theme_bw(base_size = 20)
-```
-
-Every bar is a study we *could have* run. The red line is the truth.
-
-## The standard error is the SD of that histogram
-
-```{r}
-sd(slopes)                    # spread of 1,000 studies
-```
-
-Now run **one** study and look at what `lm()` reports:
-
-```{r}
-set.seed(4)
-d <- tibble(tx = rep(0:1, 25), y = 3 - .5 * tx + rnorm(50))
-tidy(lm(y ~ tx, d))
-```
-
-From one sample, `std.error` is a guess at how much the slope would bounce around if we did it all again
-
-## What makes it smaller?
-
-```{r}
-#| fig-height: 3.7
-#| code-fold: true
-set.seed(12)
-map_dfr(c(20, 50, 200, 800), \(n) tibble(n, slope = replicate(500, one_slope(n)))) %>%
-  ggplot(aes(slope)) + geom_histogram(bins = 40, fill = "grey60") + geom_vline(xintercept = -.5) + geom_vline(xintercept = 0, linetype = 2) +
-  facet_wrap(~n, ncol = 1, labeller = label_both) + theme_bw(base_size = 18)
-```
-
-Solid line = the truth. Dashed line = zero. With which sample sizes might we miss the effect?
-
-## Standard errors: summary
-
--   Signal: the estimate (steep regression line/difference between groups)
--   Noise: the standard error
--   A large standard error means our estimate could easily have come out differently, so be careful
--   Per convention, if our estimate is about 2 SEs or more away from 0, we say our estimate is "significantly different from zero"
-
-## Predictions {.smaller}
-
--   Our model is a prediction machine: plug a person's Xs into the equation
-
-$$\hat{Y}_{i} = `r round(coef(mod.1)[1], 2)` - `r abs(round(coef(mod.1)[2], 2))` X_{i}$$
-
--   The difference between the actual data and our prediction ( $Y_{i} - \hat{Y}_{i} = e_i$ ) is the **residual**, how far we are "off"
-
-```{r}
-augment(mod.1) %>% select(traffic.risk, tx, .fitted, .resid) %>% head(4)
-```
-
-## Which one has better fit? {.smaller}
-
-Both worlds have the same $b_0$ and $b_1$. Can you point out the predictions? What differs in the code?
-
-```{r}
-#| fig-height: 3.4
-set.seed(16)
-two_groups <- function(sigma) tibble(sigma, tx = rep(0:1, each = 100),
-                                     y = 6 - 2 * tx + rnorm(200, 0, sigma))
-bind_rows(two_groups(1), two_groups(2)) %>%
-  ggplot(aes(factor(tx), y)) + geom_violin() + geom_boxplot(width = .3) + geom_jitter(width = .1,
-      alpha = .3) +
-  facet_wrap(~sigma, labeller = label_both) + labs(x = "Group") + theme_bw(base_size = 20)
-```
-
-## Partitioning the variation in Y {.smaller}
-
-$$ \sum (Y_i - \bar{Y})^2 = \sum (\hat{Y}_i -\bar{Y})^2 + \sum(Y_i - \hat{Y}_i)^2 $$
-
--   SS total = SS model (between) + SS residual (within)
-
-$$\frac{SS_{model}}{SS_{total}} = R^2$$
-
--   Proportion of the variance in Y explained by your model...which currently is groups. You may know it as eta squared.
-
-```{r}
-set.seed(16)
-c(small_sigma = glance(lm(y ~ tx, two_groups(1)))$r.squared,
-  big_sigma   = glance(lm(y ~ tx, two_groups(2)))$r.squared)
-```
+Until class 3, two things you know from intro stats will do: $R^2$ is the share of the differences in Y that go with X (eta squared), and *p* is the same *p* as in the *t*-test.
 
 ## Getting things out of `lm` objects
 
-`lm` objects are lists, which R often handles poorly. The `broom` package turns them into data frames.
+`lm` objects are lists, which are awkward to work with. The `broom` package turns them into data frames.
 
 | Function | Gives you | One row per |
 |---|---|---|
@@ -364,9 +380,17 @@ c(small_sigma = glance(lm(y ~ tx, two_groups(1)))$r.squared,
 | `glance()` | $R^2$, sigma, *F* | model |
 | `augment()` | predictions, residuals | person |
 
-```{r}
-glance(mod.1) %>% select(r.squared, sigma, statistic, p.value)
-```
+## Check yourself
+
+A model predicts exam score from coffee: $\widehat{\text{exam}} = 70 + 2 \times \text{cups}$
+
+1.  Say both sentences
+2.  What do we predict for someone who drank 3 cups?
+3.  That person got a 71. What is their residual?
+
+::: fragment
+**Answers.** (1) People who drank no coffee are predicted to get a 70. For each extra cup, the predicted score is 2 points higher. (2) 76. (3) 71 - 76 = -5: they did 5 points worse than predicted.
+:::
 
 ## Summary
 
@@ -375,14 +399,17 @@ glance(mod.1) %>% select(r.squared, sigma, statistic, p.value)
 ## Summary
 
 -   *t*-tests and ANOVAs are part of the general linear model
--   The GLM provides a more systematic way of 1) building and testing your theoretical model and 2) comparing between alternative theoretical models
--   You can get 1) estimates and 2) fit statistics from the model. Both are important.
+-   $b_0$ is the prediction when X is zero. $b_1$ is the predicted change for one unit of X.
+-   So always ask: what does zero mean, and what is one unit?
 -   A model is a recipe for making data. If you can write the recipe, you can check whether `lm()` works.
+
+**Next time:** `lm()` handed us these numbers. How did it pick them?
 
 ## Your turn
 
 Make a world where a treatment **lowers** anxiety by 3 points from a mean of 20, with sigma = 6.
 
-1.  Simulate 40 people and fit the model. How close are you?
-2.  Do it 1,000 times. What is the standard error?
-3.  What is the smallest *n* that would make you trust one study?
+1.  Write the recipe as an equation before you write any code
+2.  Simulate 40 people and fit the model. How close are you?
+3.  Say both sentences
+4.  Refit it with the groups coded -1 and 1. Predict the two numbers before you look.

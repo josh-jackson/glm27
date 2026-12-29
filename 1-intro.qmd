@@ -13,6 +13,14 @@ execute:
 editor: source
 ---
 
+## Today
+
+**The question: what is a model?**
+
+1.  What "general linear model" means
+2.  A model is a line plus error
+3.  How we'll learn everything this semester: build a world, then see if a model can find it
+
 ## GLM
 
 -   General(ized) Linear Model
@@ -154,6 +162,15 @@ If you can simulate it, you understand it.
 
 -   What makes it good?
 
+## What are models for? {.smaller}
+
+-   **Scientific** use: explaining the influence of one or more variables on some outcome.
+    -   Does this intervention affect reaction time? Does self-esteem predict relationship quality?
+-   **Prediction** use: We can develop models based on what's happened in the past to predict what will happen in the future.
+    -   Insurance premiums? Graduate school... success?
+-   **Adjustment**: Statistically control for known effects
+    -   If everyone had the same level of SES, would abuse still be associated with criminal behavior?
+
 ## How will we use models?
 
 -   This semester, we will mainly focus on classic statistical tests
@@ -163,3 +180,23 @@ If you can simulate it, you understand it.
 -   We will also focus on developing your intuition
 
 -   When you face new models, come back to these basics
+
+## Where we're going {.smaller}
+
+| Unit | The question |
+|---|---|
+| **GLM basics** | What does a model say, where do its numbers come from, and how good is it? |
+| **Interactions** | What if the answer is "it depends"? |
+| **Can you trust it?** | What breaks a model, and what belongs in it? |
+| **Inference** | Could this be nothing? Would it happen again? |
+| **Bigger models** | What if Y is yes/no, hidden, nested, or uncertain? Will it work on new people? |
+
+The first unit is the most important one. Everything after it is the same questions with a bigger model.
+
+## Summary
+
+-   A model is a recipe: $Y = b_0 + b_1X + e$. A line, plus everything we left out.
+-   All models are flawed. The error term is how we admit it.
+-   If we make the data ourselves, we can check whether the model finds the truth
+
+**Next time:** what do $b_0$ and $b_1$ actually say?

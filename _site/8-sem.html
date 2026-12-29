@@ -206,6 +206,17 @@
 </div>
 
 </section>
+<section id="today" class="slide level2 scrollable">
+<h2>Today</h2>
+<p><strong>The question: what if you can’t measure the thing you care about?</strong></p>
+<ol type="1">
+<li>Latent variables: the thing behind the items</li>
+<li>Measurement models (circles and squares)</li>
+<li>Does the model fit?</li>
+<li>Structural models: regressions between the circles</li>
+</ol>
+<p>It’s still regression. The new part is that some of the variables are ones we never see.</p>
+</section>
 <section id="what-have-we-been-doing" class="slide level2">
 <h2>What have we been doing?</h2>
 <p><strong>Regression</strong></p>
@@ -387,6 +398,7 @@ loss -0.01 0.01  1.00</code></pre>
 <li>Take the variance-covariance matrix of your observed data</li>
 <li>Take the variance-covariance matrix implied by your model</li>
 <li>Do they match up?</li>
+<li>How does it pick the numbers? Maximum likelihood, like in logistic regression: the values that make our data most likely</li>
 </ul>
 </section>
 <section id="under-the-hood-for-real" class="slide level2">
@@ -925,6 +937,15 @@ backwards 4.721  1   0.03 0.993</code></pre>
 </div>
 </div>
 <p>Same fit, opposite story. Sound familiar? (Causal models lecture!)</p>
+</section>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<ul>
+<li>A latent variable is what the items have in common. The leftovers are measurement error.</li>
+<li><strong>Measurement</strong> model: items and circles. <strong>Structural</strong> model: arrows between circles.</li>
+<li>Good fit means the covariances your model implies match the ones you observed</li>
+<li>Good fit does <strong>not</strong> mean the arrows point the right way</li>
+</ul>
 </section>
 <section id="your-turn" class="slide level2 scrollable">
 <h2>Your turn</h2>

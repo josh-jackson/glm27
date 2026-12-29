@@ -1,5 +1,5 @@
 ---
-title: "Homework 9: Logistic regression"
+title: "Homework 6: Logistic regression"
 ---
 
 **Data:** Use this mortality dataset to answer the questions below. [`mortality.csv`](mortality.csv)

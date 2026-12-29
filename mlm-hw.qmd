@@ -1,5 +1,5 @@
 ---
-title: "Homework 6/7: MLM"
+title: "Homework 8: MLM"
 ---
 
 **Data:** Data are the same as presented in class. They are repeated measures data where daily observations of negative and positive affect are nested within participant. Participants could have up to 100 observations. Data can be found here: [`data_mlm_HW.csv`](data_mlm_HW.csv)

@@ -1,0 +1,335 @@
+---
+title: "More than one predictor"
+subtitle: "GLM basics 4: What does 'holding constant' mean?"
+format:
+  revealjs:
+    slide-number: true
+    auto-stretch: false
+    scrollable: true
+    code-summary: Show the code
+execute:
+  echo: true
+  message: false
+  warning: false
+editor: source
+---
+
+## Where we are {.smaller}
+
+```{r}
+#| include: false
+library(tidyverse)
+library(broom)
+theme_set(theme_bw(base_size = 20))
+```
+
+| | The question | The big idea |
+|---|---|---|
+| 1 ✓ | What does the model say? | Turn $b_0$ and $b_1$ into a sentence |
+| 2 ✓ | Where do the numbers come from? | The best line has the smallest squared misses |
+| 3 ✓ | How good is the model? | How far off are we, and how sure are we? |
+| **4. Today** | **What if there's more than one predictor?** | **"Holding the others constant"** |
+
+: {tbl-colwidths="[12,42,46]"}
+
+**Warm-up.** Towns with more ice cream sales have more drownings. Give an explanation that doesn't involve ice cream being dangerous.
+
+## Today: the same questions, one new idea {.smaller}
+
+| Question | What's new with several predictors |
+|---|---|
+| What does the model say? | each slope is "holding the others constant" |
+| Where do the numbers come from? | still least squares, now with a plane instead of a line |
+| How far off are we? | $R^2$ always goes up, so we need an adjusted one |
+| How sure are we? | predictors that overlap make us less sure |
+| **New:** which model do we want? | compare models |
+
+By the end you can say what a slope means in a model with several predictors, and why it changed when you added one.
+
+## Part 1: What does "holding constant" mean? {.center}
+
+## Multiple regression
+
+$$\large \hat{Y} = b_0 + b_1X_1 + b_2X_2 + \dots+b_kX_k$$
+
+The same two sentences, with small additions:
+
+-   **Intercept:** the predicted Y when **all** the Xs are zero
+-   **Slope:** for a one unit change in $X_1$, there is a predicted change of $b_1$ in Y, ***holding the other predictors constant***
+
+What does "holding constant" do? Let's build a world where we need it.
+
+## Build it: the ice cream problem {.smaller}
+
+Hot days sell ice cream **and** send people into the water. Ice cream does nothing to drownings.
+
+```{r}
+set.seed(99)
+n         <- 1000
+heat      <- rnorm(n)
+ice_cream <- .7 * heat + rnorm(n, 0, .7)
+drownings <- .6 * heat + 0 * ice_cream + rnorm(n, 0, .8)     # the truth: 0
+```
+
+```{r}
+round(coef(lm(drownings ~ ice_cream)), 2)
+round(coef(lm(drownings ~ ice_cream + heat)), 2)
+```
+
+With heat in the model, the ice cream slope goes to about 0: the truth we built in. Among days that are *equally hot*, ice cream tells us nothing.
+
+## "Controlling for"
+
+![](control.gif){.r-stretch}
+
+Taken from [\@nickchk](https://twitter.com/nickchk/status/1068215492458905600)
+
+## Do it by hand {.smaller}
+
+1.  Create a measure of $X_1$ that is independent of $X_2$
+2.  Create a measure of $Y$ that is independent of $X_2$
+3.  Relate the new measures
+
+```{r}
+# ice cream sales heat can't explain
+ice_left   <- resid(lm(ice_cream ~ heat))
+drown_left <- resid(lm(drownings ~ heat))  # drownings heat can't explain
+
+coef(lm(drown_left ~ ice_left))[2]
+coef(lm(drownings ~ ice_cream + heat))[2]
+```
+
+Identical. That is all "controlling for" means.
+
+## Real data: stress {.smaller}
+
+Is anxiety related to stress? Does it matter whether we account for social support?
+
+```{r}
+stress.data <- read.csv("stress.csv")
+mr.model <- lm(Stress ~ Support + Anxiety, data = stress.data)
+tidy(lm(Stress ~ Support, data = stress.data))
+tidy(mr.model)
+```
+
+What happened to the Support slope? Why?
+
+## Now the line is a plane
+
+```{r}
+#| code-fold: true
+sheet <- function(m, x, z, ...) {      # draw a fitted model as a surface
+  d <- model.frame(m); a <- seq(min(d[[x]]), max(d[[x]]), length.out = 20); b <- seq(min(d[[z]]), max(d[[z]]), length.out = 20)
+  y <- outer(a, b, \(p, q) predict(m, setNames(data.frame(p, q), c(x, z))))
+  par(mar = c(1, 1, 0, 0)); persp(a, b, y, theta = 40, phi = 20, col = "lightblue", xlab = x, ylab = z, zlab = names(d)[1], ticktype = "detailed", ...)
+}
+sheet(mr.model, "Support", "Anxiety")
+```
+
+::: notes
+If a univariate regression is estimating the best-fit line, what is this estimating?
+:::
+
+## Check yourself
+
+$\widehat{\text{income}} = 20 + 3 \times \text{education} + 1 \times \text{age}$ (income in thousands, the rest in years)
+
+1.  What does the 3 mean?
+2.  Dana and Lee are the same age. Dana has 4 more years of education. How do their predictions differ?
+
+::: fragment
+**Answers.** (1) Among people of the same age, each extra year of education goes with 3 thousand dollars more. (2) Dana's is 12 thousand higher.
+:::
+
+## Part 2: How good is the bigger model? {.center}
+
+## Where do the numbers come from? {.smaller}
+
+Same as before: OLS minimizes $\sum (Y-\hat{Y})^2$
+
+$$b_{1}^* = \frac{r_{Y1}-r_{Y2}r_{12}}{1-r_{12}^2} \qquad b_{2}^* = \frac{r_{Y2}-r_{Y1}r_{12}}{1-r_{12}^2} \qquad b_{1} = b_{1}^*\frac{s_{Y}}{s_{X1}}$$
+
+```{r}
+r <- cor(stress.data[c("Stress", "Support", "Anxiety")])
+b_star <- (r["Stress", "Support"] - r["Stress", "Anxiety"] * r["Support", "Anxiety"]) /
+  (1 - r["Support", "Anxiety"]^2)
+c(by_hand = b_star * sd(stress.data$Stress) / sd(stress.data$Support),
+  from_lm = coef(mr.model)[["Support"]])
+```
+
+If $r_{12} = 0$, what does $b_1^*$ turn into?
+
+## Multiple correlation, R {.smaller}
+
+-   $\hat{Y}$ is a linear combination of Xs
+-   $r_{Y\hat{Y}}$ = multiple correlation = R
+
+$$R^2 = {b_{1}^*r_{Y1} + b_{2}^*r_{Y2}}$$
+
+![](Slide7.jpeg){height="330"}
+
+------------------------------------------------------------------------
+
+![](Slide8.jpeg){.r-stretch}
+
+## $R^2$ always goes up {.smaller}
+
+Start with one real predictor. Then add junk: random numbers.
+
+```{r}
+set.seed(13)
+n <- 60; x <- rnorm(n); y <- .5 * x + rnorm(n)
+junk <- replicate(40, rnorm(n))
+r2 <- map_dfr(0:40, \(k) {
+  X <- cbind(x, junk[, seq_len(k)])
+  glance(lm(y ~ X)) %>%
+    transmute(k, `R-squared` = r.squared, Adjusted = adj.r.squared) })
+```
+
+```{r}
+#| code-fold: true
+#| fig-height: 3.1
+r2 %>% pivot_longer(-k) %>% ggplot(aes(k, value, colour = name)) + geom_line(linewidth = 1.2) +
+  labs(x = "Number of junk predictors", y = NULL, colour = NULL)
+```
+
+## Adjusted R-squared
+
+$$R_{A}^2 = 1 - \frac{SS_{res}/(n-p-1)}{SS_{total}/(n-1)} = 1 - (1 -R^2)\frac{n-1}{n-p-1}$$
+
+-   Takes into account the number of predictors in your model
+-   With 40 junk predictors and 60 people, the regular $R^2$ was `r sub("^0", "", sprintf("%.2f", tail(r2$"R-squared", 1)))`. Would you have been impressed?
+
+## Part 3: What if the predictors overlap? {.center}
+
+## Standard errors with several predictors
+
+$$se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-R_{Y\hat{Y}}^2}{n-p-1}}} \sqrt{\frac {1}{1-R_{i.jkl...p}^2}}$$
+
+What do larger *n*, a larger $R^2$, and more correlated predictors do?
+
+## See it: correlated predictors
+
+Both slopes are really 1. Only the correlation between predictors changes.
+
+```{r}
+set.seed(17)
+one_se <- function(r12, n = 100) {
+  x1 <- rnorm(n); x2 <- r12 * x1 + sqrt(1 - r12^2) * rnorm(n)
+  coef(lm(x1 + x2 + rnorm(n, 0, 3) ~ x1 + x2))[2] }
+map_dfr(c(0, .5, .8, .95), \(r) { b <- replicate(500, one_se(r))
+  tibble(r12 = r, mean_slope = mean(b), sd_of_slopes = sd(b)) }) %>%
+    round(2)
+```
+
+On average, still right. But any one study could be way off.
+
+## Multicollinearity {.smaller}
+
+That's the name for predictors that are highly related to each other. How much of $X_1$ do the other predictors already know?
+
+$$\text{Tolerance} = 1-R^2_{12} \qquad \text{VIF} = \frac{1}{\text{Tolerance}}$$
+
+```{r}
+car::vif(mr.model)
+1 / (1 - cor(stress.data$Support, stress.data$Anxiety)^2)       # by hand
+```
+
+-   VIF greater than 5 or 10 (depending on who you ask) indicates a problem
+-   It can be hard to detect: X1 may not be strongly correlated with X2, X3, or X4, but the three together predict X1
+-   What to do: more people, fewer variables, or combine them into one better measure
+
+## Check yourself
+
+You predict happiness from income and from wealth, which correlate .9. Neither slope is significant, but the omnibus *F* is huge.
+
+1.  How can that be?
+2.  Does it mean money doesn't matter?
+
+::: fragment
+**Answers.** (1) Each slope asks what one adds *beyond the other*, and there's little left to add, so both standard errors are big. (2) No. Together they predict happiness well. The model just can't tell which one deserves the credit.
+:::
+
+## Part 4: Which model do we want? {.center}
+
+## Which variables to include
+
+-   Your goal should be to match the population model (theoretically)
+-   Junk variables don't bias the other slopes, but they use up residual degrees of freedom and can increase standard errors
+-   **Leaving out** the wrong variable can bias them (ice cream!)
+-   So can **putting in** the wrong variable. That's the causal models lecture.
+
+## Hierarchical regression / model comparison {.smaller}
+
+-   Calculate several models. Each predictor (or set) is assessed in terms of what it adds at the time it is entered
+-   Order is dependent on an *a priori* hypothesis
+
+```{r}
+m.1 <- lm(Stress ~ Support, data = stress.data)
+m.2 <- lm(Stress ~ Support + Anxiety, data = stress.data)
+anova(m.1, m.2)
+c(R2_m1 = summary(m.1)$r.squared, R2_m2 = summary(m.2)$r.squared) %>% round(3)
+```
+
+------------------------------------------------------------------------
+
+![](Slide9.jpeg){.r-stretch}
+
+## R-square change
+
+$$F(p_{new}, N - 1 - p_{all}) = \frac {R_{m.2}^2- R_{m.1}^2} {1-R_{m.2}^2} \left(\frac {N-1-p_{all}}{p_{new}}\right)$$
+
+One new predictor: *F* for the change is the *t* for that predictor, squared
+
+```{r}
+c(F_change = anova(m.1, m.2)$F[2], t_squared = tidy(m.2)$statistic[3]^2)
+```
+
+## All the questions, one printout {.smaller}
+
+```{r}
+nhanes <- read.csv("nhanes_small.csv")
+summary(lm(Weight ~ Age + Poverty, data = nhanes))
+```
+
+**What does it say?** All three coefficients, in sentences (kilograms). **How far off?** What would sigma have to be for you to call it good? **How sure?** Which slopes are clearly not zero?
+
+## Summary
+
+-   Each slope is now "holding the others constant": what that X adds beyond the rest
+-   You can do it by hand: regress the others out of both, then relate what's left
+-   $R^2$ goes up even with junk. Overlapping predictors make standard errors bigger.
+-   To choose between models, compare them. To choose variables, you need a theory.
+
+**Next time:** what if the slope of X *depends on* another predictor?
+
+## Words from today {.smaller}
+
+| Word | In plain English |
+|---|---|
+| Partial slope | the change in Y for one unit of X, comparing people who are the same on the other Xs |
+| Adjusted $R^2$ | $R^2$ with a penalty for every predictor you add |
+| Multicollinearity | predictors that overlap so much the model can't separate them |
+| VIF | how much that overlap inflates a slope's variance |
+| Hierarchical regression | adding predictors in steps, and testing what each step adds |
+
+## The four basics on one slide {.smaller}
+
+| The question | Number | Say it like this |
+|---|---|---|
+| What does it say? | $b_0$, $b_1$ | "One more ... goes with ... more, holding ... constant" |
+| Where do they come from? | least squares | "The line (or plane) with the smallest squared misses" |
+| How far off? | sigma, $R^2$ | "Typically off by ...", "explains ...% of the variance" |
+| How sure? | SE, CI, *t*, *p* | "If we did it again, the slope would move by about ..." |
+| Better than another model? | *F* | "Adding ... improves the model" |
+
+: {tbl-colwidths="[30,17,53]"}
+
+[The full guide](basics-guide.qmd)
+
+## Your turn
+
+Build the ice cream world again, but let ice cream **really** cause drownings with a slope of .3.
+
+1.  What does the model without heat say? With heat?
+2.  Now measure heat badly: use `heat + rnorm(n)` in the model instead. Does "controlling for heat" still work?

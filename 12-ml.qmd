@@ -13,6 +13,15 @@ execute:
 editor: source
 ---
 
+## Today
+
+**The question: will your model work on people it has never met?**
+
+1.  Overfitting: learning the noise
+2.  Bias and variance
+3.  Cross-validation: testing on new people without collecting any
+4.  Regularization: making slopes pay to be big
+
 ## Explanation vs. prediction {.smaller}
 
 ```{r}
@@ -344,6 +353,13 @@ Same idea three times: a little bias, a lot less variance
 -   And don't sneak them back in: running `lm` on what LASSO picked and reading the *p*-values is the same mistake as peeking
 
 At WashU: ML classes in the CS department; Wouter Kool for reinforcement learning; ACCSN with Dennis Barbour and myself for high level discussions on these topics; Poli Sci for dealing with categorical outcomes
+
+## Summary
+
+-   A model always looks best on the data it was fit to
+-   Judge it on people it hasn't seen: hold some out, or cross-validate
+-   A little bias can buy a lot less variance
+-   Every choice that uses the data goes **inside** the cross-validation
 
 ## Your turn
 

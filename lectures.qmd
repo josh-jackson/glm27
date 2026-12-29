@@ -3,36 +3,52 @@ title: "Lectures"
 editor: source
 ---
 
-1.  [What are models?](1-intro.qmd)
+Every lecture answers one question. Dates are in the [syllabus](syllabus.qmd#schedule).
 
-2.  [GLM basics](2-Basics.qmd)
+### GLM basics
 
-3.  [GLM basics II](3-Basics.qmd)
+The most important unit. Everything later asks these same questions of a bigger model. Keep [**GLM basics on one page**](basics-guide.qmd) open while you work.
 
-4.  [GLM basics III](4-Basics.qmd)
+1.  [What are models?](1-intro.qmd): What is a model, and how will we learn about them?
 
-5.  [Interactions](5-interact.qmd)
+2.  [One model, many tests](2-Basics.qmd): What does the model say?
 
-6.  [Interactions II](6-interact.qmd)
+3.  [Finding the best line](3-Basics.qmd): Where do the numbers come from?
 
-7.  [Review](review.qmd)
+4.  [How good is the model?](4-Basics.qmd): How far off are we, and how sure are we?
 
-8.  [Diagnostics](diagnostics.qmd)
+5.  [More than one predictor](multiple.qmd): What does "holding constant" mean?
 
-9.  [Causal models](causal.qmd)
+### Interactions
 
-10. [p-values](pvalues.qmd)
+6.  [Interactions](5-interact.qmd): What if the slope depends on something else?
 
-11. [Resampling: bootstrapping and permutation](resampling.qmd)
+7.  [Interactions II: groups, curves, and factorial designs](6-interact.qmd): What does "it depends" look like?
 
-12. [Power and polynomials](power.qmd)
+8.  [Review](review.qmd): Can you tell what world the data came from?
 
-13. [Structural equation modeling](8-sem.qmd)
+### Can you trust it?
 
-14. [Multilevel models](7-mlm.qmd)
+9.  [Diagnostics](diagnostics.qmd): When can you trust the model?
 
-15. [Logistic regression](9-logistic.qmd)
+10. [Causal models](causal.qmd): Which variables belong in it?
 
-16. [Bayes](10-bayes.qmd)
+### Inference
 
-17. [Machine learning](12-ml.qmd)
+11. [p-values](pvalues.qmd): What does *p* < .05 tell you?
+
+12. [False positives, power, and replication](power.qmd): Why don't studies replicate?
+
+13. [Resampling: bootstrapping and permutation](resampling.qmd): What if you don't have a formula?
+
+### Bigger models
+
+14. [Logistic regression](9-logistic.qmd): What if Y is yes or no?
+
+15. [Structural equation modeling](8-sem.qmd): What if you can't measure the thing you care about?
+
+16. [Multilevel models](7-mlm.qmd): What if observations come in bunches?
+
+17. [Bayes](10-bayes.qmd): What if we could say how likely each answer is?
+
+18. [Machine learning](12-ml.qmd): Will it work on people it has never met?

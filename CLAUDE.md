@@ -7,6 +7,7 @@ Quarto website: lectures are revealjs decks with live R code, homework are Quart
 ## Layout
 - `_quarto.yml` (navbar: Home, Lectures, Homework, Syllabus; lux theme). `index.qmd`, `lectures.qmd`, `homework.qmd`, `syllabus.qmd` (a normal page; its schedule must match `lectures.qmd`, `homework.qmd` and the quiz dates).
 - Lectures: file numbers do NOT match teaching order; `lectures.qmd` has the order. Every deck is linked.
+- **GLM basics** (`1-intro`, `2-Basics`, `3-Basics`, `4-Basics`, `multiple`) are the most important unit and heavily scaffolded: one question per deck, a "Where we are" map, numbered parts, "Check yourself" slides with answers, a word list, and the same sleep-and-mood world (`mood = 20 + 5 * sleep + e`). `basics-guide.qmd` is the one-page reference. Keep all of these in step.
 - Homework: `homework.qmd` has the order. `5-hw.qmd` exists but isn't linked.
 - `pvalues.qmd` and `8-sem.qmd` were rebuilt in Dec 2026 from Keynote PDFs; figures in `img/`.
 - Data: CSVs in the top folder, served on the site; decks and homework use local copies, never links to old repos.
@@ -15,7 +16,7 @@ Quarto website: lectures are revealjs decks with live R code, homework are Quart
 - `_site/` is rendered locally and committed; `.github/workflows/publish.yml` uploads it to GitHub Pages on push to main (no build on GitHub).
 
 ## Conventions
-- **Decks teach by simulation.** Pattern: build a world where we choose the truth → fit the model and compare with the truth → repeat it 1,000 times → break it. Simulation code is short and visible; plot code is folded (`#| code-fold: true` on that chunk); each deck ends with "Your turn". Set a seed, and re-check the text against the output after changing a simulation.
+- **Decks teach by simulation.** Pattern: build a world where we choose the truth → fit the model and compare with the truth → repeat it 1,000 times → break it. Simulation code is short and visible; plot code is folded (`#| code-fold: true` on that chunk); each deck opens with the question it answers and ends with a summary and "Your turn". Set a seed, and re-check the text against the output after changing a simulation.
 - tidyverse, broom, lavaan, lme4, brms; avoid deprecated functions.
 - Deck front matter: `scrollable: true`; long slides get `{.smaller}`. Don't turn on global `code-fold`.
 - Tone: conversational, a bit irreverent. Keep it.

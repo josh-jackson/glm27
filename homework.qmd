@@ -2,6 +2,8 @@
 title: "Homework"
 ---
 
+Stuck on a regression question? Start with [GLM basics on one page](basics-guide.qmd).
+
 -   [R Refresher](R-Refresher.qmd)
 
 -   [HW #2](2-hw.qmd)
@@ -18,10 +20,10 @@ title: "Homework"
 
 -   [HW: Resampling](10-hw.qmd)
 
--   [HW #6/7: MLM](mlm-hw.qmd)
+-   [HW #6: Logistic regression](glm-hw.qmd)
 
--   [HW #8: SEM](sem-hw.qmd)
+-   [HW #7: SEM](sem-hw.qmd)
 
--   [HW #9: Logistic regression](glm-hw.qmd)
+-   [HW #8: MLM](mlm-hw.qmd)
 
--   [HW #10: Bayes and machine learning](bayes_ml_hw.qmd)
+-   [HW #9: Bayes and machine learning](bayes_ml_hw.qmd)

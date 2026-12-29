@@ -31,6 +31,8 @@ Clinical diagnosis, disease, experiences (yes/no), correct/incorrect
 
 ## Learning goals
 
+**The question: what if Y is yes or no?**
+
 1.  WTF is logistic regression. When to use it?
 2.  WTF is the generalized linear model. When to use it?
 3.  WTF is maximum likelihood estimation
@@ -380,14 +382,14 @@ coef(glm(drinks ~ stress, family = poisson))
 
 Each unit of stress multiplies the expected number of drinks by $e^{.4}$ = 1.49. Find your DGP, pick your family, and everything else is what you already know.
 
-## All together now {.smaller}
+## Summary {.smaller}
 
 -   Our DV is dichotomous. We can use categorical or continuous predictors, and write the equation in roughly the same way
 -   OLS gives us impossible values, so we bend the line with a link function
 -   We use maximum likelihood to find the coefficients
 -   We convert to odds and/or probabilities so humans can understand it
 
-**Your turn**
+## Your turn
 
 1.  Add a second predictor to the passing world (say, went to review session: 0/1) and recover its odds ratio
 2.  Add an interaction. Look at it in log odds and in probabilities. Same story?

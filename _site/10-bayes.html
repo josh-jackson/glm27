@@ -205,6 +205,15 @@
 </div>
 
 </section>
+<section id="today" class="slide level2 scrollable">
+<h2>Today</h2>
+<p><strong>The question: what if we could say how likely each answer is?</strong></p>
+<ol type="1">
+<li>A different way to estimate the same models</li>
+<li>Results as a whole distribution, not one number</li>
+<li>Adding what we already know (priors)</li>
+</ol>
+</section>
 <section id="reassurance" class="slide level2">
 <h2>Reassurance</h2>
 <ul>
@@ -754,6 +763,15 @@ parent.c      0.65      0.04  0.57  0.73</code></pre>
 <li class="fragment">Technically we don’t have <em>p</em>-values, but Bayesian has analogues. Technically there isn’t NHST (because no null distribution to create sampling distribution) but you can easily do it.</li>
 <li class="fragment">Why don’t we do this already? Isn’t frequentist better? Historical accident due to computation limitations</li>
 <li class="fragment">Bayes Factors. Mostly garbage (imho) as they can be easily manipulated. But they have their place. BFs =/= Bayesian.</li>
+</ul>
+</section>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<ul>
+<li>Same models, different algorithm</li>
+<li>You get a whole distribution of believable values, so you can ask it anything</li>
+<li>Prior × likelihood = posterior (after rescaling). With lots of data, the prior hardly matters.</li>
+<li>Check your priors by simulating from them, and check that the chains agree</li>
 </ul>
 </section>
 <section id="your-turn" class="slide level2 scrollable">

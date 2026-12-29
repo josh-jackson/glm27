@@ -22,7 +22,7 @@ Run a model to test the question:
 
 -   Is this a good model? How do you know?
 
--   Using the output, write the formal equation (see "Regression equation" in the [GLM basics](2-Basics.qmd) slides if confused)
+-   Using the output, write the formal equation (see "The recipe, written two ways" in the [One model, many tests](2-Basics.qmd) slides if confused)
 
 -   Interpret the intercept and the regression coefficient
 

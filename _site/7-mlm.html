@@ -205,6 +205,18 @@
 </div>
 
 </section>
+<section id="today" class="slide level2 scrollable">
+<h2>Today</h2>
+<p><strong>The question: what if your observations come in bunches?</strong></p>
+<ol type="1">
+<li>Why ignoring the bunches gets you in trouble</li>
+<li>Regressions within regressions: everyone gets their own line</li>
+<li>Fixed effects (the average person) and random effects (how much people differ)</li>
+<li>Shrinkage: borrowing information from everyone else</li>
+<li>Reading <code>lmer</code> output</li>
+</ol>
+<p>The crash test said dependent observations were bad news. This is the fix.</p>
+</section>
 <section id="section" class="slide level2">
 <h2></h2>
 <img data-src="chelsea.jpeg" class="r-stretch">
@@ -342,7 +354,7 @@
     596.0     115.0      96.9      85.8 </code></pre>
 </div>
 </div>
-<p><strong>All at once:</strong></p>
+<p><strong>All at once</strong> (<code>lmer</code> uses a version of maximum likelihood):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lmer</span>(rt <span class="sc">~</span> incongruent <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> incongruent <span class="sc">|</span> id), <span class="at">data =</span> stroop)</span>
 <span id="cb9-2"><a aria-label="2"></a><span class="fu">round</span>(<span class="fu">fixef</span>(fit), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -731,6 +743,16 @@ steps.pmd:steps.pm   -0.010      0.016  -0.653</code></pre>
 <li>You already know how to read this: it’s an interaction</li>
 <li>Does the effect of a good walking <em>day</em> depend on whether you’re a walking <em>person</em>?</li>
 <li>In level 2 terms: can <code>steps.pm</code> explain why people have different slopes?</li>
+</ul>
+</section>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<ul>
+<li>More than one observation per person? Use a multilevel model.</li>
+<li>Fixed effects describe the average person. Random effects describe how much people differ.</li>
+<li>Partial pooling pulls people with little or noisy data toward the average</li>
+<li>Within-person and between-person questions are different questions. Use person means and deviations from them.</li>
+<li>It’s still regression, down to the cross-level interaction</li>
 </ul>
 </section>
 <section id="your-turn" class="slide level2 scrollable">

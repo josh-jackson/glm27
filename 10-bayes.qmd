@@ -13,6 +13,14 @@ execute:
 editor: source
 ---
 
+## Today
+
+**The question: what if we could say how likely each answer is?**
+
+1.  A different way to estimate the same models
+2.  Results as a whole distribution, not one number
+3.  Adding what we already know (priors)
+
 ## Reassurance
 
 ```{r}
@@ -410,6 +418,13 @@ qbeta is a shortcut that works for coins: the exact version of "keep the guesses
 -   Why don't we do this already? Isn't frequentist better? Historical accident due to computation limitations
 -   Bayes Factors. Mostly garbage (imho) as they can be easily manipulated. But they have their place. BFs =/= Bayesian.
 :::
+
+## Summary
+
+-   Same models, different algorithm
+-   You get a whole distribution of believable values, so you can ask it anything
+-   Prior × likelihood = posterior (after rescaling). With lots of data, the prior hardly matters.
+-   Check your priors by simulating from them, and check that the chains agree
 
 ## Your turn
 

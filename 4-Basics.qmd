@@ -1,5 +1,6 @@
 ---
-title: "GLM basics III"
+title: "How good is the model?"
+subtitle: "GLM basics 3: How far off are we, and how sure are we?"
 format:
   revealjs:
     slide-number: true
@@ -13,7 +14,7 @@ execute:
 editor: source
 ---
 
-## Statistical inference
+## Where we are {.smaller}
 
 ```{r}
 #| include: false
@@ -24,13 +25,59 @@ galton.data <- psychTools::galton
 fit.1 <- lm(child ~ parent, data = galton.data)
 ```
 
--   The way the world is = our model + error
--   How good is our model? Does it "fit" the data well?
--   To find out, take all the variability in our outcome and split it into two parts: what our model explains, and what it doesn't
+| | The question | The big idea |
+|---|---|---|
+| 1 ✓ | What does the model say? | Turn $b_0$ and $b_1$ into a sentence |
+| 2 ✓ | Where do the numbers come from? | The best line has the smallest squared misses |
+| **3. Today** | **How good is the model?** | **How far off are we, and how sure are we?** |
+| 4 | What if there's more than one predictor? | "Holding the others constant" |
 
-**Part 1:** how good is the model? **Part 2:** more than one predictor
+: {tbl-colwidths="[12,42,46]"}
 
-## Partitioning variation
+**Warm-up.** `lm()` gives you the best line for your data. Name two reasons you still might not trust it.
+
+::: fragment
+The points could be far from the line (**how far off**). A new sample could give a different line (**how sure**). Those are different problems, and they have different numbers.
+:::
+
+## Today {.smaller}
+
+**The question: how good is the model?** It splits in two, plus a payoff.
+
+| Part | Question | It's about | Look at |
+|---|---|---|---|
+| 1 | How far off are we? | **people** around the line | sigma, $R^2$ |
+| 2 | How sure are we? | **the line** itself | SE, confidence interval, *t*, *F* |
+| 3 | What will the next person do? | both at once | prediction band |
+
+: {tbl-colwidths="[8,34,26,32]"}
+
+By the end you can read every line of `summary(lm())`, and say which part of the question each number answers.
+
+## Part 1: How far off are we? {.center}
+
+The **people** around the line
+
+## Which one has better fit? {.smaller}
+
+Both nap worlds have the same $b_0$ and $b_1$: a mean of 55, and a nap adds 8. What differs in the code?
+
+```{r}
+#| fig-height: 2.9
+set.seed(16)
+nap_world <- function(sigma) tibble(sigma, nap = rep(0:1, each = 100),
+                                    mood = 55 + 8 * nap + rnorm(200, 0, sigma))
+bind_rows(nap_world(4), nap_world(12)) %>%
+  ggplot(aes(factor(nap), mood)) + geom_violin() + geom_boxplot(width = .3) +
+  geom_jitter(width = .1, alpha = .3) +
+  facet_wrap(~sigma, labeller = label_both) + labs(x = "Nap")
+```
+
+In which world is knowing about the nap more useful for guessing someone's mood?
+
+## Two pieces of every score
+
+How far is each person from the mean? Split that distance in two: the part the model explains, and the part it doesn't.
 
 $$\sum (Y - \bar{Y})^2 = \sum (\hat{Y} -\bar{Y})^2 + \sum(Y - \hat{Y})^2$$
 
@@ -38,7 +85,7 @@ $$SS_{Y} = SS_{\text{Model}} + SS_{\text{Residual}}$$
 
 If X tells us nothing ( $r = 0$ ), our best guess for everyone is the mean: $\hat{Y} = \bar{Y}$, and $SS_{Model} = 0$
 
-## Partitioning one point
+## See it for one person
 
 ```{r}
 #| fig-height: 3.7
@@ -53,11 +100,11 @@ ggplot(f, aes(x, y)) + geom_point(size = 3) + geom_smooth(method = lm, se = FALS
 
 Blue: how far the model moved us from the mean. Red: how far we still are. (Horizontal line = mean of Y.)
 
-## Coefficient of determination
+## $R^2$: the share we explain
 
 $$\frac{SS_{Model}}{SS_{Y}} = R^2$$
 
-Proportion of variance in Y that is explained by the model. $\sqrt{R^2} = R$ is the correlation between $\hat{Y}$ and $Y$.
+Proportion of variance in Y that is explained by the model (with groups, you may know it as eta squared). $\sqrt{R^2} = R$ is the correlation between $\hat{Y}$ and $Y$.
 
 ```{r}
 g  <- augment(fit.1)
@@ -68,7 +115,7 @@ c(SSY = SSY, sum = SSmodel + SSresid, R2 = SSmodel / SSY,
   r_squared = cor(g$child, g$.fitted)^2) %>% round(3)
 ```
 
-## Sigma {.smaller}
+## Sigma: the size of a typical miss {.smaller}
 
 $$\hat{\sigma} = \sqrt{\frac{SS_{\text{Residual}}}{df_{\text{Residual}}}} = \sqrt{\frac{\Sigma(Y_i -\hat{Y_i})^2}{N-2}}$$
 
@@ -97,38 +144,38 @@ rowMeans(replicate(5000, one_mse()))   # the truth is 10^2 = 100
 
 The line was drawn to fit *these* points, so residuals come out too small. Dividing by *N* - 2 fixes it. We "spent" two numbers: an intercept and a slope.
 
-## Why do we care about sigma? {.smaller}
+## Turn sigma up {.smaller}
 
-Our data-generating process: $Y_{i} \sim \mathcal{N}(\mu_i,\,\sigma)$
-
-$\mu$ gets all the focus, but $\sigma$ is just as important. Keep $\mu_i = .5 + .55x_i$, change only $\sigma$:
+$b_0$ and $b_1$ get all the focus, but $\sigma$ is part of the recipe too. Same sleep world, change only $\sigma$:
 
 ```{r}
 set.seed(1234)
-world <- function(sigma, n = 500) {
-  tibble(sigma, x = rnorm(n), y = .5 + .55 * x + rnorm(n, 0, sigma))
+sleep_world <- function(sigma, n = 500) {
+  tibble(sigma, sleep = rnorm(n, 7, 1.2), mood = 20 + 5 * sleep + rnorm(n, 0, sigma))
 }
-worlds <- map_dfr(c(.5, 1, 2), world)
+worlds <- map_dfr(c(3, 10, 20), sleep_world)
 ```
 
 ```{r}
 #| code-fold: true
 #| fig-width: 12
-#| fig-height: 3.5
-ggplot(worlds, aes(x, y)) + geom_point(alpha = .4) + geom_smooth(method = lm) + facet_wrap(~sigma, labeller = label_both)
+#| fig-height: 3.2
+ggplot(worlds, aes(sleep, mood)) + geom_point(alpha = .4) + geom_smooth(method = lm) + facet_wrap(~sigma, labeller = label_both)
 ```
 
-## Same truth, different sigma
+Which one would you rather have data from?
+
+## What did sigma change?
 
 ```{r}
 worlds %>% group_by(sigma) %>%
-  group_modify(\(d, k) { m <- lm(y ~ x, d)
-    tibble(slope = coef(m)[2], se = tidy(m)$std.error[2],
-           sigma_hat = summary(m)$sigma, R2 = glance(m)$r.squared) }) %>%
-  mutate(across(everything(), \(v) round(v, 3)))
+  group_modify(\(d, k) { m <- lm(mood ~ sleep, d)
+    tibble(slope = coef(m)[2], sigma_hat = summary(m)$sigma,
+           R2 = glance(m)$r.squared) }) %>%
+  mutate(across(everything(), \(v) round(v, 2)))
 ```
 
-What did sigma do to the slope? To its standard error? To $R^2$?
+What did sigma do to the slope? To $R^2$?
 
 ## $R^2$ can be tricky
 
@@ -146,7 +193,139 @@ round(rbind(narrow = spread(.5), wide = spread(3)), 2)
 -   $R^2$ and sigma are two sides of the same coin; one is standardized, one is in original units
 -   What does this mean for a study of only top students?
 
-## The omnibus test {.smaller}
+## Check yourself
+
+A model of exam scores (0 to 100) has $R^2$ = .30 and sigma = 8.
+
+1.  Say each number in a sentence
+2.  A friend says, "$R^2$ is only .30, so the slope must be small." Right?
+
+::: fragment
+**Answers.** (1) The model accounts for 30% of the variance in exam scores. Its predictions are typically off by about 8 points. (2) No. $R^2$ also depends on sigma and on how spread out X is.
+:::
+
+## Part 2: How sure are we? {.center}
+
+The **line** itself
+
+## If we did it again
+
+-   Our coefficients are "best guesses" at some population parameter we want to make inferences about
+-   If we ran the study again, we'd get a different guess
+-   How different? That is what the **standard error** tells us
+
+Usually we can't run the study again. In our own world, we can.
+
+## Repeat it: 1,000 studies
+
+```{r}
+set.seed(11)
+one_slope <- function(n = 50) {
+  sleep <- rnorm(n, 7, 1.2)
+  mood  <- 20 + 5 * sleep + rnorm(n, 0, 10)     # the true slope is 5
+  coef(lm(mood ~ sleep))[[2]]
+}
+one_slope(); one_slope(); one_slope()    # three studies, three answers
+slopes <- replicate(1000, one_slope())
+```
+
+## The sampling distribution {.smaller}
+
+```{r}
+#| fig-height: 4.3
+#| code-fold: true
+ggplot(tibble(slopes), aes(slopes)) + geom_histogram(bins = 40, fill = "grey60", colour = "white") +
+  geom_vline(xintercept = 5, colour = "red", linewidth = 1) +
+  labs(x = "Estimated slope, 1,000 studies")
+```
+
+Every dot in the earlier plots was a **person**. Here, every bar is made of **studies** we *could have* run. The red line is the truth.
+
+## The standard error is the SD of that histogram {.smaller}
+
+```{r}
+sd(slopes)                    # spread of 1,000 studies
+```
+
+Now run **one** study and look at what `lm()` reports:
+
+```{r}
+set.seed(4)
+one <- tibble(sleep = rnorm(50, 7, 1.2),
+              mood = 20 + 5 * sleep + rnorm(50, 0, 10))
+tidy(lm(mood ~ sleep, one)) %>% select(term, estimate, std.error)
+```
+
+From one sample, `std.error` is a guess at how much the slope would bounce around if we did it all again
+
+## What makes it smaller? More people {.smaller}
+
+```{r}
+#| fig-height: 3.6
+#| code-fold: true
+set.seed(12)
+map_dfr(c(10, 50, 200, 800), \(n) tibble(n, slope = replicate(500, one_slope(n)))) %>%
+  ggplot(aes(slope)) + geom_histogram(bins = 60, fill = "grey60") + geom_vline(xintercept = 5) + geom_vline(xintercept = 0, linetype = 2) +
+  facet_wrap(~n, ncol = 1, labeller = label_both)
+```
+
+Solid line = the truth. Dashed line = zero. With which sample sizes might we miss the effect?
+
+Smaller sigma and more spread-out Xs also shrink it: $se_{b} = \frac{\hat\sigma}{s_{X}\sqrt{n-1}}$
+
+## Sigma is not the standard error {.smaller}
+
+These two get mixed up more than anything else in this class.
+
+| | Sigma | Standard error |
+|---|---|---|
+| Is the spread of | **people** around the line | **slopes** across studies |
+| Answers | How far off are we? | How sure are we? |
+| With more people | stays about the same | gets smaller |
+
+```{r}
+set.seed(19)
+map_dfr(c(50, 500, 5000), \(n) { m <- lm(mood ~ sleep, sleep_world(sigma = 10, n))
+  tibble(n, sigma_hat = summary(m)$sigma, std.error = tidy(m)$std.error[2]) }) %>%
+  mutate(across(everything(), \(v) round(v, 2)))
+```
+
+## Confidence intervals {.smaller}
+
+Estimate plus or minus $t_{critical}$ \* se (about 1.96\*se in large samples)
+
+What does "95%" promise? Run 100 studies where the true slope is 5:
+
+```{r}
+set.seed(31)
+one_ci <- function(i) {
+  tidy(lm(mood ~ sleep, sleep_world(sigma = 10, n = 50)), conf.int = TRUE)[2, ] %>%
+    mutate(study = i, hit = conf.low < 5 & conf.high > 5) }
+cis <- map_dfr(1:100, one_ci)
+```
+
+```{r}
+#| code-fold: true
+#| fig-height: 3.1
+ggplot(cis, aes(study, estimate, ymin = conf.low, ymax = conf.high, colour = hit)) + geom_pointrange(size = .2) +
+  geom_hline(yintercept = 5) + scale_colour_manual(values = c("red", "grey50"), guide = "none") +
+  labs(y = "Slope", title = paste(sum(cis$hit), "of 100 intervals contain the truth"))
+```
+
+## Is the slope different from zero? {.smaller}
+
+$$H_{0}: \beta_{1}= 0 \qquad t = \frac{\text{signal}}{\text{noise}} = \frac{b_{1}}{se_{b}} \qquad df = n - 2$$
+
+-   Signal: the estimate. Noise: the standard error.
+-   Per convention, about 2 SEs or more away from 0 is "significantly different from zero"
+
+With one predictor, these are all the same question:
+
+-   Does X provide any predictive information?
+-   Is the regression line flat?
+-   Are X and Y correlated?
+
+## The omnibus test: is the whole model better than nothing? {.smaller}
 
 Does the model give a better fit than a model with no predictors?
 
@@ -181,7 +360,7 @@ ggplot(tibble(null_F), aes(null_F)) + geom_histogram(aes(y = after_stat(density)
 
 The red curve is the *F* distribution. It's just what happens when nothing is going on.
 
-## This is truly a question of model comparisons! {.smaller}
+## Every test is a comparison of two models {.smaller}
 
 -   Every model you report implies that you are favoring that model over an alternative model, typically the null
 
@@ -193,39 +372,18 @@ anova(fit.0, fit.1)
 
 Same *F*. A model embodies your hypothesis! The ultimate goal is two models that represent two equally plausible theories.
 
-## Test of the regression coefficient
+## Check yourself
 
-$$H_{0}: \beta_{1}= 0 \qquad t(n-2) = \frac{b_{1}}{se_{b}} \qquad se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-r_{xy}^2}{n-2}}}$$
+1.  A slope is 3.0 with a standard error of 1.0. About where is the 95% confidence interval? Is the slope significantly different from 0?
+2.  We run the same study with 10 times as many people. What happens to sigma? To the standard error?
 
-These are all the same question right now:
+::: fragment
+**Answers.** (1) About 1 to 5. Yes: it's 3 SEs from zero, and the interval leaves zero out. (2) Sigma stays about the same (people are as different as ever). The standard error gets smaller (we're surer about the line).
+:::
 
--   Does X provide any predictive information?
--   Is the average value the best guess (i.e., is $\bar{Y}$ equal to $\hat{Y}$)?
--   Is the regression line flat? Are X and Y correlated?
+## Part 3: What will the next person do? {.center}
 
-The formula says the SE shrinks when... what? Check it against the last few simulations.
-
-## Confidence intervals {.smaller}
-
-Estimate plus or minus $t_{critical}$ \* se (about 1.96\*se in large samples)
-
-What does "95%" promise? Run 100 studies where the true slope is .5:
-
-```{r}
-set.seed(31)
-one_ci <- function(i) { x <- rnorm(40); y <- .5 * x + rnorm(40)
-  tidy(lm(y ~ x), conf.int = TRUE)[2, ] %>%
-    mutate(study = i, hit = conf.low < .5 & conf.high > .5) }
-cis <- map_dfr(1:100, one_ci)
-```
-
-```{r}
-#| code-fold: true
-#| fig-height: 3.1
-ggplot(cis, aes(study, estimate, ymin = conf.low, ymax = conf.high, colour = hit)) + geom_pointrange(size = .2) +
-  geom_hline(yintercept = .5) + scale_colour_manual(values = c("red", "grey50"), guide = "none") +
-  labs(y = "Slope", title = paste(sum(cis$hit), "of 100 intervals contain the truth"))
-```
+The **line** and the **people** at once
 
 ## Confidence bands: where could the line be? {.smaller}
 
@@ -281,220 +439,46 @@ cbind(galton.data, predict(fit.1, interval = "prediction")) %>% ggplot(aes(paren
   geom_ribbon(aes(ymin = lwr, ymax = upr), fill = "blue", alpha = .15) + geom_smooth(method = lm)
 ```
 
-## Can you...
-
--   get an individual's predicted score & residual from an equation?
--   take the output from `R` and write a regression equation?
--   tell me if you have a "good" model?
--   say what a confidence band and a prediction band each promise?
-
-## Part 2: more than one predictor {.center}
-
-## Multiple regression
-
-$$\large \hat{Y} = b_0 + b_1X_1 + b_2X_2 + \dots+b_kX_k$$
-
--   Intercept is the value of $Y$ when all predictors = 0
--   Regression coefficients are "partial" regression coefficients: the predicted change in $Y$ for a 1 unit change in $X$, *holding all other predictors constant*
-
-What does "holding constant" do? Let's build a world where we need it.
-
-## Build it: the ice cream problem {.smaller}
-
-Hot days sell ice cream **and** send people into the water. Ice cream does nothing to drownings.
+## The printout, decoded {.smaller}
 
 ```{r}
-set.seed(99)
-n         <- 1000
-heat      <- rnorm(n)
-ice_cream <- .7 * heat + rnorm(n, 0, .7)
-drownings <- .6 * heat + 0 * ice_cream + rnorm(n, 0, .8)     # the truth: 0
+#| echo: false
+o <- capture.output(summary(fit.1))
+o <- o[9:length(o)]
+cat(o[!grepl("^---|^Signif", o)], sep = "\n")
 ```
 
-```{r}
-round(coef(lm(drownings ~ ice_cream)), 2)
-round(coef(lm(drownings ~ ice_cream + heat)), 2)
-```
+| Number | Part of the question |
+|---|---|
+| `Estimate` | What does the model say? (class 1) |
+| `Residual standard error`, `R-squared` | How far off are we? |
+| `Std. Error`, `t value`, *p* | How sure are we about this slope? |
+| `F-statistic` | Is the whole model better than no model? |
 
-With heat in the model, the ice cream slope goes to about 0: the truth we built in. Among days that are *equally hot*, ice cream tells us nothing.
+## Summary
 
-## "Controlling for"
+-   **How far off?** Sigma (in units of Y) and $R^2$ (as a proportion). About people.
+-   **How sure?** The standard error, and everything built on it: *t*, *p*, confidence intervals. About the line.
+-   More people make you surer. They don't make people easier to predict.
+-   A test compares two models: one with X, and one without
 
-![](control.gif){.r-stretch}
+**Next time:** the same questions, with more than one predictor.
 
-Taken from [\@nickchk](https://twitter.com/nickchk/status/1068215492458905600)
+## Words from today {.smaller}
 
-## Do it by hand {.smaller}
-
-1.  Create a measure of $X_1$ that is independent of $X_2$
-2.  Create a measure of $Y$ that is independent of $X_2$
-3.  Relate the new measures
-
-```{r}
-# ice cream sales heat can't explain
-ice_left   <- resid(lm(ice_cream ~ heat))
-drown_left <- resid(lm(drownings ~ heat))  # drownings heat can't explain
-
-coef(lm(drown_left ~ ice_left))[2]
-coef(lm(drownings ~ ice_cream + heat))[2]
-```
-
-Identical. That is all "controlling for" means.
-
-## Real data: stress {.smaller}
-
-Is anxiety related to stress? Does it matter whether we account for social support?
-
-```{r}
-stress.data <- read.csv("stress.csv")
-mr.model <- lm(Stress ~ Support + Anxiety, data = stress.data)
-tidy(lm(Stress ~ Support, data = stress.data))
-tidy(mr.model)
-```
-
-What happened to the Support slope? Why?
-
-## Now the line is a plane
-
-```{r}
-#| code-fold: true
-sheet <- function(m, x, z, ...) {      # draw a fitted model as a surface
-  d <- model.frame(m); a <- seq(min(d[[x]]), max(d[[x]]), length.out = 20); b <- seq(min(d[[z]]), max(d[[z]]), length.out = 20)
-  y <- outer(a, b, \(p, q) predict(m, setNames(data.frame(p, q), c(x, z))))
-  par(mar = c(1, 1, 0, 0)); persp(a, b, y, theta = 40, phi = 20, col = "lightblue", xlab = x, ylab = z, zlab = names(d)[1], ticktype = "detailed", ...)
-}
-sheet(mr.model, "Support", "Anxiety")
-```
-
-::: notes
-If a univariate regression is estimating the best-fit line, what is this estimating?
-:::
-
-## Where do the numbers come from? {.smaller}
-
-Same as before: OLS minimizes $\sum (Y-\hat{Y})^2$
-
-$$b_{1}^* = \frac{r_{Y1}-r_{Y2}r_{12}}{1-r_{12}^2} \qquad b_{2}^* = \frac{r_{Y2}-r_{Y1}r_{12}}{1-r_{12}^2} \qquad b_{1} = b_{1}^*\frac{s_{Y}}{s_{X1}}$$
-
-```{r}
-r <- cor(stress.data[c("Stress", "Support", "Anxiety")])
-b_star <- (r["Stress", "Support"] - r["Stress", "Anxiety"] * r["Support", "Anxiety"]) /
-  (1 - r["Support", "Anxiety"]^2)
-c(by_hand = b_star * sd(stress.data$Stress) / sd(stress.data$Support),
-  from_lm = coef(mr.model)[["Support"]])
-```
-
-If $r_{12} = 0$, what does $b_1^*$ turn into?
-
-## Multiple correlation, R {.smaller}
-
--   $\hat{Y}$ is a linear combination of Xs
--   $r_{Y\hat{Y}}$ = multiple correlation = R
-
-$$R^2 = {b_{1}^*r_{Y1} + b_{2}^*r_{Y2}}$$
-
-![](Slide7.jpeg){height="330"}
-
-------------------------------------------------------------------------
-
-![](Slide8.jpeg){.r-stretch}
-
-## $R^2$ always goes up {.smaller}
-
-Start with one real predictor. Then add junk: random numbers.
-
-```{r}
-set.seed(13)
-n <- 60; x <- rnorm(n); y <- .5 * x + rnorm(n)
-junk <- replicate(40, rnorm(n))
-r2 <- map_dfr(0:40, \(k) {
-  X <- cbind(x, junk[, seq_len(k)])
-  glance(lm(y ~ X)) %>%
-    transmute(k, `R-squared` = r.squared, Adjusted = adj.r.squared) })
-```
-
-```{r}
-#| code-fold: true
-#| fig-height: 3.1
-r2 %>% pivot_longer(-k) %>% ggplot(aes(k, value, colour = name)) + geom_line(linewidth = 1.2) +
-  labs(x = "Number of junk predictors", y = NULL, colour = NULL)
-```
-
-## Adjusted R-squared
-
-$$R_{A}^2 = 1 - \frac{SS_{res}/(n-p-1)}{SS_{total}/(n-1)} = 1 - (1 -R^2)\frac{n-1}{n-p-1}$$
-
--   Takes into account the number of predictors in your model
--   With 40 junk predictors and 60 people, the regular $R^2$ was `r sub("^0", "", sprintf("%.2f", tail(r2$"R-squared", 1)))`. Would you have been impressed?
-
-## Standard errors with several predictors
-
-$$se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-R_{Y\hat{Y}}^2}{n-p-1}}} \sqrt{\frac {1}{1-R_{i.jkl...p}^2}}$$
-
-What do larger *n*, a larger $R^2$, and more correlated predictors do?
-
-## See it: correlated predictors
-
-Both slopes are really 1. Only the correlation between predictors changes.
-
-```{r}
-set.seed(17)
-one_se <- function(r12, n = 100) {
-  x1 <- rnorm(n); x2 <- r12 * x1 + sqrt(1 - r12^2) * rnorm(n)
-  coef(lm(x1 + x2 + rnorm(n, 0, 3) ~ x1 + x2))[2] }
-map_dfr(c(0, .5, .8, .95), \(r) { b <- replicate(500, one_se(r))
-  tibble(r12 = r, mean_slope = mean(b), sd_of_slopes = sd(b)) }) %>%
-    round(2)
-```
-
-On average, still right. But any one study could be way off.
-
-## Which variables to include
-
--   Your goal should be to match the population model (theoretically)
--   Junk variables don't bias the other slopes, but they use up residual degrees of freedom and can increase standard errors
--   **Leaving out** the wrong variable can bias them (ice cream!)
--   So can **putting in** the wrong variable. That's the causal models lecture.
-
-## Hierarchical regression / model comparison {.smaller}
-
--   Calculate several models. Each predictor (or set) is assessed in terms of what it adds at the time it is entered
--   Order is dependent on an *a priori* hypothesis
-
-```{r}
-m.1 <- lm(Stress ~ Support, data = stress.data)
-m.2 <- lm(Stress ~ Support + Anxiety, data = stress.data)
-anova(m.1, m.2)
-c(R2_m1 = summary(m.1)$r.squared, R2_m2 = summary(m.2)$r.squared) %>% round(3)
-```
-
-------------------------------------------------------------------------
-
-![](Slide9.jpeg){.r-stretch}
-
-## R-square change
-
-$$F(p_{new}, N - 1 - p_{all}) = \frac {R_{m.2}^2- R_{m.1}^2} {1-R_{m.2}^2} \left(\frac {N-1-p_{all}}{p_{new}}\right)$$
-
-One new predictor: *F* for the change is the *t* for that predictor, squared
-
-```{r}
-c(F_change = anova(m.1, m.2)$F[2], t_squared = tidy(m.2)$statistic[3]^2)
-```
-
-## Read this together {.smaller}
-
-```{r}
-nhanes <- read.csv("nhanes_small.csv")
-summary(lm(Weight ~ Age + Poverty, data = nhanes))
-```
-
--   Interpret all coefficients and their significance tests
--   Is it a good model? What would sigma have to be for you to say yes?
+| Word | In plain English |
+|---|---|
+| Sigma (residual standard error) | the size of a typical miss, in units of Y |
+| $R^2$ | the share of the variance in Y that the model explains |
+| Sampling distribution | the answers we'd get if we ran the study over and over |
+| Standard error | the SD of the sampling distribution |
+| Confidence interval | a range built so that 95% of them catch the truth |
+| Omnibus test ( *F* ) | is the whole model better than guessing the mean? |
+| Confidence vs. prediction band | where the *average* is vs. where *one new person* will be |
 
 ## Your turn
 
-Build the ice cream world again, but let ice cream **really** cause drownings with a slope of .3.
-
-1.  What does the model without heat say? With heat?
-2.  Now measure heat badly: use `heat + rnorm(n)` in the model instead. Does "controlling for heat" still work?
+1.  Simulate the sleep world with 30 people. Find sigma, $R^2$, the slope and its standard error in `summary()`.
+2.  Before running it: which of those four will change a lot with 3,000 people?
+3.  Run it. Were you right?
+4.  Now cut the true sigma in half. Same two questions.

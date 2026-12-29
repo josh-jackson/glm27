@@ -1,5 +1,5 @@
 ---
-title: "Homework 10: Bayes and machine learning"
+title: "Homework 9: Bayes and machine learning"
 ---
 
 ## Bayes Section

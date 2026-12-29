@@ -13,6 +13,17 @@ execute:
 editor: source
 ---
 
+## Today
+
+**The question: what if the slope of X depends on something else?**
+
+1.  What an interaction is, in a world we built
+2.  Reading $b_1$, $b_2$, and $b_3$
+3.  Simple slopes: the slope of X at one value of Z
+4.  Centering: choosing what zero means
+
+Same two sentences as in the basics. "Zero" and "holding constant" are about to matter a lot more.
+
 ## What are interactions?
 
 ```{r}
@@ -306,6 +317,15 @@ wrong <- lm(z(Stress) ~ z(Anxiety) + z(Support) + z(Anxiety * Support),
 rbind(right = coef(right), wrong = coef(wrong)) %>%
   `colnames<-`(c("b0", "Anxiety", "Support", "AxS")) %>% round(2)
 ```
+
+## Summary
+
+-   An interaction means the slope of X changes with Z. $b_3$ is how much it changes for one unit of Z.
+-   With an interaction in the model, $b_1$ is the slope of X **when Z is zero**, not "the effect of X"
+-   Centering changes what zero means. It changes $b_1$ and $b_2$, but not $b_3$ and not the predictions.
+-   Plot the simple slopes. Always.
+
+**Next time:** interactions with groups, curves, and factorial designs.
 
 ## Pop Quiz {.smaller}
 

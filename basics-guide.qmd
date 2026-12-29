@@ -1,0 +1,107 @@
+---
+title: "GLM basics on one page"
+subtitle: "Keep this open while you do the homework"
+toc: true
+---
+
+```{=html}
+<style>
+main strong { font-weight: 700; }
+main table td, main table th { padding: .35rem .6rem !important; }
+</style>
+```
+
+```{r}
+#| include: false
+library(tidyverse)
+set.seed(3890)
+sleep <- rnorm(100, mean = 7, sd = 1.2)
+mood  <- 20 + 5 * sleep + rnorm(100, mean = 0, sd = 10)
+```
+
+## The questions
+
+| The question | Where to look | Class |
+|:---|:---|:---|
+| What does the model say? | `Estimate` | [One model, many tests](2-Basics.qmd) |
+| Where do the numbers come from? | least squares, residuals | [Finding the best line](3-Basics.qmd) |
+| How far off are we? | sigma, $R^2$ | [How good is the model?](4-Basics.qmd) |
+| How sure are we? | standard error, confidence interval, *t*, *p*, *F* | [How good is the model?](4-Basics.qmd) |
+| What if there's more than one predictor? | more rows, "holding the others constant" | [More than one predictor](multiple.qmd) |
+
+## The two sentences
+
+Before you write anything, ask: **what does zero mean** for my X, and **what is one unit** of it?
+
+-   **Intercept:** "The predicted **Y** when **every X is zero** is ..."
+-   **Slope:** "For a **one unit** change in **X**, there is a predicted change of ... in **Y**, *holding the other predictors constant*."
+
+| X is | Zero is | One unit is | So the slope is |
+|:---|:---|:---|:---|
+| hours of sleep | no sleep | one more hour | points per hour |
+| hours of sleep, centered | the average night | one more hour | points per hour (same as above) |
+| a group, coded 0 and 1 | the group coded 0 | going from one group to the other | the difference between the means |
+| a group, coded -1 and 1 | halfway between the groups | from the middle to one group | half the difference |
+| a *z*-score | the average person | one SD | Y units per SD |
+
+## The printout
+
+```{r}
+summary(lm(mood ~ sleep))
+```
+
+| On the printout | In plain English | Here |
+|:---|:---|:---|
+| `Estimate` | what the model says | each extra hour of sleep goes with about 5.8 more mood points |
+| `Std. Error` | how much the estimate would bounce around if we did the study again | about 0.8 |
+| `t value` | the estimate divided by its standard error | 7.3 standard errors from zero |
+| `Pr(>\|t\|)` | how often **nothing** would look at least this extreme | almost never |
+| `Residual standard error` (sigma) | the size of a typical miss, in units of Y | about 10 mood points |
+| `Multiple R-squared` | the share of the variance in Y the model explains | 35% |
+| `Adjusted R-squared` | the same, with a penalty for each predictor | 35% |
+| `F-statistic` | is the whole model better than guessing the mean? | yes |
+
+## Easy to mix up
+
+| This | Is not this |
+|:---|:---|
+| **Sigma:** spread of *people* around the line | **Standard error:** spread of *estimates* across studies |
+| **Residual:** how far off the model is for a person we measured | **Error:** how far that person is from the true line, which we never see |
+| **Confidence band:** where the *average* is | **Prediction band:** where *one new person* will be |
+| **$R^2$:** how much of Y the model explains | **Slope:** how much Y changes with X |
+| **Significant:** hard to explain with nothing going on | **Important:** big enough to care about |
+| **"Goes with"** or "predicts" | **"Causes"** (you need a theory or a design for that) |
+
+## Formulas
+
+| | |
+|:---|:---|
+| Model | $Y_i = b_0 + b_1X_i + e_i$ |
+| Prediction and residual | $\hat{Y}_i = b_0 + b_1X_i \qquad e_i = Y_i - \hat{Y}_i$ |
+| Slope and intercept | $b_1 = r_{XY}\frac{s_Y}{s_X} \qquad b_0 = \bar{Y} - b_1\bar{X}$ |
+| Splitting up the variance | $SS_Y = SS_{Model} + SS_{Residual} \qquad R^2 = \frac{SS_{Model}}{SS_Y}$ |
+| Sigma, with $p$ predictors | $\hat\sigma = \sqrt{\frac{SS_{Residual}}{n - p - 1}}$ |
+| Test of a slope | $t = \frac{b}{se_b}$ |
+
+## R
+
+```{r}
+#| eval: false
+library(broom)
+m <- lm(y ~ x1 + x2, data = d)
+
+summary(m)               # the printout
+tidy(m, conf.int = TRUE) # one row per coefficient
+glance(m)                # one row for the model: R-squared, sigma, F
+augment(m)               # one row per person: prediction and residual
+
+m0 <- lm(y ~ x1, data = d)
+anova(m0, m)             # does adding x2 help?
+```
+
+## When you're stuck
+
+1.  What is one row of my data?
+2.  What is Y? What is X? What do zero and one unit mean?
+3.  Draw it, before and after fitting the model
+4.  Make fake data where you know the answer. Does the code find it?

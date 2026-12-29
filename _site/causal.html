@@ -206,6 +206,16 @@
 </div>
 
 </section>
+<section id="today" class="slide level2 scrollable">
+<h2>Today</h2>
+<p><strong>The question: which variables belong in your regression?</strong></p>
+<ol type="1">
+<li>Drawing what you think causes what</li>
+<li>Three patterns: confounder, mediator, collider</li>
+<li>Why no statistic can choose for you</li>
+</ol>
+<p>In the basics, adding a variable fixed the ice cream problem. Today, adding one can break things.</p>
+</section>
 <section id="we-controlled-for" class="slide level2">
 <h2>“We controlled for…”</h2>
 <p>Whenever people see a correlation they ask, “did you control for …?” So which variables should you control for?</p>
@@ -385,6 +395,27 @@
 <li><strong>Nothing is a good substitute for good theory and reliable measurement.</strong> Always present zero-order correlations. <a href="https://doi.org/10.1177/1073191106290562">(Lynam et al., 2006)</a></li>
 </ul>
 </section>
+<section id="suppression" class="slide level2">
+<h2>Suppression</h2>
+<p>Normally standardized partial coefficients fall between 0 and <span class="math inline">\(r_{Y1}\)</span>. Sometimes adding a variable makes a slope <em>bigger</em>, or flips its sign.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">13</span>)</span>
+<span id="cb16-2"><a aria-label="2"></a><span class="co"># people who know more, worry more</span></span>
+<span id="cb16-3"><a aria-label="3"></a>knowledge <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>); anxiety <span class="ot">&lt;-</span> .<span class="dv">6</span> <span class="sc">*</span> knowledge <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>, <span class="dv">0</span>, .<span class="dv">8</span>)</span>
+<span id="cb16-4"><a aria-label="4"></a>exam <span class="ot">&lt;-</span> .<span class="dv">8</span> <span class="sc">*</span> knowledge <span class="sc">-</span> .<span class="dv">5</span> <span class="sc">*</span> anxiety <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>, <span class="dv">0</span>, .<span class="dv">5</span>)</span>
+<span id="cb16-5"><a aria-label="5"></a><span class="fu">coef</span>(<span class="fu">lm</span>(exam <span class="sc">~</span> anxiety))[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    anxiety 
+-0.03815573 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(exam <span class="sc">~</span> anxiety <span class="sc">+</span> knowledge))[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   anxiety 
+-0.5115645 </code></pre>
+</div>
+</div>
+<p>Is this a fluke or the truth? Here it’s the truth, because we built it. In your data, you need a theory.</p>
+</section>
 <section id="every-slope-needs-its-own-model" class="slide level2">
 <h2>Every slope needs its own model</h2>
 <p><span class="math display">\[\hat{Y} = b_0 + b_1\text{lessons} + b_2\text{income}\]</span></p>
@@ -405,6 +436,15 @@
 <li>Or randomize X: nothing causes a coin flip</li>
 </ol>
 <p>Good reads: <a href="https://doi.org/10.1177/25152459221095823">Wysocki et al.&nbsp;(2022)</a>; <a href="https://doi.org/10.1177/00491241221099552">Cinelli et al.&nbsp;(2022)</a></p>
+</section>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<ul>
+<li><strong>Confounder</strong> (causes both): control for it</li>
+<li><strong>Mediator</strong> (on the way from X to Y): don’t, if you want the whole effect</li>
+<li><strong>Collider</strong> (caused by both): don’t, and watch out for samples selected on one</li>
+<li>The data can’t tell you which is which. You need a drawing, and a reason for it.</li>
+</ul>
 </section>
 <section id="practice-control-for-it" class="slide level2 smaller">
 <h2>Practice: control for it?</h2>

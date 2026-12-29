@@ -1,5 +1,5 @@
 ---
-title: "Homework 8: SEM"
+title: "Homework 7: SEM"
 ---
 
 ## Instructions

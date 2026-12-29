@@ -206,6 +206,17 @@
 </div>
 
 </section>
+<section id="today" class="slide level2 scrollable">
+<h2>Today</h2>
+<p><strong>The question: what does <em>p</em> &lt; .05 actually tell you?</strong></p>
+<ol type="1">
+<li>The steps of a hypothesis test</li>
+<li>Building the null world yourself</li>
+<li>What a <em>p</em>-value is, and what it isn’t</li>
+<li>What to report along with it</li>
+</ol>
+<p>You’ve been reading <em>p</em>-values all semester. Now we look under the hood.</p>
+</section>
 <section id="null-hypothesis-significance-testing-nhst" class="slide level2 smaller">
 <h2>Null Hypothesis Significance Testing (NHST)</h2>
 <ul>
@@ -591,48 +602,6 @@
 </ol>
 <p>We must specify a specific value for the alternative hypothesis to estimate and control Type II errors.</p>
 </section>
-<section id="good-science" class="slide level2 smaller">
-<h2>“Good” science?</h2>
-<div class="columns">
-<div class="column" style="width:60%;">
-<ul>
-<li><em>p</em> &lt; .05 as a condition for publication</li>
-<li>Publication as a condition for tenure</li>
-<li>Novelty as a condition for publication in top-tier journals</li>
-<li>Institutionalization of NHST</li>
-<li>High public interest in neuroscience &amp; psychological research</li>
-<li>Unavoidable role of human motives: fame, recognition, ego</li>
-</ul>
-</div><div class="column" style="width:40%;">
-<p><img data-src="img/pvalues/file-drawer.jpg"></p>
-</div></div>
-</section>
-<section id="what-kind-of-science-have-we-produced" class="slide level2">
-<h2>What kind of science have we produced?</h2>
-<ul>
-<li><em>p</em> &lt; .05 as a primary goal</li>
-<li>Publication bias: “successes” are published, “failures” end up in file drawers</li>
-<li>Overestimation of effect sizes in published work</li>
-<li>Underestimation of complexity (why did the failures occur?)</li>
-<li>Underestimation of power</li>
-<li>Inability to replicate</li>
-<li>Vague alternative hypotheses/crappy theories</li>
-</ul>
-</section>
-<section id="what-kind-of-science-have-we-produced-1" class="slide level2 smaller">
-<h2>What kind of science have we produced?</h2>
-<ul>
-<li>Dichotomous thinking (based on <em>p</em>): research either “succeeds” or “fails” to find the expected difference</li>
-<li>No motivation to pursue failures to reject the null</li>
-<li>Harvesting (mostly) the low-hanging fruit in science to publish quickly and often</li>
-<li>Weak theory
-<ul>
-<li>Low precision (“difference” is enough)</li>
-<li>No non-nil null hypotheses</li>
-<li>Weak, slow progress as a science</li>
-</ul></li>
-</ul>
-</section>
 <section id="people-have-been-mad-about-this-for-a-while" class="slide level2 smaller">
 <h2>People have been mad about this for a while</h2>
 <ul>
@@ -648,86 +617,6 @@
 <li>“… despite the awesome pre-eminence this method has attained in our journals and textbooks of applied statistics, it is based upon a fundamental misunderstanding of the nature of rational inference, and is seldom if ever appropriate to the aims of scientific research” – Rozeboom (1960)</li>
 <li>“What’s wrong with [NHST]? Well, among many other things, it does not tell us what we want to know, and we so much want to know what we want to know that, out of desperation, we nevertheless believe that it does!” – Cohen (1994)</li>
 </ul>
-</section>
-<section id="false-positive-psychology-imagine-rolling-a-die" class="slide level2">
-<h2>False positive psychology: imagine rolling a die</h2>
-<ul>
-<li>Probability you roll a 2?
-<ul>
-<li>P(2) = 1/6 = 16.7%</li>
-</ul></li>
-<li>If you roll the die twice, what is the probability that you get a 2 at least once? 30.6%</li>
-<li>If you roll the die 5 times, what is the probability that you get a 2 at least once? 59.8%</li>
-<li>Roll the die enough times, and you’ll eventually get a 2. NHST when the null is true is like rolling a 20-sided die.</li>
-</ul>
-</section>
-<section id="false-positive-psychology-simmons-et-al.-2011" class="slide level2">
-<h2>False positive psychology (Simmons et al., 2011)</h2>
-<ul>
-<li>But each study is NOT a single roll of the die!</li>
-<li>Instead, each study (even those with only 1 NHST test) might represent many rolls of the die</li>
-<li><strong>Researcher degrees of freedom.</strong> Decisions that a researcher makes that change the statistical test
-<ul>
-<li>Additional dependent variables</li>
-<li>Tests with or without covariates</li>
-<li>Data peeking</li>
-</ul></li>
-</ul>
-</section>
-<section id="false-positive-psychology-simmons-et-al.-2011-1" class="slide level2 smaller">
-<h2>False positive psychology (Simmons et al., 2011)</h2>
-<p>Each time we see how a decision affected our result, we are rolling the dice again</p>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="img/pvalues/simmons-table1.png" class="quarto-figure quarto-figure-center"></p>
-</figure>
-</div>
-</section>
-<section id="lets-roll-the-dice" class="slide level2 smaller">
-<h2>Let’s roll the dice</h2>
-<p>Nothing is going on. 20 people per group. How often can we “find” something?</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">334</span>)</span>
-<span id="cb17-2"><a aria-label="2"></a>one_study <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">n =</span> <span class="dv">20</span>) {</span>
-<span id="cb17-3"><a aria-label="3"></a>  g   <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, n)</span>
-<span id="cb17-4"><a aria-label="4"></a>  <span class="co"># two outcomes, r = .5</span></span>
-<span id="cb17-5"><a aria-label="5"></a>  dv1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">2</span> <span class="sc">*</span> n); dv2 <span class="ot">&lt;-</span> .<span class="dv">5</span> <span class="sc">*</span> dv1 <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">2</span> <span class="sc">*</span> n, <span class="dv">0</span>, <span class="fu">sqrt</span>(.<span class="dv">75</span>))</span>
-<span id="cb17-6"><a aria-label="6"></a>  p   <span class="ot">&lt;-</span> <span class="cf">function</span>(y, x) <span class="fu">t.test</span>(y[x <span class="sc">==</span> <span class="dv">0</span>], y[x <span class="sc">==</span> <span class="dv">1</span>])<span class="sc">$</span>p.value</span>
-<span id="cb17-7"><a aria-label="7"></a>  a   <span class="ot">&lt;-</span> <span class="fu">p</span>(dv1, g)</span>
-<span id="cb17-8"><a aria-label="8"></a>  <span class="co"># try each DV, and the average</span></span>
-<span id="cb17-9"><a aria-label="9"></a>  b   <span class="ot">&lt;-</span> <span class="fu">min</span>(a, <span class="fu">p</span>(dv2, g), <span class="fu">p</span>((dv1 <span class="sc">+</span> dv2) <span class="sc">/</span> <span class="dv">2</span>, g))</span>
-<span id="cb17-10"><a aria-label="10"></a>  <span class="co"># not significant? add 10 per group</span></span>
-<span id="cb17-11"><a aria-label="11"></a>  peek <span class="ot">&lt;-</span> <span class="fu">p</span>(<span class="fu">c</span>(dv1, <span class="fu">rnorm</span>(<span class="dv">20</span>)), <span class="fu">c</span>(g, <span class="fu">rep</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="dv">10</span>)))</span>
-<span id="cb17-12"><a aria-label="12"></a>  <span class="fu">c</span>(<span class="at">honest =</span> a <span class="sc">&lt;</span> .<span class="dv">05</span>, <span class="at">two_DVs =</span> b <span class="sc">&lt;</span> .<span class="dv">05</span>, <span class="at">peeking =</span> <span class="fu">min</span>(a, peek) <span class="sc">&lt;</span> .<span class="dv">05</span>,</span>
-<span id="cb17-13"><a aria-label="13"></a>    <span class="at">both =</span> <span class="fu">min</span>(b, peek) <span class="sc">&lt;</span> .<span class="dv">05</span>)</span>
-<span id="cb17-14"><a aria-label="14"></a>}</span>
-<span id="cb17-15"><a aria-label="15"></a><span class="fu">rowMeans</span>(<span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">one_study</span>()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> honest two_DVs peeking    both 
- 0.0504  0.1024  0.0732  0.1226 </code></pre>
-</div>
-</div>
-<p>Nobody lied, and nobody made up data. They just had choices.</p>
-</section>
-<section id="just-keep-peeking" class="slide level2">
-<h2>Just keep peeking</h2>
-<p>Test after every 10 people. Stop as soon as <em>p</em> &lt; .05.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">335</span>)</span>
-<span id="cb19-2"><a aria-label="2"></a>peek <span class="ot">&lt;-</span> <span class="cf">function</span>(max_n) { y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(max_n)</span>
-<span id="cb19-3"><a aria-label="3"></a>  <span class="fu">any</span>(<span class="fu">map_dbl</span>(<span class="fu">seq</span>(<span class="dv">10</span>, max_n, <span class="dv">10</span>), \(n) <span class="fu">t.test</span>(y[<span class="dv">1</span><span class="sc">:</span>n])<span class="sc">$</span>p.value) <span class="sc">&lt;</span> .<span class="dv">05</span>) }</span>
-<span id="cb19-4"><a aria-label="4"></a><span class="fu">map_dbl</span>(<span class="fu">c</span>(<span class="st">`</span><span class="at">10</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">10</span>, <span class="st">`</span><span class="at">50</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">50</span>, <span class="st">`</span><span class="at">100</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">100</span>, <span class="st">`</span><span class="at">500</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">500</span>),</span>
-<span id="cb19-5"><a aria-label="5"></a>        \(m) <span class="fu">mean</span>(<span class="fu">replicate</span>(<span class="dv">1000</span>, <span class="fu">peek</span>(m))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   10    50   100   500 
-0.058 0.133 0.197 0.309 </code></pre>
-</div>
-</div>
-<p>The more patient you are, the more “discoveries” you make about nothing</p>
-</section>
-<section id="just-replicate-the-study" class="slide level2 center">
-<h2>Just replicate the study…</h2>
-<p>Duh</p>
 </section>
 <section id="p-values-and-cis" class="slide level2 smaller">
 <h2><em>p</em>-values and CIs</h2>
@@ -759,13 +648,13 @@
 <section id="tiny-effect-huge-sample" class="slide level2">
 <h2>Tiny effect, huge sample</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">336</span>)</span>
-<span id="cb21-2"><a aria-label="2"></a>big   <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(<span class="dv">100000</span>), <span class="at">y =</span> .<span class="dv">02</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100000</span>))</span>
-<span id="cb21-3"><a aria-label="3"></a>small <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(<span class="dv">20</span>), <span class="at">y =</span> .<span class="dv">6</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">20</span>))</span>
-<span id="cb21-4"><a aria-label="4"></a><span class="fu">map_dfr</span>(<span class="fu">list</span>(<span class="st">`</span><span class="at">N = 100,000</span><span class="st">`</span> <span class="ot">=</span> big, <span class="st">`</span><span class="at">N = 20</span><span class="st">`</span> <span class="ot">=</span> small), \(d) {</span>
-<span id="cb21-5"><a aria-label="5"></a>  t <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(d<span class="sc">$</span>x, d<span class="sc">$</span>y)</span>
-<span id="cb21-6"><a aria-label="6"></a>  <span class="fu">tibble</span>(<span class="at">r =</span> t<span class="sc">$</span>estimate, <span class="at">low =</span> t<span class="sc">$</span>conf.int[<span class="dv">1</span>], <span class="at">high =</span> t<span class="sc">$</span>conf.int[<span class="dv">2</span>],</span>
-<span id="cb21-7"><a aria-label="7"></a>         <span class="at">p =</span> t<span class="sc">$</span>p.value) }, <span class="at">.id =</span> <span class="st">"study"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">336</span>)</span>
+<span id="cb17-2"><a aria-label="2"></a>big   <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(<span class="dv">100000</span>), <span class="at">y =</span> .<span class="dv">02</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100000</span>))</span>
+<span id="cb17-3"><a aria-label="3"></a>small <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(<span class="dv">20</span>), <span class="at">y =</span> .<span class="dv">6</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">20</span>))</span>
+<span id="cb17-4"><a aria-label="4"></a><span class="fu">map_dfr</span>(<span class="fu">list</span>(<span class="st">`</span><span class="at">N = 100,000</span><span class="st">`</span> <span class="ot">=</span> big, <span class="st">`</span><span class="at">N = 20</span><span class="st">`</span> <span class="ot">=</span> small), \(d) {</span>
+<span id="cb17-5"><a aria-label="5"></a>  t <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(d<span class="sc">$</span>x, d<span class="sc">$</span>y)</span>
+<span id="cb17-6"><a aria-label="6"></a>  <span class="fu">tibble</span>(<span class="at">r =</span> t<span class="sc">$</span>estimate, <span class="at">low =</span> t<span class="sc">$</span>conf.int[<span class="dv">1</span>], <span class="at">high =</span> t<span class="sc">$</span>conf.int[<span class="dv">2</span>],</span>
+<span id="cb17-7"><a aria-label="7"></a>         <span class="at">p =</span> t<span class="sc">$</span>p.value) }, <span class="at">.id =</span> <span class="st">"study"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
   study            r     low   high        p
@@ -793,68 +682,11 @@
 </div>
 </div>
 </section>
-<section id="inability-to-replicate-what-changes-can-we-make" class="slide level2">
-<h2>Inability to replicate: what changes can we make?</h2>
+<section id="summary" class="slide level2 smaller">
+<h2>Summary</h2>
 <ul>
-<li class="fragment">Effect size estimates and CIs, but not <em>p</em></li>
-<li class="fragment">Require exact replication attempts as a condition of publication and funding</li>
-<li class="fragment">Require pre-registration</li>
-<li class="fragment">Publish everything and let meta-analysis sort it out</li>
-</ul>
-</section>
-<section id="challenges-to-be-addressed" class="slide level2">
-<h2>Challenges to be addressed</h2>
-<ul>
-<li>Institutionalization of different procedures… it’s hard to move away from a seemingly helpful heuristic!</li>
-<li>Journals need to change their values (why should they, they are making money)</li>
-<li>How do we shift media values? Replication is not sexy</li>
-<li>How do we shift academic values? What will impact tenure? How do we re-calibrate “productivity”? Citation indices?</li>
-</ul>
-</section>
-<section id="is-psych-bullshit" class="slide level2">
-<h2>Is Psych bullshit?</h2>
-<ul>
-<li>Inability to replicate has been viewed as a singular failure of psychology as a science</li>
-<li>But…
-<ul>
-<li>Literally every field is struggling with this; it’s not just psychology</li>
-<li>At minimum, it tells us that we don’t know things as well as we think we do. Is that a failure of science?</li>
-<li>Can we progress?</li>
-</ul></li>
-</ul>
-</section>
-<section id="section" class="slide level2 smaller">
-<h2></h2>
-<blockquote>
-<p>A good laboratory, like a good bank or corporation or government, has to run like a computer. Almost everything is done flawlessly, by the book, and all the numbers add up to the predicted sums. The days go by. And then, if it is a lucky day, and a lucky laboratory, somebody makes a mistake . . . something is obviously screwed up, and then the action can begin. The next step is the crucial one. If the investigator can bring himself to say, “But even so, look at that!” then the new finding, whatever it is, is ready for the snatching. What is needed for progress to be made, is the move based on the error . . . The capacity to leap across mountains of information to land lightly on the wrong side represents the highest of human endowments.</p>
-</blockquote>
-<p>Lewis Thomas (1974), <em>The Medusa and the Snail</em></p>
-</section>
-<section id="section-1" class="slide level2">
-<h2></h2>
-<blockquote>
-<p>It is time to insist that science does not progress by carefully designed steps called “experiments” each of which has a well-defined beginning and end. Science is a continuous and often disorderly and accidental process. A first principle not formally recognized by scientific methodologists: when you run onto something interesting, drop everything else and study it.</p>
-</blockquote>
-<p>B. F. Skinner (1968), <em>A case history in scientific method</em></p>
-</section>
-<section id="section-2" class="slide level2">
-<h2></h2>
-<blockquote>
-<p>“The most exciting phrase to hear in science, the one that heralds new discoveries, is not ‘Eureka!’, but ‘That’s funny…’”</p>
-</blockquote>
-<p>Isaac Asimov</p>
-</section>
-<section id="your-turn" class="slide level2 scrollable">
-<h2>Your turn</h2>
-<ol type="1">
-<li>Change the “1,000 labs” slide so that half the ideas are right. Now make it 1%. What happens to the share of wrong findings?</li>
-<li>Give everyone 200 people per group. Does that help more or less than using alpha = .005?</li>
-<li>Invent a new researcher degree of freedom and add it to <code>one_study()</code></li>
-</ol>
-</section>
-<section id="wrapping-up" class="slide level2">
-<h2>Wrapping up</h2>
-<ul>
+<li>A <em>p</em>-value counts how often <strong>nothing</strong> would look like your data (or something more extreme)</li>
+<li>It isn’t the probability that the null is true, and it says nothing about how big the effect is</li>
 <li>You can’t solve all jobs with a wrench</li>
 <li>NHST is just one of the tools in your toolbelt</li>
 <li>Effect sizes, confidence intervals, and replications are all also tools</li>
@@ -863,6 +695,15 @@
 <li>As we get further along, you will see a move away from <em>p</em>-values and towards fit measures. These have room for interpretation, but give a more holistic picture. It is an art form, not a science!</li>
 </ul></li>
 </ul>
+<p><strong>Next time:</strong> what happens to a whole science that runs on <em>p</em> &lt; .05?</p>
+</section>
+<section id="your-turn" class="slide level2 scrollable">
+<h2>Your turn</h2>
+<ol type="1">
+<li>Change the “1,000 labs” slide so that half the ideas are right. Now make it 1%. What happens to the share of wrong findings?</li>
+<li>Give everyone 200 people per group. Does that help more or less than using alpha = .005?</li>
+<li>Rerun “Tiny effect, huge sample” with <code>y = .005 * x</code>. Is it significant? How many people would make it significant? Would you care then?</li>
+</ol>
 
 
 </section>

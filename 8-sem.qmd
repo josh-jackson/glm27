@@ -14,6 +14,17 @@ execute:
 editor: source
 ---
 
+## Today
+
+**The question: what if you can't measure the thing you care about?**
+
+1.  Latent variables: the thing behind the items
+2.  Measurement models (circles and squares)
+3.  Does the model fit?
+4.  Structural models: regressions between the circles
+
+It's still regression. The new part is that some of the variables are ones we never see.
+
 ```{r}
 #| include: false
 library(tidyverse)
@@ -193,6 +204,7 @@ It never saw `depression`
 -   Take the variance-covariance matrix of your observed data
 -   Take the variance-covariance matrix implied by your model
 -   Do they match up?
+-   How does it pick the numbers? Maximum likelihood, like in logistic regression: the values that make our data most likely
 
 ## Under the hood, for real
 
@@ -568,6 +580,13 @@ rbind(right     = fitMeasures(sem("m ~ x \n y ~ m", d),
 ```
 
 Same fit, opposite story. Sound familiar? (Causal models lecture!)
+
+## Summary
+
+-   A latent variable is what the items have in common. The leftovers are measurement error.
+-   **Measurement** model: items and circles. **Structural** model: arrows between circles.
+-   Good fit means the covariances your model implies match the ones you observed
+-   Good fit does **not** mean the arrows point the right way
 
 ## Your turn
 

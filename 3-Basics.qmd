@@ -1,5 +1,6 @@
 ---
-title: "GLM basics II"
+title: "Finding the best line"
+subtitle: "GLM basics 2: Where do the numbers come from?"
 format:
   revealjs:
     slide-number: true
@@ -13,7 +14,7 @@ execute:
 editor: source
 ---
 
-## This time
+## Where we are {.smaller}
 
 ```{r}
 #| include: false
@@ -22,82 +23,109 @@ library(broom)
 theme_set(theme_bw(base_size = 20))
 ```
 
--   What is regression and why is it useful?
--   Nuts and bolts
-    -   Ordinary least squares
-    -   Where $b_0$ and $b_1$ come from
-    -   What residuals are (and aren't) related to
+| | The question | The big idea |
+|---|---|---|
+| 1 ✓ | What does the model say? | Turn $b_0$ and $b_1$ into a sentence |
+| **2. Today** | **Where do the numbers come from?** | **The best line has the smallest squared misses** |
+| 3 | How good is the model? | How far off are we, and how sure are we? |
+| 4 | What if there's more than one predictor? | "Holding the others constant" |
 
-## Why regression? {.smaller}
+: {tbl-colwidths="[12,42,46]"}
 
--   **Scientific** use: explaining the influence of one or more variables on some outcome.
-    -   Does this intervention affect reaction time? Does self-esteem predict relationship quality?
--   **Prediction** use: We can develop models based on what's happened in the past to predict what will happen in the future.
-    -   Insurance premiums? Graduate school... success?
--   **Adjustment**: Statistically control for known effects
-    -   If everyone had the same level of SES, would abuse still be associated with criminal behavior?
+**Warm-up.** $\widehat{\text{mood}} = 20 + 5 \times \text{sleep}$. Say what the 20 and the 5 mean. Someone slept 6 hours and has a mood of 45. What is their residual?
 
-## How does Y vary with X? {.smaller}
+::: fragment
+20: predicted mood with no sleep. 5: each extra hour goes with 5 more points. Prediction = 50, so the residual is 45 - 50 = -5.
+:::
 
--   The regression of Y (DV) on X (IV) corresponds to the line that gives the mean value of Y corresponding to each possible value of X
--   "Our best guess" regardless of whether our model includes categories or continuous predictor variables
+## Today
+
+**The question: how does `lm()` pick $b_0$ and $b_1$?**
+
+1.  What makes a line "best"?
+2.  The shortcut formula
+3.  A famous example
+4.  What's left over: residuals
+
+By the end you can explain least squares without a formula, and say what a residual is and isn't related to.
+
+## Part 1: What makes a line "best"? {.center}
+
+## The line is a set of guesses {.smaller}
+
+-   For every value of X, the line gives our best guess of the average Y
+-   That is true whether X is a group or a continuous variable
 
 $$Y = b_{0} + b_{1}X +e \qquad\qquad \widehat{Y} = b_{0} + b_{1}X$$
 
--   $\widehat{Y}$ signifies the predicted score -- no error
+-   $\widehat{Y}$ is the prediction, so it has no error in it
 -   The difference between the observed and predicted score is the residual ( $e_i = Y_i - \hat{Y}_i$ )
 
-But how do we come up with those guesses in the first place?
+But how do we come up with the line in the first place?
 
 ## Ten people from a world we know {.smaller}
 
+The sleep world again, with one change: we count sleep from 7 hours. So `extra = 0` is a normal night, and 1 is an extra hour.
+
 ```{r}
-set.seed(123)
-x <- rnorm(10, 0, 1)
-y <- .5 + .55 * x + rnorm(10, 0, 2)
-d <- tibble(x, y)
+set.seed(11)
+extra <- round(rnorm(10, 0, 1.2), 1)
+mood  <- 55 + 5 * extra + rnorm(10, 0, 10)   # truth: b0 = 55, b1 = 5
+d     <- tibble(extra, mood)
 ```
 
 ```{r}
-#| fig-height: 3.8
+#| fig-height: 2.6
 #| code-fold: true
-base <- ggplot(d, aes(x, y)) + geom_point(size = 3)
+base <- ggplot(d, aes(extra, mood)) + geom_point(size = 3)
 base
 ```
 
-Where would you draw the line? How would you defend it?
+Why is the intercept now 55 instead of 20? Where would you draw the line? How would you defend it?
 
 ## Score a line {.smaller}
 
 A good line leaves small residuals. Square them, add them up.
 
 ```{r}
-ssr <- function(b0, b1) sum((d$y - (b0 + b1 * d$x))^2)
+ssr <- function(b0, b1) sum((d$mood - (b0 + b1 * d$extra))^2)
 
-ssr(b0 = 1.1, b1 = -.7)   # my guess
-ssr(b0 = .5,  b1 = .55)   # the truth
+ssr(b0 = 60, b1 = -3)   # my guess
+ssr(b0 = 55, b1 = 5)    # the truth
 ```
 
 ```{r}
 #| code-fold: true
 #| layout-ncol: 2
 draw <- function(b0, b1) base + geom_abline(intercept = b0, slope = b1, colour = "blue", linewidth = 1) +
-  geom_segment(aes(xend = x, yend = b0 + b1 * x), colour = "red") + ggtitle(paste("Sum of squares =", round(ssr(b0, b1), 1)))
-draw(1.1, -.7); draw(.5, .55)
+  geom_segment(aes(xend = extra, yend = b0 + b1 * extra), colour = "red") + ggtitle(paste("Sum of squares =", round(ssr(b0, b1))))
+draw(60, -3); draw(55, 5)
 ```
+
+## Why square them?
+
+Couldn't we just add up the residuals?
+
+```{r}
+flat <- lm(mood ~ 1, d); best_line <- lm(mood ~ extra, d)
+round(c(flat = sum(resid(flat)), best = sum(resid(best_line))), 10)
+```
+
+-   People above the line cancel out people below it. A flat line and the best line both add up to 0, so the plain sum can't tell them apart.
+-   Squaring makes every miss count, and big misses count a lot
 
 ## Try every line
 
 You could try many different coefficients until you find the smallest sum of squared residuals. So let's do it.
 
 ```{r}
-guesses <- expand_grid(b0 = seq(-3, 4, .05), b1 = seq(-3, 4, .05)) %>%
+guesses <- expand_grid(b0 = seq(35, 75, .5), b1 = seq(-10, 20, .5)) %>%
   mutate(ss = map2_dbl(b0, b1, ssr))
 guesses %>% slice_min(ss)
 ```
 
 ```{r}
-coef(lm(y ~ x, data = d))
+coef(lm(mood ~ extra, data = d))
 ```
 
 That is **ordinary least squares (OLS)**: $\min\sum(Y_{i}-\widehat{Y}_i)^{2}$
@@ -110,13 +138,13 @@ That is **ordinary least squares (OLS)**: $\min\sum(Y_{i}-\widehat{Y}_i)^{2}$
 best <- slice_min(guesses, ss)
 ggplot(guesses, aes(b0, b1, z = ss)) + geom_contour_filled(bins = 14, show.legend = FALSE) +
   geom_point(data = best, colour = "white", size = 4) +
-  annotate("point", x = .5, y = .55, colour = "red", size = 4) +
+  annotate("point", x = 55, y = 5, colour = "red", size = 4) +
   labs(x = "Intercept", y = "Slope")
 ```
 
-White = the bottom of the valley (OLS). Red = the truth. Why aren't they the same?
+Every spot on this map is a line. White = the bottom of the valley (OLS). Red = the truth. Why aren't they the same?
 
-## Why can't the truth win?
+## Why can't the truth win? {.smaller}
 
 -   `lm()` finds the best line **for these ten people**
 -   The true line has a bigger sum of squares in this sample than the OLS line does. It always will (or tie).
@@ -124,44 +152,40 @@ White = the bottom of the valley (OLS). Red = the truth. Why aren't they the sam
 
 ```{r}
 set.seed(1)
-far_off <- function(n) { x <- rnorm(n)
-  abs(coef(lm(.5 + .55 * x + rnorm(n, 0, 2) ~ x))[2] - .55) }
+far_off <- function(n) { extra <- rnorm(n, 0, 1.2)
+  mood <- 55 + 5 * extra + rnorm(n, 0, 10)
+  abs(coef(lm(mood ~ extra))[2] - 5) }
 sapply(c(10, 100, 1000, 10000), \(n) mean(replicate(200, far_off(n)))) %>%
-  round(3)
+  round(2)
 ```
 
-Average miss with 10, 100, 1,000, and 10,000 people
+Average miss (in mood points per hour) with 10, 100, 1,000, and 10,000 people
 
-## The shortcut: regression coefficient, $b_{1}$
+## Check yourself
 
-Luckily, there are simple calculations that will yield the OLS solution every time.
+1.  In one sentence with no symbols, what does least squares do?
+2.  I found a line with a smaller sum of squared residuals than `lm()` did, for the same data and model. What do you say?
+
+::: fragment
+**Answers.** (1) It picks the line whose squared misses add up to the smallest total. (2) Check your math. `lm()` is already at the bottom of the valley.
+:::
+
+## Part 2: The shortcut {.center}
+
+## The shortcut formula
+
+Nobody tries every line. There are simple calculations that land at the bottom of the valley every time.
 
 $$\large b_{1} = \frac{cov_{XY}}{s_{x}^{2}} = r_{xy} \frac{s_{y}}{s_{x}} \qquad\qquad b_0 = \bar{Y} - b_1\bar{X}$$
 
 ```{r}
-(b1 <- cor(d$x, d$y) * sd(d$y) / sd(d$x))
-(b0 <- mean(d$y) - b1 * mean(d$x))
+(b1 <- cor(d$extra, d$mood) * sd(d$mood) / sd(d$extra))
+(b0 <- mean(d$mood) - b1 * mean(d$extra))
 ```
 
-The line must pass through ( $\bar{X}$, $\bar{Y}$ )
+In words: the slope is the **correlation**, put into the **units** of Y per X. And the line always passes through both means, ( $\bar{X}$, $\bar{Y}$ ).
 
-## Standardized regression {.smaller}
-
--   Regression using z-scores for Y and X, so both have variance 1
-
-$$b_{1} = r_{xy} \frac{s_{y}}{s_{x}} \quad\rightarrow\quad b_{1}^* = r_{xy}$$
-
-```{r}
-z <- d %>% mutate(across(everything(), \(v) as.numeric(scale(v))))
-round(coef(lm(y ~ x, data = z)), 3)
-cor(d$x, d$y)
-```
-
--   A one-standard deviation increase in X is associated with a $b_{1}^*$ standard deviation increase in Y
--   Equal to the correlation coefficient *when we have only one predictor in our model*
--   Where did the intercept go?
-
-## Stretch it and see
+## Change the units and see
 
 What happens to $b_1$, and to $r$, if I measure X in different units?
 
@@ -173,6 +197,35 @@ c(b_hours = coef(lm(mood ~ hours))[[2]],
   b_minutes = coef(lm(mood ~ minutes))[[2]],
   r_hours = cor(mood, hours), r_minutes = cor(mood, minutes)) %>% round(3)
 ```
+
+## Standardized regression {.smaller}
+
+So we could get rid of units altogether: turn Y and X into z-scores, so both have an SD of 1
+
+$$b_{1} = r_{xy} \frac{s_{y}}{s_{x}} \quad\rightarrow\quad b_{1}^* = r_{xy}$$
+
+```{r}
+z <- d %>% mutate(across(everything(), \(v) as.numeric(scale(v))))
+round(coef(lm(mood ~ extra, data = z)), 3)
+cor(d$extra, d$mood)
+```
+
+-   The slope sentence still works. "One unit" is now one SD: a one SD increase in X goes with a $b_{1}^*$ SD change in Y
+-   Equal to the correlation coefficient *when we have only one predictor in our model*
+-   Where did the intercept go? (What does zero mean now?)
+
+## Check yourself
+
+Height in inches predicts weight in pounds, and the slope is 4. We switch height to feet (12 inches).
+
+1.  What is the new slope?
+2.  What happens to the correlation?
+
+::: fragment
+**Answers.** (1) 48. One unit is now 12 inches, so 12 times the change. (2) Nothing. It has no units.
+:::
+
+## Part 3: A famous example {.center}
 
 ## Real data: Galton's families {.smaller}
 
@@ -227,6 +280,8 @@ r * (s_parent / s_child)    # parent on child
 
 Neither slope is 1 divided by the other. The two lines answer different questions.
 
+## Part 4: What's left over {.center}
+
 ## Residuals {.smaller}
 
 ```{r}
@@ -276,14 +331,35 @@ coef(fit)[2]
 
 The residuals look perfectly clean, and the slope is wrong. Residuals can't warn you about what your model left out. Hold that thought until diagnostics.
 
+## Check yourself
+
+1.  A model has residuals that average 3. What do you know?
+2.  You plot residuals against X and see no trend at all. Does that prove the model is right?
+
+::: fragment
+**Answers.** (1) It isn't the least squares line: those residuals always average 0. (2) No. OLS makes them unrelated to X no matter what.
+:::
+
 ## Summary
 
 -   OLS picks the line with the smallest sum of squared residuals
--   $b_1 = r\,(s_y/s_x)$, and the line goes through both means
--   $X$ and $\hat{Y}$ are the same information, and residuals are unrelated to both
+-   The slope is the correlation in the units of Y per X, and the line goes through both means
 -   Regression to the mean needs nothing but noise
+-   Residuals are what's left over: unrelated to X and $\hat{Y}$, by design
+
+**Next time:** the best line can still be a bad line. How good is it?
+
+## Words from today {.smaller}
+
+| Word | In plain English |
+|---|---|
+| Residual | how far off the model is for one person |
+| Ordinary least squares (OLS) | the rule: smallest total of squared residuals |
+| Standardized slope ( $b_1^*$ ) | the slope when both variables are in SDs |
+| Regression to the mean | extreme scores are usually followed by less extreme ones |
+| Sigma ( $\sigma$ ) | the typical size of a residual (much more next time) |
 
 ## Your turn
 
-1.  Write `ssr()` with **absolute** residuals instead of squared ones. Does the best line change?
-2.  Add one wild person to the ten ( `x = 2, y = -15` ). Which version moves more?
+1.  Add one wild person to the ten ( `extra = 3, mood = 0` ). Refit. How much did the line move?
+2.  Write `ssr()` with **absolute** residuals instead of squared ones. Which version does the wild person move more? Why?

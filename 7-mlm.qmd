@@ -13,6 +13,18 @@ execute:
 editor: source
 ---
 
+## Today
+
+**The question: what if your observations come in bunches?**
+
+1.  Why ignoring the bunches gets you in trouble
+2.  Regressions within regressions: everyone gets their own line
+3.  Fixed effects (the average person) and random effects (how much people differ)
+4.  Shrinkage: borrowing information from everyone else
+5.  Reading `lmer` output
+
+The crash test said dependent observations were bad news. This is the fix.
+
 ##
 
 ![](chelsea.jpeg){.r-stretch}
@@ -146,7 +158,7 @@ c(intercept = mean(each$int), effect = mean(each$effect), sd_int = sd(each$int),
   sd_effect = sd(each$effect)) %>% round(1)
 ```
 
-**All at once:**
+**All at once** (`lmer` uses a version of maximum likelihood):
 
 ```{r}
 fit <- lmer(rt ~ incongruent + (1 + incongruent | id), data = stroop)
@@ -371,6 +383,14 @@ round(summary(mlm.5)$coefficients, 3)
 -   You already know how to read this: it's an interaction
 -   Does the effect of a good walking *day* depend on whether you're a walking *person*?
 -   In level 2 terms: can `steps.pm` explain why people have different slopes?
+
+## Summary
+
+-   More than one observation per person? Use a multilevel model.
+-   Fixed effects describe the average person. Random effects describe how much people differ.
+-   Partial pooling pulls people with little or noisy data toward the average
+-   Within-person and between-person questions are different questions. Use person means and deviations from them.
+-   It's still regression, down to the cross-level interaction
 
 ## Your turn
 

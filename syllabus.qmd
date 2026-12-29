@@ -116,33 +116,33 @@ This is an *approximate* schedule. Topics and dates may shift, and we will tell 
 | Date | Topic | Reading | Due / in class |
 |:-----|:---------|:------|:----------|
 | Wed Jan 20 | What are models? | | Ungraded concept check |
-| Mon Jan 25 | GLM basics | Ch. 6 | |
-| Wed Jan 27 | GLM basics II | Ch. 7 | R Refresher due |
-| Mon Feb 1 | GLM basics III: variance and fit | Ch. 8 | HW 2 due |
-| Wed Feb 3 | GLM basics III: multiple regression | Ch. 10 | HW 3 due · **Quiz 1** |
+| Mon Jan 25 | GLM basics: one model, many tests | Ch. 6 | |
+| Wed Jan 27 | GLM basics: finding the best line | Ch. 7 | R Refresher due |
+| Mon Feb 1 | GLM basics: how good is the model? | Ch. 8 | HW 2 due |
+| Wed Feb 3 | GLM basics: more than one predictor | Ch. 10 | HW 3 due · **Quiz 1** |
 | Mon Feb 8 | Interactions | Ch. 10 | |
-| Wed Feb 10 | Interactions II | Ch. 10 | HW 4 due |
+| Wed Feb 10 | Interactions II: groups and curves | Ch. 10 | HW 4 due |
 | Mon Feb 15 | Interactions II: factorial designs | | HW 4.5 due · **Quiz 2** |
 | Wed Feb 17 | Review | | |
 | Mon Feb 22 | Diagnostics | Ch. 11 | HW 5 due · **Quiz 3** |
 | Wed Feb 24 | Causal models | Ch. 18 | |
 | Mon Mar 1 | *p*-values | Ch. 4 | Factorial HW due |
-| Wed Mar 3 | Bootstrapping and permutation | Ch. 5 | |
-| Mon Mar 8 | Power and polynomials | Ch. 16 | Resampling HW due · **Quiz 4** |
+| Wed Mar 3 | False positives, power, and replication | Ch. 16 | |
+| Mon Mar 8 | Bootstrapping and permutation | Ch. 5 | **Quiz 4** |
 | Wed Mar 10 | Check-ins | | **Check-in 1** |
 | *Mar 15, 17* | *Spring break, no class* | | |
-| Mon Mar 22 | Structural equation models (SEM) | Kline (provided) | |
-| Wed Mar 24 | SEM in R | | |
-| Mon Mar 29 | Multilevel models (MLM) | Ch. 22 | HW 8 (SEM) due · **Quiz 5** |
-| Wed Mar 31 | Multilevel models | | |
-| Mon Apr 5 | Multilevel models: reading output | | |
-| Wed Apr 7 | Logistic regression | Ch. 13 | HW 6/7 (MLM) due · **Quiz 6** |
-| Mon Apr 12 | Logistic regression | Ch. 14 | |
-| Wed Apr 14 | Bayes | Ch. 9 | HW 9 due · **Quiz 7** |
+| Mon Mar 22 | Logistic regression | Ch. 13 | Resampling HW due |
+| Wed Mar 24 | Logistic regression | Ch. 14 | |
+| Mon Mar 29 | Structural equation models (SEM) | Kline (provided) | HW 6 (logistic) due · **Quiz 5** |
+| Wed Mar 31 | SEM in R | | |
+| Mon Apr 5 | Multilevel models (MLM) | Ch. 22 | HW 7 (SEM) due · **Quiz 6** |
+| Wed Apr 7 | Multilevel models | | |
+| Mon Apr 12 | Multilevel models: reading output | | |
+| Wed Apr 14 | Bayes | Ch. 9 | HW 8 (MLM) due · **Quiz 7** |
 | Mon Apr 19 | Bayes | | |
 | Wed Apr 21 | Machine learning | Yarkoni & Westfall (2017) | |
 | Mon Apr 26 | Guest lecture or catch-up | | |
-| Wed Apr 28 | Check-ins | | HW 10 due · **Quiz 8** · **Check-in 2** |
+| Wed Apr 28 | Check-ins | | HW 9 due · **Quiz 8** · **Check-in 2** |
 | Mon May 3 | Wrap-up | | Ungraded concept check |
 
 : {tbl-colwidths="[17,33,20,30]"}

@@ -14,6 +14,15 @@ execute:
 editor: source
 ---
 
+## Today
+
+**The question: what if you don't have a formula, or don't trust it?**
+
+1.  **Bootstrapping:** how uncertain is my estimate?
+2.  **Permutation:** could this be nothing?
+
+Both do what we've done all semester (make lots of datasets), using only the one sample you have.
+
 ## Where we are
 
 ```{r}
@@ -347,6 +356,13 @@ c(permutation = mean(abs(null_b) >= abs(b)),
 | Centered on | Your estimate | Zero |
 | Gives you | SE, confidence interval | *p*-value |
 | Watch out for | Small samples | Observations that can't be swapped (time series, families) |
+
+## Summary
+
+-   Bootstrap: resample people **with** replacement to see how much an estimate moves
+-   Permutation: shuffle labels to see what "nothing" looks like
+-   Both work for statistics that have no handy formula
+-   Neither one fixes a small or biased sample
 
 ## Your turn
 

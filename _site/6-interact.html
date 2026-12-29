@@ -200,10 +200,25 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Interactions II</h1>
+  <p class="subtitle">Groups, curves, and factorial designs</p>
 
 <div class="quarto-title-authors">
 </div>
 
+</section>
+<section id="today" class="slide level2 scrollable">
+<h2>Today</h2>
+<p><strong>The question: what does “it depends” look like with groups and curves?</strong></p>
+<ol type="1">
+<li><strong>Groups by a continuous X:</strong> a different line for each group</li>
+<li><strong>Curves:</strong> when X interacts with itself</li>
+<li><strong>Groups by groups:</strong> factorial designs, a table of means</li>
+<li><strong>Three-way interactions,</strong> and why to be careful</li>
+</ol>
+<p>One idea all the way through: the effect of one thing depends on where you stand on another.</p>
+</section>
+<section id="part-1-groups-by-a-continuous-x" class="slide level2 center">
+<h2>Part 1: Groups by a continuous X</h2>
 </section>
 <section id="mixing-categorical-and-continuous" class="slide level2">
 <h2>Mixing categorical and continuous</h2>
@@ -394,6 +409,158 @@
 </div>
 </div>
 </section>
+<section id="part-2-curves" class="slide level2 center">
+<h2>Part 2: Curves</h2>
+<p>When X interacts with itself</p>
+</section>
+<section id="polynomials" class="slide level2 smaller">
+<h2>Polynomials</h2>
+<ul>
+<li>Very few processes that we study actually have linear relationships</li>
+<li>If the direction is constant but the size changes (diminishing returns), transform a variable, e.g.&nbsp;<code>lm(log(y) ~ x)</code></li>
+<li>If the <strong>direction</strong> changes (a little anxiety helps, too much hurts), a <strong>polynomial</strong> may fit</li>
+</ul>
+<p><span class="math display">\[
+\begin{aligned}
+\textbf{Linear: } \hat{Y} &amp;= b_0 + b_1X \\
+\textbf{Quadratic: } \hat{Y} &amp;= b_0 + b_1X + b_2X^2 \\
+\textbf{Cubic: } \hat{Y} &amp;= b_0 + b_1X + b_2X^2 + b_3X^3\\
+\end{aligned}
+\]</span></p>
+</section>
+<section id="build-a-curve" class="slide level2 smaller">
+<h2>Build a curve</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">312</span>)</span>
+<span id="cb17-2"><a aria-label="2"></a>anxiety     <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">150</span>, <span class="dv">0</span>, <span class="dv">10</span>)</span>
+<span id="cb17-3"><a aria-label="3"></a><span class="co"># peaks at 5</span></span>
+<span id="cb17-4"><a aria-label="4"></a>performance <span class="ot">&lt;-</span> <span class="dv">20</span> <span class="sc">+</span> <span class="dv">12</span> <span class="sc">*</span> anxiety <span class="sc">-</span> <span class="fl">1.2</span> <span class="sc">*</span> anxiety<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">150</span>, <span class="dv">0</span>, <span class="dv">6</span>)</span>
+<span id="cb17-5"><a aria-label="5"></a>line  <span class="ot">&lt;-</span> <span class="fu">lm</span>(performance <span class="sc">~</span> anxiety)</span>
+<span id="cb17-6"><a aria-label="6"></a>curve <span class="ot">&lt;-</span> <span class="fu">lm</span>(performance <span class="sc">~</span> anxiety <span class="sc">+</span> <span class="fu">I</span>(anxiety<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb17-7"><a aria-label="7"></a><span class="fu">c</span>(<span class="at">R2_line =</span> <span class="fu">summary</span>(line)<span class="sc">$</span>r.squared,</span>
+<span id="cb17-8"><a aria-label="8"></a>  <span class="at">R2_curve =</span> <span class="fu">summary</span>(curve)<span class="sc">$</span>r.squared) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> R2_line R2_curve 
+    0.01     0.63 </code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">tibble</span>(anxiety, performance, <span class="st">`</span><span class="at">Fitted line</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fitted</span>(line), <span class="st">`</span><span class="at">Fitted curve</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fitted</span>(curve)) <span class="sc">%&gt;%</span> <span class="fu">pivot_longer</span>(<span class="fu">starts_with</span>(<span class="st">"Fitted"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb19-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">name =</span> <span class="fu">fct_rev</span>(name)) <span class="sc">%&gt;%</span></span>
+<span id="cb19-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(anxiety, performance)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">4</span>) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> value), <span class="at">colour =</span> <span class="st">"red"</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="6-interact_files/figure-revealjs/unnamed-chunk-12-1.png" width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The line says anxiety doesn’t matter</p>
+</section>
+<section id="check-your-residuals" class="slide level2">
+<h2>Check your residuals</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">bind_rows</span>(<span class="at">Line =</span> <span class="fu">augment</span>(line), <span class="at">Curve =</span> <span class="fu">augment</span>(curve), <span class="at">.id =</span> <span class="st">"model"</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="fu">fct_rev</span>(model)) <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(.fitted, .resid)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">5</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>model, <span class="at">scales =</span> <span class="st">"free_x"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted"</span>, <span class="at">y =</span> <span class="st">"Residual"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="6-interact_files/figure-revealjs/unnamed-chunk-13-1.png" width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>If you see a shape in the residuals, your model left something out</p>
+</section>
+<section id="can-a-team-have-too-much-talent" class="slide level2">
+<h2>Can a team have too much talent?</h2>
+<p>208 national football teams. Talent = % of players with contracts at elite clubs. Performance = points earned in World Cup qualification.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>football <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"swaab.csv"</span>)</span>
+<span id="cb21-2"><a aria-label="2"></a>mod2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(points <span class="sc">~</span> talent <span class="sc">+</span> <span class="fu">I</span>(talent<span class="sc">^</span><span class="dv">2</span>), <span class="at">data =</span> football)</span>
+<span id="cb21-3"><a aria-label="3"></a><span class="fu">tidy</span>(mod2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  term        estimate std.error statistic  p.value
+  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 (Intercept)  305.      17.6        17.3  5.22e-42
+2 talent        54.9      5.47       10.0  1.53e-19
+3 I(talent^2)   -0.570    0.0750     -7.60 1.01e-12</code></pre>
+</div>
+</div>
+</section>
+<section id="talent-and-points" class="slide level2">
+<h2>Talent and points</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a><span class="fu">ggplot</span>(football, <span class="fu">aes</span>(talent, points)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">4</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">colour =</span> <span class="st">"Quadratic"</span>), <span class="at">method =</span> lm, <span class="at">formula =</span> y <span class="sc">~</span> x <span class="sc">+</span> <span class="fu">I</span>(x<span class="sc">^</span><span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb23-2"><a aria-label="2"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">colour =</span> <span class="st">"Let the data decide (loess)"</span>), <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">colour =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="6-interact_files/figure-revealjs/unnamed-chunk-15-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Swaab et al.&nbsp;(2014). <a href="https://doi.org/10.1177/0956797614537280">The too-much-talent effect.</a> <em>Psychological Science, 25</em>(8), 1581-1591.</p>
+</section>
+<section id="interpretation" class="slide level2">
+<h2>Interpretation</h2>
+<ul>
+<li><span class="math inline">\(b_0\)</span>: predicted Y when X = 0</li>
+<li><span class="math inline">\(b_1\)</span>: the slope of the curve <strong>right at</strong> X = 0</li>
+<li><span class="math inline">\(b_2\)</span>: how fast the slope changes. The slope at any X is <span class="math inline">\(b_1 + 2 b_2 X\)</span></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>b <span class="ot">&lt;-</span> <span class="fu">coef</span>(mod2)</span>
+<span id="cb24-2"><a aria-label="2"></a>slope_at <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">unname</span>(b[<span class="dv">2</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> b[<span class="dv">3</span>] <span class="sc">*</span> x)</span>
+<span id="cb24-3"><a aria-label="3"></a><span class="fu">c</span>(<span class="at">at_10 =</span> <span class="fu">slope_at</span>(<span class="dv">10</span>), <span class="at">at_50 =</span> <span class="fu">slope_at</span>(<span class="dv">50</span>), <span class="at">at_70 =</span> <span class="fu">slope_at</span>(<span class="dv">70</span>),</span>
+<span id="cb24-4"><a aria-label="4"></a>  <span class="at">peak =</span> <span class="fu">unname</span>(<span class="sc">-</span>b[<span class="dv">2</span>] <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> b[<span class="dv">3</span>])))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    at_10     at_50     at_70      peak 
+ 43.49348  -2.12408 -24.93286  48.13749 </code></pre>
+</div>
+</div>
+<p>How many teams are past the peak? Would you bet on “too much talent”?</p>
+</section>
+<section id="polynomials-are-interactions" class="slide level2">
+<h2>Polynomials are interactions</h2>
+<p><span class="math display">\[\hat{Y} = b_0 + b_1X + b_2(X \times X)\]</span></p>
+<ul>
+<li>An interaction: “how does the slope of X change as I move up in Z?”</li>
+<li>A polynomial: “how does the slope of X change as I move up in X?”</li>
+<li>So center for the same reasons, and keep the lower-order terms for the same reasons</li>
+</ul>
+</section>
+<section id="a-curve-can-fool-you" class="slide level2">
+<h2>A curve can fool you</h2>
+<p>A true <strong>diminishing returns</strong> world. There is no peak, and nothing ever goes down.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">313</span>)</span>
+<span id="cb26-2"><a aria-label="2"></a>x <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">200</span>, <span class="dv">0</span>, <span class="dv">10</span>); y <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">*</span> <span class="fu">log</span>(x <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">200</span>, <span class="dv">0</span>, <span class="dv">2</span>)</span>
+<span id="cb26-3"><a aria-label="3"></a>q <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x <span class="sc">+</span> <span class="fu">I</span>(x<span class="sc">^</span><span class="dv">2</span>)); b <span class="ot">&lt;-</span> <span class="fu">coef</span>(q)</span>
+<span id="cb26-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">p_quadratic =</span> <span class="fu">tidy</span>(q)<span class="sc">$</span>p.value[<span class="dv">3</span>], <span class="st">"peak"</span> <span class="ot">=</span> <span class="fu">unname</span>(<span class="sc">-</span>b[<span class="dv">2</span>] <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> b[<span class="dv">3</span>])))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> p_quadratic         peak 
+3.587189e-22 1.018509e+01 </code></pre>
+</div>
+</div>
+<p>The quadratic term is wildly “significant.” That doesn’t mean Y turns around.</p>
+<p>A polynomial term should mostly be dictated by theory. If you don’t have a good reason for thinking there will be a change in direction, then a polynomial is not right for you.</p>
+</section>
+<section id="part-3-groups-by-groups" class="slide level2 center">
+<h2>Part 3: Groups by groups</h2>
+</section>
 <section id="factorial-anova" class="slide level2 smaller">
 <h2>Factorial ANOVA</h2>
 <p>The interaction of two or more categorical variables in a general linear model is formally known as <strong>Factorial ANOVA</strong>.</p>
@@ -421,18 +588,18 @@
 <section id="build-it-a-factorial-design-is-a-table-of-means" class="slide level2">
 <h2>Build it: a factorial design is a table of means</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>truth <span class="ot">&lt;-</span> <span class="fu">tribble</span>(<span class="sc">~</span>Noise,           <span class="sc">~</span>Slow, <span class="sc">~</span>Medium, <span class="sc">~</span>Fast,</span>
-<span id="cb17-2"><a aria-label="2"></a>                 <span class="st">"None"</span>,             <span class="dv">600</span>,     <span class="dv">550</span>,   <span class="dv">310</span>,</span>
-<span id="cb17-3"><a aria-label="3"></a>                 <span class="st">"Controllable"</span>,     <span class="dv">590</span>,     <span class="dv">450</span>,   <span class="dv">305</span>,</span>
-<span id="cb17-4"><a aria-label="4"></a>                 <span class="st">"Uncontrollable"</span>,   <span class="dv">585</span>,     <span class="dv">300</span>,   <span class="dv">290</span>)</span>
-<span id="cb17-5"><a aria-label="5"></a></span>
-<span id="cb17-6"><a aria-label="6"></a><span class="fu">set.seed</span>(<span class="dv">23</span>)</span>
-<span id="cb17-7"><a aria-label="7"></a>Data <span class="ot">&lt;-</span> truth <span class="sc">%&gt;%</span></span>
-<span id="cb17-8"><a aria-label="8"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>Noise, <span class="at">names_to =</span> <span class="st">"Speed"</span>, <span class="at">values_to =</span> <span class="st">"mu"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb17-9"><a aria-label="9"></a>  <span class="fu">uncount</span>(<span class="dv">20</span>) <span class="sc">%&gt;%</span>                                    <span class="co"># 20 people per cell</span></span>
-<span id="cb17-10"><a aria-label="10"></a>  <span class="fu">mutate</span>(<span class="at">Time  =</span> <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="at">mean =</span> mu, <span class="at">sd =</span> <span class="dv">120</span>),</span>
-<span id="cb17-11"><a aria-label="11"></a>         <span class="at">Speed =</span> <span class="fu">fct_relevel</span>(Speed, <span class="st">"Slow"</span>, <span class="st">"Medium"</span>),</span>
-<span id="cb17-12"><a aria-label="12"></a>         <span class="at">Noise =</span> <span class="fu">fct_relevel</span>(Noise, <span class="st">"None"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>truth <span class="ot">&lt;-</span> <span class="fu">tribble</span>(<span class="sc">~</span>Noise,           <span class="sc">~</span>Slow, <span class="sc">~</span>Medium, <span class="sc">~</span>Fast,</span>
+<span id="cb28-2"><a aria-label="2"></a>                 <span class="st">"None"</span>,             <span class="dv">600</span>,     <span class="dv">550</span>,   <span class="dv">310</span>,</span>
+<span id="cb28-3"><a aria-label="3"></a>                 <span class="st">"Controllable"</span>,     <span class="dv">590</span>,     <span class="dv">450</span>,   <span class="dv">305</span>,</span>
+<span id="cb28-4"><a aria-label="4"></a>                 <span class="st">"Uncontrollable"</span>,   <span class="dv">585</span>,     <span class="dv">300</span>,   <span class="dv">290</span>)</span>
+<span id="cb28-5"><a aria-label="5"></a></span>
+<span id="cb28-6"><a aria-label="6"></a><span class="fu">set.seed</span>(<span class="dv">23</span>)</span>
+<span id="cb28-7"><a aria-label="7"></a>Data <span class="ot">&lt;-</span> truth <span class="sc">%&gt;%</span></span>
+<span id="cb28-8"><a aria-label="8"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>Noise, <span class="at">names_to =</span> <span class="st">"Speed"</span>, <span class="at">values_to =</span> <span class="st">"mu"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb28-9"><a aria-label="9"></a>  <span class="fu">uncount</span>(<span class="dv">20</span>) <span class="sc">%&gt;%</span>                                    <span class="co"># 20 people per cell</span></span>
+<span id="cb28-10"><a aria-label="10"></a>  <span class="fu">mutate</span>(<span class="at">Time  =</span> <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="at">mean =</span> mu, <span class="at">sd =</span> <span class="dv">120</span>),</span>
+<span id="cb28-11"><a aria-label="11"></a>         <span class="at">Speed =</span> <span class="fu">fct_relevel</span>(Speed, <span class="st">"Slow"</span>, <span class="st">"Medium"</span>),</span>
+<span id="cb28-12"><a aria-label="12"></a>         <span class="at">Noise =</span> <span class="fu">fct_relevel</span>(Noise, <span class="st">"None"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Before we analyze anything: is there an effect of speed? Of noise? Does one depend on the other?</p>
 </section>
@@ -441,9 +608,9 @@
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>cell <span class="ot">&lt;-</span> Data <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(Noise, Speed) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">m =</span> <span class="fu">mean</span>(Time), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span> <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> Speed, <span class="at">values_from =</span> m)</span>
-<span id="cb18-2"><a aria-label="2"></a>cell <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">Marginal =</span> <span class="fu">rowMeans</span>(cell[<span class="sc">-</span><span class="dv">1</span>]), <span class="at">Noise =</span> <span class="fu">as.character</span>(Noise)) <span class="sc">%&gt;%</span></span>
-<span id="cb18-3"><a aria-label="3"></a>  <span class="fu">bind_rows</span>(<span class="fu">tibble</span>(<span class="at">Noise =</span> <span class="st">"Marginal"</span>, <span class="sc">!!!</span><span class="fu">colMeans</span>(cell[<span class="sc">-</span><span class="dv">1</span>]), <span class="at">Marginal =</span> <span class="fu">mean</span>(<span class="fu">as.matrix</span>(cell[<span class="sc">-</span><span class="dv">1</span>])))) <span class="sc">%&gt;%</span> knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>cell <span class="ot">&lt;-</span> Data <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(Noise, Speed) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">m =</span> <span class="fu">mean</span>(Time), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span> <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> Speed, <span class="at">values_from =</span> m)</span>
+<span id="cb29-2"><a aria-label="2"></a>cell <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">Marginal =</span> <span class="fu">rowMeans</span>(cell[<span class="sc">-</span><span class="dv">1</span>]), <span class="at">Noise =</span> <span class="fu">as.character</span>(Noise)) <span class="sc">%&gt;%</span></span>
+<span id="cb29-3"><a aria-label="3"></a>  <span class="fu">bind_rows</span>(<span class="fu">tibble</span>(<span class="at">Noise =</span> <span class="st">"Marginal"</span>, <span class="sc">!!!</span><span class="fu">colMeans</span>(cell[<span class="sc">-</span><span class="dv">1</span>]), <span class="at">Marginal =</span> <span class="fu">mean</span>(<span class="fu">as.matrix</span>(cell[<span class="sc">-</span><span class="dv">1</span>])))) <span class="sc">%&gt;%</span> knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top">
@@ -500,17 +667,17 @@
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">library</span>(patchwork)</span>
-<span id="cb19-2"><a aria-label="2"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(Data, <span class="fu">aes</span>(<span class="at">y =</span> Time)) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">700</span>))</span>
-<span id="cb19-3"><a aria-label="3"></a>bars <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"col"</span>, <span class="at">position =</span> <span class="fu">position_dodge</span>(.<span class="dv">9</span>), <span class="at">colour =</span> <span class="st">"black"</span>),</span>
-<span id="cb19-4"><a aria-label="4"></a>             <span class="fu">stat_summary</span>(<span class="at">fun.data =</span> mean_cl_normal, <span class="at">geom =</span> <span class="st">"errorbar"</span>, <span class="at">width =</span> .<span class="dv">3</span>, <span class="at">position =</span> <span class="fu">position_dodge</span>(.<span class="dv">9</span>)))</span>
-<span id="cb19-5"><a aria-label="5"></a>(p <span class="sc">+</span> <span class="fu">aes</span>(Noise) <span class="sc">+</span> bars <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Main effect of noise"</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>))) <span class="sc">+</span></span>
-<span id="cb19-6"><a aria-label="6"></a>  (p <span class="sc">+</span> <span class="fu">aes</span>(Speed, <span class="at">fill =</span> Noise) <span class="sc">+</span> bars <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Noise by speed"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb30-2"><a aria-label="2"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(Data, <span class="fu">aes</span>(<span class="at">y =</span> Time)) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">700</span>))</span>
+<span id="cb30-3"><a aria-label="3"></a>bars <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"col"</span>, <span class="at">position =</span> <span class="fu">position_dodge</span>(.<span class="dv">9</span>), <span class="at">colour =</span> <span class="st">"black"</span>),</span>
+<span id="cb30-4"><a aria-label="4"></a>             <span class="fu">stat_summary</span>(<span class="at">fun.data =</span> mean_cl_normal, <span class="at">geom =</span> <span class="st">"errorbar"</span>, <span class="at">width =</span> .<span class="dv">3</span>, <span class="at">position =</span> <span class="fu">position_dodge</span>(.<span class="dv">9</span>)))</span>
+<span id="cb30-5"><a aria-label="5"></a>(p <span class="sc">+</span> <span class="fu">aes</span>(Noise) <span class="sc">+</span> bars <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Main effect of noise"</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>))) <span class="sc">+</span></span>
+<span id="cb30-6"><a aria-label="6"></a>  (p <span class="sc">+</span> <span class="fu">aes</span>(Speed, <span class="at">fill =</span> Noise) <span class="sc">+</span> bars <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Noise by speed"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="6-interact_files/figure-revealjs/unnamed-chunk-13-1.png" width="1152"></p>
+<p><img data-src="6-interact_files/figure-revealjs/unnamed-chunk-20-1.png" width="1152"></p>
 </figure>
 </div>
 </div>
@@ -519,8 +686,8 @@
 <section id="test-it" class="slide level2">
 <h2>Test it</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(Time <span class="sc">~</span> Speed <span class="sc">*</span> Noise, <span class="at">data =</span> Data)</span>
-<span id="cb20-2"><a aria-label="2"></a><span class="fu">anova</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(Time <span class="sc">~</span> Speed <span class="sc">*</span> Noise, <span class="at">data =</span> Data)</span>
+<span id="cb31-2"><a aria-label="2"></a><span class="fu">anova</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Variance Table
 
@@ -539,7 +706,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <section id="the-linear-model-way" class="slide level2 smaller">
 <h2>The linear model way</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">tidy</span>(fit) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a><span class="fu">tidy</span>(fit) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 9 × 5
   term                            estimate std.error statistic p.value
@@ -560,9 +727,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <section id="follow-up-comparisons" class="slide level2 smaller">
 <h2>Follow-up comparisons</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">library</span>(emmeans)</span>
-<span id="cb24-2"><a aria-label="2"></a><span class="co"># noise effect at a given speed</span></span>
-<span id="cb24-3"><a aria-label="3"></a><span class="fu">emmeans</span>(fit, pairwise <span class="sc">~</span> Noise <span class="sc">|</span> Speed, <span class="at">at =</span> <span class="fu">list</span>(<span class="at">Speed =</span> <span class="fu">c</span>(<span class="st">"Slow"</span>, <span class="st">"Medium"</span>)))<span class="sc">$</span>contrasts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a><span class="fu">library</span>(emmeans)</span>
+<span id="cb35-2"><a aria-label="2"></a><span class="co"># noise effect at a given speed</span></span>
+<span id="cb35-3"><a aria-label="3"></a><span class="fu">emmeans</span>(fit, pairwise <span class="sc">~</span> Noise <span class="sc">|</span> Speed, <span class="at">at =</span> <span class="fu">list</span>(<span class="at">Speed =</span> <span class="fu">c</span>(<span class="st">"Slow"</span>, <span class="st">"Medium"</span>)))<span class="sc">$</span>contrasts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Speed = Slow:
  contrast                      estimate   SE  df t.ratio p.value
@@ -578,7 +745,7 @@ Speed = Medium:
 
 P value adjustment: tukey method for comparing a family of 3 estimates </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">emmeans</span>(fit, pairwise <span class="sc">~</span> Speed)<span class="sc">$</span>contrasts              <span class="co"># marginal means</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a><span class="fu">emmeans</span>(fit, pairwise <span class="sc">~</span> Speed)<span class="sc">$</span>contrasts              <span class="co"># marginal means</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> contrast      estimate   SE  df t.ratio p.value
  Slow - Medium      163 20.7 171   7.878 &lt;0.0001
@@ -594,14 +761,14 @@ P value adjustment: tukey method for comparing a family of 3 estimates </code></
 <h2>Why adjust for all those comparisons?</h2>
 <p>A world where all nine means are the <strong>same</strong>. Compare every pair, 500 times.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">36</span>)</span>
-<span id="cb28-2"><a aria-label="2"></a>any_sig <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">500</span>, {</span>
-<span id="cb28-3"><a aria-label="3"></a>  d <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">cell =</span> <span class="fu">gl</span>(<span class="dv">9</span>, <span class="dv">20</span>), <span class="at">y =</span> <span class="fu">rnorm</span>(<span class="dv">180</span>))</span>
-<span id="cb28-4"><a aria-label="4"></a>  p <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(<span class="fu">pairwise.t.test</span>(d<span class="sc">$</span>y, d<span class="sc">$</span>cell,</span>
-<span id="cb28-5"><a aria-label="5"></a>                                 <span class="at">p.adjust.method =</span> <span class="st">"none"</span>)<span class="sc">$</span>p.value)</span>
-<span id="cb28-6"><a aria-label="6"></a>  p <span class="ot">&lt;-</span> p[<span class="sc">!</span><span class="fu">is.na</span>(p)]</span>
-<span id="cb28-7"><a aria-label="7"></a>  <span class="fu">c</span>(<span class="at">none =</span> <span class="fu">min</span>(p) <span class="sc">&lt;</span> .<span class="dv">05</span>, <span class="at">holm =</span> <span class="fu">min</span>(<span class="fu">p.adjust</span>(p, <span class="st">"holm"</span>)) <span class="sc">&lt;</span> .<span class="dv">05</span>) })</span>
-<span id="cb28-8"><a aria-label="8"></a><span class="fu">rowMeans</span>(any_sig)  <span class="co"># share of studies with at least one false "finding"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">36</span>)</span>
+<span id="cb39-2"><a aria-label="2"></a>any_sig <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">500</span>, {</span>
+<span id="cb39-3"><a aria-label="3"></a>  d <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">cell =</span> <span class="fu">gl</span>(<span class="dv">9</span>, <span class="dv">20</span>), <span class="at">y =</span> <span class="fu">rnorm</span>(<span class="dv">180</span>))</span>
+<span id="cb39-4"><a aria-label="4"></a>  p <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(<span class="fu">pairwise.t.test</span>(d<span class="sc">$</span>y, d<span class="sc">$</span>cell,</span>
+<span id="cb39-5"><a aria-label="5"></a>                                 <span class="at">p.adjust.method =</span> <span class="st">"none"</span>)<span class="sc">$</span>p.value)</span>
+<span id="cb39-6"><a aria-label="6"></a>  p <span class="ot">&lt;-</span> p[<span class="sc">!</span><span class="fu">is.na</span>(p)]</span>
+<span id="cb39-7"><a aria-label="7"></a>  <span class="fu">c</span>(<span class="at">none =</span> <span class="fu">min</span>(p) <span class="sc">&lt;</span> .<span class="dv">05</span>, <span class="at">holm =</span> <span class="fu">min</span>(<span class="fu">p.adjust</span>(p, <span class="st">"holm"</span>)) <span class="sc">&lt;</span> .<span class="dv">05</span>) })</span>
+<span id="cb39-8"><a aria-label="8"></a><span class="fu">rowMeans</span>(any_sig)  <span class="co"># share of studies with at least one false "finding"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> none  holm 
 0.556 0.030 </code></pre>
@@ -612,8 +779,8 @@ P value adjustment: tukey method for comparing a family of 3 estimates </code></
 <section id="effect-sizes" class="slide level2">
 <h2>Effect sizes</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>em <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(fit, <span class="sc">~</span> Speed)</span>
-<span id="cb30-2"><a aria-label="2"></a><span class="fu">eff_size</span>(em, <span class="at">sigma =</span> <span class="fu">sigma</span>(fit), <span class="at">edf =</span> <span class="fu">df.residual</span>(fit))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a>em <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(fit, <span class="sc">~</span> Speed)</span>
+<span id="cb41-2"><a aria-label="2"></a><span class="fu">eff_size</span>(em, <span class="at">sigma =</span> <span class="fu">sigma</span>(fit), <span class="at">edf =</span> <span class="fu">df.residual</span>(fit))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> contrast      effect.size    SE  df lower.CL upper.CL
  Slow - Medium        1.44 0.198 171    1.047     1.83
@@ -627,12 +794,58 @@ Confidence level used: 0.95 </code></pre>
 </div>
 <p>We built the slow and fast conditions 290 apart, with sigma = 120. What should <em>d</em> be?</p>
 </section>
+<section id="three-way-interactions" class="slide level2 smaller">
+<h2>Three-way interactions</h2>
+<p><span class="math display">\[\hat{Y} = b_{0} + b_{1}X + b_{2}Z + b_{3}W + b_{4}XZ + b_{5}XW + b_{6}ZW + b_{7}XZW\]</span></p>
+<p>The <em>magnitude of one two-way interaction</em> depends on the levels of the third variable</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">314</span>)</span>
+<span id="cb43-2"><a aria-label="2"></a>d <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">bad_day =</span> <span class="fu">runif</span>(<span class="dv">400</span>, <span class="dv">1</span>, <span class="dv">5</span>), <span class="at">talk =</span> <span class="fu">runif</span>(<span class="dv">400</span>, <span class="dv">1</span>, <span class="dv">5</span>), <span class="at">group =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>), <span class="dv">200</span>),</span>
+<span id="cb43-3"><a aria-label="3"></a>            <span class="at">stress =</span> <span class="dv">10</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> bad_day <span class="sc">-</span> <span class="fu">ifelse</span>(group <span class="sc">==</span> <span class="st">"A"</span>, .<span class="dv">8</span>, <span class="dv">0</span>) <span class="sc">*</span> (bad_day <span class="sc">-</span> <span class="dv">3</span>) <span class="sc">*</span> (talk <span class="sc">-</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb43-4"><a aria-label="4"></a>              <span class="fu">rnorm</span>(<span class="dv">400</span>, <span class="dv">0</span>, <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>d <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">Talk =</span> <span class="fu">ifelse</span>(talk <span class="sc">&gt;</span> <span class="dv">3</span>, <span class="st">"Talks to a friend a lot"</span>, <span class="st">"Talks a little"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb44-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(bad_day, stress, <span class="at">colour =</span> Talk)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> lm, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>group, <span class="at">labeller =</span> label_both) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"How bad was your day?"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="6-interact_files/figure-revealjs/unnamed-chunk-27-1.png" width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Talking helps after a bad day, but only in group A</p>
+</section>
+<section id="before-you-go-looking-for-one" class="slide level2 smaller">
+<h2>Before you go looking for one</h2>
+<ul>
+<li>Three-way (and higher) interactions are incredibly difficult to interpret</li>
+<li>Especially with small samples, they may be the result of a few outliers. If you stumbled upon one during exploratory analyses, <strong>be careful.</strong></li>
+<li>Use at least one moderator with two groups, so you can look at the two-way interaction in each</li>
+<li>Simulate it first. If you can’t build it, you don’t have a hypothesis about it yet.</li>
+</ul>
+<p><img data-src="interactions pic.jpeg" height="260"></p>
+</section>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<ul>
+<li>With a group and a continuous X, the interaction is a <strong>difference in slopes</strong>. The group coefficient is the gap <strong>when X is zero</strong>.</li>
+<li>A polynomial is X interacting with itself: the slope changes as X goes up</li>
+<li>A factorial ANOVA is a table of means. Main effects can hide the story in the cells.</li>
+<li>Interactions are easy to build and hard to find. More on that when we get to power.</li>
+</ul>
+</section>
 <section id="your-turn" class="slide level2 scrollable">
 <h2>Your turn</h2>
 <ol type="1">
 <li>Change the table of true means so there are two main effects and <strong>no</strong> interaction. Simulate, fit, plot.</li>
 <li>Now a pure cross-over: an interaction with <strong>no</strong> main effects.</li>
 <li>How few people per cell can you get away with before the interaction disappears?</li>
+<li>Build a world where stress helps performance up to a point, then hurts it. Find the peak from the coefficients.</li>
 </ol>
 
 

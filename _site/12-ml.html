@@ -205,6 +205,16 @@
 </div>
 
 </section>
+<section id="today" class="slide level2 scrollable">
+<h2>Today</h2>
+<p><strong>The question: will your model work on people it has never met?</strong></p>
+<ol type="1">
+<li>Overfitting: learning the noise</li>
+<li>Bias and variance</li>
+<li>Cross-validation: testing on new people without collecting any</li>
+<li>Regularization: making slopes pay to be big</li>
+</ol>
+</section>
 <section id="explanation-vs.-prediction" class="slide level2 smaller">
 <h2>Explanation vs.&nbsp;prediction</h2>
 <p><em>Explanation</em>: describe causal underpinnings of behaviors/outcomes</p>
@@ -606,6 +616,15 @@ Anxiety:Support:groupTx  0.00  0.01   0.00</code></pre>
 <li>And don’t sneak them back in: running <code>lm</code> on what LASSO picked and reading the <em>p</em>-values is the same mistake as peeking</li>
 </ul>
 <p>At WashU: ML classes in the CS department; Wouter Kool for reinforcement learning; ACCSN with Dennis Barbour and myself for high level discussions on these topics; Poli Sci for dealing with categorical outcomes</p>
+</section>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<ul>
+<li>A model always looks best on the data it was fit to</li>
+<li>Judge it on people it hasn’t seen: hold some out, or cross-validate</li>
+<li>A little bias can buy a lot less variance</li>
+<li>Every choice that uses the data goes <strong>inside</strong> the cross-validation</li>
+</ul>
 </section>
 <section id="your-turn" class="slide level2 scrollable">
 <h2>Your turn</h2>

@@ -15,6 +15,8 @@ editor: source
 
 ## Today
 
+**The question: can you tell what a model says, and what world it came from?**
+
 ```{r}
 #| include: false
 library(tidyverse)

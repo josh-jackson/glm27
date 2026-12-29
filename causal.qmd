@@ -14,6 +14,16 @@ execute:
 editor: source
 ---
 
+## Today
+
+**The question: which variables belong in your regression?**
+
+1.  Drawing what you think causes what
+2.  Three patterns: confounder, mediator, collider
+3.  Why no statistic can choose for you
+
+In the basics, adding a variable fixed the ice cream problem. Today, adding one can break things.
+
 ## "We controlled for..."
 
 ```{r}
@@ -179,6 +189,21 @@ c(reliability = cor(dep1, dep2), after_partialling = cor(resid(lm(dep1 ~ anx)),
 
 -   **Nothing is a good substitute for good theory and reliable measurement.** Always present zero-order correlations. [(Lynam et al., 2006)](https://doi.org/10.1177/1073191106290562)
 
+## Suppression
+
+Normally standardized partial coefficients fall between 0 and $r_{Y1}$. Sometimes adding a variable makes a slope *bigger*, or flips its sign.
+
+```{r}
+set.seed(13)
+# people who know more, worry more
+knowledge <- rnorm(1000); anxiety <- .6 * knowledge + rnorm(1000, 0, .8)
+exam <- .8 * knowledge - .5 * anxiety + rnorm(1000, 0, .5)
+coef(lm(exam ~ anxiety))[2]
+coef(lm(exam ~ anxiety + knowledge))[2]
+```
+
+Is this a fluke or the truth? Here it's the truth, because we built it. In your data, you need a theory.
+
 ## Every slope needs its own model
 
 $$\hat{Y} = b_0 + b_1\text{lessons} + b_2\text{income}$$
@@ -197,6 +222,13 @@ $$\hat{Y} = b_0 + b_1\text{lessons} + b_2\text{income}$$
 6.  Or randomize X: nothing causes a coin flip
 
 Good reads: [Wysocki et al. (2022)](https://doi.org/10.1177/25152459221095823); [Cinelli et al. (2022)](https://doi.org/10.1177/00491241221099552)
+
+## Summary
+
+-   **Confounder** (causes both): control for it
+-   **Mediator** (on the way from X to Y): don't, if you want the whole effect
+-   **Collider** (caused by both): don't, and watch out for samples selected on one
+-   The data can't tell you which is which. You need a drawing, and a reason for it.
 
 ## Practice: control for it? {.smaller}
 

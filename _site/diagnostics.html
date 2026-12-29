@@ -207,6 +207,7 @@
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
+<p><strong>The question: when can you trust the model?</strong></p>
 <ul>
 <li>Assumptions of GLM regression models</li>
 <li>What happens when you break them (we’ll break them on purpose)</li>
@@ -723,47 +724,15 @@ without_top_4    11.94988 -0.4778889</code></pre>
 </div>
 <p>And that’s with only one rule for what counts as an outlier</p>
 </section>
-<section id="multicollinearity" class="slide level2 smaller">
-<h2>Multicollinearity</h2>
-<p>Predictors that are highly related to each other. We saw this one already: slopes are still right on average, but standard errors blow up.</p>
-<p><span class="math display">\[\text{Tolerance} = 1-R^2_{12} \qquad \text{VIF} = \frac{1}{\text{Tolerance}}\]</span></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>car<span class="sc">::</span><span class="fu">vif</span>(model<span class="fl">.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> Support   Stress 
-1.378785 1.378785 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">cor</span>(a_data<span class="sc">$</span>Support, a_data<span class="sc">$</span>Stress)<span class="sc">^</span><span class="dv">2</span>)       <span class="co"># by hand</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 1.378785</code></pre>
-</div>
-</div>
+<section id="summary" class="slide level2 smaller">
+<h2>Summary</h2>
 <ul>
-<li>VIF greater than 5 or 10 (depending on who you ask) indicates a problem</li>
-<li>It can be hard to detect: X1 may not be strongly correlated with X2, X3, or X4, but the three together predict X1</li>
-<li>What to do: more people, fewer variables, or combine them into one better measure. Centering only helps with interaction or polynomial terms.</li>
+<li>Some broken assumptions bias the <strong>slope</strong> (measurement error, wrong form, omitted variables). Others mostly bias the <strong>standard error</strong> (unequal variance, dependence).</li>
+<li>Residual plots catch some problems. They can’t show you a variable you left out.</li>
+<li>Weird people can be far out on X, far off the line, or both. Both is what moves the line.</li>
+<li>Don’t throw people out until the <em>p</em>-value looks nice</li>
 </ul>
-</section>
-<section id="suppression" class="slide level2">
-<h2>Suppression</h2>
-<p>Normally standardized partial coefficients fall between 0 and <span class="math inline">\(r_{Y1}\)</span>. Sometimes adding a variable makes a slope <em>bigger</em>, or flips its sign.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">13</span>)</span>
-<span id="cb41-2"><a aria-label="2"></a><span class="co"># people who know more, worry more</span></span>
-<span id="cb41-3"><a aria-label="3"></a>knowledge <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>); anxiety <span class="ot">&lt;-</span> .<span class="dv">6</span> <span class="sc">*</span> knowledge <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>, <span class="dv">0</span>, .<span class="dv">8</span>)</span>
-<span id="cb41-4"><a aria-label="4"></a>exam <span class="ot">&lt;-</span> .<span class="dv">8</span> <span class="sc">*</span> knowledge <span class="sc">-</span> .<span class="dv">5</span> <span class="sc">*</span> anxiety <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>, <span class="dv">0</span>, .<span class="dv">5</span>)</span>
-<span id="cb41-5"><a aria-label="5"></a><span class="fu">coef</span>(<span class="fu">lm</span>(exam <span class="sc">~</span> anxiety))[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>    anxiety 
--0.03815573 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(exam <span class="sc">~</span> anxiety <span class="sc">+</span> knowledge))[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   anxiety 
--0.5115645 </code></pre>
-</div>
-</div>
-<p>Is this a fluke or the truth? Here it’s the truth, because we built it. In your data, you need a theory.</p>
+<p><strong>Next time:</strong> the one that no plot can catch. Which variables belong in the model?</p>
 </section>
 <section id="your-turn" class="slide level2 scrollable">
 <h2>Your turn</h2>

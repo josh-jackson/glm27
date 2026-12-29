@@ -205,6 +205,17 @@
 </div>
 
 </section>
+<section id="today" class="slide level2 scrollable">
+<h2>Today</h2>
+<p><strong>The question: what if the slope of X depends on something else?</strong></p>
+<ol type="1">
+<li>What an interaction is, in a world we built</li>
+<li>Reading <span class="math inline">\(b_1\)</span>, <span class="math inline">\(b_2\)</span>, and <span class="math inline">\(b_3\)</span></li>
+<li>Simple slopes: the slope of X at one value of Z</li>
+<li>Centering: choosing what zero means</li>
+</ol>
+<p>Same two sentences as in the basics. “Zero” and “holding constant” are about to matter a lot more.</p>
+</section>
 <section id="what-are-interactions" class="slide level2">
 <h2>What are interactions?</h2>
 <p>When we have two variables, A and B, in a regression model, we are testing whether these variables have <strong>additive effects</strong> on our outcome, Y. That is, the effect of A on Y is constant over all values of B.</p>
@@ -624,6 +635,16 @@ right -0.1    0.33    0.61 -0.18
 wrong  0.0    0.82    1.17 -0.50</code></pre>
 </div>
 </div>
+</section>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<ul>
+<li>An interaction means the slope of X changes with Z. <span class="math inline">\(b_3\)</span> is how much it changes for one unit of Z.</li>
+<li>With an interaction in the model, <span class="math inline">\(b_1\)</span> is the slope of X <strong>when Z is zero</strong>, not “the effect of X”</li>
+<li>Centering changes what zero means. It changes <span class="math inline">\(b_1\)</span> and <span class="math inline">\(b_2\)</span>, but not <span class="math inline">\(b_3\)</span> and not the predictions.</li>
+<li>Plot the simple slopes. Always.</li>
+</ul>
+<p><strong>Next time:</strong> interactions with groups, curves, and factorial designs.</p>
 </section>
 <section id="pop-quiz" class="slide level2 smaller">
 <h2>Pop Quiz</h2>

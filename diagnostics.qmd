@@ -25,6 +25,8 @@ model.1 <- lm(Anxiety ~ Support, a_data)
 model.2 <- lm(Anxiety ~ Support + Stress, a_data)
 ```
 
+**The question: when can you trust the model?**
+
 -   Assumptions of GLM regression models
 -   What happens when you break them (we'll break them on purpose)
 -   Diagnostics: how to tell if they're broken in your data
@@ -374,35 +376,14 @@ rowMeans(false_alarm)
 
 And that's with only one rule for what counts as an outlier
 
-## Multicollinearity {.smaller}
+## Summary {.smaller}
 
-Predictors that are highly related to each other. We saw this one already: slopes are still right on average, but standard errors blow up.
+-   Some broken assumptions bias the **slope** (measurement error, wrong form, omitted variables). Others mostly bias the **standard error** (unequal variance, dependence).
+-   Residual plots catch some problems. They can't show you a variable you left out.
+-   Weird people can be far out on X, far off the line, or both. Both is what moves the line.
+-   Don't throw people out until the *p*-value looks nice
 
-$$\text{Tolerance} = 1-R^2_{12} \qquad \text{VIF} = \frac{1}{\text{Tolerance}}$$
-
-```{r}
-car::vif(model.2)
-1 / (1 - cor(a_data$Support, a_data$Stress)^2)       # by hand
-```
-
--   VIF greater than 5 or 10 (depending on who you ask) indicates a problem
--   It can be hard to detect: X1 may not be strongly correlated with X2, X3, or X4, but the three together predict X1
--   What to do: more people, fewer variables, or combine them into one better measure. Centering only helps with interaction or polynomial terms.
-
-## Suppression
-
-Normally standardized partial coefficients fall between 0 and $r_{Y1}$. Sometimes adding a variable makes a slope *bigger*, or flips its sign.
-
-```{r}
-set.seed(13)
-# people who know more, worry more
-knowledge <- rnorm(1000); anxiety <- .6 * knowledge + rnorm(1000, 0, .8)
-exam <- .8 * knowledge - .5 * anxiety + rnorm(1000, 0, .5)
-coef(lm(exam ~ anxiety))[2]
-coef(lm(exam ~ anxiety + knowledge))[2]
-```
-
-Is this a fluke or the truth? Here it's the truth, because we built it. In your data, you need a theory.
+**Next time:** the one that no plot can catch. Which variables belong in the model?
 
 ## Your turn
 
