@@ -5,6 +5,7 @@ format:
     slide-number: true
     auto-stretch: false
     scrollable: true
+    code-fold: true
     code-summary: Show the code
 execute:
   echo: true
@@ -60,7 +61,7 @@ The **people** around the line
 
 ## Which one has better fit? {.smaller}
 
-Both nap worlds have the same $b_0$ and $b_1$: a mean of 55, and a nap adds 8. What differs in the code?
+Both nap worlds have the same $b_0$ and $b_1$: a mean of 55, and a nap adds 8. What differs?
 
 ```{r}
 #| fig-height: 2.9
@@ -310,6 +311,8 @@ Usually we can't run the study again. In our own world, we can.
 
 ## Repeat it: 1,000 studies
 
+The sleep world again, with 50 people per study. The true slope is 5. Here are the slopes from the first three:
+
 ```{r}
 set.seed(11)
 one_slope <- function(n = 50) {
@@ -317,7 +320,7 @@ one_slope <- function(n = 50) {
   mood  <- 20 + 5 * sleep + rnorm(n, 0, 10)     # the true slope is 5
   coef(lm(mood ~ sleep))[[2]]
 }
-one_slope(); one_slope(); one_slope()    # three studies, three answers
+c(study_1 = one_slope(), study_2 = one_slope(), study_3 = one_slope()) %>% round(1)
 slopes <- replicate(1000, one_slope())
 ```
 

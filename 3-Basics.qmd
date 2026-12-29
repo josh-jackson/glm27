@@ -5,6 +5,7 @@ format:
     slide-number: true
     auto-stretch: false
     scrollable: true
+    code-fold: true
     code-summary: Show the code
 execute:
   echo: true
@@ -122,8 +123,8 @@ A good line leaves small residuals. Square them, add them up.
 ```{r}
 ssr <- function(b0, b1) sum((d$mood - (b0 + b1 * d$extra))^2)
 
-ssr(b0 = 60, b1 = -3)   # my guess
-ssr(b0 = 55, b1 = 5)    # the truth
+c(my_guess  = ssr(b0 = 60, b1 = -3),
+  the_truth = ssr(b0 = 55, b1 = 5)) %>% round()
 ```
 
 ```{r}

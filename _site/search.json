@@ -403,7 +403,7 @@
     "href": "multiple.html#build-it-the-ice-cream-problem",
     "title": "What about more predictors?",
     "section": "Build it: the ice cream problem",
-    "text": "Build it: the ice cream problem\nHot days sell ice cream and send people into the water. Ice cream does nothing to drownings.\n\nset.seed(99)\nn         &lt;- 1000\nheat      &lt;- rnorm(n)\nice_cream &lt;- .7 * heat + rnorm(n, 0, .7)\ndrownings &lt;- .6 * heat + 0 * ice_cream + rnorm(n, 0, .8)     # the truth: 0\n\n\nround(coef(lm(drownings ~ ice_cream)), 2)\n\n(Intercept)   ice_cream \n      -0.02        0.45 \n\nround(coef(lm(drownings ~ ice_cream + heat)), 2)\n\n(Intercept)   ice_cream        heat \n       0.00        0.02        0.58 \n\n\nWith heat in the model, the ice cream slope goes to about 0: the truth we built in. Among days that are equally hot, ice cream tells us nothing."
+    "text": "Build it: the ice cream problem\nHot days sell ice cream and send people into the water. Ice cream does nothing to drownings.\n\n\nShow the code\nset.seed(99)\nn         &lt;- 1000\nheat      &lt;- rnorm(n)\nice_cream &lt;- .7 * heat + rnorm(n, 0, .7)\ndrownings &lt;- .6 * heat + 0 * ice_cream + rnorm(n, 0, .8)     # the truth: 0\n\n\n\n\nShow the code\nround(coef(lm(drownings ~ ice_cream)), 2)\n\n\n(Intercept)   ice_cream \n      -0.02        0.45 \n\n\nShow the code\nround(coef(lm(drownings ~ ice_cream + heat)), 2)\n\n\n(Intercept)   ice_cream        heat \n       0.00        0.02        0.58 \n\n\nWith heat in the model, the ice cream slope goes to about 0: the truth we built in. Among days that are equally hot, ice cream tells us nothing."
   },
   {
     "objectID": "multiple.html#controlling-for",
@@ -417,28 +417,28 @@
     "href": "multiple.html#do-it-by-hand",
     "title": "What about more predictors?",
     "section": "Do it by hand",
-    "text": "Do it by hand\n\nCreate a measure of \\(X_1\\) that is independent of \\(X_2\\)\nCreate a measure of \\(Y\\) that is independent of \\(X_2\\)\nRelate the new measures\n\n\n# ice cream sales heat can't explain\nice_left   &lt;- resid(lm(ice_cream ~ heat))\ndrown_left &lt;- resid(lm(drownings ~ heat))  # drownings heat can't explain\n\ncoef(lm(drown_left ~ ice_left))[2]\n\n ice_left \n0.0198411 \n\ncoef(lm(drownings ~ ice_cream + heat))[2]\n\nice_cream \n0.0198411 \n\n\nIdentical. That is all “controlling for” means."
+    "text": "Do it by hand\n\nCreate a measure of \\(X_1\\) that is independent of \\(X_2\\)\nCreate a measure of \\(Y\\) that is independent of \\(X_2\\)\nRelate the new measures\n\n\n\nShow the code\n# ice cream sales heat can't explain\nice_left   &lt;- resid(lm(ice_cream ~ heat))\ndrown_left &lt;- resid(lm(drownings ~ heat))  # drownings heat can't explain\n\ncoef(lm(drown_left ~ ice_left))[2]\n\n\n ice_left \n0.0198411 \n\n\nShow the code\ncoef(lm(drownings ~ ice_cream + heat))[2]\n\n\nice_cream \n0.0198411 \n\n\nIdentical. That is all “controlling for” means."
   },
   {
     "objectID": "multiple.html#partial-and-semi-partial-correlations",
     "href": "multiple.html#partial-and-semi-partial-correlations",
     "title": "What about more predictors?",
     "section": "Partial and semi-partial correlations",
-    "text": "Partial and semi-partial correlations\nWhat you just did has a name. Take \\(X_2\\) out of both, then correlate what’s left: a partial correlation. Take it out of X only: a semi-partial (or part) correlation.\n\nc(plain        = cor(ice_cream, drownings),\n  semi_partial = cor(ice_left, drownings),\n  partial      = cor(ice_left, drown_left)) %&gt;% round(2)\n\n       plain semi_partial      partial \n        0.45         0.01         0.02 \n\n\n\nA regression slope is a “partial” coefficient: it represents the part of \\(X_1\\) that the other predictors don’t have\nSquare the semi-partial, and you get how much \\(R^2\\) goes up when you add that predictor"
+    "text": "Partial and semi-partial correlations\nWhat you just did has a name. Take \\(X_2\\) out of both, then correlate what’s left: a partial correlation. Take it out of X only: a semi-partial (or part) correlation.\n\n\nShow the code\nc(plain        = cor(ice_cream, drownings),\n  semi_partial = cor(ice_left, drownings),\n  partial      = cor(ice_left, drown_left)) %&gt;% round(2)\n\n\n       plain semi_partial      partial \n        0.45         0.01         0.02 \n\n\n\nA regression slope is a “partial” coefficient: it represents the part of \\(X_1\\) that the other predictors don’t have\nSquare the semi-partial, and you get how much \\(R^2\\) goes up when you add that predictor"
   },
   {
     "objectID": "multiple.html#real-data-stress",
     "href": "multiple.html#real-data-stress",
     "title": "What about more predictors?",
     "section": "Real data: stress",
-    "text": "Real data: stress\nIs anxiety related to stress? Does it matter whether we account for social support?\n\nstress.data &lt;- read.csv(\"stress.csv\")\nmr.model &lt;- lm(Stress ~ Support + Anxiety, data = stress.data)\ntidy(lm(Stress ~ Support, data = stress.data))\n\n# A tibble: 2 × 5\n  term        estimate std.error statistic       p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;         &lt;dbl&gt;\n1 (Intercept)    2.56     0.422       6.07 0.0000000166 \n2 Support        0.300    0.0453      6.63 0.00000000112\n\ntidy(mr.model)\n\n# A tibble: 3 × 5\n  term        estimate std.error statistic  p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 (Intercept)   -0.316    0.856     -0.369 7.13e- 1\n2 Support        0.406    0.0512     7.94  1.49e-12\n3 Anxiety        0.256    0.0674     3.80  2.34e- 4\n\n\nWhat happened to the Support slope? Why?"
+    "text": "Real data: stress\nIs anxiety related to stress? Does it matter whether we account for social support?\n\n\nShow the code\nstress.data &lt;- read.csv(\"stress.csv\")\nmr.model &lt;- lm(Stress ~ Support + Anxiety, data = stress.data)\ntidy(lm(Stress ~ Support, data = stress.data))\n\n\n# A tibble: 2 × 5\n  term        estimate std.error statistic       p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;         &lt;dbl&gt;\n1 (Intercept)    2.56     0.422       6.07 0.0000000166 \n2 Support        0.300    0.0453      6.63 0.00000000112\n\n\nShow the code\ntidy(mr.model)\n\n\n# A tibble: 3 × 5\n  term        estimate std.error statistic  p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 (Intercept)   -0.316    0.856     -0.369 7.13e- 1\n2 Support        0.406    0.0512     7.94  1.49e-12\n3 Anxiety        0.256    0.0674     3.80  2.34e- 4\n\n\nWhat happened to the Support slope? Why?"
   },
   {
     "objectID": "multiple.html#the-whole-printout",
     "href": "multiple.html#the-whole-printout",
     "title": "What about more predictors?",
     "section": "The whole printout",
-    "text": "The whole printout\n\nsummary(mr.model)\n\n\nCall:\nlm(formula = Stress ~ Support + Anxiety, data = stress.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-4.1958 -0.8994 -0.1370  0.9990  3.6995 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -0.31587    0.85596  -0.369 0.712792    \nSupport      0.40618    0.05115   7.941 1.49e-12 ***\nAnxiety      0.25609    0.06740   3.799 0.000234 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 1.519 on 115 degrees of freedom\nMultiple R-squared:  0.3556,    Adjusted R-squared:  0.3444 \nF-statistic: 31.73 on 2 and 115 DF,  p-value: 1.062e-11\n\n\nWrite the equation. Then interpret both slopes, including the “holding constant” part."
+    "text": "The whole printout\n\n\nShow the code\nsummary(mr.model)\n\n\n\nCall:\nlm(formula = Stress ~ Support + Anxiety, data = stress.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-4.1958 -0.8994 -0.1370  0.9990  3.6995 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -0.31587    0.85596  -0.369 0.712792    \nSupport      0.40618    0.05115   7.941 1.49e-12 ***\nAnxiety      0.25609    0.06740   3.799 0.000234 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 1.519 on 115 degrees of freedom\nMultiple R-squared:  0.3556,    Adjusted R-squared:  0.3444 \nF-statistic: 31.73 on 2 and 115 DF,  p-value: 1.062e-11\n\n\nWrite the equation. Then interpret both slopes, including the “holding constant” part."
   },
   {
     "objectID": "multiple.html#now-the-line-is-a-plane",
@@ -466,14 +466,14 @@
     "href": "multiple.html#where-do-the-numbers-come-from",
     "title": "What about more predictors?",
     "section": "Where do the numbers come from?",
-    "text": "Where do the numbers come from?\nSame as before: OLS minimizes \\(\\sum (Y-\\hat{Y})^2\\)\n\\[b_{1}^* = \\frac{r_{Y1}-r_{Y2}r_{12}}{1-r_{12}^2} \\qquad b_{2}^* = \\frac{r_{Y2}-r_{Y1}r_{12}}{1-r_{12}^2} \\qquad b_{1} = b_{1}^*\\frac{s_{Y}}{s_{X1}}\\]\n\nr &lt;- cor(stress.data[c(\"Stress\", \"Support\", \"Anxiety\")])\nb_star &lt;- (r[\"Stress\", \"Support\"] - r[\"Stress\", \"Anxiety\"] * r[\"Support\", \"Anxiety\"]) /\n  (1 - r[\"Support\", \"Anxiety\"]^2)\nc(by_hand = b_star * sd(stress.data$Stress) / sd(stress.data$Support),\n  from_lm = coef(mr.model)[[\"Support\"]])\n\n  by_hand   from_lm \n0.4061785 0.4061785 \n\n\nIf \\(r_{12} = 0\\), what does \\(b_1^*\\) turn into?"
+    "text": "Where do the numbers come from?\nSame as before: OLS minimizes \\(\\sum (Y-\\hat{Y})^2\\)\n\\[b_{1}^* = \\frac{r_{Y1}-r_{Y2}r_{12}}{1-r_{12}^2} \\qquad b_{2}^* = \\frac{r_{Y2}-r_{Y1}r_{12}}{1-r_{12}^2} \\qquad b_{1} = b_{1}^*\\frac{s_{Y}}{s_{X1}}\\]\n\n\nShow the code\nr &lt;- cor(stress.data[c(\"Stress\", \"Support\", \"Anxiety\")])\nb_star &lt;- (r[\"Stress\", \"Support\"] - r[\"Stress\", \"Anxiety\"] * r[\"Support\", \"Anxiety\"]) /\n  (1 - r[\"Support\", \"Anxiety\"]^2)\nc(by_hand = b_star * sd(stress.data$Stress) / sd(stress.data$Support),\n  from_lm = coef(mr.model)[[\"Support\"]])\n\n\n  by_hand   from_lm \n0.4061785 0.4061785 \n\n\nIf \\(r_{12} = 0\\), what does \\(b_1^*\\) turn into?"
   },
   {
     "objectID": "multiple.html#back-and-forth-between-units",
     "href": "multiple.html#back-and-forth-between-units",
     "title": "What about more predictors?",
     "section": "Back and forth between units",
-    "text": "Back and forth between units\n\\[b_{1} = b_{1}^*\\frac{s_{Y}}{s_{X1}} \\qquad b_{1}^* = b_{1}\\frac{s_{X1}}{s_{Y}} \\qquad b_{0} = \\bar{Y} - b_{1}\\bar{X_{1}} - b_{2}\\bar{X_{2}}\\]\n\nstress.z &lt;- stress.data %&gt;% select(Stress, Support, Anxiety) %&gt;% scale() %&gt;% as.data.frame()\nrbind(original     = coef(mr.model),\n      standardized = coef(lm(Stress ~ Support + Anxiety, data = stress.z))) %&gt;% round(2)\n\n             (Intercept) Support Anxiety\noriginal           -0.32    0.41    0.26\nstandardized        0.00    0.71    0.34\n\n\n\nb &lt;- coef(mr.model); m &lt;- colMeans(stress.data[c(\"Stress\", \"Support\", \"Anxiety\")])\nm[[\"Stress\"]] - b[[\"Support\"]] * m[[\"Support\"]] - b[[\"Anxiety\"]] * m[[\"Anxiety\"]]     # the intercept\n\n[1] -0.315866\n\n\nCan you compare the two original slopes to say which predictor matters more? What about the standardized ones?"
+    "text": "Back and forth between units\n\\[b_{1} = b_{1}^*\\frac{s_{Y}}{s_{X1}} \\qquad b_{1}^* = b_{1}\\frac{s_{X1}}{s_{Y}} \\qquad b_{0} = \\bar{Y} - b_{1}\\bar{X_{1}} - b_{2}\\bar{X_{2}}\\]\n\n\nShow the code\nstress.z &lt;- stress.data %&gt;% select(Stress, Support, Anxiety) %&gt;% scale() %&gt;% as.data.frame()\nrbind(original     = coef(mr.model),\n      standardized = coef(lm(Stress ~ Support + Anxiety, data = stress.z))) %&gt;% round(2)\n\n\n             (Intercept) Support Anxiety\noriginal           -0.32    0.41    0.26\nstandardized        0.00    0.71    0.34\n\n\n\n\nShow the code\nb &lt;- coef(mr.model); m &lt;- colMeans(stress.data[c(\"Stress\", \"Support\", \"Anxiety\")])\nm[[\"Stress\"]] - b[[\"Support\"]] * m[[\"Support\"]] - b[[\"Anxiety\"]] * m[[\"Anxiety\"]]     # the intercept\n\n\n[1] -0.315866\n\n\nCan you compare the two original slopes to say which predictor matters more? What about the standardized ones?"
   },
   {
     "objectID": "multiple.html#multiple-correlation-r",
@@ -487,14 +487,14 @@
     "href": "multiple.html#see-r",
     "title": "What about more predictors?",
     "section": "See R",
-    "text": "See R\n\n\nShow the code\naugment(mr.model) %&gt;% ggplot(aes(Stress, .fitted)) + geom_point() + geom_smooth(method = \"lm\", se = FALSE) +\n  labs(x = \"Y (Stress)\", y = expression(hat(Y)))\n\n\n\n\n\n\n\n\n\n\nb_s &lt;- coef(lm(Stress ~ Support + Anxiety, data = stress.z))[-1]\nc(cor_squared = cor(stress.data$Stress, fitted(mr.model))^2,\n  formula     = sum(b_s * r[\"Stress\", c(\"Support\", \"Anxiety\")]),\n  from_lm     = summary(mr.model)$r.squared) %&gt;% round(3)\n\ncor_squared     formula     from_lm \n      0.356       0.356       0.356 \n\n\nHowever many predictors you have, they get combined into one guess per person."
+    "text": "See R\n\n\nShow the code\naugment(mr.model) %&gt;% ggplot(aes(Stress, .fitted)) + geom_point() + geom_smooth(method = \"lm\", se = FALSE) +\n  labs(x = \"Y (Stress)\", y = expression(hat(Y)))\n\n\n\n\n\n\n\n\n\n\n\nShow the code\nb_s &lt;- coef(lm(Stress ~ Support + Anxiety, data = stress.z))[-1]\nc(cor_squared = cor(stress.data$Stress, fitted(mr.model))^2,\n  formula     = sum(b_s * r[\"Stress\", c(\"Support\", \"Anxiety\")]),\n  from_lm     = summary(mr.model)$r.squared) %&gt;% round(3)\n\n\ncor_squared     formula     from_lm \n      0.356       0.356       0.356 \n\n\nHowever many predictors you have, they get combined into one guess per person."
   },
   {
     "objectID": "multiple.html#r2-always-goes-up",
     "href": "multiple.html#r2-always-goes-up",
     "title": "What about more predictors?",
     "section": "\\(R^2\\) always goes up",
-    "text": "\\(R^2\\) always goes up\nStart with one real predictor. Then add junk: random numbers.\n\nset.seed(13)\nn &lt;- 60; x &lt;- rnorm(n); y &lt;- .5 * x + rnorm(n)\njunk &lt;- replicate(40, rnorm(n))\nr2 &lt;- map_dfr(0:40, \\(k) {\n  X &lt;- cbind(x, junk[, seq_len(k)])\n  glance(lm(y ~ X)) %&gt;%\n    transmute(k, `R-squared` = r.squared, Adjusted = adj.r.squared) })\n\n\n\nShow the code\nr2 %&gt;% pivot_longer(-k) %&gt;% ggplot(aes(k, value, colour = name)) + geom_line(linewidth = 1.2) +\n  labs(x = \"Number of junk predictors\", y = NULL, colour = NULL)"
+    "text": "\\(R^2\\) always goes up\nStart with one real predictor. Then add junk: random numbers.\n\n\nShow the code\nset.seed(13)\nn &lt;- 60; x &lt;- rnorm(n); y &lt;- .5 * x + rnorm(n)\njunk &lt;- replicate(40, rnorm(n))\nr2 &lt;- map_dfr(0:40, \\(k) {\n  X &lt;- cbind(x, junk[, seq_len(k)])\n  glance(lm(y ~ X)) %&gt;%\n    transmute(k, `R-squared` = r.squared, Adjusted = adj.r.squared) })\n\n\n\n\nShow the code\nr2 %&gt;% pivot_longer(-k) %&gt;% ggplot(aes(k, value, colour = name)) + geom_line(linewidth = 1.2) +\n  labs(x = \"Number of junk predictors\", y = NULL, colour = NULL)"
   },
   {
     "objectID": "multiple.html#adjusted-r-squared",
@@ -515,7 +515,7 @@
     "href": "multiple.html#the-anova-table",
     "title": "What about more predictors?",
     "section": "The ANOVA table",
-    "text": "The ANOVA table\n\nanova(mr.model)\n\nAnalysis of Variance Table\n\nResponse: Stress\n           Df  Sum Sq Mean Sq F value    Pr(&gt;F)    \nSupport     1 113.151 113.151  49.028 1.807e-10 ***\nAnxiety     1  33.314  33.314  14.435 0.0002336 ***\nResiduals 115 265.407   2.308                      \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nOne row per predictor. Careful: anova() goes in order. Support goes first and gets everything it can; Anxiety gets credit only for what’s left. Switch them:\n\nanova(lm(Stress ~ Anxiety + Support, data = stress.data))\n\nAnalysis of Variance Table\n\nResponse: Stress\n           Df  Sum Sq Mean Sq F value   Pr(&gt;F)    \nAnxiety     1   0.946   0.946   0.410   0.5232    \nSupport     1 145.518 145.518  63.053 1.49e-12 ***\nResiduals 115 265.407   2.308                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nThe residual row doesn’t change. Why not?"
+    "text": "The ANOVA table\n\n\nShow the code\nanova(mr.model)\n\n\nAnalysis of Variance Table\n\nResponse: Stress\n           Df  Sum Sq Mean Sq F value    Pr(&gt;F)    \nSupport     1 113.151 113.151  49.028 1.807e-10 ***\nAnxiety     1  33.314  33.314  14.435 0.0002336 ***\nResiduals 115 265.407   2.308                      \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nOne row per predictor. Careful: anova() goes in order. Support goes first and gets everything it can; Anxiety gets credit only for what’s left. Switch them:\n\n\nShow the code\nanova(lm(Stress ~ Anxiety + Support, data = stress.data))\n\n\nAnalysis of Variance Table\n\nResponse: Stress\n           Df  Sum Sq Mean Sq F value   Pr(&gt;F)    \nAnxiety     1   0.946   0.946   0.410   0.5232    \nSupport     1 145.518 145.518  63.053 1.49e-12 ***\nResiduals 115 265.407   2.308                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nThe residual row doesn’t change. Why not?"
   },
   {
     "objectID": "multiple.html#part-3-what-if-the-predictors-overlap",
@@ -536,14 +536,14 @@
     "href": "multiple.html#see-it-correlated-predictors",
     "title": "What about more predictors?",
     "section": "See it: correlated predictors",
-    "text": "See it: correlated predictors\nBoth slopes are really 1. Only the correlation between predictors changes.\n\nset.seed(17)\none_se &lt;- function(r12, n = 100) {\n  x1 &lt;- rnorm(n); x2 &lt;- r12 * x1 + sqrt(1 - r12^2) * rnorm(n)\n  coef(lm(x1 + x2 + rnorm(n, 0, 3) ~ x1 + x2))[2] }\nmap_dfr(c(0, .5, .8, .95), \\(r) { b &lt;- replicate(500, one_se(r))\n  tibble(r12 = r, mean_slope = mean(b), sd_of_slopes = sd(b)) }) %&gt;%\n    round(2)\n\n# A tibble: 4 × 3\n    r12 mean_slope sd_of_slopes\n  &lt;dbl&gt;      &lt;dbl&gt;        &lt;dbl&gt;\n1  0          0.98         0.31\n2  0.5        0.99         0.36\n3  0.8        0.97         0.5 \n4  0.95       0.97         1   \n\n\nOn average, still right. But any one study could be way off."
+    "text": "See it: correlated predictors\nBoth slopes are really 1. Only the correlation between predictors changes.\n\n\nShow the code\nset.seed(17)\none_se &lt;- function(r12, n = 100) {\n  x1 &lt;- rnorm(n); x2 &lt;- r12 * x1 + sqrt(1 - r12^2) * rnorm(n)\n  coef(lm(x1 + x2 + rnorm(n, 0, 3) ~ x1 + x2))[2] }\nmap_dfr(c(0, .5, .8, .95), \\(r) { b &lt;- replicate(500, one_se(r))\n  tibble(r12 = r, mean_slope = mean(b), sd_of_slopes = sd(b)) }) %&gt;%\n    round(2)\n\n\n# A tibble: 4 × 3\n    r12 mean_slope sd_of_slopes\n  &lt;dbl&gt;      &lt;dbl&gt;        &lt;dbl&gt;\n1  0          0.98         0.31\n2  0.5        0.99         0.36\n3  0.8        0.97         0.5 \n4  0.95       0.97         1   \n\n\nOn average, still right. But any one study could be way off."
   },
   {
     "objectID": "multiple.html#multicollinearity",
     "href": "multiple.html#multicollinearity",
     "title": "What about more predictors?",
     "section": "Multicollinearity",
-    "text": "Multicollinearity\nThat’s the name for predictors that are highly related to each other. How much of \\(X_1\\) do the other predictors already know?\n\\[\\text{Tolerance} = 1-R^2_{12} \\qquad \\text{VIF} = \\frac{1}{\\text{Tolerance}}\\]\n\ncar::vif(mr.model)\n\n Support  Anxiety \n1.424792 1.424792 \n\n1 / (1 - cor(stress.data$Support, stress.data$Anxiety)^2)       # by hand\n\n[1] 1.424792\n\n\n\nVIF greater than 5 or 10 (depending on who you ask) indicates a problem\nIt can be hard to detect: X1 may not be strongly correlated with X2, X3, or X4, but the three together predict X1\nWhat to do: more people, fewer variables, or combine them into one better measure"
+    "text": "Multicollinearity\nThat’s the name for predictors that are highly related to each other. How much of \\(X_1\\) do the other predictors already know?\n\\[\\text{Tolerance} = 1-R^2_{12} \\qquad \\text{VIF} = \\frac{1}{\\text{Tolerance}}\\]\n\n\nShow the code\ncar::vif(mr.model)\n\n\n Support  Anxiety \n1.424792 1.424792 \n\n\nShow the code\n1 / (1 - cor(stress.data$Support, stress.data$Anxiety)^2)       # by hand\n\n\n[1] 1.424792\n\n\n\nVIF greater than 5 or 10 (depending on who you ask) indicates a problem\nIt can be hard to detect: X1 may not be strongly correlated with X2, X3, or X4, but the three together predict X1\nWhat to do: more people, fewer variables, or combine them into one better measure"
   },
   {
     "objectID": "multiple.html#check-yourself-1",
@@ -571,28 +571,28 @@
     "href": "multiple.html#hierarchical-regression-model-comparison",
     "title": "What about more predictors?",
     "section": "Hierarchical regression / model comparison",
-    "text": "Hierarchical regression / model comparison\n\nCalculate several models. Each predictor (or set) is assessed in terms of what it adds at the time it is entered\nOrder is dependent on an a priori hypothesis\n\n\nm.1 &lt;- lm(Stress ~ Support, data = stress.data)\nm.2 &lt;- lm(Stress ~ Support + Anxiety, data = stress.data)\nanova(m.1, m.2)\n\nAnalysis of Variance Table\n\nModel 1: Stress ~ Support\nModel 2: Stress ~ Support + Anxiety\n  Res.Df    RSS Df Sum of Sq      F    Pr(&gt;F)    \n1    116 298.72                                  \n2    115 265.41  1    33.314 14.435 0.0002336 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nc(R2_m1 = summary(m.1)$r.squared, R2_m2 = summary(m.2)$r.squared) %&gt;% round(3)\n\nR2_m1 R2_m2 \n0.275 0.356"
+    "text": "Hierarchical regression / model comparison\n\nCalculate several models. Each predictor (or set) is assessed in terms of what it adds at the time it is entered\nOrder is dependent on an a priori hypothesis\n\n\n\nShow the code\nm.1 &lt;- lm(Stress ~ Support, data = stress.data)\nm.2 &lt;- lm(Stress ~ Support + Anxiety, data = stress.data)\nanova(m.1, m.2)\n\n\nAnalysis of Variance Table\n\nModel 1: Stress ~ Support\nModel 2: Stress ~ Support + Anxiety\n  Res.Df    RSS Df Sum of Sq      F    Pr(&gt;F)    \n1    116 298.72                                  \n2    115 265.41  1    33.314 14.435 0.0002336 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nShow the code\nc(R2_m1 = summary(m.1)$r.squared, R2_m2 = summary(m.2)$r.squared) %&gt;% round(3)\n\n\nR2_m1 R2_m2 \n0.275 0.356"
   },
   {
     "objectID": "multiple.html#look-inside-both-models",
     "href": "multiple.html#look-inside-both-models",
     "title": "What about more predictors?",
     "section": "Look inside both models",
-    "text": "Look inside both models\nThese are nested models: the small one is the big one with something left out.\n\nANOVA tablesSmall modelBig model\n\n\n\nanova(m.1)\n\nAnalysis of Variance Table\n\nResponse: Stress\n           Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nSupport     1 113.15 113.151  43.939 1.12e-09 ***\nResiduals 116 298.72   2.575                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nanova(m.2)\n\nAnalysis of Variance Table\n\nResponse: Stress\n           Df  Sum Sq Mean Sq F value    Pr(&gt;F)    \nSupport     1 113.151 113.151  49.028 1.807e-10 ***\nAnxiety     1  33.314  33.314  14.435 0.0002336 ***\nResiduals 115 265.407   2.308                      \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\nsummary(m.1)\n\n\nCall:\nlm(formula = Stress ~ Support, data = stress.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-3.8215 -1.2145 -0.1796  1.0806  3.4326 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  2.56046    0.42189   6.069 1.66e-08 ***\nSupport      0.30006    0.04527   6.629 1.12e-09 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 1.605 on 116 degrees of freedom\nMultiple R-squared:  0.2747,    Adjusted R-squared:  0.2685 \nF-statistic: 43.94 on 1 and 116 DF,  p-value: 1.12e-09\n\n\n\n\n\nsummary(m.2)\n\n\nCall:\nlm(formula = Stress ~ Support + Anxiety, data = stress.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-4.1958 -0.8994 -0.1370  0.9990  3.6995 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -0.31587    0.85596  -0.369 0.712792    \nSupport      0.40618    0.05115   7.941 1.49e-12 ***\nAnxiety      0.25609    0.06740   3.799 0.000234 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 1.519 on 115 degrees of freedom\nMultiple R-squared:  0.3556,    Adjusted R-squared:  0.3444 \nF-statistic: 31.73 on 2 and 115 DF,  p-value: 1.062e-11"
+    "text": "Look inside both models\nThese are nested models: the small one is the big one with something left out.\n\nANOVA tablesSmall modelBig model\n\n\n\n\nShow the code\nanova(m.1)\n\n\nAnalysis of Variance Table\n\nResponse: Stress\n           Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nSupport     1 113.15 113.151  43.939 1.12e-09 ***\nResiduals 116 298.72   2.575                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nShow the code\nanova(m.2)\n\n\nAnalysis of Variance Table\n\nResponse: Stress\n           Df  Sum Sq Mean Sq F value    Pr(&gt;F)    \nSupport     1 113.151 113.151  49.028 1.807e-10 ***\nAnxiety     1  33.314  33.314  14.435 0.0002336 ***\nResiduals 115 265.407   2.308                      \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\n\nShow the code\nsummary(m.1)\n\n\n\nCall:\nlm(formula = Stress ~ Support, data = stress.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-3.8215 -1.2145 -0.1796  1.0806  3.4326 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  2.56046    0.42189   6.069 1.66e-08 ***\nSupport      0.30006    0.04527   6.629 1.12e-09 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 1.605 on 116 degrees of freedom\nMultiple R-squared:  0.2747,    Adjusted R-squared:  0.2685 \nF-statistic: 43.94 on 1 and 116 DF,  p-value: 1.12e-09\n\n\n\n\n\n\nShow the code\nsummary(m.2)\n\n\n\nCall:\nlm(formula = Stress ~ Support + Anxiety, data = stress.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-4.1958 -0.8994 -0.1370  0.9990  3.6995 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -0.31587    0.85596  -0.369 0.712792    \nSupport      0.40618    0.05115   7.941 1.49e-12 ***\nAnxiety      0.25609    0.06740   3.799 0.000234 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 1.519 on 115 degrees of freedom\nMultiple R-squared:  0.3556,    Adjusted R-squared:  0.3444 \nF-statistic: 31.73 on 2 and 115 DF,  p-value: 1.062e-11"
   },
   {
     "objectID": "multiple.html#r-square-change",
     "href": "multiple.html#r-square-change",
     "title": "What about more predictors?",
     "section": "R-square change",
-    "text": "R-square change\n\\[F(p_{new}, N - 1 - p_{all}) = \\frac {R_{m.2}^2- R_{m.1}^2} {1-R_{m.2}^2} \\left(\\frac {N-1-p_{all}}{p_{new}}\\right)\\]\nYou can write it with \\(SS_{Residual}\\) too: how much did the leftover shrink? One new predictor: F for the change is the t for that predictor, squared.\n\nc(F_change = anova(m.1, m.2)$F[2], t_squared = tidy(m.2)$statistic[3]^2)\n\n F_change t_squared \n 14.43472  14.43472"
+    "text": "R-square change\n\\[F(p_{new}, N - 1 - p_{all}) = \\frac {R_{m.2}^2- R_{m.1}^2} {1-R_{m.2}^2} \\left(\\frac {N-1-p_{all}}{p_{new}}\\right)\\]\nYou can write it with \\(SS_{Residual}\\) too: how much did the leftover shrink? One new predictor: F for the change is the t for that predictor, squared.\n\n\nShow the code\nc(F_change = anova(m.1, m.2)$F[2], t_squared = tidy(m.2)$statistic[3]^2)\n\n\n F_change t_squared \n 14.43472  14.43472"
   },
   {
     "objectID": "multiple.html#all-the-questions-one-printout",
     "href": "multiple.html#all-the-questions-one-printout",
     "title": "What about more predictors?",
     "section": "All the questions, one printout",
-    "text": "All the questions, one printout\n\nnhanes &lt;- read.csv(\"nhanes_small.csv\")\nsummary(lm(Weight ~ Age + Poverty, data = nhanes))\n\n\nCall:\nlm(formula = Weight ~ Age + Poverty, data = nhanes)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-47.54 -19.90   0.82  16.96  65.53 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  58.8926     7.0353   8.371 8.69e-13 ***\nAge           0.3537     0.1310   2.699  0.00835 ** \nPoverty      -0.3501     1.5890  -0.220  0.82612    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.93 on 87 degrees of freedom\n  (10 observations deleted due to missingness)\nMultiple R-squared:  0.07949,   Adjusted R-squared:  0.05833 \nF-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724\n\n\nHow do I interpret it? All three coefficients, in words (kilograms). How far off? What would sigma have to be for you to call it good? How sure? Which slopes are clearly not zero?"
+    "text": "All the questions, one printout\n\n\nShow the code\nnhanes &lt;- read.csv(\"nhanes_small.csv\")\nsummary(lm(Weight ~ Age + Poverty, data = nhanes))\n\n\n\nCall:\nlm(formula = Weight ~ Age + Poverty, data = nhanes)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-47.54 -19.90   0.82  16.96  65.53 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  58.8926     7.0353   8.371 8.69e-13 ***\nAge           0.3537     0.1310   2.699  0.00835 ** \nPoverty      -0.3501     1.5890  -0.220  0.82612    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.93 on 87 degrees of freedom\n  (10 observations deleted due to missingness)\nMultiple R-squared:  0.07949,   Adjusted R-squared:  0.05833 \nF-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724\n\n\nHow do I interpret it? All three coefficients, in words (kilograms). How far off? What would sigma have to be for you to call it good? How sure? Which slopes are clearly not zero?"
   },
   {
     "objectID": "multiple.html#can-you",
@@ -2594,14 +2594,14 @@
     "href": "3-Basics.html#ten-people-from-a-world-we-know",
     "title": "Where do the numbers come from?",
     "section": "Ten people from a world we know",
-    "text": "Ten people from a world we know\nThe sleep world again, with one change: we count sleep from 7 hours. So extra = 0 is a normal night, and 1 is an extra hour.\n\nset.seed(11)\nextra &lt;- round(rnorm(10, 0, 1.2), 1)\nmood  &lt;- 55 + 5 * extra + rnorm(10, 0, 10)   # truth: b0 = 55, b1 = 5\nd     &lt;- tibble(extra, mood)\n\n\n\nShow the code\nbase &lt;- ggplot(d, aes(extra, mood)) + geom_point(size = 3)\nbase\n\n\n\n\n\n\n\n\n\nWhy is the intercept now 55 instead of 20? Where would you draw the line? How would you defend it?"
+    "text": "Ten people from a world we know\nThe sleep world again, with one change: we count sleep from 7 hours. So extra = 0 is a normal night, and 1 is an extra hour.\n\n\nShow the code\nset.seed(11)\nextra &lt;- round(rnorm(10, 0, 1.2), 1)\nmood  &lt;- 55 + 5 * extra + rnorm(10, 0, 10)   # truth: b0 = 55, b1 = 5\nd     &lt;- tibble(extra, mood)\n\n\n\n\nShow the code\nbase &lt;- ggplot(d, aes(extra, mood)) + geom_point(size = 3)\nbase\n\n\n\n\n\n\n\n\n\nWhy is the intercept now 55 instead of 20? Where would you draw the line? How would you defend it?"
   },
   {
     "objectID": "3-Basics.html#score-a-line",
     "href": "3-Basics.html#score-a-line",
     "title": "Where do the numbers come from?",
     "section": "Score a line",
-    "text": "Score a line\nA good line leaves small residuals. Square them, add them up.\n\nssr &lt;- function(b0, b1) sum((d$mood - (b0 + b1 * d$extra))^2)\n\nssr(b0 = 60, b1 = -3)   # my guess\n\n[1] 2973.807\n\nssr(b0 = 55, b1 = 5)    # the truth\n\n[1] 618.0304\n\n\n\nShow the code\ndraw &lt;- function(b0, b1) base + geom_abline(intercept = b0, slope = b1, colour = \"blue\", linewidth = 1) +\n  geom_segment(aes(xend = extra, yend = b0 + b1 * extra), colour = \"red\") + ggtitle(paste(\"Sum of squares =\", round(ssr(b0, b1))))\ndraw(60, -3); draw(55, 5)"
+    "text": "Score a line\nA good line leaves small residuals. Square them, add them up.\n\n\nShow the code\nssr &lt;- function(b0, b1) sum((d$mood - (b0 + b1 * d$extra))^2)\n\nc(my_guess  = ssr(b0 = 60, b1 = -3),\n  the_truth = ssr(b0 = 55, b1 = 5)) %&gt;% round()\n\n\n my_guess the_truth \n     2974       618 \n\n\n\nShow the code\ndraw &lt;- function(b0, b1) base + geom_abline(intercept = b0, slope = b1, colour = \"blue\", linewidth = 1) +\n  geom_segment(aes(xend = extra, yend = b0 + b1 * extra), colour = \"red\") + ggtitle(paste(\"Sum of squares =\", round(ssr(b0, b1))))\ndraw(60, -3); draw(55, 5)"
   },
   {
     "objectID": "3-Basics.html#one-residual-at-a-time",
@@ -2615,14 +2615,14 @@
     "href": "3-Basics.html#why-square-them",
     "title": "Where do the numbers come from?",
     "section": "Why square them?",
-    "text": "Why square them?\nCouldn’t we just add up the residuals?\n\nflat &lt;- lm(mood ~ 1, d); best_line &lt;- lm(mood ~ extra, d)\nround(c(flat = sum(resid(flat)), best = sum(resid(best_line))), 10)\n\nflat best \n   0    0 \n\n\n\nPeople above the line cancel out people below it. A flat line and the best line both add up to 0, so the plain sum can’t tell them apart.\nSquaring makes every miss count, and big misses count a lot"
+    "text": "Why square them?\nCouldn’t we just add up the residuals?\n\n\nShow the code\nflat &lt;- lm(mood ~ 1, d); best_line &lt;- lm(mood ~ extra, d)\nround(c(flat = sum(resid(flat)), best = sum(resid(best_line))), 10)\n\n\nflat best \n   0    0 \n\n\n\nPeople above the line cancel out people below it. A flat line and the best line both add up to 0, so the plain sum can’t tell them apart.\nSquaring makes every miss count, and big misses count a lot"
   },
   {
     "objectID": "3-Basics.html#try-every-line",
     "href": "3-Basics.html#try-every-line",
     "title": "Where do the numbers come from?",
     "section": "Try every line",
-    "text": "Try every line\nYou could try many different coefficients until you find the smallest sum of squared residuals. So let’s do it.\n\nguesses &lt;- expand_grid(b0 = seq(35, 75, .5), b1 = seq(-10, 20, .5)) %&gt;%\n  mutate(ss = map2_dbl(b0, b1, ssr))\nguesses %&gt;% slice_min(ss)\n\n# A tibble: 1 × 3\n     b0    b1    ss\n  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1  50.5   6.5  370.\n\n\n\ncoef(lm(mood ~ extra, data = d))\n\n(Intercept)       extra \n  50.719114    6.465882 \n\n\nThat is ordinary least squares (OLS): \\(\\min\\sum(Y_{i}-\\widehat{Y}_i)^{2}\\)"
+    "text": "Try every line\nYou could try many different coefficients until you find the smallest sum of squared residuals. So let’s do it.\n\n\nShow the code\nguesses &lt;- expand_grid(b0 = seq(35, 75, .5), b1 = seq(-10, 20, .5)) %&gt;%\n  mutate(ss = map2_dbl(b0, b1, ssr))\nguesses %&gt;% slice_min(ss)\n\n\n# A tibble: 1 × 3\n     b0    b1    ss\n  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1  50.5   6.5  370.\n\n\n\n\nShow the code\ncoef(lm(mood ~ extra, data = d))\n\n\n(Intercept)       extra \n  50.719114    6.465882 \n\n\nThat is ordinary least squares (OLS): \\(\\min\\sum(Y_{i}-\\widehat{Y}_i)^{2}\\)"
   },
   {
     "objectID": "3-Basics.html#the-same-thing-in-symbols",
@@ -2643,7 +2643,7 @@
     "href": "3-Basics.html#why-cant-the-truth-win",
     "title": "Where do the numbers come from?",
     "section": "Why can’t the truth win?",
-    "text": "Why can’t the truth win?\n\nlm() finds the best line for these ten people\nThe true line has a bigger sum of squares in this sample than the OLS line does. It always will (or tie).\nWith more people, the two get closer\n\n\nset.seed(1)\nfar_off &lt;- function(n) { extra &lt;- rnorm(n, 0, 1.2)\n  mood &lt;- 55 + 5 * extra + rnorm(n, 0, 10)\n  abs(coef(lm(mood ~ extra))[2] - 5) }\nsapply(c(10, 100, 1000, 10000), \\(n) mean(replicate(200, far_off(n)))) %&gt;%\n  round(2)\n\n[1] 2.64 0.68 0.20 0.06\n\n\nAverage miss (in mood points per hour) with 10, 100, 1,000, and 10,000 people"
+    "text": "Why can’t the truth win?\n\nlm() finds the best line for these ten people\nThe true line has a bigger sum of squares in this sample than the OLS line does. It always will (or tie).\nWith more people, the two get closer\n\n\n\nShow the code\nset.seed(1)\nfar_off &lt;- function(n) { extra &lt;- rnorm(n, 0, 1.2)\n  mood &lt;- 55 + 5 * extra + rnorm(n, 0, 10)\n  abs(coef(lm(mood ~ extra))[2] - 5) }\nsapply(c(10, 100, 1000, 10000), \\(n) mean(replicate(200, far_off(n)))) %&gt;%\n  round(2)\n\n\n[1] 2.64 0.68 0.20 0.06\n\n\nAverage miss (in mood points per hour) with 10, 100, 1,000, and 10,000 people"
   },
   {
     "objectID": "3-Basics.html#check-yourself",
@@ -2664,14 +2664,14 @@
     "href": "3-Basics.html#the-shortcut-formula",
     "title": "Where do the numbers come from?",
     "section": "The shortcut formula",
-    "text": "The shortcut formula\nNobody tries every line. There are simple calculations that land at the bottom of the valley every time.\n\\[\\large b_{1} = \\frac{cov_{XY}}{s_{x}^{2}} = r_{xy} \\frac{s_{y}}{s_{x}} \\qquad\\qquad b_0 = \\bar{Y} - b_1\\bar{X}\\]\n\n(b1 &lt;- cor(d$extra, d$mood) * sd(d$mood) / sd(d$extra))\n\n[1] 6.465882\n\n(b0 &lt;- mean(d$mood) - b1 * mean(d$extra))\n\n[1] 50.71911\n\n\nIn words: the slope is the correlation, put into the units of Y per X. And the line always passes through both means, ( \\(\\bar{X}\\), \\(\\bar{Y}\\) )."
+    "text": "The shortcut formula\nNobody tries every line. There are simple calculations that land at the bottom of the valley every time.\n\\[\\large b_{1} = \\frac{cov_{XY}}{s_{x}^{2}} = r_{xy} \\frac{s_{y}}{s_{x}} \\qquad\\qquad b_0 = \\bar{Y} - b_1\\bar{X}\\]\n\n\nShow the code\n(b1 &lt;- cor(d$extra, d$mood) * sd(d$mood) / sd(d$extra))\n\n\n[1] 6.465882\n\n\nShow the code\n(b0 &lt;- mean(d$mood) - b1 * mean(d$extra))\n\n\n[1] 50.71911\n\n\nIn words: the slope is the correlation, put into the units of Y per X. And the line always passes through both means, ( \\(\\bar{X}\\), \\(\\bar{Y}\\) )."
   },
   {
     "objectID": "3-Basics.html#slope-and-correlation",
     "href": "3-Basics.html#slope-and-correlation",
     "title": "Where do the numbers come from?",
     "section": "Slope and correlation",
-    "text": "Slope and correlation\n\\[r_{xy} = \\frac{cov_{XY}}{s_xs_y} \\qquad\\qquad b_{1} = r_{xy} \\frac{s_{y}}{s_{x}} \\qquad\\qquad r_{xy} = b_1\\frac{s_x}{s_y}\\]\nYou can always get from one to the other if you know the SDs.\n\nc(cov_way = cov(d$extra, d$mood) / var(d$extra), cor_way = b1,\n  r = cor(d$extra, d$mood), r_from_b = b1 * sd(d$extra) / sd(d$mood)) %&gt;% round(3)\n\n cov_way  cor_way        r r_from_b \n   6.466    6.466    0.774    0.774 \n\n\nIf the slope is 0, what is the correlation? If the correlation is .5, what is the slope?"
+    "text": "Slope and correlation\n\\[r_{xy} = \\frac{cov_{XY}}{s_xs_y} \\qquad\\qquad b_{1} = r_{xy} \\frac{s_{y}}{s_{x}} \\qquad\\qquad r_{xy} = b_1\\frac{s_x}{s_y}\\]\nYou can always get from one to the other if you know the SDs.\n\n\nShow the code\nc(cov_way = cov(d$extra, d$mood) / var(d$extra), cor_way = b1,\n  r = cor(d$extra, d$mood), r_from_b = b1 * sd(d$extra) / sd(d$mood)) %&gt;% round(3)\n\n\n cov_way  cor_way        r r_from_b \n   6.466    6.466    0.774    0.774 \n\n\nIf the slope is 0, what is the correlation? If the correlation is .5, what is the slope?"
   },
   {
     "objectID": "3-Basics.html#where-does-the-intercept-come-from",
@@ -2685,14 +2685,14 @@
     "href": "3-Basics.html#change-the-units-and-see",
     "title": "Where do the numbers come from?",
     "section": "Change the units and see",
-    "text": "Change the units and see\nWhat happens to \\(b_1\\), and to \\(r\\), if I measure X in different units?\n\nset.seed(8)\nhours &lt;- rnorm(200, 7, 1); mood &lt;- 20 + 5 * hours + rnorm(200, 0, 10)\nminutes &lt;- hours * 60\nc(b_hours = coef(lm(mood ~ hours))[[2]],\n  b_minutes = coef(lm(mood ~ minutes))[[2]],\n  r_hours = cor(mood, hours), r_minutes = cor(mood, minutes)) %&gt;% round(3)\n\n  b_hours b_minutes   r_hours r_minutes \n    4.981     0.083     0.480     0.480"
+    "text": "Change the units and see\nWhat happens to \\(b_1\\), and to \\(r\\), if I measure X in different units?\n\n\nShow the code\nset.seed(8)\nhours &lt;- rnorm(200, 7, 1); mood &lt;- 20 + 5 * hours + rnorm(200, 0, 10)\nminutes &lt;- hours * 60\nc(b_hours = coef(lm(mood ~ hours))[[2]],\n  b_minutes = coef(lm(mood ~ minutes))[[2]],\n  r_hours = cor(mood, hours), r_minutes = cor(mood, minutes)) %&gt;% round(3)\n\n\n  b_hours b_minutes   r_hours r_minutes \n    4.981     0.083     0.480     0.480"
   },
   {
     "objectID": "3-Basics.html#standardized-regression",
     "href": "3-Basics.html#standardized-regression",
     "title": "Where do the numbers come from?",
     "section": "Standardized regression",
-    "text": "Standardized regression\nSo we could get rid of units altogether: turn Y and X into z-scores, so both have an SD of 1\n\\[b_{1} = r_{xy} \\frac{s_{y}}{s_{x}} \\quad\\rightarrow\\quad b_{1}^* = r_{xy}\\]\n\nz &lt;- d %&gt;% mutate(across(everything(), \\(v) as.numeric(scale(v))))\nround(coef(lm(mood ~ extra, data = z)), 3)\n\n(Intercept)       extra \n      0.000       0.774 \n\ncor(d$extra, d$mood)\n\n[1] 0.773589\n\n\n\nThe slope interpretation still works. “One unit” is now one SD: a one SD increase in X goes with a \\(b_{1}^*\\) SD change in Y\nEqual to the correlation coefficient when we have only one predictor in our model\nWhere did the intercept go? (What does zero mean now?)"
+    "text": "Standardized regression\nSo we could get rid of units altogether: turn Y and X into z-scores, so both have an SD of 1\n\\[b_{1} = r_{xy} \\frac{s_{y}}{s_{x}} \\quad\\rightarrow\\quad b_{1}^* = r_{xy}\\]\n\n\nShow the code\nz &lt;- d %&gt;% mutate(across(everything(), \\(v) as.numeric(scale(v))))\nround(coef(lm(mood ~ extra, data = z)), 3)\n\n\n(Intercept)       extra \n      0.000       0.774 \n\n\nShow the code\ncor(d$extra, d$mood)\n\n\n[1] 0.773589\n\n\n\nThe slope interpretation still works. “One unit” is now one SD: a one SD increase in X goes with a \\(b_{1}^*\\) SD change in Y\nEqual to the correlation coefficient when we have only one predictor in our model\nWhere did the intercept go? (What does zero mean now?)"
   },
   {
     "objectID": "3-Basics.html#the-standardized-equation",
@@ -2720,14 +2720,14 @@
     "href": "3-Basics.html#real-data-galtons-families",
     "title": "Where do the numbers come from?",
     "section": "Real data: Galton’s families",
-    "text": "Real data: Galton’s families\n\ngalton.data &lt;- psychTools::galton\npsych::describe(galton.data, fast = TRUE)\n\n       vars   n  mean   sd median  min  max range  skew kurtosis   se\nparent    1 928 68.31 1.79   68.5 64.0 73.0     9 -0.04     0.05 0.06\nchild     2 928 68.09 2.52   68.2 61.7 73.7    12 -0.09    -0.35 0.08\n\nfit.1 &lt;- lm(child ~ parent, data = galton.data)\ntidy(fit.1)\n\n# A tibble: 2 × 5\n  term        estimate std.error statistic  p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 (Intercept)   23.9      2.81        8.52 6.54e-17\n2 parent         0.646    0.0411     15.7  1.73e-49\n\n\nWhat do you predict for a child whose parents average 72 inches? Is that taller or shorter than the parents?"
+    "text": "Real data: Galton’s families\n\n\nShow the code\ngalton.data &lt;- psychTools::galton\npsych::describe(galton.data, fast = TRUE)\n\n\n       vars   n  mean   sd median  min  max range  skew kurtosis   se\nparent    1 928 68.31 1.79   68.5 64.0 73.0     9 -0.04     0.05 0.06\nchild     2 928 68.09 2.52   68.2 61.7 73.7    12 -0.09    -0.35 0.08\n\n\nShow the code\nfit.1 &lt;- lm(child ~ parent, data = galton.data)\ntidy(fit.1)\n\n\n# A tibble: 2 × 5\n  term        estimate std.error statistic  p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 (Intercept)   23.9      2.81        8.52 6.54e-17\n2 parent         0.646    0.0411     15.7  1.73e-49\n\n\nWhat do you predict for a child whose parents average 72 inches? Is that taller or shorter than the parents?"
   },
   {
     "objectID": "3-Basics.html#galton-by-hand",
     "href": "3-Basics.html#galton-by-hand",
     "title": "Where do the numbers come from?",
     "section": "Galton by hand",
-    "text": "Galton by hand\n\nr        &lt;- cor(galton.data$parent, galton.data$child)\nm_parent &lt;- mean(galton.data$parent); m_child &lt;- mean(galton.data$child)\ns_parent &lt;- sd(galton.data$parent);   s_child &lt;- sd(galton.data$child)\n(b1 &lt;- r * (s_child / s_parent))\n\n[1] 0.6462906\n\n(b0 &lt;- m_child - b1 * m_parent)\n\n[1] 23.94153\n\n\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 23.94153    2.81088   8.517   &lt;2e-16 ***\nparent       0.64629    0.04114  15.711   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 2.239 on 926 degrees of freedom\nMultiple R-squared:  0.2105,    Adjusted R-squared:  0.2096 \nF-statistic: 246.8 on 1 and 926 DF,  p-value: &lt; 2.2e-16\n\n\nFind both of your numbers in the printout."
+    "text": "Galton by hand\n\n\nShow the code\nr        &lt;- cor(galton.data$parent, galton.data$child)\nm_parent &lt;- mean(galton.data$parent); m_child &lt;- mean(galton.data$child)\ns_parent &lt;- sd(galton.data$parent);   s_child &lt;- sd(galton.data$child)\n(b1 &lt;- r * (s_child / s_parent))\n\n\n[1] 0.6462906\n\n\nShow the code\n(b0 &lt;- m_child - b1 * m_parent)\n\n\n[1] 23.94153\n\n\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 23.94153    2.81088   8.517   &lt;2e-16 ***\nparent       0.64629    0.04114  15.711   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 2.239 on 926 degrees of freedom\nMultiple R-squared:  0.2105,    Adjusted R-squared:  0.2096 \nF-statistic: 246.8 on 1 and 926 DF,  p-value: &lt; 2.2e-16\n\n\nFind both of your numbers in the printout."
   },
   {
     "objectID": "3-Basics.html#regression-to-the-mean",
@@ -2741,14 +2741,14 @@
     "href": "3-Basics.html#do-you-need-genes-to-explain-that",
     "title": "Where do the numbers come from?",
     "section": "Do you need genes to explain that?",
-    "text": "Do you need genes to explain that?\nBuild a world with no biology. Two exams, both = ability + luck.\n\nset.seed(42)\nability &lt;- rnorm(5000, 70, 8)\nexam1   &lt;- ability + rnorm(5000, 0, 8)\nexam2   &lt;- ability + rnorm(5000, 0, 8)\n\ntop &lt;- exam1 &gt; 90                       # the stars of exam 1\nc(exam1 = mean(exam1[top]), exam2 = mean(exam2[top]))\n\n   exam1    exam2 \n94.66113 81.57358 \n\n\n\nNobody got lazy. The stars of exam 1 were good and lucky; only the good part repeats.\nWhat would you conclude if we had “treated” the worst students between the exams?"
+    "text": "Do you need genes to explain that?\nBuild a world with no biology. Two exams, both = ability + luck.\n\n\nShow the code\nset.seed(42)\nability &lt;- rnorm(5000, 70, 8)\nexam1   &lt;- ability + rnorm(5000, 0, 8)\nexam2   &lt;- ability + rnorm(5000, 0, 8)\n\ntop &lt;- exam1 &gt; 90                       # the stars of exam 1\nc(exam1 = mean(exam1[top]), exam2 = mean(exam2[top]))\n\n\n   exam1    exam2 \n94.66113 81.57358 \n\n\n\nNobody got lazy. The stars of exam 1 were good and lucky; only the good part repeats.\nWhat would you conclude if we had “treated” the worst students between the exams?"
   },
   {
     "objectID": "3-Basics.html#reversed",
     "href": "3-Basics.html#reversed",
     "title": "Where do the numbers come from?",
     "section": "Reversed",
-    "text": "Reversed\nHow will this change if we regress parent height onto child height?\n\ncoef(lm(child ~ parent, data = galton.data))      # child on parent\n\n(Intercept)      parent \n 23.9415302   0.6462906 \n\nb1_rev &lt;- r * (s_parent / s_child)                # parent on child, by hand\nc(b0 = m_parent - b1_rev * m_child, b1 = b1_rev)\n\n        b0         b1 \n46.1353499  0.3256475 \n\ncoef(lm(parent ~ child, data = galton.data))\n\n(Intercept)       child \n 46.1353499   0.3256475 \n\n\nNeither slope is 1 divided by the other. The two lines answer different questions."
+    "text": "Reversed\nHow will this change if we regress parent height onto child height?\n\n\nShow the code\ncoef(lm(child ~ parent, data = galton.data))      # child on parent\n\n\n(Intercept)      parent \n 23.9415302   0.6462906 \n\n\nShow the code\nb1_rev &lt;- r * (s_parent / s_child)                # parent on child, by hand\nc(b0 = m_parent - b1_rev * m_child, b1 = b1_rev)\n\n\n        b0         b1 \n46.1353499  0.3256475 \n\n\nShow the code\ncoef(lm(parent ~ child, data = galton.data))\n\n\n(Intercept)       child \n 46.1353499   0.3256475 \n\n\nNeither slope is 1 divided by the other. The two lines answer different questions."
   },
   {
     "objectID": "3-Basics.html#part-4-whats-left-over",
@@ -2762,7 +2762,7 @@
     "href": "3-Basics.html#residuals",
     "title": "Where do the numbers come from?",
     "section": "Residuals",
-    "text": "Residuals\n\nmodel_info &lt;- augment(fit.1)\nhead(model_info %&gt;% select(child, parent, .fitted, .resid), 3)\n\n# A tibble: 3 × 4\n  child parent .fitted .resid\n  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1  61.7   70.5    69.5  -7.81\n2  61.7   68.5    68.2  -6.51\n3  61.7   65.5    66.3  -4.57\n\nround(c(mean = mean(model_info$.resid), sd = sd(model_info$.resid)), 3)\n\n mean    sd \n0.000 2.237 \n\n\n\nWhat is left over in Y that is not explained by our model\nThe average is 0, just like the average deviation from the mean is 0\nSigma ( \\(\\sigma\\) ) is the SD of residuals: how much is left over in Y that we cannot explain by our model"
+    "text": "Residuals\n\n\nShow the code\nmodel_info &lt;- augment(fit.1)\nhead(model_info %&gt;% select(child, parent, .fitted, .resid), 3)\n\n\n# A tibble: 3 × 4\n  child parent .fitted .resid\n  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1  61.7   70.5    69.5  -7.81\n2  61.7   68.5    68.2  -6.51\n3  61.7   65.5    66.3  -4.57\n\n\nShow the code\nround(c(mean = mean(model_info$.resid), sd = sd(model_info$.resid)), 3)\n\n\n mean    sd \n0.000 2.237 \n\n\n\nWhat is left over in Y that is not explained by our model\nThe average is 0, just like the average deviation from the mean is 0\nSigma ( \\(\\sigma\\) ) is the SD of residuals: how much is left over in Y that we cannot explain by our model"
   },
   {
     "objectID": "3-Basics.html#what-are-residuals-related-to",
@@ -2797,7 +2797,7 @@
     "href": "3-Basics.html#the-residuals-vs.-the-real-errors",
     "title": "Where do the numbers come from?",
     "section": "The residuals vs. the real errors",
-    "text": "The residuals vs. the real errors\nWe know the true errors in a simulated world. Does OLS always make its residuals unrelated to X, even when the truth isn’t?\n\nset.seed(6)\nx &lt;- rnorm(1000)\ne &lt;- .8 * x + rnorm(1000)          # in this world, error IS related to X\ny &lt;- 1 + 2 * x + e                 # true slope = 2\nfit &lt;- lm(y ~ x)\n\nc(true_errors = cor(x, e), residuals = cor(x, resid(fit))) %&gt;% round(2)\n\ntrue_errors   residuals \n       0.62        0.00 \n\ncoef(fit)[2]\n\n       x \n2.786046 \n\n\nThe residuals look perfectly clean, and the slope is wrong. Residuals can’t warn you about what your model left out. You need a theory for that."
+    "text": "The residuals vs. the real errors\nWe know the true errors in a simulated world. Does OLS always make its residuals unrelated to X, even when the truth isn’t?\n\n\nShow the code\nset.seed(6)\nx &lt;- rnorm(1000)\ne &lt;- .8 * x + rnorm(1000)          # in this world, error IS related to X\ny &lt;- 1 + 2 * x + e                 # true slope = 2\nfit &lt;- lm(y ~ x)\n\nc(true_errors = cor(x, e), residuals = cor(x, resid(fit))) %&gt;% round(2)\n\n\ntrue_errors   residuals \n       0.62        0.00 \n\n\nShow the code\ncoef(fit)[2]\n\n\n       x \n2.786046 \n\n\nThe residuals look perfectly clean, and the slope is wrong. Residuals can’t warn you about what your model left out. You need a theory for that."
   },
   {
     "objectID": "3-Basics.html#check-yourself-2",
@@ -2853,7 +2853,7 @@
     "href": "4-Basics.html#which-one-has-better-fit",
     "title": "How good is the model?",
     "section": "Which one has better fit?",
-    "text": "Which one has better fit?\nBoth nap worlds have the same \\(b_0\\) and \\(b_1\\): a mean of 55, and a nap adds 8. What differs in the code?\n\nset.seed(16)\nnap_world &lt;- function(sigma) tibble(sigma, nap = rep(0:1, each = 100),\n                                    mood = 55 + 8 * nap + rnorm(200, 0, sigma))\nbind_rows(nap_world(4), nap_world(12)) %&gt;%\n  ggplot(aes(factor(nap), mood)) + geom_violin() + geom_boxplot(width = .3) +\n  geom_jitter(width = .1, alpha = .3) +\n  facet_wrap(~sigma, labeller = label_both) + labs(x = \"Nap\")\n\n\n\n\n\n\n\n\nIn which world is knowing about the nap more useful for guessing someone’s mood?"
+    "text": "Which one has better fit?\nBoth nap worlds have the same \\(b_0\\) and \\(b_1\\): a mean of 55, and a nap adds 8. What differs?\n\n\nShow the code\nset.seed(16)\nnap_world &lt;- function(sigma) tibble(sigma, nap = rep(0:1, each = 100),\n                                    mood = 55 + 8 * nap + rnorm(200, 0, sigma))\nbind_rows(nap_world(4), nap_world(12)) %&gt;%\n  ggplot(aes(factor(nap), mood)) + geom_violin() + geom_boxplot(width = .3) +\n  geom_jitter(width = .1, alpha = .3) +\n  facet_wrap(~sigma, labeller = label_both) + labs(x = \"Nap\")\n\n\n\n\n\n\n\n\n\nIn which world is knowing about the nap more useful for guessing someone’s mood?"
   },
   {
     "objectID": "4-Basics.html#two-pieces-of-every-score",
@@ -2881,63 +2881,63 @@
     "href": "4-Basics.html#r2-the-share-we-explain",
     "title": "How good is the model?",
     "section": "\\(R^2\\): the share we explain",
-    "text": "\\(R^2\\): the share we explain\n\\[\\frac{SS_{Model}}{SS_{Y}} = R^2\\]\nProportion of variance in Y that is explained by the model (with groups, you may know it as eta squared). \\(\\sqrt{R^2} = R\\) is the correlation between \\(\\hat{Y}\\) and \\(Y\\).\n\ng  &lt;- augment(fit.1)\nSSY     &lt;- sum((g$child - mean(g$child))^2)\nSSmodel &lt;- sum((g$.fitted - mean(g$child))^2)\nSSresid &lt;- sum(g$.resid^2)\nc(SSY = SSY, sum = SSmodel + SSresid, R2 = SSmodel / SSY,\n  r_squared = cor(g$child, g$.fitted)^2) %&gt;% round(3)\n\n      SSY       sum        R2 r_squared \n 5877.207  5877.207     0.210     0.210"
+    "text": "\\(R^2\\): the share we explain\n\\[\\frac{SS_{Model}}{SS_{Y}} = R^2\\]\nProportion of variance in Y that is explained by the model (with groups, you may know it as eta squared). \\(\\sqrt{R^2} = R\\) is the correlation between \\(\\hat{Y}\\) and \\(Y\\).\n\n\nShow the code\ng  &lt;- augment(fit.1)\nSSY     &lt;- sum((g$child - mean(g$child))^2)\nSSmodel &lt;- sum((g$.fitted - mean(g$child))^2)\nSSresid &lt;- sum(g$.resid^2)\nc(SSY = SSY, sum = SSmodel + SSresid, R2 = SSmodel / SSY,\n  r_squared = cor(g$child, g$.fitted)^2) %&gt;% round(3)\n\n\n      SSY       sum        R2 r_squared \n 5877.207  5877.207     0.210     0.210"
   },
   {
     "objectID": "4-Basics.html#r-is-a-correlation",
     "href": "4-Basics.html#r-is-a-correlation",
     "title": "How good is the model?",
     "section": "R is a correlation",
-    "text": "R is a correlation\n\n\nShow the code\nggplot(g, aes(.fitted, child)) + geom_jitter(alpha = .3, width = .05, height = .3) + geom_smooth(method = lm, se = FALSE) +\n  labs(x = \"What we predicted\", y = \"What they were\")\n\n\n\n\n\n\n\n\n\n\nc(pred_vs_actual = cor(g$child, g$.fitted), parent_vs_child = cor(g$child, g$parent),\n  R = sqrt(summary(fit.1)$r.squared)) %&gt;% round(3)\n\n pred_vs_actual parent_vs_child               R \n          0.459           0.459           0.459 \n\n\nWith one predictor, all three are the same. The better our guesses line up with people, the better the model."
+    "text": "R is a correlation\n\n\nShow the code\nggplot(g, aes(.fitted, child)) + geom_jitter(alpha = .3, width = .05, height = .3) + geom_smooth(method = lm, se = FALSE) +\n  labs(x = \"What we predicted\", y = \"What they were\")\n\n\n\n\n\n\n\n\n\n\n\nShow the code\nc(pred_vs_actual = cor(g$child, g$.fitted), parent_vs_child = cor(g$child, g$parent),\n  R = sqrt(summary(fit.1)$r.squared)) %&gt;% round(3)\n\n\n pred_vs_actual parent_vs_child               R \n          0.459           0.459           0.459 \n\n\nWith one predictor, all three are the same. The better our guesses line up with people, the better the model."
   },
   {
     "objectID": "4-Basics.html#r2-is-eta-squared",
     "href": "4-Basics.html#r2-is-eta-squared",
     "title": "How good is the model?",
     "section": "\\(R^2\\) is eta squared",
-    "text": "\\(R^2\\) is eta squared\nThe traffic data again, coded two ways.\n\ntraffic &lt;- read_csv(\"exampleData.csv\", show_col_types = FALSE) %&gt;% na.omit() %&gt;%\n  mutate(tx.effect = ifelse(tx == 0, -1, 1))\ndummy  &lt;- lm(traffic.risk ~ tx, data = traffic)\neffect &lt;- lm(traffic.risk ~ tx.effect, data = traffic)\nss &lt;- anova(dummy)$`Sum Sq`\nc(eta_squared = ss[1] / sum(ss), R2 = summary(dummy)$r.squared) %&gt;% round(4)\n\neta_squared          R2 \n     0.0834      0.0834 \n\n\n\nbind_rows(dummy = glance(dummy), effect = glance(effect), .id = \"coding\") %&gt;%\n  select(coding, r.squared, sigma, statistic, p.value)\n\n# A tibble: 2 × 5\n  coding r.squared sigma statistic    p.value\n  &lt;chr&gt;      &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;      &lt;dbl&gt;\n1 dummy     0.0834 0.779      24.4 0.00000138\n2 effect    0.0834 0.779      24.4 0.00000138\n\n\nNew coding, new coefficients, same fit. And the p-value for the whole model is the one from the t-test."
+    "text": "\\(R^2\\) is eta squared\nThe traffic data again, coded two ways.\n\n\nShow the code\ntraffic &lt;- read_csv(\"exampleData.csv\", show_col_types = FALSE) %&gt;% na.omit() %&gt;%\n  mutate(tx.effect = ifelse(tx == 0, -1, 1))\ndummy  &lt;- lm(traffic.risk ~ tx, data = traffic)\neffect &lt;- lm(traffic.risk ~ tx.effect, data = traffic)\nss &lt;- anova(dummy)$`Sum Sq`\nc(eta_squared = ss[1] / sum(ss), R2 = summary(dummy)$r.squared) %&gt;% round(4)\n\n\neta_squared          R2 \n     0.0834      0.0834 \n\n\n\n\nShow the code\nbind_rows(dummy = glance(dummy), effect = glance(effect), .id = \"coding\") %&gt;%\n  select(coding, r.squared, sigma, statistic, p.value)\n\n\n# A tibble: 2 × 5\n  coding r.squared sigma statistic    p.value\n  &lt;chr&gt;      &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;      &lt;dbl&gt;\n1 dummy     0.0834 0.779      24.4 0.00000138\n2 effect    0.0834 0.779      24.4 0.00000138\n\n\nNew coding, new coefficients, same fit. And the p-value for the whole model is the one from the t-test."
   },
   {
     "objectID": "4-Basics.html#going-backwards-from-r2",
     "href": "4-Basics.html#going-backwards-from-r2",
     "title": "How good is the model?",
     "section": "Going backwards from \\(R^2\\)",
-    "text": "Going backwards from \\(R^2\\)\nIf you know \\(R^2\\) and the total, you can get everything else:\n\\[SS_{Model} = R^2({SS_{Y})} \\qquad\\qquad SS_{Residual} = (1- R^2){SS_{Y}}\\]\n\nr2 &lt;- summary(fit.1)$r.squared\nc(SS_model = r2 * SSY, SS_residual = (1 - r2) * SSY) %&gt;% round(1)\n\n   SS_model SS_residual \n     1236.9      4640.3 \n\nsummary(aov(fit.1))\n\n             Df Sum Sq Mean Sq F value Pr(&gt;F)    \nparent        1   1237    1237   246.8 &lt;2e-16 ***\nResiduals   926   4640       5                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nCheck your two numbers against the Sum Sq column."
+    "text": "Going backwards from \\(R^2\\)\nIf you know \\(R^2\\) and the total, you can get everything else:\n\\[SS_{Model} = R^2({SS_{Y})} \\qquad\\qquad SS_{Residual} = (1- R^2){SS_{Y}}\\]\n\n\nShow the code\nr2 &lt;- summary(fit.1)$r.squared\nc(SS_model = r2 * SSY, SS_residual = (1 - r2) * SSY) %&gt;% round(1)\n\n\n   SS_model SS_residual \n     1236.9      4640.3 \n\n\nShow the code\nsummary(aov(fit.1))\n\n\n             Df Sum Sq Mean Sq F value Pr(&gt;F)    \nparent        1   1237    1237   246.8 &lt;2e-16 ***\nResiduals   926   4640       5                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nCheck your two numbers against the Sum Sq column."
   },
   {
     "objectID": "4-Basics.html#sigma-the-size-of-a-typical-miss",
     "href": "4-Basics.html#sigma-the-size-of-a-typical-miss",
     "title": "How good is the model?",
     "section": "Sigma: the size of a typical miss",
-    "text": "Sigma: the size of a typical miss\n\\[\\hat{\\sigma} = \\sqrt{\\frac{SS_{\\text{Residual}}}{df_{\\text{Residual}}}} = \\sqrt{\\frac{\\Sigma(Y_i -\\hat{Y_i})^2}{N-2}}\\]\n\nThe standard deviation of Y not accounted for by the model, in original units (unlike \\(R^2\\) )\nSo many names: residual standard error, residual standard deviation, standard error of the estimate, \\(\\sqrt{MSE}\\). We will call it sigma.\n\n\nc(sigma = summary(fit.1)$sigma, by_hand = sqrt(SSresid / (nrow(g) - 2)), sd_of_Y = sd(g$child))\n\n   sigma  by_hand  sd_of_Y \n2.238547 2.238547 2.517941 \n\n\nKnowing the parents takes our typical miss from 2.52 inches to 2.24"
+    "text": "Sigma: the size of a typical miss\n\\[\\hat{\\sigma} = \\sqrt{\\frac{SS_{\\text{Residual}}}{df_{\\text{Residual}}}} = \\sqrt{\\frac{\\Sigma(Y_i -\\hat{Y_i})^2}{N-2}}\\]\n\nThe standard deviation of Y not accounted for by the model, in original units (unlike \\(R^2\\) )\nSo many names: residual standard error, residual standard deviation, standard error of the estimate, \\(\\sqrt{MSE}\\). We will call it sigma.\n\n\n\nShow the code\nc(sigma = summary(fit.1)$sigma, by_hand = sqrt(SSresid / (nrow(g) - 2)), sd_of_Y = sd(g$child))\n\n\n   sigma  by_hand  sd_of_Y \n2.238547 2.238547 2.517941 \n\n\nKnowing the parents takes our typical miss from 2.52 inches to 2.24"
   },
   {
     "objectID": "4-Basics.html#mean-square-error-mse",
     "href": "4-Basics.html#mean-square-error-mse",
     "title": "How good is the model?",
     "section": "Mean square error (MSE)",
-    "text": "Mean square error (MSE)\n\nSigma, squared: the variance of the data around the regression line\nJust like \\(MS_{within}\\), which was the variance around the group means\nMeasures the discrepancy between the data and the model\n\n\nc(MSE = SSresid / (nrow(g) - 2), sigma_squared = summary(fit.1)$sigma^2,\n  anova_table = anova(fit.1)$`Mean Sq`[2], sigma = sqrt(SSresid / (nrow(g) - 2))) %&gt;% round(2)\n\n          MSE sigma_squared   anova_table         sigma \n         5.01          5.01          5.01          2.24 \n\n\nBoth measure error. Sigma is a little more useful because it’s in inches, not squared inches.\nSigma depends on how well the model does and on the units, so compare it with the SD of Y before you call it big or small."
+    "text": "Mean square error (MSE)\n\nSigma, squared: the variance of the data around the regression line\nJust like \\(MS_{within}\\), which was the variance around the group means\nMeasures the discrepancy between the data and the model\n\n\n\nShow the code\nc(MSE = SSresid / (nrow(g) - 2), sigma_squared = summary(fit.1)$sigma^2,\n  anova_table = anova(fit.1)$`Mean Sq`[2], sigma = sqrt(SSresid / (nrow(g) - 2))) %&gt;% round(2)\n\n\n          MSE sigma_squared   anova_table         sigma \n         5.01          5.01          5.01          2.24 \n\n\nBoth measure error. Sigma is a little more useful because it’s in inches, not squared inches.\nSigma depends on how well the model does and on the units, so compare it with the SD of Y before you call it big or small."
   },
   {
     "objectID": "4-Basics.html#why-n---2-lets-find-out",
     "href": "4-Basics.html#why-n---2-lets-find-out",
     "title": "How good is the model?",
     "section": "Why N - 2? Let’s find out",
-    "text": "Why N - 2? Let’s find out\nTrue sigma is 10. Small studies ( n = 5 ), so the problem is easy to see.\n\nset.seed(21)\none_mse &lt;- function(n = 5) {\n  x &lt;- rnorm(n); y &lt;- 3 * x + rnorm(n, 0, 10)\n  ss &lt;- sum(resid(lm(y ~ x))^2)\n  c(divide_by_n = ss / n, divide_by_n_minus_2 = ss / (n - 2))\n}\nrowMeans(replicate(5000, one_mse()))   # the truth is 10^2 = 100\n\n        divide_by_n divide_by_n_minus_2 \n           59.86268            99.77113 \n\n\nThe line was drawn to fit these points, so residuals come out too small. Dividing by N - 2 fixes it. We “spent” two numbers: an intercept and a slope."
+    "text": "Why N - 2? Let’s find out\nTrue sigma is 10. Small studies ( n = 5 ), so the problem is easy to see.\n\n\nShow the code\nset.seed(21)\none_mse &lt;- function(n = 5) {\n  x &lt;- rnorm(n); y &lt;- 3 * x + rnorm(n, 0, 10)\n  ss &lt;- sum(resid(lm(y ~ x))^2)\n  c(divide_by_n = ss / n, divide_by_n_minus_2 = ss / (n - 2))\n}\nrowMeans(replicate(5000, one_mse()))   # the truth is 10^2 = 100\n\n\n        divide_by_n divide_by_n_minus_2 \n           59.86268            99.77113 \n\n\nThe line was drawn to fit these points, so residuals come out too small. Dividing by N - 2 fixes it. We “spent” two numbers: an intercept and a slope."
   },
   {
     "objectID": "4-Basics.html#turn-sigma-up",
     "href": "4-Basics.html#turn-sigma-up",
     "title": "How good is the model?",
     "section": "Turn sigma up",
-    "text": "Turn sigma up\n\\(b_0\\) and \\(b_1\\) get all the focus, but \\(\\sigma\\) is part of the recipe too. Same sleep world, change only \\(\\sigma\\):\n\nset.seed(1234)\nsleep_world &lt;- function(sigma, n = 500) {\n  tibble(sigma, sleep = rnorm(n, 7, 1.2), mood = 20 + 5 * sleep + rnorm(n, 0, sigma))\n}\nworlds &lt;- map_dfr(c(3, 10, 20), sleep_world)\n\n\n\nShow the code\nggplot(worlds, aes(sleep, mood)) + geom_point(alpha = .4) + geom_smooth(method = lm) + facet_wrap(~sigma, labeller = label_both)\n\n\n\n\n\n\n\n\n\nWhich one would you rather have data from?"
+    "text": "Turn sigma up\n\\(b_0\\) and \\(b_1\\) get all the focus, but \\(\\sigma\\) is part of the recipe too. Same sleep world, change only \\(\\sigma\\):\n\n\nShow the code\nset.seed(1234)\nsleep_world &lt;- function(sigma, n = 500) {\n  tibble(sigma, sleep = rnorm(n, 7, 1.2), mood = 20 + 5 * sleep + rnorm(n, 0, sigma))\n}\nworlds &lt;- map_dfr(c(3, 10, 20), sleep_world)\n\n\n\n\nShow the code\nggplot(worlds, aes(sleep, mood)) + geom_point(alpha = .4) + geom_smooth(method = lm) + facet_wrap(~sigma, labeller = label_both)\n\n\n\n\n\n\n\n\n\nWhich one would you rather have data from?"
   },
   {
     "objectID": "4-Basics.html#what-did-sigma-change",
     "href": "4-Basics.html#what-did-sigma-change",
     "title": "How good is the model?",
     "section": "What did sigma change?",
-    "text": "What did sigma change?\n\nworlds %&gt;% group_by(sigma) %&gt;%\n  group_modify(\\(d, k) { m &lt;- lm(mood ~ sleep, d)\n    tibble(slope = coef(m)[2], sigma_hat = summary(m)$sigma,\n           R2 = glance(m)$r.squared) }) %&gt;%\n  mutate(across(everything(), \\(v) round(v, 2)))\n\n# A tibble: 3 × 4\n# Groups:   sigma [3]\n  sigma slope sigma_hat    R2\n  &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt;\n1     3  5.19      2.87  0.83\n2    10  4.91     10.2   0.23\n3    20  4.7      19.6   0.08\n\n\nWhat did sigma do to the slope? To \\(R^2\\)?"
+    "text": "What did sigma change?\n\n\nShow the code\nworlds %&gt;% group_by(sigma) %&gt;%\n  group_modify(\\(d, k) { m &lt;- lm(mood ~ sleep, d)\n    tibble(slope = coef(m)[2], sigma_hat = summary(m)$sigma,\n           R2 = glance(m)$r.squared) }) %&gt;%\n  mutate(across(everything(), \\(v) round(v, 2)))\n\n\n# A tibble: 3 × 4\n# Groups:   sigma [3]\n  sigma slope sigma_hat    R2\n  &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt;\n1     3  5.19      2.87  0.83\n2    10  4.91     10.2   0.23\n3    20  4.7      19.6   0.08\n\n\nWhat did sigma do to the slope? To \\(R^2\\)?"
   },
   {
     "objectID": "4-Basics.html#two-sides-of-the-same-coin",
@@ -2951,7 +2951,7 @@
     "href": "4-Basics.html#r2-can-be-tricky",
     "title": "How good is the model?",
     "section": "\\(R^2\\) can be tricky",
-    "text": "\\(R^2\\) can be tricky\nSame slope, same sigma. The only difference is how spread out the Xs are.\n\nset.seed(77)\nspread &lt;- function(sd_x) { x &lt;- rnorm(5000, 0, sd_x)\n  m &lt;- lm(.5 * x + rnorm(5000) ~ x)\n  c(slope = coef(m)[[2]], sigma = summary(m)$sigma,\n    R2 = summary(m)$r.squared) }\nround(rbind(narrow = spread(.5), wide = spread(3)), 2)\n\n       slope sigma   R2\nnarrow  0.51     1 0.06\nwide    0.49     1 0.69\n\n\n\n\\(R^2\\) and sigma are two sides of the same coin; one is standardized, one is in original units\nWhat does this mean for a study of only top students?"
+    "text": "\\(R^2\\) can be tricky\nSame slope, same sigma. The only difference is how spread out the Xs are.\n\n\nShow the code\nset.seed(77)\nspread &lt;- function(sd_x) { x &lt;- rnorm(5000, 0, sd_x)\n  m &lt;- lm(.5 * x + rnorm(5000) ~ x)\n  c(slope = coef(m)[[2]], sigma = summary(m)$sigma,\n    R2 = summary(m)$r.squared) }\nround(rbind(narrow = spread(.5), wide = spread(3)), 2)\n\n\n       slope sigma   R2\nnarrow  0.51     1 0.06\nwide    0.49     1 0.69\n\n\n\n\\(R^2\\) and sigma are two sides of the same coin; one is standardized, one is in original units\nWhat does this mean for a study of only top students?"
   },
   {
     "objectID": "4-Basics.html#check-yourself",
@@ -2979,7 +2979,7 @@
     "href": "4-Basics.html#repeat-it-1000-studies",
     "title": "How good is the model?",
     "section": "Repeat it: 1,000 studies",
-    "text": "Repeat it: 1,000 studies\n\nset.seed(11)\none_slope &lt;- function(n = 50) {\n  sleep &lt;- rnorm(n, 7, 1.2)\n  mood  &lt;- 20 + 5 * sleep + rnorm(n, 0, 10)     # the true slope is 5\n  coef(lm(mood ~ sleep))[[2]]\n}\none_slope(); one_slope(); one_slope()    # three studies, three answers\n\n[1] 4.184734\n\n\n[1] 5.444764\n\n\n[1] 4.663738\n\nslopes &lt;- replicate(1000, one_slope())"
+    "text": "Repeat it: 1,000 studies\nThe sleep world again, with 50 people per study. The true slope is 5. Here are the slopes from the first three:\n\n\nShow the code\nset.seed(11)\none_slope &lt;- function(n = 50) {\n  sleep &lt;- rnorm(n, 7, 1.2)\n  mood  &lt;- 20 + 5 * sleep + rnorm(n, 0, 10)     # the true slope is 5\n  coef(lm(mood ~ sleep))[[2]]\n}\nc(study_1 = one_slope(), study_2 = one_slope(), study_3 = one_slope()) %&gt;% round(1)\n\n\nstudy_1 study_2 study_3 \n    4.2     5.4     4.7 \n\n\nShow the code\nslopes &lt;- replicate(1000, one_slope())"
   },
   {
     "objectID": "4-Basics.html#the-sampling-distribution",
@@ -2993,7 +2993,7 @@
     "href": "4-Basics.html#the-standard-error-is-the-sd-of-that-histogram",
     "title": "How good is the model?",
     "section": "The standard error is the SD of that histogram",
-    "text": "The standard error is the SD of that histogram\n\nsd(slopes)                    # spread of 1,000 studies\n\n[1] 1.211374\n\n\nNow run one study and look at what lm() reports:\n\nset.seed(4)\none &lt;- tibble(sleep = rnorm(50, 7, 1.2),\n              mood = 20 + 5 * sleep + rnorm(50, 0, 10))\ntidy(lm(mood ~ sleep, one)) %&gt;% select(term, estimate, std.error)\n\n# A tibble: 2 × 3\n  term        estimate std.error\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    13.1       8.60\n2 sleep           5.89      1.17\n\n\nFrom one sample, std.error is a guess at how much the slope would bounce around if we did it all again"
+    "text": "The standard error is the SD of that histogram\n\n\nShow the code\nsd(slopes)                    # spread of 1,000 studies\n\n\n[1] 1.211374\n\n\nNow run one study and look at what lm() reports:\n\n\nShow the code\nset.seed(4)\none &lt;- tibble(sleep = rnorm(50, 7, 1.2),\n              mood = 20 + 5 * sleep + rnorm(50, 0, 10))\ntidy(lm(mood ~ sleep, one)) %&gt;% select(term, estimate, std.error)\n\n\n# A tibble: 2 × 3\n  term        estimate std.error\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    13.1       8.60\n2 sleep           5.89      1.17\n\n\nFrom one sample, std.error is a guess at how much the slope would bounce around if we did it all again"
   },
   {
     "objectID": "4-Basics.html#what-makes-it-smaller-more-people",
@@ -3007,28 +3007,28 @@
     "href": "4-Basics.html#sigma-is-not-the-standard-error",
     "title": "How good is the model?",
     "section": "Sigma is not the standard error",
-    "text": "Sigma is not the standard error\nThese two get mixed up more than anything else in this class.\n\n\n\n\n\n\n\n\n\nSigma\nStandard error\n\n\n\n\nIs the spread of\npeople around the line\nslopes across studies\n\n\nAnswers\nHow far off are we?\nHow sure are we?\n\n\nWith more people\nstays about the same\ngets smaller\n\n\n\n\nset.seed(19)\nmap_dfr(c(50, 500, 5000), \\(n) { m &lt;- lm(mood ~ sleep, sleep_world(sigma = 10, n))\n  tibble(n, sigma_hat = summary(m)$sigma, std.error = tidy(m)$std.error[2]) }) %&gt;%\n  mutate(across(everything(), \\(v) round(v, 2)))\n\n# A tibble: 3 × 3\n      n sigma_hat std.error\n  &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1    50      9.98      1.16\n2   500      9.6       0.36\n3  5000      9.94      0.12"
+    "text": "Sigma is not the standard error\nThese two get mixed up more than anything else in this class.\n\n\n\n\n\n\n\n\n\nSigma\nStandard error\n\n\n\n\nIs the spread of\npeople around the line\nslopes across studies\n\n\nAnswers\nHow far off are we?\nHow sure are we?\n\n\nWith more people\nstays about the same\ngets smaller\n\n\n\n\n\nShow the code\nset.seed(19)\nmap_dfr(c(50, 500, 5000), \\(n) { m &lt;- lm(mood ~ sleep, sleep_world(sigma = 10, n))\n  tibble(n, sigma_hat = summary(m)$sigma, std.error = tidy(m)$std.error[2]) }) %&gt;%\n  mutate(across(everything(), \\(v) round(v, 2)))\n\n\n# A tibble: 3 × 3\n      n sigma_hat std.error\n  &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1    50      9.98      1.16\n2   500      9.6       0.36\n3  5000      9.94      0.12"
   },
   {
     "objectID": "4-Basics.html#the-standard-error-formula",
     "href": "4-Basics.html#the-standard-error-formula",
     "title": "How good is the model?",
     "section": "The standard error formula",
-    "text": "The standard error formula\n\\[se_{b} = \\frac{s_{Y}}{s_{X}}{\\sqrt{\\frac {1-r_{xy}^2}{n-2}}}\\]\n\nr &lt;- cor(galton.data$parent, galton.data$child); n &lt;- nrow(galton.data)\nsd(galton.data$child) / sd(galton.data$parent) * sqrt((1 - r^2) / (n - 2))\n\n[1] 0.04113588\n\ntidy(fit.1) %&gt;% select(term, estimate, std.error)\n\n# A tibble: 2 × 3\n  term        estimate std.error\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)   23.9      2.81  \n2 parent         0.646    0.0411\n\n\n\nThe better the model ( \\(r^2\\) up), the smaller it is. The more people ( n up), the smaller it is.\nThe intercept’s is much bigger. It depends on how far zero is from the mean of X. Nobody here has parents who are 0 inches tall, so we have almost no information there."
+    "text": "The standard error formula\n\\[se_{b} = \\frac{s_{Y}}{s_{X}}{\\sqrt{\\frac {1-r_{xy}^2}{n-2}}}\\]\n\n\nShow the code\nr &lt;- cor(galton.data$parent, galton.data$child); n &lt;- nrow(galton.data)\nsd(galton.data$child) / sd(galton.data$parent) * sqrt((1 - r^2) / (n - 2))\n\n\n[1] 0.04113588\n\n\nShow the code\ntidy(fit.1) %&gt;% select(term, estimate, std.error)\n\n\n# A tibble: 2 × 3\n  term        estimate std.error\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)   23.9      2.81  \n2 parent         0.646    0.0411\n\n\n\nThe better the model ( \\(r^2\\) up), the smaller it is. The more people ( n up), the smaller it is.\nThe intercept’s is much bigger. It depends on how far zero is from the mean of X. Nobody here has parents who are 0 inches tall, so we have almost no information there."
   },
   {
     "objectID": "4-Basics.html#move-zero-and-the-intercept-gets-surer",
     "href": "4-Basics.html#move-zero-and-the-intercept-gets-surer",
     "title": "How good is the model?",
     "section": "Move zero, and the intercept gets surer",
-    "text": "Move zero, and the intercept gets surer\nCenter the parents, so zero is the average parent:\n\nlm(child ~ I(parent - mean(parent)), data = galton.data) %&gt;% tidy() %&gt;%\n  mutate(term = c(\"(Intercept)\", \"parent, centered\")) %&gt;% select(term, estimate, std.error)\n\n# A tibble: 2 × 3\n  term             estimate std.error\n  &lt;chr&gt;               &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)        68.1      0.0735\n2 parent, centered    0.646    0.0411\n\n\nThe slope and its standard error didn’t move. The intercept is now the predicted height of a child with average parents, right where we have the most data."
+    "text": "Move zero, and the intercept gets surer\nCenter the parents, so zero is the average parent:\n\n\nShow the code\nlm(child ~ I(parent - mean(parent)), data = galton.data) %&gt;% tidy() %&gt;%\n  mutate(term = c(\"(Intercept)\", \"parent, centered\")) %&gt;% select(term, estimate, std.error)\n\n\n# A tibble: 2 × 3\n  term             estimate std.error\n  &lt;chr&gt;               &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)        68.1      0.0735\n2 parent, centered    0.646    0.0411\n\n\nThe slope and its standard error didn’t move. The intercept is now the predicted height of a child with average parents, right where we have the most data."
   },
   {
     "objectID": "4-Basics.html#confidence-intervals",
     "href": "4-Basics.html#confidence-intervals",
     "title": "How good is the model?",
     "section": "Confidence intervals",
-    "text": "Confidence intervals\nEstimate plus or minus \\(t_{critical}\\) * se (about 1.96*se in large samples)\nWhat does “95%” promise? Run 100 studies where the true slope is 5:\n\nset.seed(31)\none_ci &lt;- function(i) {\n  tidy(lm(mood ~ sleep, sleep_world(sigma = 10, n = 50)), conf.int = TRUE)[2, ] %&gt;%\n    mutate(study = i, hit = conf.low &lt; 5 & conf.high &gt; 5) }\ncis &lt;- map_dfr(1:100, one_ci)\n\n\n\nShow the code\nggplot(cis, aes(study, estimate, ymin = conf.low, ymax = conf.high, colour = hit)) + geom_pointrange(size = .2) +\n  geom_hline(yintercept = 5) + scale_colour_manual(values = c(\"red\", \"grey50\"), guide = \"none\") +\n  labs(y = \"Slope\", title = paste(sum(cis$hit), \"of 100 intervals contain the truth\"))"
+    "text": "Confidence intervals\nEstimate plus or minus \\(t_{critical}\\) * se (about 1.96*se in large samples)\nWhat does “95%” promise? Run 100 studies where the true slope is 5:\n\n\nShow the code\nset.seed(31)\none_ci &lt;- function(i) {\n  tidy(lm(mood ~ sleep, sleep_world(sigma = 10, n = 50)), conf.int = TRUE)[2, ] %&gt;%\n    mutate(study = i, hit = conf.low &lt; 5 & conf.high &gt; 5) }\ncis &lt;- map_dfr(1:100, one_ci)\n\n\n\n\nShow the code\nggplot(cis, aes(study, estimate, ymin = conf.low, ymax = conf.high, colour = hit)) + geom_pointrange(size = .2) +\n  geom_hline(yintercept = 5) + scale_colour_manual(values = c(\"red\", \"grey50\"), guide = \"none\") +\n  labs(y = \"Slope\", title = paste(sum(cis$hit), \"of 100 intervals contain the truth\"))"
   },
   {
     "objectID": "4-Basics.html#what-are-we-testing",
@@ -3049,35 +3049,35 @@
     "href": "4-Basics.html#the-omnibus-test-is-the-whole-model-better-than-nothing",
     "title": "How good is the model?",
     "section": "The omnibus test: is the whole model better than nothing?",
-    "text": "The omnibus test: is the whole model better than nothing?\nDoes the model give a better fit than a model with no predictors?\n\\[H_{0}: \\rho_{XY}^2= 0 \\qquad H_{1}: \\rho_{XY}^2 \\neq 0 \\qquad F = \\frac{MS_{Model}}{MS_{Residual}}\\]\n\nanova(fit.1)\n\nAnalysis of Variance Table\n\nResponse: child\n           Df Sum Sq Mean Sq F value    Pr(&gt;F)    \nparent      1 1236.9 1236.93  246.84 &lt; 2.2e-16 ***\nResiduals 926 4640.3    5.01                      \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nF = 246.8. Is that big? Compared to what?"
+    "text": "The omnibus test: is the whole model better than nothing?\nDoes the model give a better fit than a model with no predictors?\n\\[H_{0}: \\rho_{XY}^2= 0 \\qquad H_{1}: \\rho_{XY}^2 \\neq 0 \\qquad F = \\frac{MS_{Model}}{MS_{Residual}}\\]\n\n\nShow the code\nanova(fit.1)\n\n\nAnalysis of Variance Table\n\nResponse: child\n           Df Sum Sq Mean Sq F value    Pr(&gt;F)    \nparent      1 1236.9 1236.93  246.84 &lt; 2.2e-16 ***\nResiduals 926 4640.3    5.01                      \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nF = 246.8. Is that big? Compared to what?"
   },
   {
     "objectID": "4-Basics.html#why-f-and-not-just-the-correlation",
     "href": "4-Basics.html#why-f-and-not-just-the-correlation",
     "title": "How good is the model?",
     "section": "Why F, and not just the correlation?",
-    "text": "Why F, and not just the correlation?\nYou could test the whole model with a test of the correlation. It would be quite logical to do so.\n\nct &lt;- cor.test(galton.data$parent, galton.data$child)\nc(t_from_correlation = ct$statistic[[1]], t_from_slope = tidy(fit.1)$statistic[2],\n  sqrt_F = sqrt(anova(fit.1)$`F value`[1])) %&gt;% round(3)\n\nt_from_correlation       t_from_slope             sqrt_F \n            15.711             15.711             15.711 \n\n\nMathematically the same ( \\(F = t^2\\) with one predictor). But F compares amounts of variance, so it still works when the model has five predictors, or when we compare two models."
+    "text": "Why F, and not just the correlation?\nYou could test the whole model with a test of the correlation. It would be quite logical to do so.\n\n\nShow the code\nct &lt;- cor.test(galton.data$parent, galton.data$child)\nc(t_from_correlation = ct$statistic[[1]], t_from_slope = tidy(fit.1)$statistic[2],\n  sqrt_F = sqrt(anova(fit.1)$`F value`[1])) %&gt;% round(3)\n\n\nt_from_correlation       t_from_slope             sqrt_F \n            15.711             15.711             15.711 \n\n\nMathematically the same ( \\(F = t^2\\) with one predictor). But F compares amounts of variance, so it still works when the model has five predictors, or when we compare two models."
   },
   {
     "objectID": "4-Basics.html#build-the-null",
     "href": "4-Basics.html#build-the-null",
     "title": "How good is the model?",
     "section": "Build the null",
-    "text": "Build the null\nMake a world where X does nothing. Run the study 2,000 times and keep each F.\n\nset.seed(9)\nnull_F &lt;- replicate(2000, {\n  x &lt;- rnorm(50); y &lt;- rnorm(50)       # y has nothing to do with x\n  glance(lm(y ~ x))$statistic })\n\nmean(null_F &gt; 4.04)  # 4.04 = critical value for F(1, 48)\n\n[1] 0.0465\n\n\n\n\nShow the code\nggplot(tibble(null_F), aes(null_F)) + geom_histogram(aes(y = after_stat(density)), binwidth = .25, boundary = 0, fill = \"grey70\") +\n  stat_function(fun = \\(x) df(x, 1, 48), colour = \"red\", linewidth = 1, xlim = c(.05, 12)) +\n  geom_vline(xintercept = 4.04, linetype = 2) + coord_cartesian(ylim = c(0, 1.5)) + labs(x = \"F when nothing is going on\")\n\n\n\n\n\n\n\n\n\nThe red curve is the F distribution. It’s just what happens when nothing is going on."
+    "text": "Build the null\nMake a world where X does nothing. Run the study 2,000 times and keep each F.\n\n\nShow the code\nset.seed(9)\nnull_F &lt;- replicate(2000, {\n  x &lt;- rnorm(50); y &lt;- rnorm(50)       # y has nothing to do with x\n  glance(lm(y ~ x))$statistic })\n\nmean(null_F &gt; 4.04)  # 4.04 = critical value for F(1, 48)\n\n\n[1] 0.0465\n\n\n\n\nShow the code\nggplot(tibble(null_F), aes(null_F)) + geom_histogram(aes(y = after_stat(density)), binwidth = .25, boundary = 0, fill = \"grey70\") +\n  stat_function(fun = \\(x) df(x, 1, 48), colour = \"red\", linewidth = 1, xlim = c(.05, 12)) +\n  geom_vline(xintercept = 4.04, linetype = 2) + coord_cartesian(ylim = c(0, 1.5)) + labs(x = \"F when nothing is going on\")\n\n\n\n\n\n\n\n\n\nThe red curve is the F distribution. It’s just what happens when nothing is going on."
   },
   {
     "objectID": "4-Basics.html#every-test-is-a-comparison-of-two-models",
     "href": "4-Basics.html#every-test-is-a-comparison-of-two-models",
     "title": "How good is the model?",
     "section": "Every test is a comparison of two models",
-    "text": "Every test is a comparison of two models\n\nEvery model you report implies that you are favoring that model over an alternative model, typically the null\n\n\nfit.0 &lt;- lm(child ~ 1, data = galton.data)     # no predictors\nc(coef(fit.0), mean = mean(galton.data$child))\n\n(Intercept)        mean \n   68.08847    68.08847 \n\nanova(fit.0, fit.1)\n\nAnalysis of Variance Table\n\nModel 1: child ~ 1\nModel 2: child ~ parent\n  Res.Df    RSS Df Sum of Sq      F    Pr(&gt;F)    \n1    927 5877.2                                  \n2    926 4640.3  1    1236.9 246.84 &lt; 2.2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nSame F. A model embodies your hypothesis! The ultimate goal is two models that represent two equally plausible theories."
+    "text": "Every test is a comparison of two models\n\nEvery model you report implies that you are favoring that model over an alternative model, typically the null\n\n\n\nShow the code\nfit.0 &lt;- lm(child ~ 1, data = galton.data)     # no predictors\nc(coef(fit.0), mean = mean(galton.data$child))\n\n\n(Intercept)        mean \n   68.08847    68.08847 \n\n\nShow the code\nanova(fit.0, fit.1)\n\n\nAnalysis of Variance Table\n\nModel 1: child ~ 1\nModel 2: child ~ parent\n  Res.Df    RSS Df Sum of Sq      F    Pr(&gt;F)    \n1    927 5877.2                                  \n2    926 4640.3  1    1236.9 246.84 &lt; 2.2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nSame F. A model embodies your hypothesis! The ultimate goal is two models that represent two equally plausible theories."
   },
   {
     "objectID": "4-Basics.html#full-vs.-restricted-models",
     "href": "4-Basics.html#full-vs.-restricted-models",
     "title": "How good is the model?",
     "section": "Full vs. restricted models",
-    "text": "Full vs. restricted models\n\nNo predictorsOne predictorWhat’s left over\n\n\n\nsummary(fit.0)\n\n\nCall:\nlm(formula = child ~ 1, data = galton.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-6.3885 -1.8885  0.1115  2.1115  5.6115 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 68.08847    0.08266   823.8   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 2.518 on 927 degrees of freedom\n\n\n\n\n\nsummary(fit.1)\n\n\nCall:\nlm(formula = child ~ parent, data = galton.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-7.8050 -1.3661  0.0487  1.6339  5.9264 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 23.94153    2.81088   8.517   &lt;2e-16 ***\nparent       0.64629    0.04114  15.711   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 2.239 on 926 degrees of freedom\nMultiple R-squared:  0.2105,    Adjusted R-squared:  0.2096 \nF-statistic: 246.8 on 1 and 926 DF,  p-value: &lt; 2.2e-16\n\n\n\n\n\nc(restricted = sum(resid(fit.0)^2), full = sum(resid(fit.1)^2)) %&gt;% round(1)\n\nrestricted       full \n    5877.2     4640.3 \n\n\nThe restricted model leaves more unexplained. Is the drop worth one more predictor? That’s what the F tests."
+    "text": "Full vs. restricted models\n\nNo predictorsOne predictorWhat’s left over\n\n\n\n\nShow the code\nsummary(fit.0)\n\n\n\nCall:\nlm(formula = child ~ 1, data = galton.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-6.3885 -1.8885  0.1115  2.1115  5.6115 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 68.08847    0.08266   823.8   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 2.518 on 927 degrees of freedom\n\n\n\n\n\n\nShow the code\nsummary(fit.1)\n\n\n\nCall:\nlm(formula = child ~ parent, data = galton.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-7.8050 -1.3661  0.0487  1.6339  5.9264 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 23.94153    2.81088   8.517   &lt;2e-16 ***\nparent       0.64629    0.04114  15.711   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 2.239 on 926 degrees of freedom\nMultiple R-squared:  0.2105,    Adjusted R-squared:  0.2096 \nF-statistic: 246.8 on 1 and 926 DF,  p-value: &lt; 2.2e-16\n\n\n\n\n\n\nShow the code\nc(restricted = sum(resid(fit.0)^2), full = sum(resid(fit.1)^2)) %&gt;% round(1)\n\n\nrestricted       full \n    5877.2     4640.3 \n\n\nThe restricted model leaves more unexplained. Is the drop worth one more predictor? That’s what the F tests."
   },
   {
     "objectID": "4-Basics.html#why-bother-comparing-models",
@@ -3105,7 +3105,7 @@
     "href": "4-Basics.html#confidence-bands-where-could-the-line-be",
     "title": "How good is the model?",
     "section": "Confidence bands: where could the line be?",
-    "text": "Confidence bands: where could the line be?\n\nset.seed(5)\nlines &lt;- map_dfr(1:60, \\(i) { x &lt;- rnorm(30); y &lt;- .5 + .55 * x + rnorm(30)\n  tibble(i, b0 = coef(lm(y ~ x))[1], b1 = coef(lm(y ~ x))[2]) })\n\n\nShow the code\nset.seed(6); one &lt;- tibble(x = rnorm(30), y = .5 + .55 * x + rnorm(30))\nggplot() + geom_abline(data = lines, aes(intercept = b0, slope = b1), alpha = .3) + xlim(-3, 3) + ylim(-3, 3) +\n  labs(x = \"x\", y = \"y\", title = \"60 studies, 60 lines\")\nggplot(one, aes(x, y)) + geom_point() + geom_smooth(method = lm, fullrange = TRUE) + xlim(-3, 3) + coord_cartesian(ylim = c(-3, 3)) +\n  labs(title = \"One study and its confidence band\")\n\n\n\n\n\n\n\n\n\n\n\nWhy the bow tie? Every line goes near the middle of the data, so tilting it moves the ends the most."
+    "text": "Confidence bands: where could the line be?\n\n\nShow the code\nset.seed(5)\nlines &lt;- map_dfr(1:60, \\(i) { x &lt;- rnorm(30); y &lt;- .5 + .55 * x + rnorm(30)\n  tibble(i, b0 = coef(lm(y ~ x))[1], b1 = coef(lm(y ~ x))[2]) })\n\n\n\nShow the code\nset.seed(6); one &lt;- tibble(x = rnorm(30), y = .5 + .55 * x + rnorm(30))\nggplot() + geom_abline(data = lines, aes(intercept = b0, slope = b1), alpha = .3) + xlim(-3, 3) + ylim(-3, 3) +\n  labs(x = \"x\", y = \"y\", title = \"60 studies, 60 lines\")\nggplot(one, aes(x, y)) + geom_point() + geom_smooth(method = lm, fullrange = TRUE) + xlim(-3, 3) + coord_cartesian(ylim = c(-3, 3)) +\n  labs(title = \"One study and its confidence band\")\n\n\n\n\n\n\n\n\n\n\n\nWhy the bow tie? Every line goes near the middle of the data, so tilting it moves the ends the most."
   },
   {
     "objectID": "4-Basics.html#more-people-narrower-band",
@@ -3126,7 +3126,7 @@
     "href": "4-Basics.html#do-the-bands-work-test-them-on-new-people",
     "title": "How good is the model?",
     "section": "Do the bands work? Test them on new people",
-    "text": "Do the bands work? Test them on new people\n\nset.seed(64)\nold &lt;- sample(nrow(galton.data), 464)  # fit on half of the families\nm   &lt;- lm(child ~ parent, galton.data[old, ]);  new &lt;- galton.data[-old, ]\ninside &lt;- function(type) { b &lt;- predict(m, new, interval = type)\n  mean(new$child &gt; b[, \"lwr\"] & new$child &lt; b[, \"upr\"]) }\nc(confidence = inside(\"confidence\"),\n  prediction = inside(\"prediction\")) %&gt;% round(2)\n\nconfidence prediction \n      0.07       0.94"
+    "text": "Do the bands work? Test them on new people\n\n\nShow the code\nset.seed(64)\nold &lt;- sample(nrow(galton.data), 464)  # fit on half of the families\nm   &lt;- lm(child ~ parent, galton.data[old, ]);  new &lt;- galton.data[-old, ]\ninside &lt;- function(type) { b &lt;- predict(m, new, interval = type)\n  mean(new$child &gt; b[, \"lwr\"] & new$child &lt; b[, \"upr\"]) }\nc(confidence = inside(\"confidence\"),\n  prediction = inside(\"prediction\")) %&gt;% round(2)\n\n\nconfidence prediction \n      0.07       0.94"
   },
   {
     "objectID": "4-Basics.html#see-the-prediction-band",
