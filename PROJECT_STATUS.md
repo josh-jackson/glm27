@@ -2,7 +2,7 @@
 
 Read this first; update it after each completed task. Planning notes are in the vault (`Teaching/General Linear Model/`). This repo will be public: keep this file free of anything private.
 
-**Last updated:** 2026-12-28 · **First class:** Wed 2027-01-20
+**Last updated:** 2026-12-29 · **First class:** Wed 2027-01-20
 
 ## Where things stand
 - Every lecture deck rewritten around simulations (Dec 28): build a world, fit it, repeat it, break it. Real-data examples kept.
@@ -13,11 +13,12 @@ Read this first; update it after each completed task. Planning notes are in the 
 - Live at <https://josh-jackson.github.io/glm27/>; every push to main republishes. The 2027 syllabus is a web page now, marked as a draft.
 
 ## Next steps
-1. Instructor: look through the rewritten decks.
+1. Instructor: look through the rewritten decks (in progress, slide by slide with Claude; `1-intro` is first). Changes are committed but not published.
 2. Instructors: settle the grading plan, then fill in the TBAs in `syllabus.qmd` (room, office hours, contact details) and remove the draft note.
 3. Homework: rename files to match their numbers, add 2027 due dates.
 
 ## Session log
+- 2026-12-29: started the slide-by-slide review. `1-intro`: subtitle added so it matches the other basics decks (GLM basics 0), repeated question removed from "Today", simulation slide retitled, "Where we're going" slide removed.
 - 2026-12-28: 7 classes of basics, no check-in/guest/catch-up/wrap-up days, 3 days each for Bayes and ML. Compared every deck with its 2026 original and put back what the rewrites had dropped (mostly in the four basics decks). Published Dec 28.
 - 2026-12-28: schedule rebuilt on past pace (6 classes of basics, 4 of interactions with review); diagnostics and causal models taken out of the course. Published Dec 28.
 - 2026-12-28: lectures reorganized; GLM basics rebuilt with scaffolding; syllabus, homework page and quiz order updated. Published with the PI's OK.

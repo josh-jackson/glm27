@@ -1,5 +1,6 @@
 ---
 title: "What are models?"
+subtitle: "GLM basics 0: How will we learn about them?"
 format:
   revealjs:
     slide-number: true
@@ -14,8 +15,6 @@ editor: source
 ---
 
 ## Today
-
-**The question: what is a model?**
 
 1.  What "general linear model" means
 2.  A model is a line plus error
@@ -144,7 +143,7 @@ tibble(sleep, `With error` = mood, `No error` = no_error) %>%
 
 With no error, two people would be enough to find the line. Error is why we need statistics.
 
-## This is how we'll learn everything this semester
+## To understand models we will simulate
 
 1.  **Build it.** Pick the truth and make data from it
 2.  **Fit it.** See whether the model finds what we put in
@@ -180,17 +179,6 @@ If you can simulate it, you understand it.
 -   We will also focus on developing your intuition
 
 -   When you face new models, come back to these basics
-
-## Where we're going {.smaller}
-
-| Unit | The question |
-|---|---|
-| **GLM basics** | What does a model say, where do its numbers come from, and how good is it? |
-| **Interactions** | What if the answer is "it depends"? |
-| **Inference** | Could this be nothing? Would it happen again? |
-| **Bigger models** | What if Y is yes/no, hidden, nested, or uncertain? Will it work on new people? |
-
-The first unit is the most important one. Everything after it is the same questions with a bigger model.
 
 ## Summary
 

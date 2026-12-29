@@ -2090,7 +2090,7 @@
     "href": "1-intro.html#today",
     "title": "What are models?",
     "section": "Today",
-    "text": "Today\nThe question: what is a model?\n\nWhat “general linear model” means\nA model is a line plus error\nHow we’ll learn everything this semester: build a world, then see if a model can find it"
+    "text": "Today\n\nWhat “general linear model” means\nA model is a line plus error\nHow we’ll learn everything this semester: build a world, then see if a model can find it"
   },
   {
     "objectID": "1-intro.html#glm",
@@ -4093,5 +4093,12 @@
     "title": "Homework 7: SEM",
     "section": "",
     "text": "Please complete this assignment by creating a new RMarkdown (or Quarto) file. Be sure to include your name in the preamble. Please submit both your .Rmd (or .qmd) and your .html files to Canvas.\nData: hw-9-data.csv"
+  },
+  {
+    "objectID": "1-intro.html#to-understand-models-we-will-simulate",
+    "href": "1-intro.html#to-understand-models-we-will-simulate",
+    "title": "What are models?",
+    "section": "To understand models we will simulate",
+    "text": "To understand models we will simulate\n\nBuild it. Pick the truth and make data from it\nFit it. See whether the model finds what we put in\nRepeat it. Do it 1,000 times to see how much the answer bounces around\nBreak it. Violate an assumption and watch what goes wrong\n\nIf you can simulate it, you understand it."
   }
 ]
