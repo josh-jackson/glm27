@@ -450,7 +450,7 @@ cat(o[!grepl("^---|^Signif", o)], sep = "\n")
 
 | Number | Part of the question |
 |---|---|
-| `Estimate` | What does the model say? (class 1) |
+| `Estimate` | What does the model say? (question 1) |
 | `Residual standard error`, `R-squared` | How far off are we? |
 | `Std. Error`, `t value`, *p* | How sure are we about this slope? |
 | `F-statistic` | Is the whole model better than no model? |

@@ -215,18 +215,18 @@
 <li>Shrinkage: borrowing information from everyone else</li>
 <li>Reading <code>lmer</code> output</li>
 </ol>
-<p>The crash test said dependent observations were bad news. This is the fix.</p>
+<p>Every model so far assumed each row was a new, unrelated person. Often it isn’t.</p>
 </section>
 <section id="section" class="slide level2">
 <h2></h2>
 <img data-src="chelsea.jpeg" class="r-stretch">
 </section>
-<section id="mlm" class="slide level2">
+<section id="mlm" class="slide level2 smaller">
 <h2>MLM</h2>
 <ul>
 <li>We use MLM anytime we have more than one observation of the DV per group (e.g., per person), because observations from the same group are dependent</li>
 <li>Observations nested within people; people within a relationship; children in classrooms; members within a family; …</li>
-<li>When we have such designs we violate the independence assumption. (Remember the crash test? That one was <em>bad</em>.)</li>
+<li>When we have such designs we violate the independence assumption. The model thinks it has more information than it really does.</li>
 </ul>
 <p>Two options: (1) collapse and average, or (2) model every observation, nested in its person. Let’s see what (1) can hide.</p>
 </section>

@@ -39,7 +39,7 @@
     "href": "syllabus.html#schedule",
     "title": "Syllabus",
     "section": "Schedule",
-    "text": "Schedule\nThis is an approximate schedule. Topics and dates may shift, and we will tell you when they do. Readings are chapters in Regression and Other Stories unless noted, and are optional.\n\n\n\n\n\n\n\n\n\nDate\nTopic\nReading\nDue / in class\n\n\n\n\nWed Jan 20\nWhat are models?\n\nUngraded concept check\n\n\nMon Jan 25\nGLM basics: one model, many tests\nCh. 6\n\n\n\nWed Jan 27\nGLM basics: finding the best line\nCh. 7\nR Refresher due\n\n\nMon Feb 1\nGLM basics: how good is the model?\nCh. 8\nHW 2 due\n\n\nWed Feb 3\nGLM basics: more than one predictor\nCh. 10\nHW 3 due · Quiz 1\n\n\nMon Feb 8\nInteractions\nCh. 10\n\n\n\nWed Feb 10\nInteractions II: groups and curves\nCh. 10\nHW 4 due\n\n\nMon Feb 15\nInteractions II: factorial designs\n\nHW 4.5 due · Quiz 2\n\n\nWed Feb 17\nReview\n\n\n\n\nMon Feb 22\nDiagnostics\nCh. 11\nHW 5 due · Quiz 3\n\n\nWed Feb 24\nCausal models\nCh. 18\n\n\n\nMon Mar 1\np-values\nCh. 4\nFactorial HW due\n\n\nWed Mar 3\nFalse positives, power, and replication\nCh. 16\n\n\n\nMon Mar 8\nBootstrapping and permutation\nCh. 5\nQuiz 4\n\n\nWed Mar 10\nCheck-ins\n\nCheck-in 1\n\n\nMar 15, 17\nSpring break, no class\n\n\n\n\nMon Mar 22\nLogistic regression\nCh. 13\nResampling HW due\n\n\nWed Mar 24\nLogistic regression\nCh. 14\n\n\n\nMon Mar 29\nStructural equation models (SEM)\nKline (provided)\nHW 6 (logistic) due · Quiz 5\n\n\nWed Mar 31\nSEM in R\n\n\n\n\nMon Apr 5\nMultilevel models (MLM)\nCh. 22\nHW 7 (SEM) due · Quiz 6\n\n\nWed Apr 7\nMultilevel models\n\n\n\n\nMon Apr 12\nMultilevel models: reading output\n\n\n\n\nWed Apr 14\nBayes\nCh. 9\nHW 8 (MLM) due · Quiz 7\n\n\nMon Apr 19\nBayes\n\n\n\n\nWed Apr 21\nMachine learning\nYarkoni & Westfall (2017)\n\n\n\nMon Apr 26\nGuest lecture or catch-up\n\n\n\n\nWed Apr 28\nCheck-ins\n\nHW 9 due · Quiz 8 · Check-in 2\n\n\nMon May 3\nWrap-up\n\nUngraded concept check"
+    "text": "Schedule\nThis is an approximate schedule. Topics and dates may shift, and we will tell you when they do. Readings are chapters in Regression and Other Stories unless noted, and are optional.\n\n\n\n\n\n\n\n\n\nDate\nTopic\nReading\nDue / in class\n\n\n\n\nWed Jan 20\nWhat are models?\n\nUngraded concept check\n\n\nMon Jan 25\nGLM basics: one model, many tests\nCh. 6\n\n\n\nWed Jan 27\nGLM basics: finding the best line\nCh. 7\nR Refresher due\n\n\nMon Feb 1\nGLM basics: how far off is the model?\nCh. 8\nHW 2 due\n\n\nWed Feb 3\nGLM basics: how sure are we?\n\nHW 3 due · Quiz 1\n\n\nMon Feb 8\nGLM basics: more than one predictor\nCh. 10\n\n\n\nWed Feb 10\nGLM basics: overlapping predictors, choosing a model\nCh. 10\n\n\n\nMon Feb 15\nInteractions\nCh. 10\nHW 4 due · Quiz 2\n\n\nWed Feb 17\nInteractions II: groups and curves\nCh. 10\nHW 4.5 due\n\n\nMon Feb 22\nInteractions II: factorial designs\n\n\n\n\nWed Feb 24\nReview\n\n\n\n\nMon Mar 1\np-values\nCh. 4\nHW 5 due · Quiz 3\n\n\nWed Mar 3\nFalse positives, power, and replication\nCh. 16\n\n\n\nMon Mar 8\nBootstrapping and permutation\nCh. 5\nFactorial HW due · Quiz 4\n\n\nWed Mar 10\nCheck-ins\n\nCheck-in 1\n\n\nMar 15, 17\nSpring break, no class\n\n\n\n\nMon Mar 22\nLogistic regression\nCh. 13\nResampling HW due\n\n\nWed Mar 24\nLogistic regression\nCh. 14\n\n\n\nMon Mar 29\nStructural equation models (SEM)\nKline (provided)\nHW 6 (logistic) due · Quiz 5\n\n\nWed Mar 31\nSEM in R\n\n\n\n\nMon Apr 5\nMultilevel models (MLM)\nCh. 22\nHW 7 (SEM) due · Quiz 6\n\n\nWed Apr 7\nMultilevel models\n\n\n\n\nMon Apr 12\nMultilevel models: reading output\n\n\n\n\nWed Apr 14\nBayes\nCh. 9\nHW 8 (MLM) due · Quiz 7\n\n\nMon Apr 19\nBayes\n\n\n\n\nWed Apr 21\nMachine learning\nYarkoni & Westfall (2017)\n\n\n\nMon Apr 26\nGuest lecture or catch-up\n\n\n\n\nWed Apr 28\nCheck-ins\n\nHW 9 due · Quiz 8 · Check-in 2\n\n\nMon May 3\nWrap-up\n\nUngraded concept check"
   },
   {
     "objectID": "syllabus.html#policies-and-resources",
@@ -522,7 +522,7 @@
     "href": "multiple.html#which-variables-to-include",
     "title": "More than one predictor",
     "section": "Which variables to include",
-    "text": "Which variables to include\n\nYour goal should be to match the population model (theoretically)\nJunk variables don’t bias the other slopes, but they use up residual degrees of freedom and can increase standard errors\nLeaving out the wrong variable can bias them (ice cream!)\nSo can putting in the wrong variable. That’s the causal models lecture."
+    "text": "Which variables to include\n\nYour goal should be to match the population model (theoretically)\nJunk variables don’t bias the other slopes, but they use up residual degrees of freedom and can increase standard errors\nLeaving out the wrong variable can bias them (ice cream!)\nSo can putting in the wrong one. If therapy works by improving sleep, controlling for sleep hides the effect of therapy."
   },
   {
     "objectID": "multiple.html#hierarchical-regression-model-comparison",
@@ -578,7 +578,7 @@
     "href": "lectures.html",
     "title": "Lectures",
     "section": "",
-    "text": "Every lecture answers one question. Dates are in the syllabus.\n\nGLM basics\nThe most important unit. Everything later asks these same questions of a bigger model. Keep GLM basics on one page open while you work.\n\nWhat are models?: What is a model, and how will we learn about them?\nOne model, many tests: What does the model say?\nFinding the best line: Where do the numbers come from?\nHow good is the model?: How far off are we, and how sure are we?\nMore than one predictor: What does “holding constant” mean?\n\n\n\nInteractions\n\nInteractions: What if the slope depends on something else?\nInteractions II: groups, curves, and factorial designs: What does “it depends” look like?\nReview: Can you tell what world the data came from?\n\n\n\nCan you trust it?\n\nDiagnostics: When can you trust the model?\nCausal models: Which variables belong in it?\n\n\n\nInference\n\np-values: What does p &lt; .05 tell you?\nFalse positives, power, and replication: Why don’t studies replicate?\nResampling: bootstrapping and permutation: What if you don’t have a formula?\n\n\n\nBigger models\n\nLogistic regression: What if Y is yes or no?\nStructural equation modeling: What if you can’t measure the thing you care about?\nMultilevel models: What if observations come in bunches?\nBayes: What if we could say how likely each answer is?\nMachine learning: Will it work on people it has never met?"
+    "text": "Every lecture answers one question. Dates are in the syllabus.\n\nGLM basics\nThe most important unit. Everything later asks these same questions of a bigger model. Keep GLM basics on one page open while you work.\n\nWhat are models?: What is a model, and how will we learn about them?\nOne model, many tests: What does the model say?\nFinding the best line: Where do the numbers come from?\nHow good is the model?: How far off are we, and how sure are we?\nMore than one predictor: What does “holding constant” mean?\n\n\n\nInteractions\n\nInteractions: What if the slope depends on something else?\nInteractions II: groups, curves, and factorial designs: What does “it depends” look like?\nReview: Can you tell what world the data came from?\n\n\n\nInference\n\np-values: What does p &lt; .05 tell you?\nFalse positives, power, and replication: Why don’t studies replicate?\nResampling: bootstrapping and permutation: What if you don’t have a formula?\n\n\n\nBigger models\n\nLogistic regression: What if Y is yes or no?\nStructural equation modeling: What if you can’t measure the thing you care about?\nMultilevel models: What if observations come in bunches?\nBayes: What if we could say how likely each answer is?\nMachine learning: Will it work on people it has never met?"
   },
   {
     "objectID": "hw-04-5.html",
@@ -616,137 +616,18 @@
     "text": "Data: Use this mortality dataset to answer the questions below. mortality.csv\n\nUsing the glm function, run a regression with IQ predicting mortality status (NOT.premature). Past studies have found that higher levels of IQ are associated with longer life.\nThen run the same function using the lm function. What are the similarities, what are the differences between these two approaches? Look at both the anova and the summary outputs.\nPlot the data with ggplot2. Fit a linear best fit line and a logistic curve (the S shape). You will need to look up how to do the latter, but here’s a hint: it’s very similar to what you know, but you need to change some arguments! Make sure each line is a different color to make it easier to see.\nNow control for risky behavior using the most appropriate model (is it linear model or the generalized linear model?). Interpret all of the coefficients to the best of your ability.\nInstead of using a logit link function, rerun the analysis in #4 using a probit link function. What differences do you notice?"
   },
   {
-    "objectID": "causal.html#today",
-    "href": "causal.html#today",
-    "title": "Causal models",
-    "section": "Today",
-    "text": "Today\nThe question: which variables belong in your regression?\n\nDrawing what you think causes what\nThree patterns: confounder, mediator, collider\nWhy no statistic can choose for you\n\nIn the basics, adding a variable fixed the ice cream problem. Today, adding one can break things."
-  },
-  {
-    "objectID": "causal.html#we-controlled-for",
-    "href": "causal.html#we-controlled-for",
-    "title": "Causal models",
-    "section": "“We controlled for…”",
-    "text": "“We controlled for…”\nWhenever people see a correlation they ask, “did you control for …?” So which variables should you control for?\n\nEverything you measured?\nWhatever was significant?\nWhatever raises \\(R^2\\)?\nWhatever reviewer 2 wants?\n\nNone of these. It depends on what causes what, and your data can’t tell you that."
-  },
-  {
-    "objectID": "causal.html#draw-your-assumptions",
-    "href": "causal.html#draw-your-assumptions",
-    "title": "Causal models",
-    "section": "Draw your assumptions",
-    "text": "Draw your assumptions\n\nArrows = causes. This is a DAG (directed acyclic graph).\nFor any third variable Z, there are three basic patterns\n\n\n\n\n\n\n\n\n\n\nSame three variables, same regression. The right answer is different every time."
-  },
-  {
-    "objectID": "causal.html#confounder-control-for-it",
-    "href": "causal.html#confounder-control-for-it",
-    "title": "Causal models",
-    "section": "1. Confounder: control for it",
-    "text": "1. Confounder: control for it\nFamily income (Z) affects both music lessons (X) and grades (Y). Lessons do nothing.\n\nset.seed(1); n &lt;- 5000\nincome  &lt;- rnorm(n)\nlessons &lt;- .6 * income + rnorm(n)\ngrades  &lt;- .5 * income + 0 * lessons + rnorm(n)\n\nc(alone = coef(lm(grades ~ lessons))[[2]],\n  with_income = coef(lm(grades ~ lessons + income))[[2]]) %&gt;% round(2)\n\n      alone with_income \n       0.24        0.00 \n\n\nControlling for income gets us to the truth (0)"
-  },
-  {
-    "objectID": "causal.html#mediator-dont-control-for-it-usually",
-    "href": "causal.html#mediator-dont-control-for-it-usually",
-    "title": "Causal models",
-    "section": "2. Mediator: don’t control for it (usually)",
-    "text": "2. Mediator: don’t control for it (usually)\nTherapy (X) improves sleep (Z), and sleep improves mood (Y). That’s how therapy works.\n\nset.seed(2)\ntherapy &lt;- rep(0:1, n / 2)\nsleep   &lt;- 1 * therapy + rnorm(n)\nmood    &lt;- .5 * sleep + rnorm(n)  # total effect of therapy: 1 * .5 = .5\n\nc(alone = coef(lm(mood ~ therapy))[[2]],\n  with_sleep = coef(lm(mood ~ therapy + sleep))[[2]]) %&gt;% round(2)\n\n     alone with_sleep \n      0.46       0.00 \n\n\n“Therapy doesn’t work, controlling for sleep.” Therapy works! You controlled away the reason. This is one version of over-control."
-  },
-  {
-    "objectID": "causal.html#collider-dont-control-for-it",
-    "href": "causal.html#collider-dont-control-for-it",
-    "title": "Causal models",
-    "section": "3. Collider: DON’T control for it",
-    "text": "3. Collider: DON’T control for it\nTalent (X) and looks (Y) are unrelated. Either one can make you famous (Z).\n\nset.seed(3)\ntalent &lt;- rnorm(n)\nlooks  &lt;- rnorm(n)\nfame   &lt;- talent + looks + rnorm(n)\n\nc(alone = coef(lm(looks ~ talent))[[2]],\n  with_fame = coef(lm(looks ~ talent + fame))[[2]]) %&gt;% round(2)\n\n    alone with_fame \n     0.01     -0.48 \n\n\nWe made up a relationship by “controlling”. And it’s hugely significant."
-  },
-  {
-    "objectID": "causal.html#see-the-collider",
-    "href": "causal.html#see-the-collider",
-    "title": "Causal models",
-    "section": "See the collider",
-    "text": "See the collider\n\n\nShow the code\ntibble(talent, looks, famous = ifelse(fame &gt; quantile(fame, .9), \"Famous\", \"Not famous\")) %&gt;% ggplot(aes(talent, looks, colour = famous)) +\n  geom_point(alpha = .4) + geom_smooth(method = lm, se = FALSE, linewidth = 2) + geom_smooth(aes(group = 1), method = lm, se = FALSE, colour = \"black\", linetype = 2) +\n  scale_colour_manual(values = c(\"red\", \"grey60\")) + labs(colour = NULL)\n\n\n\n\n\n\n\n\n\n“Why are the good-looking actors so bad at acting?” If you’re famous and can’t act, you must have something else going for you."
-  },
-  {
-    "objectID": "causal.html#you-can-do-this-without-touching-a-covariate",
-    "href": "causal.html#you-can-do-this-without-touching-a-covariate",
-    "title": "Causal models",
-    "section": "You can do this without touching a covariate",
-    "text": "You can do this without touching a covariate\nSelecting your sample on a collider does the same thing: clinical samples, college students, people who answered the second survey\n\ngot_in &lt;- talent + looks &gt; 1           # only study people who got in\nc(everyone = cor(talent, looks), selected = cor(talent[got_in], looks[got_in])) %&gt;% round(2)\n\neveryone selected \n    0.01    -0.63"
-  },
-  {
-    "objectID": "causal.html#cant-the-data-tell-me-which-one-it-is",
-    "href": "causal.html#cant-the-data-tell-me-which-one-it-is",
-    "title": "Causal models",
-    "section": "Can’t the data tell me which one it is?",
-    "text": "Can’t the data tell me which one it is?\nThree different worlds, one correlation matrix\n\nset.seed(4); N &lt;- 1e5; e &lt;- function(s) rnorm(N, 0, s); r &lt;- .5\ns &lt;- sqrt(1 - r^2)\n# X &lt;- Z -&gt; Y\nfork &lt;- tibble(Z = e(1), X = r * Z + e(s), Y = r * Z + e(s))\n# X -&gt; Z -&gt; Y\npipe &lt;- tibble(X = e(1), Z = r * X + e(s), Y = r * Z + e(s))\n# X &lt;- Z &lt;- Y\nback &lt;- tibble(Y = e(1), Z = r * Y + e(s), X = r * Z + e(s))\nmap_dfr(list(confounder = fork, mediator = pipe, backwards = back), \\(d)\n  tibble(XY = cor(d$X, d$Y), XZ = cor(d$X, d$Z), YZ = cor(d$Y, d$Z),\n         b_controlling_Z = coef(lm(Y ~ X + Z, d))[2]), .id = \"world\") %&gt;%\n  mutate(across(where(is.numeric), \\(v) round(v, 2)))\n\n# A tibble: 3 × 5\n  world         XY    XZ    YZ b_controlling_Z\n  &lt;chr&gt;      &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;           &lt;dbl&gt;\n1 confounder  0.25   0.5   0.5               0\n2 mediator    0.25   0.5   0.5               0\n3 backwards   0.25   0.5   0.5               0\n\n\nIdentical. No statistic, p-value, or \\(R^2\\) will tell you which world you live in."
-  },
-  {
-    "objectID": "causal.html#r2-wont-save-you",
-    "href": "causal.html#r2-wont-save-you",
-    "title": "Causal models",
-    "section": "\\(R^2\\) won’t save you",
-    "text": "\\(R^2\\) won’t save you\nWhich model would you pick for the effect of talent on looks?\n\nlist(right = lm(looks ~ talent), wrong = lm(looks ~ talent + fame)) %&gt;%\n  map_dfr(glance, .id = \"model\") %&gt;% select(model, r.squared, sigma, AIC)\n\n# A tibble: 2 × 4\n  model r.squared sigma    AIC\n  &lt;chr&gt;     &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;\n1 right 0.0000365 0.999 14187.\n2 wrong 0.497     0.709 10758.\n\n\nPrediction and explanation are different jobs. The collider is a great predictor. It wrecks the explanation."
-  },
-  {
-    "objectID": "causal.html#partialling-changes-what-a-variable-means",
-    "href": "causal.html#partialling-changes-what-a-variable-means",
-    "title": "Causal models",
-    "section": "Partialling changes what a variable means",
-    "text": "Partialling changes what a variable means\n\nWhat construct does a variable represent once the shared variance with other constructs has been removed? What is “depression, controlling for anxiety”?\nPartialling only takes variance away from the reliable part of a measure, so what’s left is noisier\n\n\nset.seed(5)\ndistress &lt;- rnorm(n)\nmeasure  &lt;- function() .8 * distress + rnorm(n, 0, .6)      # reliability = .64, same construct\ndep1 &lt;- measure(); dep2 &lt;- measure(); anx &lt;- measure()\nc(reliability = cor(dep1, dep2), after_partialling = cor(resid(lm(dep1 ~ anx)),\n                                                         resid(lm(dep2 ~ anx)))) %&gt;% round(2)\n\n      reliability after_partialling \n             0.64              0.40 \n\n\n\nNothing is a good substitute for good theory and reliable measurement. Always present zero-order correlations. (Lynam et al., 2006)"
-  },
-  {
-    "objectID": "causal.html#suppression",
-    "href": "causal.html#suppression",
-    "title": "Causal models",
-    "section": "Suppression",
-    "text": "Suppression\nNormally standardized partial coefficients fall between 0 and \\(r_{Y1}\\). Sometimes adding a variable makes a slope bigger, or flips its sign.\n\nset.seed(13)\n# people who know more, worry more\nknowledge &lt;- rnorm(1000); anxiety &lt;- .6 * knowledge + rnorm(1000, 0, .8)\nexam &lt;- .8 * knowledge - .5 * anxiety + rnorm(1000, 0, .5)\ncoef(lm(exam ~ anxiety))[2]\n\n    anxiety \n-0.03815573 \n\ncoef(lm(exam ~ anxiety + knowledge))[2]\n\n   anxiety \n-0.5115645 \n\n\nIs this a fluke or the truth? Here it’s the truth, because we built it. In your data, you need a theory."
-  },
-  {
-    "objectID": "causal.html#every-slope-needs-its-own-model",
-    "href": "causal.html#every-slope-needs-its-own-model",
-    "title": "Causal models",
-    "section": "Every slope needs its own model",
-    "text": "Every slope needs its own model\n\\[\\hat{Y} = b_0 + b_1\\text{lessons} + b_2\\text{income}\\]\n\nWe added income so that \\(b_1\\) makes sense\nThat does not mean \\(b_2\\) is “the effect of income”! For income, lessons could be a mediator\nReading every row of a regression table as a causal effect is called the Table 2 fallacy"
-  },
-  {
-    "objectID": "causal.html#so-what-do-i-control-for",
-    "href": "causal.html#so-what-do-i-control-for",
-    "title": "Causal models",
-    "section": "So, what do I control for?",
-    "text": "So, what do I control for?\n\nSay which effect you want: X on Y\nDraw what you think causes what, including things you didn’t measure\nControl for common causes of X and Y\nLeave out things that X causes, and things caused by both\nNot sure? Show the results under more than one drawing, and say so\nOr randomize X: nothing causes a coin flip\n\nGood reads: Wysocki et al. (2022); Cinelli et al. (2022)"
-  },
-  {
-    "objectID": "causal.html#summary",
-    "href": "causal.html#summary",
-    "title": "Causal models",
-    "section": "Summary",
-    "text": "Summary\n\nConfounder (causes both): control for it\nMediator (on the way from X to Y): don’t, if you want the whole effect\nCollider (caused by both): don’t, and watch out for samples selected on one\nThe data can’t tell you which is which. You need a drawing, and a reason for it."
-  },
-  {
-    "objectID": "causal.html#practice-control-for-it",
-    "href": "causal.html#practice-control-for-it",
-    "title": "Causal models",
-    "section": "Practice: control for it?",
-    "text": "Practice: control for it?\nThe effect of X on Y. Should Z go in the model?\n\n\n\n\n\n\n\n\nX\nY\nZ\n\n\n\n\nExercise\nDepression\nAge\n\n\nParental divorce\nChild’s grades\nHousehold income after the divorce\n\n\nExtraversion\nJob success\nBeing in a sample of CEOs\n\n\nSocial media use\nLoneliness\nLoneliness last year\n\n\nRandom assignment to a drug\nBlood pressure\nSide effects\n\n\n\nDraw it first. For which ones would reasonable people disagree?"
-  },
-  {
-    "objectID": "causal.html#your-turn",
-    "href": "causal.html#your-turn",
-    "title": "Causal models",
-    "section": "Your turn",
-    "text": "Your turn\n\nPick one row. Make up numbers for the arrows and simulate 5,000 people.\nRegress Y on X with and without Z. Which gives you the number you put in?\nAdd an unmeasured cause of both Z and Y. Now what?"
-  },
-  {
     "objectID": "basics-guide.html",
     "href": "basics-guide.html",
     "title": "GLM basics on one page",
     "section": "",
-    "text": "The question\nWhere to look\nClass\n\n\n\n\nWhat does the model say?\nEstimate\nOne model, many tests\n\n\nWhere do the numbers come from?\nleast squares, residuals\nFinding the best line\n\n\nHow far off are we?\nsigma, \\(R^2\\)\nHow good is the model?\n\n\nHow sure are we?\nstandard error, confidence interval, t, p, F\nHow good is the model?\n\n\nWhat if there’s more than one predictor?\nmore rows, “holding the others constant”\nMore than one predictor"
+    "text": "The question\nWhere to look\nLecture\n\n\n\n\nWhat does the model say?\nEstimate\nOne model, many tests\n\n\nWhere do the numbers come from?\nleast squares, residuals\nFinding the best line\n\n\nHow far off are we?\nsigma, \\(R^2\\)\nHow good is the model?\n\n\nHow sure are we?\nstandard error, confidence interval, t, p, F\nHow good is the model?\n\n\nWhat if there’s more than one predictor?\nmore rows, “holding the others constant”\nMore than one predictor"
   },
   {
     "objectID": "basics-guide.html#the-questions",
     "href": "basics-guide.html#the-questions",
     "title": "GLM basics on one page",
     "section": "",
-    "text": "The question\nWhere to look\nClass\n\n\n\n\nWhat does the model say?\nEstimate\nOne model, many tests\n\n\nWhere do the numbers come from?\nleast squares, residuals\nFinding the best line\n\n\nHow far off are we?\nsigma, \\(R^2\\)\nHow good is the model?\n\n\nHow sure are we?\nstandard error, confidence interval, t, p, F\nHow good is the model?\n\n\nWhat if there’s more than one predictor?\nmore rows, “holding the others constant”\nMore than one predictor"
+    "text": "The question\nWhere to look\nLecture\n\n\n\n\nWhat does the model say?\nEstimate\nOne model, many tests\n\n\nWhere do the numbers come from?\nleast squares, residuals\nFinding the best line\n\n\nHow far off are we?\nsigma, \\(R^2\\)\nHow good is the model?\n\n\nHow sure are we?\nstandard error, confidence interval, t, p, F\nHow good is the model?\n\n\nWhat if there’s more than one predictor?\nmore rows, “holding the others constant”\nMore than one predictor"
   },
   {
     "objectID": "basics-guide.html#the-two-sentences",
@@ -984,14 +865,14 @@
     "href": "7-mlm.html#today",
     "title": "Multilevel models (MLM)",
     "section": "Today",
-    "text": "Today\nThe question: what if your observations come in bunches?\n\nWhy ignoring the bunches gets you in trouble\nRegressions within regressions: everyone gets their own line\nFixed effects (the average person) and random effects (how much people differ)\nShrinkage: borrowing information from everyone else\nReading lmer output\n\nThe crash test said dependent observations were bad news. This is the fix."
+    "text": "Today\nThe question: what if your observations come in bunches?\n\nWhy ignoring the bunches gets you in trouble\nRegressions within regressions: everyone gets their own line\nFixed effects (the average person) and random effects (how much people differ)\nShrinkage: borrowing information from everyone else\nReading lmer output\n\nEvery model so far assumed each row was a new, unrelated person. Often it isn’t."
   },
   {
     "objectID": "7-mlm.html#mlm",
     "href": "7-mlm.html#mlm",
     "title": "Multilevel models (MLM)",
     "section": "MLM",
-    "text": "MLM\n\nWe use MLM anytime we have more than one observation of the DV per group (e.g., per person), because observations from the same group are dependent\nObservations nested within people; people within a relationship; children in classrooms; members within a family; …\nWhen we have such designs we violate the independence assumption. (Remember the crash test? That one was bad.)\n\nTwo options: (1) collapse and average, or (2) model every observation, nested in its person. Let’s see what (1) can hide."
+    "text": "MLM\n\nWe use MLM anytime we have more than one observation of the DV per group (e.g., per person), because observations from the same group are dependent\nObservations nested within people; people within a relationship; children in classrooms; members within a family; …\nWhen we have such designs we violate the independence assumption. The model thinks it has more information than it really does.\n\nTwo options: (1) collapse and average, or (2) model every observation, nested in its person. Let’s see what (1) can hide."
   },
   {
     "objectID": "7-mlm.html#build-it-does-studying-help",
@@ -1698,7 +1579,7 @@
     "href": "12-ml.html#explanation-vs.-prediction",
     "title": "Machine learning",
     "section": "Explanation vs. prediction",
-    "text": "Explanation vs. prediction\nExplanation: describe causal underpinnings of behaviors/outcomes\nPrediction: accurately forecast behaviors/outcomes\n\nBoth are goals of science, and good predictions can help us develop theories of explanation, and vice versa\nBut they pull in different directions. Remember the collider? Great predictor, terrible explanation.\nWhat do we do in Psychology and Neuroscience? What about regression?\n\nWe should spend more time and resources developing predictive models than we currently do. That’s the point of Yarkoni & Westfall (2017). How far have we really come in the past 10, 20, 30 years? Not as far as we’d like."
+    "text": "Explanation vs. prediction\nExplanation: describe causal underpinnings of behaviors/outcomes\nPrediction: accurately forecast behaviors/outcomes\n\nBoth are goals of science, and good predictions can help us develop theories of explanation, and vice versa\nBut they pull in different directions. Ice cream sales predict drownings pretty well. They explain nothing.\nWhat do we do in Psychology and Neuroscience? What about regression?\n\nWe should spend more time and resources developing predictive models than we currently do. That’s the point of Yarkoni & Westfall (2017). How far have we really come in the past 10, 20, 30 years? Not as far as we’d like."
   },
   {
     "objectID": "12-ml.html#maybe-helpful-definitions",
@@ -2251,7 +2132,7 @@
     "href": "1-intro.html#where-were-going",
     "title": "What are models?",
     "section": "Where we’re going",
-    "text": "Where we’re going\n\n\n\n\n\n\n\nUnit\nThe question\n\n\n\n\nGLM basics\nWhat does a model say, where do its numbers come from, and how good is it?\n\n\nInteractions\nWhat if the answer is “it depends”?\n\n\nCan you trust it?\nWhat breaks a model, and what belongs in it?\n\n\nInference\nCould this be nothing? Would it happen again?\n\n\nBigger models\nWhat if Y is yes/no, hidden, nested, or uncertain? Will it work on new people?\n\n\n\nThe first unit is the most important one. Everything after it is the same questions with a bigger model."
+    "text": "Where we’re going\n\n\n\n\n\n\n\nUnit\nThe question\n\n\n\n\nGLM basics\nWhat does a model say, where do its numbers come from, and how good is it?\n\n\nInteractions\nWhat if the answer is “it depends”?\n\n\nInference\nCould this be nothing? Would it happen again?\n\n\nBigger models\nWhat if Y is yes/no, hidden, nested, or uncertain? Will it work on new people?\n\n\n\nThe first unit is the most important one. Everything after it is the same questions with a bigger model."
   },
   {
     "objectID": "1-intro.html#summary",
@@ -2282,11 +2163,11 @@
     "text": "Questions\n\nIn a few sentences, describe the difference between a theoretical probability distribution and an empirical distribution. In your answer, make sure to discuss how bootstrapping fits into this.\nYou are interested in the correlation between the Penn Matrix Reasoning Task (PMAT) and the List Sorting task, and you are wondering if the correlation is significantly different from 0. Use bootstrapping to get a confidence interval around the correlation, and use it to answer whether the correlation is different from 0. Create a figure illustrating your findings.\nRun a permutation test to see if Neuroticism is different for men and women. Create a figure illustrating your findings.\nReflect on the Yarkoni & Westfall paper, as well as our discussion in class. In 4-6 sentences, what were YOUR takeaways? Did you change your mind on something? Did you start thinking about scientific research in a different way? Were you convinced or unconvinced in either direction? We want to hear what you got out of the paper and subsequent discussion!"
   },
   {
-    "objectID": "2-Basics.html#four-classes-four-questions",
-    "href": "2-Basics.html#four-classes-four-questions",
+    "objectID": "2-Basics.html#four-questions",
+    "href": "2-Basics.html#four-questions",
     "title": "One model, many tests",
-    "section": "Four classes, four questions",
-    "text": "Four classes, four questions\nEverything later in this course (interactions, multilevel models, logistic regression, Bayes) asks these same questions of a bigger model.\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1. Today\nWhat does the model say?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n2\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n3\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n4\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nIf you get lost this month, come back to this table and ask which question we’re on."
+    "section": "Four questions",
+    "text": "Four questions\nEverything later in this course (interactions, multilevel models, logistic regression, Bayes) asks these same questions of a bigger model.\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1. Today\nWhat does the model say?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n2\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n3\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n4\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nIf you get lost this month, come back to this table and ask which question we’re on."
   },
   {
     "objectID": "2-Basics.html#today",
@@ -2426,7 +2307,7 @@
     "href": "2-Basics.html#a-model-is-a-prediction-machine",
     "title": "One model, many tests",
     "section": "A model is a prediction machine",
-    "text": "A model is a prediction machine\nPlug a person’s X into the equation:\n\\[\\hat{Y}_{i} = 2.65 - 0.48 X_{i}\\]\n\naugment(mod.1) %&gt;% select(traffic.risk, tx, .fitted, .resid) %&gt;% head(4)\n\n# A tibble: 4 × 4\n  traffic.risk    tx .fitted .resid\n         &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1         1.86     1    2.17 -0.312\n2         1        1    2.17 -1.17 \n3         3.29     1    2.17  1.12 \n4         2        1    2.17 -0.170\n\n\n\n.fitted is the prediction, \\(\\hat{Y}\\)\n.resid is the residual: how far off we are for that person, \\(Y_{i} - \\hat{Y}_{i}\\)\n\nPick one row and get .resid yourself. Next class is all about making these small."
+    "text": "A model is a prediction machine\nPlug a person’s X into the equation:\n\\[\\hat{Y}_{i} = 2.65 - 0.48 X_{i}\\]\n\naugment(mod.1) %&gt;% select(traffic.risk, tx, .fitted, .resid) %&gt;% head(4)\n\n# A tibble: 4 × 4\n  traffic.risk    tx .fitted .resid\n         &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1         1.86     1    2.17 -0.312\n2         1        1    2.17 -1.17 \n3         3.29     1    2.17  1.12 \n4         2        1    2.17 -0.170\n\n\n\n.fitted is the prediction, \\(\\hat{Y}\\)\n.resid is the residual: how far off we are for that person, \\(Y_{i} - \\hat{Y}_{i}\\)\n\nPick one row and get .resid yourself. Next up: how lm() makes these small."
   },
   {
     "objectID": "2-Basics.html#the-numbers-we-pick-for-groups-matter",
@@ -2461,7 +2342,7 @@
     "href": "2-Basics.html#the-whole-printout-and-when-youll-understand-it",
     "title": "One model, many tests",
     "section": "The whole printout, and when you’ll understand it",
-    "text": "The whole printout, and when you’ll understand it\n\n\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  14.1385     5.7599   2.455   0.0159 *  \nsleep         5.8314     0.7996   7.293  7.9e-11 ***\n\nResidual standard error: 10.21 on 98 degrees of freedom\nMultiple R-squared:  0.3518,    Adjusted R-squared:  0.3452 \nF-statistic: 53.19 on 1 and 98 DF,  p-value: 7.905e-11\n\n\n\n\n\n\nOn the printout\nClass\n\n\n\n\nEstimate\ntoday\n\n\nhow lm found it\n2\n\n\nResidual standard error\n3\n\n\nR-squared\n3\n\n\nStd. Error, t value, p\n3\n\n\nF-statistic\n3\n\n\nmore rows under sleep\n4\n\n\n\n\nUntil class 3, two things you know from intro stats will do: \\(R^2\\) is the share of the differences in Y that go with X (eta squared), and p is the same p as in the t-test."
+    "text": "The whole printout, and when you’ll understand it\n\n\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  14.1385     5.7599   2.455   0.0159 *  \nsleep         5.8314     0.7996   7.293  7.9e-11 ***\n\nResidual standard error: 10.21 on 98 degrees of freedom\nMultiple R-squared:  0.3518,    Adjusted R-squared:  0.3452 \nF-statistic: 53.19 on 1 and 98 DF,  p-value: 7.905e-11\n\n\n\n\n\n\nOn the printout\nQuestion\n\n\n\n\nEstimate\ntoday\n\n\nhow lm found it\n2\n\n\nResidual standard error\n3\n\n\nR-squared\n3\n\n\nStd. Error, t value, p\n3\n\n\nF-statistic\n3\n\n\nmore rows under sleep\n4\n\n\n\n\nUntil question 3, two things you know from intro stats will do: \\(R^2\\) is the share of the differences in Y that go with X (eta squared), and p is the same p as in the t-test."
   },
   {
     "objectID": "2-Basics.html#getting-things-out-of-lm-objects",
@@ -2678,7 +2559,7 @@
     "href": "3-Basics.html#the-residuals-vs.-the-real-errors",
     "title": "Finding the best line",
     "section": "The residuals vs. the real errors",
-    "text": "The residuals vs. the real errors\nWe know the true errors in a simulated world. Does OLS always make its residuals unrelated to X, even when the truth isn’t?\n\nset.seed(6)\nx &lt;- rnorm(1000)\ne &lt;- .8 * x + rnorm(1000)          # in this world, error IS related to X\ny &lt;- 1 + 2 * x + e                 # true slope = 2\nfit &lt;- lm(y ~ x)\n\nc(true_errors = cor(x, e), residuals = cor(x, resid(fit))) %&gt;% round(2)\n\ntrue_errors   residuals \n       0.62        0.00 \n\ncoef(fit)[2]\n\n       x \n2.786046 \n\n\nThe residuals look perfectly clean, and the slope is wrong. Residuals can’t warn you about what your model left out. Hold that thought until diagnostics."
+    "text": "The residuals vs. the real errors\nWe know the true errors in a simulated world. Does OLS always make its residuals unrelated to X, even when the truth isn’t?\n\nset.seed(6)\nx &lt;- rnorm(1000)\ne &lt;- .8 * x + rnorm(1000)          # in this world, error IS related to X\ny &lt;- 1 + 2 * x + e                 # true slope = 2\nfit &lt;- lm(y ~ x)\n\nc(true_errors = cor(x, e), residuals = cor(x, resid(fit))) %&gt;% round(2)\n\ntrue_errors   residuals \n       0.62        0.00 \n\ncoef(fit)[2]\n\n       x \n2.786046 \n\n\nThe residuals look perfectly clean, and the slope is wrong. Residuals can’t warn you about what your model left out. You need a theory for that."
   },
   {
     "objectID": "3-Basics.html#check-yourself-2",
@@ -2930,7 +2811,7 @@
     "href": "4-Basics.html#the-printout-decoded",
     "title": "How good is the model?",
     "section": "The printout, decoded",
-    "text": "The printout, decoded\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 23.94153    2.81088   8.517   &lt;2e-16 ***\nparent       0.64629    0.04114  15.711   &lt;2e-16 ***\n\nResidual standard error: 2.239 on 926 degrees of freedom\nMultiple R-squared:  0.2105,    Adjusted R-squared:  0.2096 \nF-statistic: 246.8 on 1 and 926 DF,  p-value: &lt; 2.2e-16\n\n\n\n\n\nNumber\nPart of the question\n\n\n\n\nEstimate\nWhat does the model say? (class 1)\n\n\nResidual standard error, R-squared\nHow far off are we?\n\n\nStd. Error, t value, p\nHow sure are we about this slope?\n\n\nF-statistic\nIs the whole model better than no model?"
+    "text": "The printout, decoded\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 23.94153    2.81088   8.517   &lt;2e-16 ***\nparent       0.64629    0.04114  15.711   &lt;2e-16 ***\n\nResidual standard error: 2.239 on 926 degrees of freedom\nMultiple R-squared:  0.2105,    Adjusted R-squared:  0.2096 \nF-statistic: 246.8 on 1 and 926 DF,  p-value: &lt; 2.2e-16\n\n\n\n\n\nNumber\nPart of the question\n\n\n\n\nEstimate\nWhat does the model say? (question 1)\n\n\nResidual standard error, R-squared\nHow far off are we?\n\n\nStd. Error, t value, p\nHow sure are we about this slope?\n\n\nF-statistic\nIs the whole model better than no model?"
   },
   {
     "objectID": "4-Basics.html#summary",
@@ -3336,7 +3217,7 @@
     "href": "8-sem.html#fit-cant-tell-you-which-way-the-arrows-go",
     "title": "Structural Equation Modeling",
     "section": "Fit can’t tell you which way the arrows go",
-    "text": "Fit can’t tell you which way the arrows go\n\nset.seed(504)\n# truth: x -&gt; m -&gt; y\nx &lt;- rnorm(1000); m &lt;- .5 * x + rnorm(1000); y &lt;- .5 * m + rnorm(1000)\nd &lt;- tibble(x, m, y)\nrbind(right     = fitMeasures(sem(\"m ~ x \\n y ~ m\", d),\n                              c(\"chisq\", \"df\", \"pvalue\", \"cfi\")),\n      backwards = fitMeasures(sem(\"m ~ y \\n x ~ m\", d),\n                              c(\"chisq\", \"df\", \"pvalue\", \"cfi\"))) %&gt;%\n                                round(3)\n\n          chisq df pvalue   cfi\nright     4.721  1   0.03 0.993\nbackwards 4.721  1   0.03 0.993\n\n\nSame fit, opposite story. Sound familiar? (Causal models lecture!)"
+    "text": "Fit can’t tell you which way the arrows go\n\nset.seed(504)\n# truth: x -&gt; m -&gt; y\nx &lt;- rnorm(1000); m &lt;- .5 * x + rnorm(1000); y &lt;- .5 * m + rnorm(1000)\nd &lt;- tibble(x, m, y)\nrbind(right     = fitMeasures(sem(\"m ~ x \\n y ~ m\", d),\n                              c(\"chisq\", \"df\", \"pvalue\", \"cfi\")),\n      backwards = fitMeasures(sem(\"m ~ y \\n x ~ m\", d),\n                              c(\"chisq\", \"df\", \"pvalue\", \"cfi\"))) %&gt;%\n                                round(3)\n\n          chisq df pvalue   cfi\nright     4.721  1   0.03 0.993\nbackwards 4.721  1   0.03 0.993\n\n\nSame fit, opposite story. The data can’t tell you which one is true. That takes a theory or a design."
   },
   {
     "objectID": "8-sem.html#summary",
@@ -3386,195 +3267,6 @@
     "title": "Homework 9: Bayes and machine learning",
     "section": "Machine Learning Section",
     "text": "Machine Learning Section\n\nLet’s say you are reading a paper and you suspect that their model might be overfitting. What kind of red flags would you expect to see in the paper?\nPick any dataset you’ve worked with this semester. It can be the HCP, the palmer penguins, your own dataset (preferred if you have one!)…whatever. Run a regression that makes sense for those data, assuming you have at least 2 predictors (with or without an interaction).\n\nNow, using the caret package, run the same regression with 10-fold cross validation. Here’s some scaffolding – just edit this code chunk directly. Please also change eval=FALSE to eval=TRUE before you knit the file.\n\nlibrary(caret)\n\nset.seed(3890)\n\nctrl &lt;- trainControl(method = \"cv\", number = 10)\n\nmodel_cv &lt;- train(DV ~ IV IV .,\n                  data    = your_data,\n                  method  = \"lm\",\n                  trControl = ctrl)\n\nprint(model_cv)\nmodel_cv$results\n\nAnswer the following questions:\n\nWhat was the original \\(R^2\\) and what is the cross-validated \\(R^2\\)?\nDoes your interpretation of the original OLS model fit change based on your cross-validated model fit?\nWhich one do you trust more and why?\nWhat would happen if instead of the number 10 in the code chunk above you changed it to 3890?"
-  },
-  {
-    "objectID": "diagnostics.html#today",
-    "href": "diagnostics.html#today",
-    "title": "Diagnostics",
-    "section": "Today",
-    "text": "Today\nThe question: when can you trust the model?\n\nAssumptions of GLM regression models\nWhat happens when you break them (we’ll break them on purpose)\nDiagnostics: how to tell if they’re broken in your data\nOutliers"
-  },
-  {
-    "objectID": "diagnostics.html#blue",
-    "href": "diagnostics.html#blue",
-    "title": "Diagnostics",
-    "section": "BLUE",
-    "text": "BLUE\nBest Linear Unbiased Estimate of beta \\((\\beta)\\)\n\nUnbiased: right on average\nEfficient: as little study-to-study wobble as possible\nConsistent: closer to the truth as N grows"
-  },
-  {
-    "objectID": "diagnostics.html#assumptions-of-regression",
-    "href": "diagnostics.html#assumptions-of-regression",
-    "title": "Diagnostics",
-    "section": "Assumptions of regression",
-    "text": "Assumptions of regression\n\nNo measurement error\nCorrectly specified form\nNo omitted variables\nHomoscedasticity\nIndependence among the residuals\nNormally distributed residuals\n\nIf we violate them, two things can go wrong: biased coefficients, or biased standard errors"
-  },
-  {
-    "objectID": "diagnostics.html#build-a-crash-test",
-    "href": "diagnostics.html#build-a-crash-test",
-    "title": "Diagnostics",
-    "section": "Build a crash test",
-    "text": "Build a crash test\nMake a world where the true slope is .5, run 1,000 studies in it, and ask three questions\n\ncrash_test &lt;- function(world, sims = 1000) {\n  studies &lt;- replicate(sims, {\n    m &lt;- summary(lm(y ~ x, data = world()))$coefficients\n    c(slope = m[2, 1], se = m[2, 2]) })\n  tibble(average_slope = mean(studies[\"slope\", ]),      # is it .5?\n         real_wobble   = sd(studies[\"slope\", ]),  # what the SE should be\n         reported_SE   = mean(studies[\"se\", ]),  # what R tells you it is\n         # is it 95%?\n         coverage      = mean(abs(studies[\"slope\", ] - .5) &lt; 1.98 *\n                              studies[\"se\", ]))\n}"
-  },
-  {
-    "objectID": "diagnostics.html#no-violations",
-    "href": "diagnostics.html#no-violations",
-    "title": "Diagnostics",
-    "section": "No violations",
-    "text": "No violations\n\nn &lt;- 100\nperfect &lt;- function() tibble(x = rnorm(n), y = .5 * x + rnorm(n))\n\nset.seed(1); crash_test(perfect)\n\n# A tibble: 1 × 4\n  average_slope real_wobble reported_SE coverage\n          &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;\n1         0.501       0.103       0.100    0.941\n\n\nRight on average, the reported SE matches the real wobble, and 95% intervals work 95% of the time. Now let’s break things."
-  },
-  {
-    "objectID": "diagnostics.html#measurement-error",
-    "href": "diagnostics.html#measurement-error",
-    "title": "Diagnostics",
-    "section": "1. Measurement error",
-    "text": "1. Measurement error\n\nerror_in_x &lt;- function() {\n  tibble(true_x = rnorm(n), y = .5 * true_x + rnorm(n), x = true_x + rnorm(n))\n}\nerror_in_y &lt;- function() {\n  tibble(x = rnorm(n), true_y = .5 * x + rnorm(n), y = true_y + rnorm(n))\n}\n\nset.seed(2)\nbind_rows(`Error in X` = crash_test(error_in_x),\n          `Error in Y` = crash_test(error_in_y), .id = \"world\") %&gt;%\n  mutate(across(where(is.numeric), \\(v) round(v, 2)))\n\n# A tibble: 2 × 5\n  world      average_slope real_wobble reported_SE coverage\n  &lt;chr&gt;              &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;\n1 Error in X          0.25        0.08        0.08     0.1 \n2 Error in Y          0.5         0.14        0.14     0.94\n\n\n\nError in X: the slope gets cut in half (here, reliability is .5). More people won’t help.\nError in Y: right on average, just noisier"
-  },
-  {
-    "objectID": "diagnostics.html#reliability-can-help",
-    "href": "diagnostics.html#reliability-can-help",
-    "title": "Diagnostics",
-    "section": "Reliability can help!",
-    "text": "Reliability can help!\n\\[r_{xy} = \\rho\\sqrt{r_{xx}r_{yy}}\\]\n\nWith one predictor, measurement error makes us UNDER-estimate the true association, on average\nWith several predictors, the bias can go in either direction. Badly measured covariates don’t control for much.\nThere is ALWAYS measurement error. What do we do about this?\n\nBetter measures, more items, and (coming soon) latent variables"
-  },
-  {
-    "objectID": "diagnostics.html#form",
-    "href": "diagnostics.html#form",
-    "title": "Diagnostics",
-    "section": "2. Form",
-    "text": "2. Form\n\nset.seed(3)\ncurvy &lt;- tibble(x = runif(200, -2, 3), y = x^2 + rnorm(200))\naug   &lt;- augment(lm(y ~ x, curvy))\n\n\n\nShow the code\nlibrary(patchwork)\n(ggplot(aug, aes(x, y)) + geom_point(alpha = .5) + geom_smooth(method = lm, se = FALSE) + ggtitle(\"Data\")) +\n  (ggplot(aug, aes(.fitted, .resid)) + geom_point(alpha = .5) + geom_smooth(se = FALSE) + geom_hline(yintercept = 0) + ggtitle(\"Residuals vs. fitted\"))\n\n\n\n\n\n\n\n\n\nDon’t use linear models on non-linear data! Residuals should look like nothing. If you see a shape, the model missed something."
-  },
-  {
-    "objectID": "diagnostics.html#omitted-variables",
-    "href": "diagnostics.html#omitted-variables",
-    "title": "Diagnostics",
-    "section": "3. Omitted variables",
-    "text": "3. Omitted variables\nIf this is the true model: \\(Y_i = b_0 + b_{1}X_{1} + b_{2}X_{2} + \\epsilon_{i}\\), but you leave out \\(X_2\\), it gets absorbed into the error:\n\\[Y_i = b_0 + b_{1}X_{1} + (\\epsilon_{i} + b_{2}X_{2})\\]\nIf \\(X_1\\) and \\(X_2\\) are correlated, your predictor is now related to your error. This is called endogeneity.\n\nomitted &lt;- function() tibble(z = rnorm(n), x = .6 * z + rnorm(n, 0, .8), y = .5 * x + .5 * z + rnorm(n))\nset.seed(4); crash_test(omitted)\n\n# A tibble: 1 × 4\n  average_slope real_wobble reported_SE coverage\n          &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;\n1         0.799       0.111       0.109    0.233\n\n\nCan we see it in the residuals?\n\nd &lt;- omitted(); round(cor(d$x, resid(lm(y ~ x, d))), 10)\n\n[1] 0\n\n\nNope. OLS residuals are always uncorrelated with the predictors. Only theory can help. (Next deck: causal models.)"
-  },
-  {
-    "objectID": "diagnostics.html#homoscedasticity",
-    "href": "diagnostics.html#homoscedasticity",
-    "title": "Diagnostics",
-    "section": "4. Homoscedasticity",
-    "text": "4. Homoscedasticity\nThe spread of the errors is the same everywhere (for groups: homogeneity of variance)\n\n# noisier at the extremes\nhetero &lt;- function() tibble(x = rnorm(n),\n                            y = .5 * x + rnorm(n, 0, .3 + abs(x)))\nset.seed(5); crash_test(hetero)\n\n# A tibble: 1 × 4\n  average_slope real_wobble reported_SE coverage\n          &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;\n1         0.500       0.202       0.125    0.773\n\n\n\n\nShow the code\nset.seed(6)\nbind_rows(Fine = perfect(), Heteroscedastic = hetero(), .id = \"world\") %&gt;% group_by(world) %&gt;% group_modify(\\(d, k) augment(lm(y ~ x, d))) %&gt;%\n  ggplot(aes(.fitted, .resid)) + geom_point(alpha = .6) + geom_hline(yintercept = 0) + facet_wrap(~world, scales = \"free_x\")\n\n\n\n\n\n\n\n\n\nThe slope is fine. The standard error is lying to you."
-  },
-  {
-    "objectID": "diagnostics.html#independence",
-    "href": "diagnostics.html#independence",
-    "title": "Diagnostics",
-    "section": "5. Independence",
-    "text": "5. Independence\n100 rows, but only 10 families of 10. Everyone in a family shares the same X and some of the same luck.\n\nclustered &lt;- function() tibble(family = rep(1:10, each = 10),\n                               x = rnorm(10)[family], \n                               y = .5 * x + rnorm(10, 0, .7)[family] +\n                                 rnorm(n, 0, .7))\nset.seed(7); crash_test(clustered)\n\n# A tibble: 1 × 4\n  average_slope real_wobble reported_SE coverage\n          &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;\n1         0.505       0.251       0.107    0.592\n\n\nYou think you have 100 people. You have something closer to 10. This one is bad, and it’s why we have multilevel models."
-  },
-  {
-    "objectID": "diagnostics.html#normality-of-the-errors",
-    "href": "diagnostics.html#normality-of-the-errors",
-    "title": "Diagnostics",
-    "section": "6. Normality of the errors",
-    "text": "6. Normality of the errors\n\nskewed &lt;- function(n = 100) {                      # very skewed errors\n  tibble(x = rnorm(n), y = .5 * x + (rexp(n) - 1))\n}\nset.seed(8)\ncrash_test(skewed)\n\n# A tibble: 1 × 4\n  average_slope real_wobble reported_SE coverage\n          &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;\n1         0.501       0.102       0.101    0.956\n\ncrash_test(\\() skewed(n = 10))\n\n# A tibble: 1 × 4\n  average_slope real_wobble reported_SE coverage\n          &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;\n1         0.491       0.382       0.330    0.911\n\n\nHardly matters, because of the central limit theorem. This is the assumption people worry about most!"
-  },
-  {
-    "objectID": "diagnostics.html#the-scoreboard",
-    "href": "diagnostics.html#the-scoreboard",
-    "title": "Diagnostics",
-    "section": "The scoreboard",
-    "text": "The scoreboard\n\n\n\n\n\n\n\n\n\n\n\nViolated assumption\nCoefficients\nStandard errors\nHow to spot it\nWhat to do\n\n\n\n\n1. Measured without error\nBiased\nOK, but around the wrong number\nReliability\nSEM, better measures\n\n\n2. Correctly specified form\nBiased\nBiased\nResiduals vs. predicted\nDifferent model\n\n\n3. No omitted variables\nBiased\nOK, but around the wrong number\nTheory\n¯\\_(ツ)_/¯\n\n\n4. Homoscedasticity\n\nBiased\nResiduals vs. predicted\nBootstrap, robust SEs\n\n\n5. Independent errors\n\nBiased\nResearch design\nMultilevel models\n\n\n6. Normality of the errors\n\nSmall samples only\nQ-Q plot\nUsually nothing\n\n\n\n\nRegression is robust to some violations (4, a bit; 6, a lot), and not at all to others"
-  },
-  {
-    "objectID": "diagnostics.html#can-you-spot-it",
-    "href": "diagnostics.html#can-you-spot-it",
-    "title": "Diagnostics",
-    "section": "Can you spot it?",
-    "text": "Can you spot it?\nOne of these is a real violation. The other three are fine. Which one?\n\n\n\n\n\n\n\n\n\n\nPanel 3. The point: random data looks lumpy. Compare your residual plot to some you know are fine before you panic."
-  },
-  {
-    "objectID": "diagnostics.html#real-data-anxiety-support",
-    "href": "diagnostics.html#real-data-anxiety-support",
-    "title": "Diagnostics",
-    "section": "Real data: Anxiety ~ Support",
-    "text": "Real data: Anxiety ~ Support\n\n\nShow the code\naug_1 &lt;- augment(model.1) %&gt;% mutate(ID = row_number())\n(ggplot(aug_1, aes(.fitted, .resid)) + geom_point() + geom_smooth(se = FALSE) + ggtitle(\"Form, spread\")) +\n  (ggplot(aug_1, aes(ID, .resid)) + geom_point() + geom_smooth(se = FALSE) + ggtitle(\"Independence\")) +\n  (ggplot(aug_1, aes(sample = .std.resid)) + stat_qq() + geom_abline() + ggtitle(\"Normality\"))\n\n\n\n\n\n\n\n\n\nWhat do you think?"
-  },
-  {
-    "objectID": "diagnostics.html#make-your-own-lineup",
-    "href": "diagnostics.html#make-your-own-lineup",
-    "title": "Diagnostics",
-    "section": "Make your own lineup",
-    "text": "Make your own lineup\nYour model can make data that does meet the assumptions. Does the real one stand out?\n\nset.seed(9)\nfakes &lt;- simulate(model.1, nsim = 8)  # 8 datasets from the fitted model\n\n\n\nShow the code\nbind_cols(real = a_data$Anxiety, fakes) %&gt;% set_names(c(\"real\", paste(\"fake\", 1:8))) %&gt;% mutate(Support = a_data$Support) %&gt;%\n  pivot_longer(-Support, names_to = \"set\", values_to = \"y\") %&gt;% group_by(set) %&gt;% group_modify(\\(d, k) augment(lm(y ~ Support, d))) %&gt;%\n  ggplot(aes(.fitted, .resid)) + geom_point(alpha = .5, size = 1) + geom_smooth(se = FALSE) + facet_wrap(~set, ncol = 5, scales = \"free_x\")"
-  },
-  {
-    "objectID": "diagnostics.html#screening-your-data",
-    "href": "diagnostics.html#screening-your-data",
-    "title": "Diagnostics",
-    "section": "Screening your data",
-    "text": "Screening your data\n\nDescriptives. Check the min and max. Is your grouping variable a factor or numeric? Skew? Reliability of your scales? Does pairwise vs. listwise deletion change the correlations?\nPlot univariate and bivariate distributions. Look for skew, outliers, and unexpected patterns.\nTest assumptions of your model(s)\n\nResiduals by fitted values and by predictors: form, homoscedasticity\nResiduals by ID number, date, or another variable not in your model: independence\nQ-Q plot: normality\nVIF of each term\n\nLook for outliers\n\nChanging the model based on assumptions: OK, but validate it in new data. Changing it based on the significance tests: bad."
-  },
-  {
-    "objectID": "diagnostics.html#outliers",
-    "href": "diagnostics.html#outliers",
-    "title": "Diagnostics",
-    "section": "Outliers",
-    "text": "Outliers"
-  },
-  {
-    "objectID": "diagnostics.html#three-ways-to-be-weird",
-    "href": "diagnostics.html#three-ways-to-be-weird",
-    "title": "Diagnostics",
-    "section": "Three ways to be weird",
-    "text": "Three ways to be weird\n\nLeverage: how unusual is this case in terms of the predictors? (Doesn’t depend on Y.)\nDistance: how far is the case from its predicted value?\nInfluence: how much does the regression change if the case is removed?\n\n\\[\\text{Influence} = \\text{Leverage} \\times \\text{Distance}\\]"
-  },
-  {
-    "objectID": "diagnostics.html#add-one-weird-person",
-    "href": "diagnostics.html#add-one-weird-person",
-    "title": "Diagnostics",
-    "section": "Add one weird person",
-    "text": "Add one weird person\n\nset.seed(11)\nbase &lt;- tibble(x = rnorm(30), y = .5 * x + rnorm(30, 0, .7))\nweird &lt;- tribble(~who, ~x, ~y,\n                 \"Distance only\", 0, 5,\n                 \"Leverage only\", 5, 2.5,\n                 \"Both\", 5, -3)\n\n\n\nShow the code\nwith_weird &lt;- weird %&gt;% mutate(who = fct_inorder(who)) %&gt;% group_by(who) %&gt;% group_modify(\\(w, k) bind_rows(base, w) %&gt;% mutate(added = row_number() == 31))\nggplot(with_weird, aes(x, y)) + geom_smooth(data = base, method = lm, se = FALSE, colour = \"grey60\", fullrange = TRUE, linetype = 2) +\n  geom_smooth(method = lm, se = FALSE, fullrange = TRUE) + geom_point(aes(colour = added, size = added)) + facet_wrap(~who) +\n  scale_colour_manual(values = c(\"black\", \"red\"), guide = \"none\") + scale_size_manual(values = c(1.5, 5), guide = \"none\")\n\n\n\n\n\n\n\n\n\nDashed: the line without them"
-  },
-  {
-    "objectID": "diagnostics.html#the-numbers-for-that-person",
-    "href": "diagnostics.html#the-numbers-for-that-person",
-    "title": "Diagnostics",
-    "section": "The numbers for that person",
-    "text": "The numbers for that person\n\nwith_weird %&gt;% group_by(who) %&gt;%\n  group_modify(\\(d, k) { m &lt;- lm(y ~ x, d)\n    augment(m) %&gt;% slice(31) %&gt;%\n      transmute(slope = coef(m)[2], leverage = .hat, residual = .resid,\n                deleted_resid = rstudent(m)[31], cooks_d = .cooksd) }) %&gt;%\n  mutate(across(everything(), \\(v) round(v, 2)))\n\n# A tibble: 3 × 6\n# Groups:   who [3]\n  who           slope leverage residual deleted_resid cooks_d\n  &lt;fct&gt;         &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;         &lt;dbl&gt;   &lt;dbl&gt;\n1 Distance only  0.61     0.04     4.84          7.54    0.39\n2 Leverage only  0.51     0.65     0.01          0.02    0   \n3 Both          -0.16     0.65    -1.89         -4.92   12.7 \n\n\n\nSlope without them: 0.5\nThe “Both” person pulls the line toward themselves, which hides their own residual. Deleted residuals fix this: predict each person from a model fit without them."
-  },
-  {
-    "objectID": "diagnostics.html#influence-the-names-youll-see",
-    "href": "diagnostics.html#influence-the-names-youll-see",
-    "title": "Diagnostics",
-    "section": "Influence, the names you’ll see",
-    "text": "Influence, the names you’ll see\n\nCook’s distance: how much do all predictions change without case i?\nDFFITS: how much does the predicted value for that case change?\nDFBETAS: how much does each coefficient change?\nMahalanobis distance: leverage’s cousin, distance from the center of all the predictors\n\nThey all come from the same idea: leave one person out, refit. So do that:\n\ni &lt;- 7\ncoef(lm(Anxiety ~ Support, a_data)) - coef(lm(Anxiety ~ Support, a_data[-i, ]))\n\n  (Intercept)       Support \n 0.0136090913 -0.0001940996 \n\ndfbeta(model.1)[i, ]\n\n  (Intercept)       Support \n 0.0136090913 -0.0001940996"
-  },
-  {
-    "objectID": "diagnostics.html#cooks-distance-in-our-data",
-    "href": "diagnostics.html#cooks-distance-in-our-data",
-    "title": "Diagnostics",
-    "section": "Cook’s distance in our data",
-    "text": "Cook’s distance in our data\n\n\nShow the code\naug_1 %&gt;% ggplot(aes(ID, .cooksd)) + geom_segment(aes(xend = ID, yend = 0)) + geom_point() +\n  geom_text(data = slice_max(aug_1, .cooksd, n = 4), aes(label = ID), vjust = -.6, size = 6) + labs(y = \"Cook's distance\")\n\n\n\n\n\n\n\n\n\n\ntop &lt;- slice_max(aug_1, .cooksd, n = 4)$ID\nrbind(everyone = coef(model.1),\n      without_top_4 = coef(lm(Anxiety ~ Support, a_data[-top, ])))\n\n              (Intercept)    Support\neveryone         11.23183 -0.4143754\nwithout_top_4    11.94988 -0.4778889"
-  },
-  {
-    "objectID": "diagnostics.html#recommendations",
-    "href": "diagnostics.html#recommendations",
-    "title": "Diagnostics",
-    "section": "Recommendations",
-    "text": "Recommendations\n\nAnalyze data with/without outliers and see how results change\nIf you throw out cases you must believe they are not representative of the population of interest or have an appropriate explanation. You need to be able to defend your decision to the readers, your colleagues, and yourself. You also need to tell people what the hell you did\nDon’t throw out data just to be “safe”. Data are hard to collect and outliers are expected!"
-  },
-  {
-    "objectID": "diagnostics.html#what-if-you-throw-them-out-anyway",
-    "href": "diagnostics.html#what-if-you-throw-them-out-anyway",
-    "title": "Diagnostics",
-    "section": "What if you throw them out anyway?",
-    "text": "What if you throw them out anyway?\nNothing is going on, and nobody is a mistake. “Clean” the data only when p &gt; .05:\n\nset.seed(12)\nfalse_alarm &lt;- replicate(2000, {\n  d &lt;- tibble(x = rnorm(40), y = rnorm(40))\n  m &lt;- lm(y ~ x, d); p1 &lt;- tidy(m)$p.value[2]\n  # drop \"outliers\"\n  p2 &lt;- tidy(lm(y ~ x, d[abs(rstandard(m)) &lt; 2, ]))$p.value[2]\n  c(honest = p1 &lt; .05, flexible = p1 &lt; .05 | p2 &lt; .05) })\nrowMeans(false_alarm)\n\n  honest flexible \n   0.042    0.111 \n\n\nAnd that’s with only one rule for what counts as an outlier"
-  },
-  {
-    "objectID": "diagnostics.html#summary",
-    "href": "diagnostics.html#summary",
-    "title": "Diagnostics",
-    "section": "Summary",
-    "text": "Summary\n\nSome broken assumptions bias the slope (measurement error, wrong form, omitted variables). Others mostly bias the standard error (unequal variance, dependence).\nResidual plots catch some problems. They can’t show you a variable you left out.\nWeird people can be far out on X, far off the line, or both. Both is what moves the line.\nDon’t throw people out until the p-value looks nice\n\nNext time: the one that no plot can catch. Which variables belong in the model?"
-  },
-  {
-    "objectID": "diagnostics.html#your-turn",
-    "href": "diagnostics.html#your-turn",
-    "title": "Diagnostics",
-    "section": "Your turn",
-    "text": "Your turn\nUse crash_test():\n\nBreak two assumptions at once. Which one does the damage?\nFix #5: keep one average per family and rerun. What happens to coverage?\nHow bad does heteroscedasticity have to be before coverage drops below 90%?"
   },
   {
     "objectID": "homework.html",

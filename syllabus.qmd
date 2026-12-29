@@ -118,17 +118,17 @@ This is an *approximate* schedule. Topics and dates may shift, and we will tell 
 | Wed Jan 20 | What are models? | | Ungraded concept check |
 | Mon Jan 25 | GLM basics: one model, many tests | Ch. 6 | |
 | Wed Jan 27 | GLM basics: finding the best line | Ch. 7 | R Refresher due |
-| Mon Feb 1 | GLM basics: how good is the model? | Ch. 8 | HW 2 due |
-| Wed Feb 3 | GLM basics: more than one predictor | Ch. 10 | HW 3 due · **Quiz 1** |
-| Mon Feb 8 | Interactions | Ch. 10 | |
-| Wed Feb 10 | Interactions II: groups and curves | Ch. 10 | HW 4 due |
-| Mon Feb 15 | Interactions II: factorial designs | | HW 4.5 due · **Quiz 2** |
-| Wed Feb 17 | Review | | |
-| Mon Feb 22 | Diagnostics | Ch. 11 | HW 5 due · **Quiz 3** |
-| Wed Feb 24 | Causal models | Ch. 18 | |
-| Mon Mar 1 | *p*-values | Ch. 4 | Factorial HW due |
+| Mon Feb 1 | GLM basics: how far off is the model? | Ch. 8 | HW 2 due |
+| Wed Feb 3 | GLM basics: how sure are we? | | HW 3 due · **Quiz 1** |
+| Mon Feb 8 | GLM basics: more than one predictor | Ch. 10 | |
+| Wed Feb 10 | GLM basics: overlapping predictors, choosing a model | Ch. 10 | |
+| Mon Feb 15 | Interactions | Ch. 10 | HW 4 due · **Quiz 2** |
+| Wed Feb 17 | Interactions II: groups and curves | Ch. 10 | HW 4.5 due |
+| Mon Feb 22 | Interactions II: factorial designs | | |
+| Wed Feb 24 | Review | | |
+| Mon Mar 1 | *p*-values | Ch. 4 | HW 5 due · **Quiz 3** |
 | Wed Mar 3 | False positives, power, and replication | Ch. 16 | |
-| Mon Mar 8 | Bootstrapping and permutation | Ch. 5 | **Quiz 4** |
+| Mon Mar 8 | Bootstrapping and permutation | Ch. 5 | Factorial HW due · **Quiz 4** |
 | Wed Mar 10 | Check-ins | | **Check-in 1** |
 | *Mar 15, 17* | *Spring break, no class* | | |
 | Mon Mar 22 | Logistic regression | Ch. 13 | Resampling HW due |

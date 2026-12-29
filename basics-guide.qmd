@@ -21,7 +21,7 @@ mood  <- 20 + 5 * sleep + rnorm(100, mean = 0, sd = 10)
 
 ## The questions
 
-| The question | Where to look | Class |
+| The question | Where to look | Lecture |
 |:---|:---|:---|
 | What does the model say? | `Estimate` | [One model, many tests](2-Basics.qmd) |
 | Where do the numbers come from? | least squares, residuals | [Finding the best line](3-Basics.qmd) |

@@ -14,7 +14,7 @@ execute:
 editor: source
 ---
 
-## Four classes, four questions {.smaller}
+## Four questions {.smaller}
 
 ```{r}
 #| include: false
@@ -297,7 +297,7 @@ augment(mod.1) %>% select(traffic.risk, tx, .fitted, .resid) %>% head(4)
 -   `.fitted` is the prediction, $\hat{Y}$
 -   `.resid` is the **residual**: how far off we are for that person, $Y_{i} - \hat{Y}_{i}$
 
-Pick one row and get `.resid` yourself. Next class is all about making these small.
+Pick one row and get `.resid` yourself. Next up: how `lm()` makes these small.
 
 ## The numbers we pick for groups matter
 
@@ -356,7 +356,7 @@ cat(o[9:length(o)][!grepl("^---|^Signif", o[9:length(o)])], sep = "\n")
 :::
 
 ::: {.column width="47%"}
-| On the printout | Class |
+| On the printout | Question |
 |---|---|
 | `Estimate` | **today** |
 | how `lm` found it | 2 |
@@ -368,7 +368,7 @@ cat(o[9:length(o)][!grepl("^---|^Signif", o[9:length(o)])], sep = "\n")
 :::
 ::::
 
-Until class 3, two things you know from intro stats will do: $R^2$ is the share of the differences in Y that go with X (eta squared), and *p* is the same *p* as in the *t*-test.
+Until question 3, two things you know from intro stats will do: $R^2$ is the share of the differences in Y that go with X (eta squared), and *p* is the same *p* as in the *t*-test.
 
 ## Getting things out of `lm` objects
 

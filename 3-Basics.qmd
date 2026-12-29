@@ -329,7 +329,7 @@ c(true_errors = cor(x, e), residuals = cor(x, resid(fit))) %>% round(2)
 coef(fit)[2]
 ```
 
-The residuals look perfectly clean, and the slope is wrong. Residuals can't warn you about what your model left out. Hold that thought until diagnostics.
+The residuals look perfectly clean, and the slope is wrong. Residuals can't warn you about what your model left out. You need a theory for that.
 
 ## Check yourself
 

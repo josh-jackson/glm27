@@ -257,7 +257,7 @@ You predict happiness from income and from wealth, which correlate .9. Neither s
 -   Your goal should be to match the population model (theoretically)
 -   Junk variables don't bias the other slopes, but they use up residual degrees of freedom and can increase standard errors
 -   **Leaving out** the wrong variable can bias them (ice cream!)
--   So can **putting in** the wrong variable. That's the causal models lecture.
+-   So can **putting in** the wrong one. If therapy works *by* improving sleep, controlling for sleep hides the effect of therapy.
 
 ## Hierarchical regression / model comparison {.smaller}
 

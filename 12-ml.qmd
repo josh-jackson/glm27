@@ -38,7 +38,7 @@ stress.data <- read.csv("stress.csv")
 *Prediction*: accurately forecast behaviors/outcomes
 
 -   Both are goals of science, and good predictions can help us develop theories of explanation, and vice versa
--   But they pull in different directions. Remember the collider? Great predictor, terrible explanation.
+-   But they pull in different directions. Ice cream sales predict drownings pretty well. They explain nothing.
 -   What do we do in Psychology and Neuroscience? What about regression?
 
 *We should spend more time and resources developing predictive models than we currently do.* That's the point of Yarkoni & Westfall (2017). How far have we really come in the past 10, 20, 30 years? Not as far as we'd like.

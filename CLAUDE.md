@@ -6,8 +6,10 @@ Quarto website: lectures are revealjs decks with live R code, homework are Quart
 
 ## Layout
 - `_quarto.yml` (navbar: Home, Lectures, Homework, Syllabus; lux theme). `index.qmd`, `lectures.qmd`, `homework.qmd`, `syllabus.qmd` (a normal page; its schedule must match `lectures.qmd`, `homework.qmd` and the quiz dates).
-- Lectures: file numbers do NOT match teaching order; `lectures.qmd` has the order. Every deck is linked.
+- Lectures: file numbers do NOT match teaching order; `lectures.qmd` has the order. Every taught deck is linked.
 - **GLM basics** (`1-intro`, `2-Basics`, `3-Basics`, `4-Basics`, `multiple`) are the most important unit and heavily scaffolded: one question per deck, a "Where we are" map, numbered parts, "Check yourself" slides with answers, a word list, and the same sleep-and-mood world (`mood = 20 + 5 * sleep + e`). `basics-guide.qmd` is the one-page reference. Keep all of these in step.
+- **Pace (from past years):** GLM basics takes 6 to 7 classes, interactions 3 to 5. Never plan a deck as one class because of its slide count: `4-Basics` and `multiple` each take 2 classes, `6-interact` 2.
+- `diagnostics.qmd` and `causal.qmd` are **not taught in 2027** (PI's decision, Dec 28): kept in the repo, not rendered or linked. Don't refer to them in other decks.
 - Homework: `homework.qmd` has the order. `5-hw.qmd` exists but isn't linked.
 - `pvalues.qmd` and `8-sem.qmd` were rebuilt in Dec 2026 from Keynote PDFs; figures in `img/`.
 - Data: CSVs in the top folder, served on the site; decks and homework use local copies, never links to old repos.

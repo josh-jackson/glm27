@@ -27,28 +27,22 @@ The most important unit. Everything later asks these same questions of a bigger 
 
 8.  [Review](review.qmd): Can you tell what world the data came from?
 
-### Can you trust it?
-
-9.  [Diagnostics](diagnostics.qmd): When can you trust the model?
-
-10. [Causal models](causal.qmd): Which variables belong in it?
-
 ### Inference
 
-11. [p-values](pvalues.qmd): What does *p* < .05 tell you?
+9.  [p-values](pvalues.qmd): What does *p* < .05 tell you?
 
-12. [False positives, power, and replication](power.qmd): Why don't studies replicate?
+10. [False positives, power, and replication](power.qmd): Why don't studies replicate?
 
-13. [Resampling: bootstrapping and permutation](resampling.qmd): What if you don't have a formula?
+11. [Resampling: bootstrapping and permutation](resampling.qmd): What if you don't have a formula?
 
 ### Bigger models
 
-14. [Logistic regression](9-logistic.qmd): What if Y is yes or no?
+12. [Logistic regression](9-logistic.qmd): What if Y is yes or no?
 
-15. [Structural equation modeling](8-sem.qmd): What if you can't measure the thing you care about?
+13. [Structural equation modeling](8-sem.qmd): What if you can't measure the thing you care about?
 
-16. [Multilevel models](7-mlm.qmd): What if observations come in bunches?
+14. [Multilevel models](7-mlm.qmd): What if observations come in bunches?
 
-17. [Bayes](10-bayes.qmd): What if we could say how likely each answer is?
+15. [Bayes](10-bayes.qmd): What if we could say how likely each answer is?
 
-18. [Machine learning](12-ml.qmd): Will it work on people it has never met?
+16. [Machine learning](12-ml.qmd): Will it work on people it has never met?

@@ -187,7 +187,6 @@ If you can simulate it, you understand it.
 |---|---|
 | **GLM basics** | What does a model say, where do its numbers come from, and how good is it? |
 | **Interactions** | What if the answer is "it depends"? |
-| **Can you trust it?** | What breaks a model, and what belongs in it? |
 | **Inference** | Could this be nothing? Would it happen again? |
 | **Bigger models** | What if Y is yes/no, hidden, nested, or uncertain? Will it work on new people? |
 

@@ -579,7 +579,7 @@ rbind(right     = fitMeasures(sem("m ~ x \n y ~ m", d),
                                 round(3)
 ```
 
-Same fit, opposite story. Sound familiar? (Causal models lecture!)
+Same fit, opposite story. The data can't tell you which one is true. That takes a theory or a design.
 
 ## Summary
 

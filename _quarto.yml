@@ -2,6 +2,8 @@ project:
   type: website
   render:
     - "*.qmd"
+    - "!diagnostics.qmd"   # not taught in 2027
+    - "!causal.qmd"        # not taught in 2027
   resources:
     - "*.csv"
     - Dawtry2015-PS.pdf
