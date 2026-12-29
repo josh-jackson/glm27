@@ -1390,7 +1390,7 @@
     "href": "5-interact.html#today",
     "title": "Interactions",
     "section": "Today",
-    "text": "Today\nThe question: what if the slope of X depends on something else?\n\nWhat an interaction is, in a world we built\nReading \\(b_1\\), \\(b_2\\), and \\(b_3\\)\nSimple slopes: the slope of X at one value of Z\nCentering: choosing what zero means\n\nSame two sentences as in the basics. “Zero” and “holding constant” are about to matter a lot more."
+    "text": "Today\n\nWhat an interaction is, in a world we built\nReading \\(b_1\\), \\(b_2\\), and \\(b_3\\)\nSimple slopes: the slope of X at one value of Z\nCentering: choosing what zero means"
   },
   {
     "objectID": "5-interact.html#what-are-interactions",
@@ -1418,14 +1418,14 @@
     "href": "5-interact.html#the-slope-of-stress-by-support",
     "title": "Interactions",
     "section": "The slope of stress, by support",
-    "text": "The slope of stress, by support\n\\[\\text{health} = 5 - .5\\,\\text{stress} + .3\\,\\text{support} + .4\\,\\text{stress}\\times\\text{support}\\]\n\\[\\text{health} = (5 + .3\\,\\text{support}) + (-.5 + .4\\,\\text{support})\\,\\text{stress}\\]\n\n\nShow the code\ntibble(support = c(-1, 0, 1, 2)) %&gt;%\n  mutate(intercept = 5 + .3 * support, slope_of_stress = -.5 + .4 * support)\n\n\n# A tibble: 4 × 3\n  support intercept slope_of_stress\n    &lt;dbl&gt;     &lt;dbl&gt;           &lt;dbl&gt;\n1      -1       4.7            -0.9\n2       0       5              -0.5\n3       1       5.3            -0.1\n4       2       5.6             0.3\n\n\nThere isn’t “an” effect of stress. There’s a different one for every level of support."
+    "text": "The slope of stress, by support\n\\[\\text{health} = 5 - .5\\,\\text{stress} + .3\\,\\text{support} + .4\\,\\text{stress}\\times\\text{support}\\]\n\\[\\text{health} = (5 + .3\\,\\text{support}) + (-.5 + .4\\,\\text{support})\\,\\text{stress}\\]\n\n\nShow the code\ntibble(support = c(-1, 0, 1, 2)) %&gt;%\n  mutate(intercept = 5 + .3 * support, slope_of_stress = -.5 + .4 * support)\n\n\n# A tibble: 4 × 3\n  support intercept slope_of_stress\n    &lt;dbl&gt;     &lt;dbl&gt;           &lt;dbl&gt;\n1      -1       4.7            -0.9\n2       0       5              -0.5\n3       1       5.3            -0.1\n4       2       5.6             0.3\n\n\n\nThere isn’t “an” effect of stress. There’s a different one for every level of support."
   },
   {
     "objectID": "5-interact.html#see-both-worlds",
     "href": "5-interact.html#see-both-worlds",
     "title": "Interactions",
     "section": "See both worlds",
-    "text": "See both worlds\n\n\nShow the code\ntibble(stress, support, additive, joint) %&gt;% pivot_longer(additive:joint, names_to = \"world\", values_to = \"health\") %&gt;%\n  mutate(Support = cut(support, c(-Inf, -.5, .5, Inf), c(\"Low\", \"Middle\", \"High\"))) %&gt;%\n  ggplot(aes(stress, health, colour = Support)) + geom_point(alpha = .25) + geom_smooth(method = lm, se = FALSE, linewidth = 1.5) +\n  facet_wrap(~world)\n\n\n\n\n\n\n\n\n\nParallel lines = no interaction"
+    "text": "See both worlds\n\n\nShow the code\ntibble(stress, support, additive, joint) %&gt;% pivot_longer(additive:joint, names_to = \"world\", values_to = \"health\") %&gt;%\n  mutate(Support = cut(support, c(-Inf, -.5, .5, Inf), c(\"Low\", \"Middle\", \"High\"))) %&gt;%\n  ggplot(aes(stress, health, colour = Support)) + geom_point(alpha = .25) + geom_smooth(method = lm, se = FALSE, linewidth = 1.5) +\n  facet_wrap(~world)\n\n\n\n\n\n\n\n\n\n\nParallel lines = no interaction"
   },
   {
     "objectID": "5-interact.html#see-it-as-a-plane",
@@ -1439,7 +1439,7 @@
     "href": "5-interact.html#fit-it",
     "title": "Interactions",
     "section": "Fit it",
-    "text": "Fit it\nWith the interaction (truth is what we built in):\n\n\nShow the code\ntidy(lm(joint ~ stress * support)) %&gt;% mutate(truth = c(5, -.5, .3, .4), .after = estimate)\n\n\n# A tibble: 4 × 6\n  term           estimate truth std.error statistic   p.value\n  &lt;chr&gt;             &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)       5.00    5      0.0484    103.   2.06e-288\n2 stress           -0.570  -0.5    0.0437    -13.0  1.34e- 32\n3 support           0.282   0.3    0.0485      5.81 1.29e-  8\n4 stress:support    0.420   0.4    0.0453      9.28 1.11e- 18\n\n\nAnd if we forget the interaction?\n\n\nShow the code\ntidy(lm(joint ~ stress + support))\n\n\n# A tibble: 3 × 5\n  term        estimate std.error statistic   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    5.00     0.0534     93.7  7.96e-273\n2 stress        -0.578    0.0481    -12.0  1.55e- 28\n3 support        0.277    0.0535      5.19 3.42e-  7\n\n\nNothing in this output warns you. It gives the effect of stress at average support, as if it applied to everyone."
+    "text": "Fit it\nWith the interaction (truth is what we built in):\n\n\nShow the code\ntidy(lm(joint ~ stress * support)) %&gt;% mutate(truth = c(5, -.5, .3, .4), .after = estimate)\n\n\n# A tibble: 4 × 6\n  term           estimate truth std.error statistic   p.value\n  &lt;chr&gt;             &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)       5.00    5      0.0484    103.   2.06e-288\n2 stress           -0.570  -0.5    0.0437    -13.0  1.34e- 32\n3 support           0.282   0.3    0.0485      5.81 1.29e-  8\n4 stress:support    0.420   0.4    0.0453      9.28 1.11e- 18\n\n\nAnd if we forget the interaction?\n\n\nShow the code\ntidy(lm(joint ~ stress + support))\n\n\n# A tibble: 3 × 5\n  term        estimate std.error statistic   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    5.00     0.0534     93.7  7.96e-273\n2 stress        -0.578    0.0481    -12.0  1.55e- 28\n3 support        0.277    0.0535      5.19 3.42e-  7\n\n\n\nNothing in this output warns you. It gives the effect of stress at average support, as if it applied to everyone."
   },
   {
     "objectID": "5-interact.html#three-ways-to-write-it-one-of-them-wrong",
@@ -1453,7 +1453,7 @@
     "href": "5-interact.html#how-wrong",
     "title": "Interactions",
     "section": "How wrong?",
-    "text": "How wrong?\nLeave out the lower-order terms when there is no interaction at all, and the variables aren’t centered. How often is the interaction “significant” in 1,000 studies?\n\n\nShow the code\nset.seed(3)\nwrong &lt;- replicate(1000, {\n  # purely additive\n  a &lt;- rnorm(100, 5); b &lt;- rnorm(100, 5); y &lt;- a + b + rnorm(100)\n  c(good = tidy(lm(y ~ a * b))$p.value[4],\n    bad = tidy(lm(y ~ a:b))$p.value[2]) })\nrowMeans(wrong &lt; .05)\n\n\n good   bad \n0.045 1.000 \n\n\ngood is y ~ a * b, bad is y ~ a:b. The bad model “finds” an interaction every single time"
+    "text": "How wrong?\nLeave out the lower-order terms when there is no interaction at all, and the variables aren’t centered. How often is the interaction “significant” in 1,000 studies?\n\n\nShow the code\nset.seed(3)\nwrong &lt;- replicate(1000, {\n  # purely additive\n  a &lt;- rnorm(100, 5); b &lt;- rnorm(100, 5); y &lt;- a + b + rnorm(100)\n  c(good = tidy(lm(y ~ a * b))$p.value[4],\n    bad = tidy(lm(y ~ a:b))$p.value[2]) })\nrowMeans(wrong &lt; .05)\n\n\n good   bad \n0.045 1.000 \n\n\ngood is y ~ a * b, bad is y ~ a:b.\n\nThe bad model “finds” an interaction every single time"
   },
   {
     "objectID": "5-interact.html#conceptual-interpretation",
@@ -1509,7 +1509,7 @@
     "href": "5-interact.html#our-interaction",
     "title": "Interactions",
     "section": "Our interaction",
-    "text": "Our interaction\n\n\nShow the code\nlibrary(sjPlot)\nplot_model(imodel, type = \"int\", mdrt.values = \"meansd\") + theme_bw(base_size = 20)\n\n\n\n\n\n\n\n\n\nSay it in one sentence, with no statistics words"
+    "text": "Our interaction\n\n\nShow the code\nlibrary(sjPlot)\nplot_model(imodel, type = \"int\", mdrt.values = \"meansd\") + theme_bw(base_size = 20)"
   },
   {
     "objectID": "5-interact.html#are-the-simple-slopes-different-from-0",
@@ -1530,7 +1530,7 @@
     "href": "5-interact.html#run-it-1000-times",
     "title": "Interactions",
     "section": "Run it 1,000 times",
-    "text": "Run it 1,000 times\n\n\nShow the code\nset.seed(8)\nb &lt;- replicate(1000, {\n  x &lt;- rnorm(100, 5); z &lt;- rnorm(100, 5)\n  y &lt;- x + z + .5 * x * z + rnorm(100, 0, 3)\n  coef(lm(y ~ x * z))[c(\"x\", \"x:z\")]\n}) %&gt;% t() %&gt;% as_tibble()\nggplot(b, aes(x, `x:z`)) + geom_point(alpha = .3) +\n  labs(x = \"b1 from each study\", y = \"b3 from each study\")\n\n\n\n\n\n\n\n\n\nStudies that overestimate one underestimate the other"
+    "text": "Run it 1,000 times\n\n\nShow the code\nset.seed(8)\nb &lt;- replicate(1000, {\n  x &lt;- rnorm(100, 5); z &lt;- rnorm(100, 5)\n  y &lt;- x + z + .5 * x * z + rnorm(100, 0, 3)\n  coef(lm(y ~ x * z))[c(\"x\", \"x:z\")]\n}) %&gt;% t() %&gt;% as_tibble()\nggplot(b, aes(x, `x:z`)) + geom_point(alpha = .3) +\n  labs(x = \"b1 from each study\", y = \"b3 from each study\")\n\n\n\n\n\n\n\n\n\n\nStudies that overestimate one underestimate the other"
   },
   {
     "objectID": "5-interact.html#centering",
@@ -1544,7 +1544,7 @@
     "href": "5-interact.html#what-changed-what-stayed-the-same",
     "title": "Interactions",
     "section": "What changed? What stayed the same?",
-    "text": "What changed? What stayed the same?\n\n\nShow the code\ntibble(term = c(\"b0\", \"b1 Anxiety\", \"b2 Support\", \"b3 interaction\"),\n       raw = coef(imodel), raw_p = tidy(imodel)$p.value,\n       centered = coef(cmodel), centered_p = tidy(cmodel)$p.value) %&gt;%\n         mutate(across(where(is.numeric), \\(x) round(x, 3)))\n\n\n# A tibble: 4 × 5\n  term              raw raw_p centered centered_p\n  &lt;chr&gt;           &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;\n1 b0             -2.74  0.016    5.00       0    \n2 b1 Anxiety      0.616 0        0.251      0    \n3 b2 Support      0.667 0        0.349      0    \n4 b3 interaction -0.042 0.002   -0.042      0.002\n\n\nAre the two models’ predictions the same?\n\n\nShow the code\nall.equal(fitted(imodel), fitted(cmodel))\n\n\n[1] TRUE\n\n\nSame plane, same predictions. We’re just standing at a different spot on it when we report the slope. Why did we not center Y (Stress)?"
+    "text": "What changed? What stayed the same?\n\n\nShow the code\ntibble(term = c(\"b0\", \"b1 Anxiety\", \"b2 Support\", \"b3 interaction\"),\n       raw = coef(imodel), raw_p = tidy(imodel)$p.value,\n       centered = coef(cmodel), centered_p = tidy(cmodel)$p.value) %&gt;%\n         mutate(across(where(is.numeric), \\(x) round(x, 3)))\n\n\n# A tibble: 4 × 5\n  term              raw raw_p centered centered_p\n  &lt;chr&gt;           &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;\n1 b0             -2.74  0.016    5.00       0    \n2 b1 Anxiety      0.616 0        0.251      0    \n3 b2 Support      0.667 0        0.349      0    \n4 b3 interaction -0.042 0.002   -0.042      0.002\n\n\nAre the two models’ predictions the same?\n\n\nShow the code\nall.equal(fitted(imodel), fitted(cmodel))\n\n\n[1] TRUE\n\n\nWhy did we not center Y (Stress)?\n\nSame plane, same predictions. We’re just standing at a different spot on it when we report the slope."
   },
   {
     "objectID": "5-interact.html#standardized-regression-equation",
@@ -4198,5 +4198,19 @@
     "title": "What about more predictors?",
     "section": "",
     "text": "Show the code\nnhanes &lt;- read.csv(\"nhanes_small.csv\")\nsummary(lm(Weight ~ Age + Poverty, data = nhanes))\n\n\n\nCall:\nlm(formula = Weight ~ Age + Poverty, data = nhanes)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-47.54 -19.90   0.82  16.96  65.53 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  58.8926     7.0353   8.371 8.69e-13 ***\nAge           0.3537     0.1310   2.699  0.00835 ** \nPoverty      -0.3501     1.5890  -0.220  0.82612    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.93 on 87 degrees of freedom\n  (10 observations deleted due to missingness)\nMultiple R-squared:  0.07949,   Adjusted R-squared:  0.05833 \nF-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724\n\n\nHow do I interpret it? All three coefficients, in words (kilograms). How far off? What would sigma have to be for you to call it good? How sure? Which slopes are clearly not zero?"
+  },
+  {
+    "objectID": "5-interact.html#additive-effects",
+    "href": "5-interact.html#additive-effects",
+    "title": "Interactions",
+    "section": "Additive effects",
+    "text": "Additive effects\nWhen we have two variables, A and B, in a regression model, we are testing whether these variables have additive effects on our outcome, Y. That is, the effect of A on Y is constant over all values of B.\n\nDrinking coffee and hours of sleep have additive effects on alertness; no matter how many hours I slept the previous night, drinking one cup of coffee will make me .5 SD more awake than not drinking coffee."
+  },
+  {
+    "objectID": "5-interact.html#joint-effects",
+    "href": "5-interact.html#joint-effects",
+    "title": "Interactions",
+    "section": "Joint effects",
+    "text": "Joint effects\nHowever, we may hypothesize that two variables have joint effects, or interact with each other. In this case, the effect of A on Y changes as a function of B.\n\nChronic stress has a negative impact on health but only for individuals who receive little or no social support; for individuals with high social support, chronic stress has no impact on health.\nThis is also referred to as moderation."
   }
 ]

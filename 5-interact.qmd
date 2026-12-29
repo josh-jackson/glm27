@@ -16,16 +16,12 @@ editor: source
 
 ## Today
 
-**The question: what if the slope of X depends on something else?**
-
 1.  What an interaction is, in a world we built
 2.  Reading $b_1$, $b_2$, and $b_3$
 3.  Simple slopes: the slope of X at one value of Z
 4.  Centering: choosing what zero means
 
-Same two sentences as in the basics. "Zero" and "holding constant" are about to matter a lot more.
-
-## What are interactions?
+## Additive effects
 
 ```{r}
 #| include: false
@@ -38,7 +34,7 @@ When we have two variables, A and B, in a regression model, we are testing wheth
 
 -   Drinking coffee and hours of sleep have additive effects on alertness; no matter how many hours I slept the previous night, drinking one cup of coffee will make me .5 SD more awake than not drinking coffee.
 
-## What are interactions?
+## Joint effects
 
 However, we may hypothesize that two variables have **joint effects**, or interact with each other. In this case, the effect of A on Y changes as a function of B.
 
@@ -75,7 +71,9 @@ tibble(support = c(-1, 0, 1, 2)) %>%
   mutate(intercept = 5 + .3 * support, slope_of_stress = -.5 + .4 * support)
 ```
 
+::: notes
 There isn't "an" effect of stress. There's a different one for every level of support.
+:::
 
 ## See both worlds
 
@@ -89,7 +87,9 @@ tibble(stress, support, additive, joint) %>% pivot_longer(additive:joint, names_
   facet_wrap(~world)
 ```
 
+::: notes
 Parallel lines = no interaction
+:::
 
 ## See it as a plane
 
@@ -120,7 +120,9 @@ And if we forget the interaction?
 tidy(lm(joint ~ stress + support))
 ```
 
+::: notes
 Nothing in this output warns you. It gives the effect of stress at *average* support, as if it applied to everyone.
+:::
 
 ## Three ways to write it, one of them wrong {.smaller}
 
@@ -149,7 +151,11 @@ wrong <- replicate(1000, {
 rowMeans(wrong < .05)
 ```
 
-`good` is `y ~ a * b`, `bad` is `y ~ a:b`. The bad model "finds" an interaction every single time
+`good` is `y ~ a * b`, `bad` is `y ~ a:b`.
+
+::: notes
+The bad model "finds" an interaction every single time
+:::
 
 ## Conceptual interpretation {.smaller}
 
@@ -251,29 +257,6 @@ tribble(~shape, ~Z, ~b0, ~b1,
 
 Consider it a requirement that you **graph interactions** in order to interpret them
 
-## Guess the shape
-
-$$Y = b_0 + b_1X + b_2Z + b_3XZ, \qquad Z = 0 \text{ or } 1$$
-
-1.  $b_1 = 1,\; b_2 = 0,\; b_3 = 0$
-2.  $b_1 = 1,\; b_2 = 2,\; b_3 = 0$
-3.  $b_1 = 1,\; b_2 = 0,\; b_3 = -1$
-4.  $b_1 = 1,\; b_2 = 0,\; b_3 = -2$
-
-Sketch two lines for each before you go on
-
-------------------------------------------------------------------------
-
-```{r}
-#| code-fold: true
-#| fig-width: 12
-#| fig-height: 6
-expand_grid(tibble(model = 1:4, b1 = 1, b2 = c(0, 2, 0, 0), b3 = c(0, 0, -1, -2)), X = c(-2, 2), Z = 0:1) %>%
-  mutate(Y = b1*X + b2*Z + b3*X*Z) %>%
-  ggplot(aes(X, Y, colour = factor(Z), linetype = factor(Z))) + geom_line(linewidth = 2) + facet_wrap(~model, labeller = label_both) +
-  labs(colour = "Z", linetype = "Z")
-```
-
 ## Our interaction {.smaller}
 
 ```{r}
@@ -282,8 +265,6 @@ expand_grid(tibble(model = 1:4, b1 = 1, b2 = c(0, 2, 0, 0), b3 = c(0, 0, -1, -2)
 library(sjPlot)
 plot_model(imodel, type = "int", mdrt.values = "meansd") + theme_bw(base_size = 20)
 ```
-
-Say it in one sentence, with no statistics words
 
 ## Are the simple slopes different from 0? {.smaller}
 
@@ -316,7 +297,9 @@ ggplot(b, aes(x, `x:z`)) + geom_point(alpha = .3) +
   labs(x = "b1 from each study", y = "b3 from each study")
 ```
 
+::: notes
 Studies that overestimate one underestimate the other
+:::
 
 ## Centering {.smaller}
 
@@ -349,7 +332,11 @@ Are the two models' predictions the same?
 all.equal(fitted(imodel), fitted(cmodel))
 ```
 
-Same plane, same predictions. We're just standing at a different spot on it when we report the slope. Why did we not center Y (Stress)?
+Why did we not center Y (Stress)?
+
+::: notes
+Same plane, same predictions. We're just standing at a different spot on it when we report the slope.
+:::
 
 ## Standardized regression equation
 
