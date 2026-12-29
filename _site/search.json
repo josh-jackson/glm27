@@ -1124,7 +1124,7 @@
     "href": "6-interact.html#today",
     "title": "Interactions II",
     "section": "Today",
-    "text": "Today\n\nGroups by a continuous X: a different line for each group\nCurves: when X interacts with itself\nGroups by groups: factorial designs, a table of means\nThree-way interactions, and why to be careful\n\nOne idea all the way through: the effect of one thing depends on where you stand on another."
+    "text": "Today\n\nGroups by a continuous X: a different line for each group\nCurves: when X interacts with itself\nGroups by groups: factorial designs, a table of means\nThree-way interactions, and why to be careful"
   },
   {
     "objectID": "6-interact.html#part-1-groups-by-a-continuous-x",
@@ -1201,7 +1201,7 @@
     "href": "6-interact.html#part-2-curves",
     "title": "Interactions II",
     "section": "Part 2: Curves",
-    "text": "Part 2: Curves\nWhen X interacts with itself"
+    "text": "Part 2: Curves"
   },
   {
     "objectID": "6-interact.html#polynomials",
@@ -1215,14 +1215,14 @@
     "href": "6-interact.html#build-a-curve",
     "title": "Interactions II",
     "section": "Build a curve",
-    "text": "Build a curve\n\\[\\text{performance} = 20 + 12\\,\\text{anxiety} - 1.2\\,\\text{anxiety}^2 + e \\qquad \\text{(peaks at anxiety = 5)}\\]\n\n\nShow the code\nset.seed(312)\nanxiety     &lt;- runif(150, 0, 10)\n# peaks at 5\nperformance &lt;- 20 + 12 * anxiety - 1.2 * anxiety^2 + rnorm(150, 0, 6)\nline  &lt;- lm(performance ~ anxiety)\ncurve &lt;- lm(performance ~ anxiety + I(anxiety^2))\nc(R2_line = summary(line)$r.squared,\n  R2_curve = summary(curve)$r.squared) %&gt;% round(2)\n\n\n R2_line R2_curve \n    0.01     0.63 \n\n\n\n\nShow the code\ntibble(anxiety, performance, `Fitted line` = fitted(line), `Fitted curve` = fitted(curve)) %&gt;% pivot_longer(starts_with(\"Fitted\")) %&gt;%\n  mutate(name = fct_rev(name)) %&gt;%\n  ggplot(aes(anxiety, performance)) + geom_point(alpha = .4) + geom_line(aes(y = value), colour = \"red\", linewidth = 1.5) + facet_wrap(~name)\n\n\n\n\n\n\n\n\n\nThe line says anxiety doesn’t matter"
+    "text": "Build a curve\n\\[\\text{performance} = 20 + 12\\,\\text{anxiety} - 1.2\\,\\text{anxiety}^2 + e \\qquad \\text{(peaks at anxiety = 5)}\\]\n\n\nShow the code\nset.seed(312)\nanxiety     &lt;- runif(150, 0, 10)\n# peaks at 5\nperformance &lt;- 20 + 12 * anxiety - 1.2 * anxiety^2 + rnorm(150, 0, 6)\nline  &lt;- lm(performance ~ anxiety)\ncurve &lt;- lm(performance ~ anxiety + I(anxiety^2))\nc(R2_line = summary(line)$r.squared,\n  R2_curve = summary(curve)$r.squared) %&gt;% round(2)\n\n\n R2_line R2_curve \n    0.01     0.63 \n\n\n\n\nShow the code\ntibble(anxiety, performance, `Fitted line` = fitted(line), `Fitted curve` = fitted(curve)) %&gt;% pivot_longer(starts_with(\"Fitted\")) %&gt;%\n  mutate(name = fct_rev(name)) %&gt;%\n  ggplot(aes(anxiety, performance)) + geom_point(alpha = .4) + geom_line(aes(y = value), colour = \"red\", linewidth = 1.5) + facet_wrap(~name)\n\n\n\n\n\n\n\n\n\n\nThe line says anxiety doesn’t matter"
   },
   {
     "objectID": "6-interact.html#check-your-residuals",
     "href": "6-interact.html#check-your-residuals",
     "title": "Interactions II",
     "section": "Check your residuals",
-    "text": "Check your residuals\n\n\nShow the code\nbind_rows(Line = augment(line), Curve = augment(curve), .id = \"model\") %&gt;% mutate(model = fct_rev(model)) %&gt;%\n  ggplot(aes(.fitted, .resid)) + geom_point(alpha = .5) + geom_smooth(se = FALSE) + facet_wrap(~model, scales = \"free_x\") + labs(x = \"Fitted\", y = \"Residual\")\n\n\n\n\n\n\n\n\n\nIf you see a shape in the residuals, your model left something out"
+    "text": "Check your residuals\n\n\nShow the code\nbind_rows(Line = augment(line), Curve = augment(curve), .id = \"model\") %&gt;% mutate(model = fct_rev(model)) %&gt;%\n  ggplot(aes(.fitted, .resid)) + geom_point(alpha = .5) + geom_smooth(se = FALSE) + facet_wrap(~model, scales = \"free_x\") + labs(x = \"Fitted\", y = \"Residual\")\n\n\n\n\n\n\n\n\n\n\nIf you see a shape in the residuals, your model left something out"
   },
   {
     "objectID": "6-interact.html#can-a-team-have-too-much-talent",
@@ -1264,7 +1264,7 @@
     "href": "6-interact.html#a-curve-can-fool-you",
     "title": "Interactions II",
     "section": "A curve can fool you",
-    "text": "A curve can fool you\nA true diminishing returns world. There is no peak, and nothing ever goes down: \\(Y = 10\\log(X + 1) + e\\). Fit a quadratic anyway:\n\n\nShow the code\nset.seed(313)\nx &lt;- runif(200, 0, 10); y &lt;- 10 * log(x + 1) + rnorm(200, 0, 2)\nq &lt;- lm(y ~ x + I(x^2)); b &lt;- coef(q)\nc(p_quadratic = format.pval(tidy(q)$p.value[3], eps = .001),\n  peak = round(unname(-b[2] / (2 * b[3])), 1)) %&gt;% noquote()\n\n\np_quadratic        peak \n    &lt; 0.001        10.2 \n\n\nThe quadratic term is wildly “significant.” That doesn’t mean Y turns around.\nA polynomial term should mostly be dictated by theory. If you don’t have a good reason for thinking there will be a change in direction, then a polynomial is not right for you."
+    "text": "A curve can fool you\nA true diminishing returns world. There is no peak, and nothing ever goes down: \\(Y = 10\\log(X + 1) + e\\). Fit a quadratic anyway:\n\n\nShow the code\nset.seed(313)\nx &lt;- runif(200, 0, 10); y &lt;- 10 * log(x + 1) + rnorm(200, 0, 2)\nq &lt;- lm(y ~ x + I(x^2)); b &lt;- coef(q)\nc(p_quadratic = format.pval(tidy(q)$p.value[3], eps = .001),\n  peak = round(unname(-b[2] / (2 * b[3])), 1)) %&gt;% noquote()\n\n\np_quadratic        peak \n    &lt; 0.001        10.2 \n\n\n\nThe quadratic term is wildly “significant.” That doesn’t mean Y turns around.\n\nA polynomial term should mostly be dictated by theory. If you don’t have a good reason for thinking there will be a change in direction, then a polynomial is not right for you."
   },
   {
     "objectID": "6-interact.html#part-3-groups-by-groups",
@@ -1313,7 +1313,7 @@
     "href": "6-interact.html#test-it",
     "title": "Interactions II",
     "section": "Test it",
-    "text": "Test it\n\n\nShow the code\nfit &lt;- lm(Time ~ Speed * Noise, data = Data)\nanova(fit)\n\n\nAnalysis of Variance Table\n\nResponse: Time\n             Df  Sum Sq Mean Sq  F value    Pr(&gt;F)    \nSpeed         2 2724550 1362275 106.2269 &lt; 2.2e-16 ***\nNoise         2  377545  188773  14.7200 1.263e-06 ***\nSpeed:Noise   4  435260  108815   8.4851 2.869e-06 ***\nResiduals   171 2192939   12824                       \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nThis only tells us that systematic differences among the means are present; follow-up comparisons are necessary to determine the nature of the differences"
+    "text": "Test it\n\n\nShow the code\nfit &lt;- lm(Time ~ Speed * Noise, data = Data)\nanova(fit)\n\n\nAnalysis of Variance Table\n\nResponse: Time\n             Df  Sum Sq Mean Sq  F value    Pr(&gt;F)    \nSpeed         2 2724550 1362275 106.2269 &lt; 2.2e-16 ***\nNoise         2  377545  188773  14.7200 1.263e-06 ***\nSpeed:Noise   4  435260  108815   8.4851 2.869e-06 ***\nResiduals   171 2192939   12824                       \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\nThis only tells us that systematic differences among the means are present; follow-up comparisons are necessary to determine the nature of the differences"
   },
   {
     "objectID": "6-interact.html#the-linear-model-way",
@@ -1355,7 +1355,7 @@
     "href": "6-interact.html#three-way-interactions",
     "title": "Interactions II",
     "section": "Three-way interactions",
-    "text": "Three-way interactions\n\\[\\hat{Y} = b_{0} + b_{1}X + b_{2}Z + b_{3}W + b_{4}XZ + b_{5}XW + b_{6}ZW + b_{7}XZW\\]\nThe magnitude of one two-way interaction depends on the levels of the third variable. Here is a world with one:\n\n\nShow the code\nset.seed(314)\nd &lt;- tibble(bad_day = runif(400, 1, 5), talk = runif(400, 1, 5), group = rep(c(\"A\", \"B\"), 200),\n            stress = 10 + 2 * bad_day - ifelse(group == \"A\", .8, 0) * (bad_day - 3) * (talk - 3) +\n              rnorm(400, 0, 2))\n\n\n\n\nShow the code\nd %&gt;% mutate(Talk = ifelse(talk &gt; 3, \"Talks to a friend a lot\", \"Talks a little\")) %&gt;%\n  ggplot(aes(bad_day, stress, colour = Talk)) + geom_point(alpha = .2) + geom_smooth(method = lm, se = FALSE, linewidth = 1.5) + facet_wrap(~group, labeller = label_both) + labs(x = \"How bad was your day?\", colour = NULL)\n\n\n\n\n\n\n\n\n\nTalking helps after a bad day, but only in group A"
+    "text": "Three-way interactions\n\\[\\hat{Y} = b_{0} + b_{1}X + b_{2}Z + b_{3}W + b_{4}XZ + b_{5}XW + b_{6}ZW + b_{7}XZW\\]\nThe magnitude of one two-way interaction depends on the levels of the third variable. Here is a world with one:\n\n\nShow the code\nset.seed(314)\nd &lt;- tibble(bad_day = runif(400, 1, 5), talk = runif(400, 1, 5), group = rep(c(\"A\", \"B\"), 200),\n            stress = 10 + 2 * bad_day - ifelse(group == \"A\", .8, 0) * (bad_day - 3) * (talk - 3) +\n              rnorm(400, 0, 2))\n\n\n\n\nShow the code\nd %&gt;% mutate(Talk = ifelse(talk &gt; 3, \"Talks to a friend a lot\", \"Talks a little\")) %&gt;%\n  ggplot(aes(bad_day, stress, colour = Talk)) + geom_point(alpha = .2) + geom_smooth(method = lm, se = FALSE, linewidth = 1.5) + facet_wrap(~group, labeller = label_both) + labs(x = \"How bad was your day?\", colour = NULL)\n\n\n\n\n\n\n\n\n\n\nTalking helps after a bad day, but only in group A"
   },
   {
     "objectID": "6-interact.html#reading-a-three-way",
@@ -4212,5 +4212,19 @@
     "title": "Interactions",
     "section": "Joint effects",
     "text": "Joint effects\nHowever, we may hypothesize that two variables have joint effects, or interact with each other. In this case, the effect of A on Y changes as a function of B.\n\nChronic stress has a negative impact on health but only for individuals who receive little or no social support; for individuals with high social support, chronic stress has no impact on health.\nThis is also referred to as moderation."
+  },
+  {
+    "objectID": "6-interact.html#when-groups-also-differ-on-x",
+    "href": "6-interact.html#when-groups-also-differ-on-x",
+    "title": "Interactions II",
+    "section": "When groups also differ on X",
+    "text": "When groups also differ on X\nTwo groups, and group 1 also has higher X. Being in group 1 really adds 2:\n\\[Y = 2D + 1X + e\\]\n\n\nShow the code\nset.seed(225)\nn &lt;- 300\nD &lt;- rep(0:1, each = n / 2)\nX &lt;- rnorm(n) + D                       # group 1 also has higher X\nY_add &lt;- 2 * D + 1 * X + rnorm(n)       # truth: group adds 2\nY_int &lt;- 2 * D + 1 * X + 1 * D * X + rnorm(n)\n\n\nY ~ D. Why isn’t the slope of D 2?\n\n\nShow the code\nround(coef(lm(Y_add ~ D)), 2)\n\n\n(Intercept)           D \n      -0.05        3.10 \n\n\nY ~ D + X\n\n\nShow the code\nround(coef(lm(Y_add ~ D + X)), 2)\n\n\n(Intercept)           D           X \n      -0.12        2.09        1.04"
+  },
+  {
+    "objectID": "6-interact.html#a-factorial-design-is-a-table-of-means",
+    "href": "6-interact.html#a-factorial-design-is-a-table-of-means",
+    "title": "Interactions II",
+    "section": "A factorial design is a table of means",
+    "text": "A factorial design is a table of means\nThe true mean time in each cell, with 20 people per cell (sigma = 120):\n\n\nShow the code\ntruth &lt;- tribble(~Noise,           ~Slow, ~Medium, ~Fast,\n                 \"None\",             600,     550,   310,\n                 \"Controllable\",     590,     450,   305,\n                 \"Uncontrollable\",   585,     300,   290)\n\nset.seed(23)\nData &lt;- truth %&gt;%\n  pivot_longer(-Noise, names_to = \"Speed\", values_to = \"mu\") %&gt;%\n  uncount(20) %&gt;%                                    # 20 people per cell\n  mutate(Time  = rnorm(n(), mean = mu, sd = 120),\n         Speed = fct_relevel(Speed, \"Slow\", \"Medium\"),\n         Noise = fct_relevel(Noise, \"None\"))\n\n\n\n\nShow the code\nknitr::kable(truth)\n\n\n\n\n\nNoise\nSlow\nMedium\nFast\n\n\n\n\nNone\n600\n550\n310\n\n\nControllable\n590\n450\n305\n\n\nUncontrollable\n585\n300\n290\n\n\n\n\n\nBefore we analyze anything: is there an effect of speed? Of noise? Does one depend on the other?"
   }
 ]

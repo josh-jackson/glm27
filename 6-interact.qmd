@@ -21,8 +21,6 @@ editor: source
 3.  **Groups by groups:** factorial designs, a table of means
 4.  **Three-way interactions,** and why to be careful
 
-One idea all the way through: the effect of one thing depends on where you stand on another.
-
 ## Part 1: Groups by a continuous X {.center}
 
 ## Mixing categorical and continuous
@@ -42,7 +40,7 @@ $$\hat{Y} = b_{0} + b_{1}D + b_2X$$
 
 $$\hat{Y} = b_{0} + b_{1}D + b_2X + b_3DX$$
 
-## Build it {.smaller}
+## When groups also differ on X {.smaller}
 
 Two groups, and group 1 also has higher X. Being in group 1 really adds 2:
 
@@ -186,8 +184,6 @@ ggpredict(career.mod, terms = c("gpa", "major")) %>% as_tibble() %>%
 
 ## Part 2: Curves {.center}
 
-When X interacts with itself
-
 ## Polynomials {.smaller}
 
 -   Very few processes that we study actually have linear relationships
@@ -226,7 +222,9 @@ tibble(anxiety, performance, `Fitted line` = fitted(line), `Fitted curve` = fitt
   ggplot(aes(anxiety, performance)) + geom_point(alpha = .4) + geom_line(aes(y = value), colour = "red", linewidth = 1.5) + facet_wrap(~name)
 ```
 
+::: notes
 The line says anxiety doesn't matter
+:::
 
 ## Check your residuals
 
@@ -238,7 +236,9 @@ bind_rows(Line = augment(line), Curve = augment(curve), .id = "model") %>% mutat
   ggplot(aes(.fitted, .resid)) + geom_point(alpha = .5) + geom_smooth(se = FALSE) + facet_wrap(~model, scales = "free_x") + labs(x = "Fitted", y = "Residual")
 ```
 
+::: notes
 If you see a shape in the residuals, your model left something out
+:::
 
 ## Can a team have too much talent?
 
@@ -314,7 +314,9 @@ c(p_quadratic = format.pval(tidy(q)$p.value[3], eps = .001),
   peak = round(unname(-b[2] / (2 * b[3])), 1)) %>% noquote()
 ```
 
+::: notes
 The quadratic term is wildly "significant." That doesn't mean Y turns around.
+:::
 
 A polynomial term should mostly be dictated by theory. If you don't have a good reason for thinking there will be a change in direction, then a polynomial is not right for you.
 
@@ -344,7 +346,7 @@ The interaction of two or more categorical variables in a general linear model i
 :::
 ::::
 
-## Build it: a factorial design is a table of means {.smaller}
+## A factorial design is a table of means {.smaller}
 
 The true mean time in each cell, with 20 people per cell (sigma = 120):
 
@@ -403,7 +405,9 @@ fit <- lm(Time ~ Speed * Noise, data = Data)
 anova(fit)
 ```
 
+::: notes
 This only tells us that systematic differences among the means are present; follow-up comparisons are necessary to determine the nature of the differences
+:::
 
 ## The linear model way {.smaller}
 
@@ -493,7 +497,9 @@ d %>% mutate(Talk = ifelse(talk > 3, "Talks to a friend a lot", "Talks a little"
   ggplot(aes(bad_day, stress, colour = Talk)) + geom_point(alpha = .2) + geom_smooth(method = lm, se = FALSE, linewidth = 1.5) + facet_wrap(~group, labeller = label_both) + labs(x = "How bad was your day?", colour = NULL)
 ```
 
+::: notes
 Talking helps after a bad day, but only in group A
+:::
 
 ## Reading a three-way {.smaller}
 

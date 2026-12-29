@@ -213,7 +213,6 @@
 <li><strong>Groups by groups:</strong> factorial designs, a table of means</li>
 <li><strong>Three-way interactions,</strong> and why to be careful</li>
 </ol>
-<p>One idea all the way through: the effect of one thing depends on where you stand on another.</p>
 </section>
 <section id="part-1-groups-by-a-continuous-x" class="slide level2 center">
 <h2>Part 1: Groups by a continuous X</h2>
@@ -225,8 +224,8 @@
 <p><span class="math display">\[\hat{Y} = b_{0} + b_{1}D + b_2X\]</span></p>
 <p><span class="math display">\[\hat{Y} = b_{0} + b_{1}D + b_2X + b_3DX\]</span></p>
 </section>
-<section id="build-it" class="slide level2 smaller">
-<h2>Build it</h2>
+<section id="when-groups-also-differ-on-x" class="slide level2 smaller">
+<h2>When groups also differ on X</h2>
 <p>Two groups, and group 1 also has higher X. Being in group 1 really adds 2:</p>
 <p><span class="math display">\[Y = 2D + 1X + e\]</span></p>
 <div class="cell">
@@ -500,7 +499,6 @@
 </section>
 <section id="part-2-curves" class="slide level2 center">
 <h2>Part 2: Curves</h2>
-<p>When X interacts with itself</p>
 </section>
 <section id="polynomials" class="slide level2 smaller">
 <h2>Polynomials</h2>
@@ -552,7 +550,19 @@
 </div>
 </div>
 </div>
+<aside class="notes">
 <p>The line says anxiety doesn’t matter</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="check-your-residuals" class="slide level2">
 <h2>Check your residuals</h2>
@@ -570,7 +580,19 @@
 </div>
 </div>
 </div>
+<aside class="notes">
 <p>If you see a shape in the residuals, your model left something out</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="can-a-team-have-too-much-talent" class="slide level2">
 <h2>Can a team have too much talent?</h2>
@@ -684,7 +706,19 @@
     &lt; 0.001        10.2 </code></pre>
 </div>
 </div>
+<aside class="notes">
 <p>The quadratic term is wildly “significant.” That doesn’t mean Y turns around.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 <p>A polynomial term should mostly be dictated by theory. If you don’t have a good reason for thinking there will be a change in direction, then a polynomial is not right for you.</p>
 </section>
 <section id="part-3-groups-by-groups" class="slide level2 center">
@@ -714,8 +748,8 @@
 <p><img data-src="dot.jpg"></p>
 </div></div>
 </section>
-<section id="build-it-a-factorial-design-is-a-table-of-means" class="slide level2 smaller">
-<h2>Build it: a factorial design is a table of means</h2>
+<section id="a-factorial-design-is-a-table-of-means" class="slide level2 smaller">
+<h2>A factorial design is a table of means</h2>
 <p>The true mean time in each cell, with 20 people per cell (sigma = 120):</p>
 <div class="cell">
 <details class="code-fold">
@@ -875,7 +909,19 @@ Residuals   171 2192939   12824
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
+<aside class="notes">
 <p>This only tells us that systematic differences among the means are present; follow-up comparisons are necessary to determine the nature of the differences</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="the-linear-model-way" class="slide level2 smaller">
 <h2>The linear model way</h2>
@@ -1059,7 +1105,19 @@ Confidence level used: 0.95 </code></pre>
 </div>
 </div>
 </div>
+<aside class="notes">
 <p>Talking helps after a bad day, but only in group A</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="reading-a-three-way" class="slide level2 smaller">
 <h2>Reading a three-way</h2>
