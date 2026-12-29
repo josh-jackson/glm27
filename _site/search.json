@@ -2958,7 +2958,7 @@
     "href": "4-Basics.html#check-yourself",
     "title": "How good is the model?",
     "section": "Check yourself",
-    "text": "Check yourself\nA model of exam scores (0 to 100) has \\(R^2\\) = .30 and sigma = 8.\n\nSay each number in a sentence\nA friend says, “\\(R^2\\) is only .30, so the slope must be small.” Right?\n\n\nAnswers. (1) The model accounts for 30% of the variance in exam scores. Its predictions are typically off by about 8 points. (2) No. \\(R^2\\) also depends on sigma and on how spread out X is."
+    "text": "Check yourself\nA model of exam scores (0 to 100) has \\(R^2\\) = .30 and sigma = 8.\n\nSay each number in a sentence\nA friend says, “\\(R^2\\) is only .30, so the slope must be small.” Right?\n\n\nAnswers. (1) The model accounts for 30% of the variance in exam scores. Its predictions are typically off by about 8 points. (2) No. \\(R^2\\) also depends on sigma. The same slope can come with a big \\(R^2\\) or a small one."
   },
   {
     "objectID": "4-Basics.html#part-2-how-sure-are-we",
@@ -2986,7 +2986,7 @@
     "href": "4-Basics.html#the-sampling-distribution",
     "title": "How good is the model?",
     "section": "The sampling distribution",
-    "text": "The sampling distribution\n\n\nShow the code\nggplot(tibble(slopes), aes(slopes)) + geom_histogram(bins = 40, fill = \"grey60\", colour = \"white\") +\n  geom_vline(xintercept = 5, colour = \"red\", linewidth = 1) +\n  labs(x = \"Estimated slope, 1,000 studies\")\n\n\n\n\n\n\n\n\n\nEvery dot in the earlier plots was a person. Here, every bar is made of studies we could have run. The red line is the truth."
+    "text": "The sampling distribution\n\n\nShow the code\nggplot(tibble(slopes), aes(slopes)) + geom_histogram(bins = 40, fill = \"grey60\", colour = \"white\") +\n  geom_vline(xintercept = 5, colour = \"red\", linewidth = 1) +\n  labs(x = \"Estimated slope, 1,000 studies\")\n\n\n\n\n\n\n\n\n\nThis plot is made of studies, not people. Each bar counts how many of our 1,000 studies got that slope. The red line is the truth."
   },
   {
     "objectID": "4-Basics.html#the-standard-error-is-the-sd-of-that-histogram",
@@ -3000,7 +3000,7 @@
     "href": "4-Basics.html#what-makes-it-smaller-more-people",
     "title": "How good is the model?",
     "section": "What makes it smaller? More people",
-    "text": "What makes it smaller? More people\n\n\nShow the code\nset.seed(12)\nmap_dfr(c(10, 50, 200, 800), \\(n) tibble(n, slope = replicate(500, one_slope(n)))) %&gt;%\n  ggplot(aes(slope)) + geom_histogram(bins = 60, fill = \"grey60\") + geom_vline(xintercept = 5) + geom_vline(xintercept = 0, linetype = 2) +\n  facet_wrap(~n, ncol = 1, labeller = label_both)\n\n\n\n\n\n\n\n\n\nSolid line = the truth. Dashed line = zero. With which sample sizes might we miss the effect?\nSmaller sigma and more spread-out Xs also shrink it: \\(se_{b} = \\frac{\\hat\\sigma}{s_{X}\\sqrt{n-1}}\\)"
+    "text": "What makes it smaller? More people\n\n\nShow the code\nset.seed(12)\nmap_dfr(c(10, 50, 200, 800), \\(n) tibble(n, slope = replicate(500, one_slope(n)))) %&gt;%\n  ggplot(aes(slope)) + geom_histogram(bins = 80, fill = \"grey60\") + geom_vline(xintercept = 5) + geom_vline(xintercept = 0, linetype = 2) +\n  facet_grid(n ~ ., scales = \"free_y\", labeller = \\(x) list(paste(\"n =\", x$n))) +\n  labs(x = \"Estimated slope, 500 studies per row\", y = NULL) +\n  theme(strip.text.y = element_text(angle = 0), axis.text.y = element_blank(), axis.ticks.y = element_blank(),\n        panel.grid = element_blank())\n\n\n\n\n\n\n\n\n\nSolid line = the truth. Dashed line = zero. With which sample sizes might we miss the effect?\nSmaller sigma and more spread-out Xs also shrink it: \\(se_{b} = \\frac{\\hat\\sigma}{s_{X}\\sqrt{n-1}}\\)"
   },
   {
     "objectID": "4-Basics.html#sigma-is-not-the-standard-error",

@@ -187,22 +187,6 @@ c(sigma = summary(fit.1)$sigma, by_hand = sqrt(SSresid / (nrow(g) - 2)), sd_of_Y
 
 Knowing the parents takes our typical miss from `r round(sd(g$child), 2)` inches to `r round(summary(fit.1)$sigma, 2)`
 
-## Why N - 2? Let's find out
-
-True sigma is 10. Small studies ( *n* = 5 ), so the problem is easy to see.
-
-```{r}
-set.seed(21)
-one_mse <- function(n = 5) {
-  x <- rnorm(n); y <- 3 * x + rnorm(n, 0, 10)
-  ss <- sum(resid(lm(y ~ x))^2)
-  c(divide_by_n = ss / n, divide_by_n_minus_2 = ss / (n - 2))
-}
-rowMeans(replicate(5000, one_mse()))   # the truth is 10^2 = 100
-```
-
-The line was drawn to fit *these* points, so residuals come out too small. Dividing by *N* - 2 fixes it. We "spent" two numbers: an intercept and a slope.
-
 ## Turn sigma up {.smaller}
 
 $b_0$ and $b_1$ get all the focus, but $\sigma$ is part of the recipe too. Same sleep world, change only $\sigma$:
@@ -254,21 +238,6 @@ map_dfr(seq(4, .01, by = -.1), \(s) { m <- lm(.5 + .55 * x + rnorm(1000, 0, s) ~
 As sigma goes down, $R^2$ goes up. One is in original units, the other is standardized.
 :::
 
-## $R^2$ can be tricky
-
-Same slope, same sigma. The only difference is how spread out the Xs are.
-
-```{r}
-set.seed(77)
-spread <- function(sd_x) { x <- rnorm(5000, 0, sd_x)
-  m <- lm(.5 * x + rnorm(5000) ~ x)
-  c(slope = coef(m)[[2]], sigma = summary(m)$sigma,
-    R2 = summary(m)$r.squared) }
-round(rbind(narrow = spread(.5), wide = spread(3)), 2)
-```
-
-What does this mean for a study of only top students?
-
 ## Check yourself
 
 A model of exam scores (0 to 100) has $R^2$ = .30 and sigma = 8.
@@ -277,7 +246,7 @@ A model of exam scores (0 to 100) has $R^2$ = .30 and sigma = 8.
 2.  A friend says, "$R^2$ is only .30, so the slope must be small." Right?
 
 ::: fragment
-**Answers.** (1) The model accounts for 30% of the variance in exam scores. Its predictions are typically off by about 8 points. (2) No. $R^2$ also depends on sigma and on how spread out X is.
+**Answers.** (1) The model accounts for 30% of the variance in exam scores. Its predictions are typically off by about 8 points. (2) No. $R^2$ also depends on sigma. The same slope can come with a big $R^2$ or a small one.
 :::
 
 ## Part 2: How sure are we? {.center}
@@ -315,7 +284,7 @@ ggplot(tibble(slopes), aes(slopes)) + geom_histogram(bins = 40, fill = "grey60",
   labs(x = "Estimated slope, 1,000 studies")
 ```
 
-Every dot in the earlier plots was a **person**. Here, every bar is made of **studies** we *could have* run. The red line is the truth.
+This plot is made of **studies**, not people. Each bar counts how many of our 1,000 studies got that slope. The red line is the truth.
 
 ## The standard error is the SD of that histogram {.smaller}
 
@@ -341,8 +310,11 @@ From one sample, `std.error` is a guess at how much the slope would bounce aroun
 #| code-fold: true
 set.seed(12)
 map_dfr(c(10, 50, 200, 800), \(n) tibble(n, slope = replicate(500, one_slope(n)))) %>%
-  ggplot(aes(slope)) + geom_histogram(bins = 60, fill = "grey60") + geom_vline(xintercept = 5) + geom_vline(xintercept = 0, linetype = 2) +
-  facet_wrap(~n, ncol = 1, labeller = label_both)
+  ggplot(aes(slope)) + geom_histogram(bins = 80, fill = "grey60") + geom_vline(xintercept = 5) + geom_vline(xintercept = 0, linetype = 2) +
+  facet_grid(n ~ ., scales = "free_y", labeller = \(x) list(paste("n =", x$n))) +
+  labs(x = "Estimated slope, 500 studies per row", y = NULL) +
+  theme(strip.text.y = element_text(angle = 0), axis.text.y = element_blank(), axis.ticks.y = element_blank(),
+        panel.grid = element_blank())
 ```
 
 Solid line = the truth. Dashed line = zero. With which sample sizes might we miss the effect?
