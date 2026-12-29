@@ -10,7 +10,6 @@ Read this first; update it after each completed task. Planning notes are in the 
 - `pvalues.qmd` and `8-sem.qmd` were rebuilt from the old PDFs.
 - Homework: checked against the new decks (Dec 28); four fixes. The assigned models run on the data files.
 - Homework 6 to 9 renumbered to match: 6 logistic, 7 SEM, 8 MLM, 9 Bayes and ML (file names unchanged).
-- **The reorganization is committed but not pushed.** The live site still has the old order.
 - Live at <https://josh-jackson.github.io/glm27/>; every push to main republishes. The 2027 syllabus is a web page now, marked as a draft.
 
 ## Next steps
@@ -19,7 +18,7 @@ Read this first; update it after each completed task. Planning notes are in the 
 3. Homework: rename files to match their numbers, add 2027 due dates.
 
 ## Session log
-- 2026-12-28: lectures reorganized; GLM basics rebuilt with scaffolding; syllabus, homework page and quiz order updated. Not published.
+- 2026-12-28: lectures reorganized; GLM basics rebuilt with scaffolding; syllabus, homework page and quiz order updated. Published with the PI's OK.
 - 2026-12-28: syllabus rewritten as a web page for 2027; draft published with the PI's OK.
 - 2026-12-28: factorial and resampling homeworks added to the homework page.
 - 2026-12-28: homework checked against the new decks; public repo and Pages site created.
