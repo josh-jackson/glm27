@@ -33,8 +33,6 @@ theme_set(theme_bw(base_size = 20))
 
 : {tbl-colwidths="[12,42,46]"}
 
-**Warm-up.** Towns with more ice cream sales have more drownings. Give an explanation that doesn't involve ice cream being dangerous.
-
 ## Today: the same questions, one new idea {.smaller}
 
 | Question | What's new with several predictors |
@@ -60,7 +58,7 @@ The same two interpretations, with small additions:
 
 What does "holding constant" do? Let's build a world where we need it.
 
-## Build it: the ice cream problem {.smaller}
+## The ice cream problem {.smaller}
 
 Hot days sell ice cream **and** send people into the water. Ice cream does nothing to drownings.
 
@@ -102,19 +100,6 @@ coef(lm(drownings ~ ice_cream + heat))[2]
 
 Identical. That is all "controlling for" means.
 
-## Partial and semi-partial correlations {.smaller}
-
-What you just did has a name. Take $X_2$ out of both, then correlate what's left: a **partial correlation**. Take it out of X only: a **semi-partial** (or part) correlation.
-
-```{r}
-c(plain        = cor(ice_cream, drownings),
-  semi_partial = cor(ice_left, drownings),
-  partial      = cor(ice_left, drown_left)) %>% round(2)
-```
-
--   A regression slope is a "partial" coefficient: it represents the part of $X_1$ that the other predictors don't have
--   Square the semi-partial, and you get how much $R^2$ goes up when you add that predictor
-
 ## Real data: stress {.smaller}
 
 Is anxiety related to stress? Does it matter whether we account for social support?
@@ -128,7 +113,7 @@ tidy(mr.model)
 
 What happened to the Support slope? Why?
 
-## The whole printout {.smaller}
+## {.smaller}
 
 ```{r}
 summary(mr.model)
@@ -211,24 +196,6 @@ $$R^2 = {b_{1}^*r_{Y1} + b_{2}^*r_{Y2}}$$
 
 ![](Slide8.jpeg){.r-stretch}
 
-## See R {.smaller}
-
-```{r}
-#| code-fold: true
-#| fig-height: 3.4
-augment(mr.model) %>% ggplot(aes(Stress, .fitted)) + geom_point() + geom_smooth(method = "lm", se = FALSE) +
-  labs(x = "Y (Stress)", y = expression(hat(Y)))
-```
-
-```{r}
-b_s <- coef(lm(Stress ~ Support + Anxiety, data = stress.z))[-1]
-c(cor_squared = cor(stress.data$Stress, fitted(mr.model))^2,
-  formula     = sum(b_s * r["Stress", c("Support", "Anxiety")]),
-  from_lm     = summary(mr.model)$r.squared) %>% round(3)
-```
-
-However many predictors you have, they get combined into **one** guess per person.
-
 ## $R^2$ always goes up {.smaller}
 
 Start with one real predictor. Then add junk: random numbers.
@@ -291,25 +258,9 @@ $$se_{b} = \frac{s_{Y}}{s_{X}}{\sqrt{\frac {1-R_{Y\hat{Y}}^2}{n-p-1}}} \sqrt{\fr
 
 What do larger *n*, a larger $R^2$, and more correlated predictors do?
 
-## See it: correlated predictors
-
-Both slopes are really 1. Only the correlation between predictors changes.
-
-```{r}
-set.seed(17)
-one_se <- function(r12, n = 100) {
-  x1 <- rnorm(n); x2 <- r12 * x1 + sqrt(1 - r12^2) * rnorm(n)
-  coef(lm(x1 + x2 + rnorm(n, 0, 3) ~ x1 + x2))[2] }
-map_dfr(c(0, .5, .8, .95), \(r) { b <- replicate(500, one_se(r))
-  tibble(r12 = r, mean_slope = mean(b), sd_of_slopes = sd(b)) }) %>%
-    round(2)
-```
-
-On average, still right. But any one study could be way off.
-
 ## Multicollinearity {.smaller}
 
-That's the name for predictors that are highly related to each other. How much of $X_1$ do the other predictors already know?
+Predictors that are highly related to each other. How much of $X_1$ do the other predictors already know?
 
 $$\text{Tolerance} = 1-R^2_{12} \qquad \text{VIF} = \frac{1}{\text{Tolerance}}$$
 
@@ -393,7 +344,7 @@ You can write it with $SS_{Residual}$ too: how much did the leftover shrink? One
 c(F_change = anova(m.1, m.2)$F[2], t_squared = tidy(m.2)$statistic[3]^2)
 ```
 
-## All the questions, one printout {.smaller}
+## {.smaller}
 
 ```{r}
 nhanes <- read.csv("nhanes_small.csv")

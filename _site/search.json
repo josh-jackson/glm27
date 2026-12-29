@@ -375,7 +375,7 @@
     "href": "multiple.html#where-we-are",
     "title": "What about more predictors?",
     "section": "Where we are",
-    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a line\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared error\n\n\n4 ✓\nHow good is the model?\nHow far off are our predictions?\n\n\n5. Today\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nWarm-up. Towns with more ice cream sales have more drownings. Give an explanation that doesn’t involve ice cream being dangerous."
+    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a line\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared error\n\n\n4 ✓\nHow good is the model?\nHow far off are our predictions?\n\n\n5. Today\nWhat about more predictors?\n“Holding the others constant”"
   },
   {
     "objectID": "multiple.html#today-the-same-questions-one-new-idea",
@@ -543,7 +543,7 @@
     "href": "multiple.html#multicollinearity",
     "title": "What about more predictors?",
     "section": "Multicollinearity",
-    "text": "Multicollinearity\nThat’s the name for predictors that are highly related to each other. How much of \\(X_1\\) do the other predictors already know?\n\\[\\text{Tolerance} = 1-R^2_{12} \\qquad \\text{VIF} = \\frac{1}{\\text{Tolerance}}\\]\n\n\nShow the code\ncar::vif(mr.model)\n\n\n Support  Anxiety \n1.424792 1.424792 \n\n\nShow the code\n1 / (1 - cor(stress.data$Support, stress.data$Anxiety)^2)       # by hand\n\n\n[1] 1.424792\n\n\n\nVIF greater than 5 or 10 (depending on who you ask) indicates a problem\nIt can be hard to detect: X1 may not be strongly correlated with X2, X3, or X4, but the three together predict X1\nWhat to do: more people, fewer variables, or combine them into one better measure"
+    "text": "Multicollinearity\nPredictors that are highly related to each other. How much of \\(X_1\\) do the other predictors already know?\n\\[\\text{Tolerance} = 1-R^2_{12} \\qquad \\text{VIF} = \\frac{1}{\\text{Tolerance}}\\]\n\n\nShow the code\ncar::vif(mr.model)\n\n\n Support  Anxiety \n1.424792 1.424792 \n\n\nShow the code\n1 / (1 - cor(stress.data$Support, stress.data$Anxiety)^2)       # by hand\n\n\n[1] 1.424792\n\n\n\nVIF greater than 5 or 10 (depending on who you ask) indicates a problem\nIt can be hard to detect: X1 may not be strongly correlated with X2, X3, or X4, but the three together predict X1\nWhat to do: more people, fewer variables, or combine them into one better measure"
   },
   {
     "objectID": "multiple.html#check-yourself-1",
@@ -4177,5 +4177,26 @@
     "title": "How good is the model?",
     "section": "Summary",
     "text": "Summary\n\nHow far off? Sigma (in units of Y) and \\(R^2\\) (as a proportion). About people.\nHow sure? The standard error, and everything built on it: t, p, confidence intervals. About the line.\nMore people make you surer. They don’t make people easier to predict.\nA test compares two models: one with X, and one without\n\nNext time: the same questions, with more than one predictor."
+  },
+  {
+    "objectID": "multiple.html#the-ice-cream-problem",
+    "href": "multiple.html#the-ice-cream-problem",
+    "title": "What about more predictors?",
+    "section": "The ice cream problem",
+    "text": "The ice cream problem\nHot days sell ice cream and send people into the water. Ice cream does nothing to drownings.\n\n\nShow the code\nset.seed(99)\nn         &lt;- 1000\nheat      &lt;- rnorm(n)\nice_cream &lt;- .7 * heat + rnorm(n, 0, .7)\ndrownings &lt;- .6 * heat + 0 * ice_cream + rnorm(n, 0, .8)     # the truth: 0\n\n\n\n\nShow the code\nround(coef(lm(drownings ~ ice_cream)), 2)\n\n\n(Intercept)   ice_cream \n      -0.02        0.45 \n\n\nShow the code\nround(coef(lm(drownings ~ ice_cream + heat)), 2)\n\n\n(Intercept)   ice_cream        heat \n       0.00        0.02        0.58 \n\n\nWith heat in the model, the ice cream slope goes to about 0: the truth we built in. Among days that are equally hot, ice cream tells us nothing."
+  },
+  {
+    "objectID": "multiple.html#section",
+    "href": "multiple.html#section",
+    "title": "What about more predictors?",
+    "section": "",
+    "text": "Show the code\nsummary(mr.model)\n\n\n\nCall:\nlm(formula = Stress ~ Support + Anxiety, data = stress.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-4.1958 -0.8994 -0.1370  0.9990  3.6995 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -0.31587    0.85596  -0.369 0.712792    \nSupport      0.40618    0.05115   7.941 1.49e-12 ***\nAnxiety      0.25609    0.06740   3.799 0.000234 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 1.519 on 115 degrees of freedom\nMultiple R-squared:  0.3556,    Adjusted R-squared:  0.3444 \nF-statistic: 31.73 on 2 and 115 DF,  p-value: 1.062e-11\n\n\nWrite the equation. Then interpret both slopes, including the “holding constant” part."
+  },
+  {
+    "objectID": "multiple.html#section-1",
+    "href": "multiple.html#section-1",
+    "title": "What about more predictors?",
+    "section": "",
+    "text": "Show the code\nnhanes &lt;- read.csv(\"nhanes_small.csv\")\nsummary(lm(Weight ~ Age + Poverty, data = nhanes))\n\n\n\nCall:\nlm(formula = Weight ~ Age + Poverty, data = nhanes)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-47.54 -19.90   0.82  16.96  65.53 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  58.8926     7.0353   8.371 8.69e-13 ***\nAge           0.3537     0.1310   2.699  0.00835 ** \nPoverty      -0.3501     1.5890  -0.220  0.82612    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.93 on 87 degrees of freedom\n  (10 observations deleted due to missingness)\nMultiple R-squared:  0.07949,   Adjusted R-squared:  0.05833 \nF-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724\n\n\nHow do I interpret it? All three coefficients, in words (kilograms). How far off? What would sigma have to be for you to call it good? How sure? Which slopes are clearly not zero?"
   }
 ]
