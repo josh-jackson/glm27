@@ -5,6 +5,7 @@ format:
     slide-number: true
     auto-stretch: false
     scrollable: true
+    code-fold: true
     code-summary: Show the code
 execute:
   echo: true
@@ -44,7 +45,7 @@ However, we may hypothesize that two variables have **joint effects**, or intera
 -   Chronic stress has a negative impact on health but only for individuals who receive little or no social support; for individuals with high social support, chronic stress has no impact on health.
 -   This is also referred to as **moderation.**
 
-## Build both worlds
+## Build both worlds {.smaller}
 
 ```{r}
 set.seed(2020)
@@ -56,6 +57,10 @@ e       <- rnorm(n)
 additive <- 5 - .5 * stress + .3 * support + e
 joint    <- 5 - .5 * stress + .3 * support + .4 * stress * support + e
 ```
+
+$$\text{Additive: health} = 5 - .5\,\text{stress} + .3\,\text{support} + e$$
+
+$$\text{Joint: health} = 5 - .5\,\text{stress} + .3\,\text{support} + .4\,\text{stress}\times\text{support} + e$$
 
 One extra term. What does it do to someone with `support = 0`? `support = 1`? `support = 2`?
 
@@ -103,6 +108,8 @@ sheet(lm(joint ~ stress * support), "stress", "support")
 
 ## Fit it {.smaller}
 
+With the interaction (`truth` is what we built in):
+
 ```{r}
 tidy(lm(joint ~ stress * support)) %>% mutate(truth = c(5, -.5, .3, .4), .after = estimate)
 ```
@@ -115,18 +122,22 @@ tidy(lm(joint ~ stress + support))
 
 Nothing in this output warns you. It gives the effect of stress at *average* support, as if it applied to everyone.
 
-## Three ways to write it, one of them wrong
+## Three ways to write it, one of them wrong {.smaller}
+
+1.  `joint ~ stress + support + stress:support`
+2.  `joint ~ stress * support` (same thing, shorter)
+3.  `joint ~ stress:support` (NO lower-order terms. VERY WRONG)
 
 ```{r}
-round(coef(lm(joint ~ stress + support + stress:support)), 2)
-round(coef(lm(joint ~ stress * support)), 2)  # same thing, shorter
-# NO lower-order terms. VERY WRONG
-round(coef(lm(joint ~ stress:support)), 2)
+bind_rows(coef(lm(joint ~ stress + support + stress:support)),
+          coef(lm(joint ~ stress * support)),   # same thing, shorter
+          coef(lm(joint ~ stress:support))) %>% # NO lower-order terms. VERY WRONG
+  round(2) %>% as.data.frame()
 ```
 
 ## How wrong?
 
-Leave out the lower-order terms when there is **no** interaction at all, and the variables aren't centered:
+Leave out the lower-order terms when there is **no** interaction at all, and the variables aren't centered. How often is the interaction "significant" in 1,000 studies?
 
 ```{r}
 set.seed(3)
@@ -138,7 +149,7 @@ wrong <- replicate(1000, {
 rowMeans(wrong < .05)
 ```
 
-The bad model "finds" an interaction every single time
+`good` is `y ~ a * b`, `bad` is `y ~ a:b`. The bad model "finds" an interaction every single time
 
 ## Conceptual interpretation {.smaller}
 
@@ -172,8 +183,8 @@ Way 3 means you can make the product yourself and use it like any other predicto
 
 ```{r}
 product <- stress * support
-round(coef(lm(joint ~ stress + support + product)), 2)
-round(coef(lm(joint ~ stress * support)), 2)
+rbind("product we made"  = coef(lm(joint ~ stress + support + product)),
+      "stress * support" = coef(lm(joint ~ stress * support))) %>% round(2)
 ```
 
 They're the same!
@@ -185,6 +196,11 @@ Outcome: Stress. Predictors: trait Anxiety and Social Support.
 ```{r}
 stress.data <- read.csv("stress.csv")
 psych::describe(stress.data[c("Stress", "Anxiety", "Support")], fast = TRUE)
+```
+
+The model, `Stress ~ Anxiety * Support`:
+
+```{r}
 imodel <- lm(Stress ~ Anxiety * Support, data = stress.data)
 tidy(imodel)
 ```
@@ -325,6 +341,11 @@ tibble(term = c("b0", "b1 Anxiety", "b2 Support", "b3 interaction"),
        raw = coef(imodel), raw_p = tidy(imodel)$p.value,
        centered = coef(cmodel), centered_p = tidy(cmodel)$p.value) %>%
          mutate(across(where(is.numeric), \(x) round(x, 3)))
+```
+
+Are the two models' predictions the same?
+
+```{r}
 all.equal(fitted(imodel), fitted(cmodel))
 ```
 
@@ -332,7 +353,7 @@ Same plane, same predictions. We're just standing at a different spot on it when
 
 ## Standardized regression equation
 
-You must take the product of the Z-scores, not the Z-score of the products
+You must take the product of the Z-scores, not the Z-score of the products. Here are both:
 
 ```{r}
 z <- \(v) as.numeric(scale(v))

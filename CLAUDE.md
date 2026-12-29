@@ -21,7 +21,7 @@ Quarto website: lectures are revealjs decks with live R code, homework are Quart
 ## Conventions
 - **Decks teach by simulation.** Pattern: build a world where we choose the truth → fit the model and compare with the truth → repeat it 1,000 times → break it. Simulation code is short and visible; plot code is folded (`#| code-fold: true` on that chunk); each deck opens with the question it answers and ends with a summary and "Your turn". Set a seed, and re-check the text against the output after changing a simulation.
 - tidyverse, broom, lavaan, lme4, brms; avoid deprecated functions.
-- Deck front matter: `scrollable: true`; long slides get `{.smaller}`. Don't turn on global `code-fold` (exception: `2-Basics`, `3-Basics`, `4-Basics` and `multiple` fold all their code, at the PI's request, so text and output must make sense without it; `2-Basics` also hides the busiest results behind "Show the results").
+- Deck front matter: `scrollable: true`; long slides get `{.smaller}`. Don't turn on global `code-fold` (exception: `2-Basics`, `3-Basics`, `4-Basics`, `multiple` and `5-interact` fold all their code, at the PI's request, so text and output must make sense without it; `2-Basics` also hides the busiest results behind "Show the results").
 - Tone: conversational, a bit irreverent. Keep it.
 
 ## Workflow

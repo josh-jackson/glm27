@@ -231,9 +231,11 @@
 <li>This is also referred to as <strong>moderation.</strong></li>
 </ul>
 </section>
-<section id="build-both-worlds" class="slide level2">
+<section id="build-both-worlds" class="slide level2 smaller">
 <h2>Build both worlds</h2>
 <div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">2020</span>)</span>
 <span id="cb1-2"><a aria-label="2"></a>n       <span class="ot">&lt;-</span> <span class="dv">400</span></span>
 <span id="cb1-3"><a aria-label="3"></a>stress  <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
@@ -242,7 +244,10 @@
 <span id="cb1-6"><a aria-label="6"></a></span>
 <span id="cb1-7"><a aria-label="7"></a>additive <span class="ot">&lt;-</span> <span class="dv">5</span> <span class="sc">-</span> .<span class="dv">5</span> <span class="sc">*</span> stress <span class="sc">+</span> .<span class="dv">3</span> <span class="sc">*</span> support <span class="sc">+</span> e</span>
 <span id="cb1-8"><a aria-label="8"></a>joint    <span class="ot">&lt;-</span> <span class="dv">5</span> <span class="sc">-</span> .<span class="dv">5</span> <span class="sc">*</span> stress <span class="sc">+</span> .<span class="dv">3</span> <span class="sc">*</span> support <span class="sc">+</span> .<span class="dv">4</span> <span class="sc">*</span> stress <span class="sc">*</span> support <span class="sc">+</span> e</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
+<p><span class="math display">\[\text{Additive: health} = 5 - .5\,\text{stress} + .3\,\text{support} + e\]</span></p>
+<p><span class="math display">\[\text{Joint: health} = 5 - .5\,\text{stress} + .3\,\text{support} + .4\,\text{stress}\times\text{support} + e\]</span></p>
 <p>One extra term. What does it do to someone with <code>support = 0</code>? <code>support = 1</code>? <code>support = 2</code>?</p>
 </section>
 <section id="the-slope-of-stress-by-support" class="slide level2 smaller">
@@ -250,8 +255,11 @@
 <p><span class="math display">\[\text{health} = 5 - .5\,\text{stress} + .3\,\text{support} + .4\,\text{stress}\times\text{support}\]</span></p>
 <p><span class="math display">\[\text{health} = (5 + .3\,\text{support}) + (-.5 + .4\,\text{support})\,\text{stress}\]</span></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">tibble</span>(<span class="at">support =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>)) <span class="sc">%&gt;%</span></span>
 <span id="cb2-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">intercept =</span> <span class="dv">5</span> <span class="sc">+</span> .<span class="dv">3</span> <span class="sc">*</span> support, <span class="at">slope_of_stress =</span> <span class="sc">-</span>.<span class="dv">5</span> <span class="sc">+</span> .<span class="dv">4</span> <span class="sc">*</span> support)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 3
   support intercept slope_of_stress
@@ -319,8 +327,12 @@
 </section>
 <section id="fit-it" class="slide level2 smaller">
 <h2>Fit it</h2>
+<p>With the interaction (<code>truth</code> is what we built in):</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">tidy</span>(<span class="fu">lm</span>(joint <span class="sc">~</span> stress <span class="sc">*</span> support)) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">truth =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="sc">-</span>.<span class="dv">5</span>, .<span class="dv">3</span>, .<span class="dv">4</span>), <span class="at">.after =</span> estimate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 6
   term           estimate truth std.error statistic   p.value
@@ -333,7 +345,10 @@
 </div>
 <p>And if we forget the interaction?</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">tidy</span>(<span class="fu">lm</span>(joint <span class="sc">~</span> stress <span class="sc">+</span> support))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 5
   term        estimate std.error statistic   p.value
@@ -345,44 +360,49 @@
 </div>
 <p>Nothing in this output warns you. It gives the effect of stress at <em>average</em> support, as if it applied to everyone.</p>
 </section>
-<section id="three-ways-to-write-it-one-of-them-wrong" class="slide level2">
+<section id="three-ways-to-write-it-one-of-them-wrong" class="slide level2 smaller scrollable">
 <h2>Three ways to write it, one of them wrong</h2>
+<ol type="1">
+<li><code>joint ~ stress + support + stress:support</code></li>
+<li><code>joint ~ stress * support</code> (same thing, shorter)</li>
+<li><code>joint ~ stress:support</code> (NO lower-order terms. VERY WRONG)</li>
+</ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(joint <span class="sc">~</span> stress <span class="sc">+</span> support <span class="sc">+</span> stress<span class="sc">:</span>support)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">bind_rows</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(joint <span class="sc">~</span> stress <span class="sc">+</span> support <span class="sc">+</span> stress<span class="sc">:</span>support)),</span>
+<span id="cb10-2"><a aria-label="2"></a>          <span class="fu">coef</span>(<span class="fu">lm</span>(joint <span class="sc">~</span> stress <span class="sc">*</span> support)),   <span class="co"># same thing, shorter</span></span>
+<span id="cb10-3"><a aria-label="3"></a>          <span class="fu">coef</span>(<span class="fu">lm</span>(joint <span class="sc">~</span> stress<span class="sc">:</span>support))) <span class="sc">%&gt;%</span> <span class="co"># NO lower-order terms. VERY WRONG</span></span>
+<span id="cb10-4"><a aria-label="4"></a>  <span class="fu">round</span>(<span class="dv">2</span>) <span class="sc">%&gt;%</span> <span class="fu">as.data.frame</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
-<pre><code>   (Intercept)         stress        support stress:support 
-          5.00          -0.57           0.28           0.42 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(joint <span class="sc">~</span> stress <span class="sc">*</span> support)), <span class="dv">2</span>)  <span class="co"># same thing, shorter</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   (Intercept)         stress        support stress:support 
-          5.00          -0.57           0.28           0.42 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="co"># NO lower-order terms. VERY WRONG</span></span>
-<span id="cb14-2"><a aria-label="2"></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(joint <span class="sc">~</span> stress<span class="sc">:</span>support)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   (Intercept) stress:support 
-          5.01           0.43 </code></pre>
+<pre><code>  (Intercept) stress support stress:support
+1        5.00  -0.57    0.28           0.42
+2        5.00  -0.57    0.28           0.42
+3        5.01     NA      NA           0.43</code></pre>
 </div>
 </div>
 </section>
 <section id="how-wrong" class="slide level2">
 <h2>How wrong?</h2>
-<p>Leave out the lower-order terms when there is <strong>no</strong> interaction at all, and the variables aren’t centered:</p>
+<p>Leave out the lower-order terms when there is <strong>no</strong> interaction at all, and the variables aren’t centered. How often is the interaction “significant” in 1,000 studies?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
-<span id="cb16-2"><a aria-label="2"></a>wrong <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, {</span>
-<span id="cb16-3"><a aria-label="3"></a>  <span class="co"># purely additive</span></span>
-<span id="cb16-4"><a aria-label="4"></a>  a <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">5</span>); b <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">5</span>); y <span class="ot">&lt;-</span> a <span class="sc">+</span> b <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100</span>)</span>
-<span id="cb16-5"><a aria-label="5"></a>  <span class="fu">c</span>(<span class="at">good =</span> <span class="fu">tidy</span>(<span class="fu">lm</span>(y <span class="sc">~</span> a <span class="sc">*</span> b))<span class="sc">$</span>p.value[<span class="dv">4</span>],</span>
-<span id="cb16-6"><a aria-label="6"></a>    <span class="at">bad =</span> <span class="fu">tidy</span>(<span class="fu">lm</span>(y <span class="sc">~</span> a<span class="sc">:</span>b))<span class="sc">$</span>p.value[<span class="dv">2</span>]) })</span>
-<span id="cb16-7"><a aria-label="7"></a><span class="fu">rowMeans</span>(wrong <span class="sc">&lt;</span> .<span class="dv">05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
+<span id="cb12-2"><a aria-label="2"></a>wrong <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, {</span>
+<span id="cb12-3"><a aria-label="3"></a>  <span class="co"># purely additive</span></span>
+<span id="cb12-4"><a aria-label="4"></a>  a <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">5</span>); b <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">5</span>); y <span class="ot">&lt;-</span> a <span class="sc">+</span> b <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100</span>)</span>
+<span id="cb12-5"><a aria-label="5"></a>  <span class="fu">c</span>(<span class="at">good =</span> <span class="fu">tidy</span>(<span class="fu">lm</span>(y <span class="sc">~</span> a <span class="sc">*</span> b))<span class="sc">$</span>p.value[<span class="dv">4</span>],</span>
+<span id="cb12-6"><a aria-label="6"></a>    <span class="at">bad =</span> <span class="fu">tidy</span>(<span class="fu">lm</span>(y <span class="sc">~</span> a<span class="sc">:</span>b))<span class="sc">$</span>p.value[<span class="dv">2</span>]) })</span>
+<span id="cb12-7"><a aria-label="7"></a><span class="fu">rowMeans</span>(wrong <span class="sc">&lt;</span> .<span class="dv">05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code> good   bad 
 0.045 1.000 </code></pre>
 </div>
 </div>
-<p>The bad model “finds” an interaction every single time</p>
+<p><code>good</code> is <code>y ~ a * b</code>, <code>bad</code> is <code>y ~ a:b</code>. The bad model “finds” an interaction every single time</p>
 </section>
 <section id="conceptual-interpretation" class="slide level2 smaller">
 <h2>Conceptual interpretation</h2>
@@ -440,16 +460,16 @@
 </ol>
 <p>Way 3 means you can make the product yourself and use it like any other predictor:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>product <span class="ot">&lt;-</span> stress <span class="sc">*</span> support</span>
-<span id="cb18-2"><a aria-label="2"></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(joint <span class="sc">~</span> stress <span class="sc">+</span> support <span class="sc">+</span> product)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>product <span class="ot">&lt;-</span> stress <span class="sc">*</span> support</span>
+<span id="cb14-2"><a aria-label="2"></a><span class="fu">rbind</span>(<span class="st">"product we made"</span>  <span class="ot">=</span> <span class="fu">coef</span>(<span class="fu">lm</span>(joint <span class="sc">~</span> stress <span class="sc">+</span> support <span class="sc">+</span> product)),</span>
+<span id="cb14-3"><a aria-label="3"></a>      <span class="st">"stress * support"</span> <span class="ot">=</span> <span class="fu">coef</span>(<span class="fu">lm</span>(joint <span class="sc">~</span> stress <span class="sc">*</span> support))) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
-<pre><code>(Intercept)      stress     support     product 
-       5.00       -0.57        0.28        0.42 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(joint <span class="sc">~</span> stress <span class="sc">*</span> support)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   (Intercept)         stress        support stress:support 
-          5.00          -0.57           0.28           0.42 </code></pre>
+<pre><code>                 (Intercept) stress support product
+product we made            5  -0.57    0.28    0.42
+stress * support           5  -0.57    0.28    0.42</code></pre>
 </div>
 </div>
 <p>They’re the same!</p>
@@ -458,16 +478,25 @@
 <h2>Real data</h2>
 <p>Outcome: Stress. Predictors: trait Anxiety and Social Support.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>stress.data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"stress.csv"</span>)</span>
-<span id="cb22-2"><a aria-label="2"></a>psych<span class="sc">::</span><span class="fu">describe</span>(stress.data[<span class="fu">c</span>(<span class="st">"Stress"</span>, <span class="st">"Anxiety"</span>, <span class="st">"Support"</span>)], <span class="at">fast =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>stress.data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"stress.csv"</span>)</span>
+<span id="cb16-2"><a aria-label="2"></a>psych<span class="sc">::</span><span class="fu">describe</span>(stress.data[<span class="fu">c</span>(<span class="st">"Stress"</span>, <span class="st">"Anxiety"</span>, <span class="st">"Support"</span>)], <span class="at">fast =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>        vars   n mean   sd median  min   max range  skew kurtosis   se
 Stress     1 118 5.18 1.88   5.27 0.62 10.32  9.71  0.08     0.22 0.17
 Anxiety    2 118 7.61 2.49   7.75 0.70 14.64 13.94 -0.18     0.28 0.23
 Support    3 118 8.73 3.28   8.52 0.02 17.34 17.32  0.18     0.19 0.30</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>imodel <span class="ot">&lt;-</span> <span class="fu">lm</span>(Stress <span class="sc">~</span> Anxiety <span class="sc">*</span> Support, <span class="at">data =</span> stress.data)</span>
-<span id="cb24-2"><a aria-label="2"></a><span class="fu">tidy</span>(imodel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The model, <code>Stress ~ Anxiety * Support</code>:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>imodel <span class="ot">&lt;-</span> <span class="fu">lm</span>(Stress <span class="sc">~</span> Anxiety <span class="sc">*</span> Support, <span class="at">data =</span> stress.data)</span>
+<span id="cb18-2"><a aria-label="2"></a><span class="fu">tidy</span>(imodel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 5
   term            estimate std.error statistic  p.value
@@ -506,16 +535,16 @@ Support    3 118 8.73 3.28   8.52 0.02 17.34 17.32  0.18     0.19 0.30</code></p
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">tribble</span>(<span class="sc">~</span>shape, <span class="sc">~</span>Z, <span class="sc">~</span>b0, <span class="sc">~</span>b1,</span>
-<span id="cb26-2"><a aria-label="2"></a>        <span class="st">"Ordinal (fan)"</span>, <span class="st">"5"</span>, .<span class="dv">7</span>, .<span class="dv">9</span>,  <span class="st">"Ordinal (fan)"</span>, <span class="st">"3"</span>, .<span class="dv">6</span>, .<span class="dv">2</span>,  <span class="st">"Ordinal (fan)"</span>, <span class="st">"1"</span>, .<span class="dv">5</span>, <span class="sc">-</span>.<span class="dv">4</span>,</span>
-<span id="cb26-3"><a aria-label="3"></a>        <span class="st">"Disordinal (cross-over)"</span>, <span class="st">"5"</span>, <span class="sc">-</span><span class="dv">2</span>, .<span class="dv">9</span>,  <span class="st">"Disordinal (cross-over)"</span>, <span class="st">"3"</span>, <span class="fl">1.6</span>, <span class="sc">-</span>.<span class="dv">2</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb26-4"><a aria-label="4"></a>  <span class="fu">expand_grid</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">y =</span> b0 <span class="sc">+</span> b1 <span class="sc">*</span> x) <span class="sc">%&gt;%</span></span>
-<span id="cb26-5"><a aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(x, y, <span class="at">colour =</span> Z)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>shape) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"X"</span>, <span class="at">y =</span> <span class="st">"Y"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">tribble</span>(<span class="sc">~</span>shape, <span class="sc">~</span>Z, <span class="sc">~</span>b0, <span class="sc">~</span>b1,</span>
+<span id="cb20-2"><a aria-label="2"></a>        <span class="st">"Ordinal (fan)"</span>, <span class="st">"5"</span>, .<span class="dv">7</span>, .<span class="dv">9</span>,  <span class="st">"Ordinal (fan)"</span>, <span class="st">"3"</span>, .<span class="dv">6</span>, .<span class="dv">2</span>,  <span class="st">"Ordinal (fan)"</span>, <span class="st">"1"</span>, .<span class="dv">5</span>, <span class="sc">-</span>.<span class="dv">4</span>,</span>
+<span id="cb20-3"><a aria-label="3"></a>        <span class="st">"Disordinal (cross-over)"</span>, <span class="st">"5"</span>, <span class="sc">-</span><span class="dv">2</span>, .<span class="dv">9</span>,  <span class="st">"Disordinal (cross-over)"</span>, <span class="st">"3"</span>, <span class="fl">1.6</span>, <span class="sc">-</span>.<span class="dv">2</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb20-4"><a aria-label="4"></a>  <span class="fu">expand_grid</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">y =</span> b0 <span class="sc">+</span> b1 <span class="sc">*</span> x) <span class="sc">%&gt;%</span></span>
+<span id="cb20-5"><a aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(x, y, <span class="at">colour =</span> Z)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>shape) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"X"</span>, <span class="at">y =</span> <span class="st">"Y"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="5-interact_files/figure-revealjs/unnamed-chunk-13-1.png" width="1152"></p>
+<p><img data-src="5-interact_files/figure-revealjs/unnamed-chunk-14-1.png" width="1152"></p>
 </figure>
 </div>
 </div>
@@ -538,15 +567,15 @@ Support    3 118 8.73 3.28   8.52 0.02 17.34 17.32  0.18     0.19 0.30</code></p
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="fu">expand_grid</span>(<span class="fu">tibble</span>(<span class="at">model =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">b1 =</span> <span class="dv">1</span>, <span class="at">b2 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">b3 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">2</span>)), <span class="at">X =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>), <span class="at">Z =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb27-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">Y =</span> b1<span class="sc">*</span>X <span class="sc">+</span> b2<span class="sc">*</span>Z <span class="sc">+</span> b3<span class="sc">*</span>X<span class="sc">*</span>Z) <span class="sc">%&gt;%</span></span>
-<span id="cb27-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(X, Y, <span class="at">colour =</span> <span class="fu">factor</span>(Z), <span class="at">linetype =</span> <span class="fu">factor</span>(Z))) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>model, <span class="at">labeller =</span> label_both) <span class="sc">+</span></span>
-<span id="cb27-4"><a aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">colour =</span> <span class="st">"Z"</span>, <span class="at">linetype =</span> <span class="st">"Z"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a><span class="fu">expand_grid</span>(<span class="fu">tibble</span>(<span class="at">model =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">b1 =</span> <span class="dv">1</span>, <span class="at">b2 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">b3 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">2</span>)), <span class="at">X =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>), <span class="at">Z =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">Y =</span> b1<span class="sc">*</span>X <span class="sc">+</span> b2<span class="sc">*</span>Z <span class="sc">+</span> b3<span class="sc">*</span>X<span class="sc">*</span>Z) <span class="sc">%&gt;%</span></span>
+<span id="cb21-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(X, Y, <span class="at">colour =</span> <span class="fu">factor</span>(Z), <span class="at">linetype =</span> <span class="fu">factor</span>(Z))) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>model, <span class="at">labeller =</span> label_both) <span class="sc">+</span></span>
+<span id="cb21-4"><a aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">colour =</span> <span class="st">"Z"</span>, <span class="at">linetype =</span> <span class="st">"Z"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="5-interact_files/figure-revealjs/unnamed-chunk-14-1.png" width="1152"></p>
+<p><img data-src="5-interact_files/figure-revealjs/unnamed-chunk-15-1.png" width="1152"></p>
 </figure>
 </div>
 </div>
@@ -557,13 +586,13 @@ Support    3 118 8.73 3.28   8.52 0.02 17.34 17.32  0.18     0.19 0.30</code></p
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">library</span>(sjPlot)</span>
-<span id="cb28-2"><a aria-label="2"></a><span class="fu">plot_model</span>(imodel, <span class="at">type =</span> <span class="st">"int"</span>, <span class="at">mdrt.values =</span> <span class="st">"meansd"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">library</span>(sjPlot)</span>
+<span id="cb22-2"><a aria-label="2"></a><span class="fu">plot_model</span>(imodel, <span class="at">type =</span> <span class="st">"int"</span>, <span class="at">mdrt.values =</span> <span class="st">"meansd"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="5-interact_files/figure-revealjs/unnamed-chunk-15-1.png" width="960"></p>
+<p><img data-src="5-interact_files/figure-revealjs/unnamed-chunk-16-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -574,8 +603,11 @@ Support    3 118 8.73 3.28   8.52 0.02 17.34 17.32  0.18     0.19 0.30</code></p
 <h2>Are the simple slopes different from 0?</h2>
 <p><span class="math display">\[\hat{Y} = (b_{0} + b_{2}Z) + (b_{1} + b_{3}Z)X \qquad t = \frac{b_{1} + b_{3}Z}{se_{b@z}}\]</span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a><span class="fu">library</span>(reghelper)</span>
-<span id="cb29-2"><a aria-label="2"></a><span class="fu">simple_slopes</span>(imodel, <span class="at">levels =</span> <span class="fu">list</span>(<span class="at">Support =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a><span class="fu">library</span>(reghelper)</span>
+<span id="cb23-2"><a aria-label="2"></a><span class="fu">simple_slopes</span>(imodel, <span class="at">levels =</span> <span class="fu">list</span>(<span class="at">Support =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Anxiety Support Test Estimate Std. Error t value  df  Pr(&gt;|t|) Sig.
 1  sstest       4        0.4486     0.0886  5.0617 114 1.610e-06  ***
@@ -595,18 +627,21 @@ Support    3 118 8.73 3.28   8.52 0.02 17.34 17.32  0.18     0.19 0.30</code></p
 <section id="run-it-1000-times" class="slide level2 smaller">
 <h2>Run it 1,000 times</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">8</span>)</span>
-<span id="cb31-2"><a aria-label="2"></a>b <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, {</span>
-<span id="cb31-3"><a aria-label="3"></a>  x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">5</span>); z <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">5</span>)</span>
-<span id="cb31-4"><a aria-label="4"></a>  y <span class="ot">&lt;-</span> x <span class="sc">+</span> z <span class="sc">+</span> .<span class="dv">5</span> <span class="sc">*</span> x <span class="sc">*</span> z <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">0</span>, <span class="dv">3</span>)</span>
-<span id="cb31-5"><a aria-label="5"></a>  <span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x <span class="sc">*</span> z))[<span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"x:z"</span>)]</span>
-<span id="cb31-6"><a aria-label="6"></a>}) <span class="sc">%&gt;%</span> <span class="fu">t</span>() <span class="sc">%&gt;%</span> <span class="fu">as_tibble</span>()</span>
-<span id="cb31-7"><a aria-label="7"></a><span class="fu">ggplot</span>(b, <span class="fu">aes</span>(x, <span class="st">`</span><span class="at">x:z</span><span class="st">`</span>)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb31-8"><a aria-label="8"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"b1 from each study"</span>, <span class="at">y =</span> <span class="st">"b3 from each study"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">8</span>)</span>
+<span id="cb25-2"><a aria-label="2"></a>b <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, {</span>
+<span id="cb25-3"><a aria-label="3"></a>  x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">5</span>); z <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">5</span>)</span>
+<span id="cb25-4"><a aria-label="4"></a>  y <span class="ot">&lt;-</span> x <span class="sc">+</span> z <span class="sc">+</span> .<span class="dv">5</span> <span class="sc">*</span> x <span class="sc">*</span> z <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">0</span>, <span class="dv">3</span>)</span>
+<span id="cb25-5"><a aria-label="5"></a>  <span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x <span class="sc">*</span> z))[<span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"x:z"</span>)]</span>
+<span id="cb25-6"><a aria-label="6"></a>}) <span class="sc">%&gt;%</span> <span class="fu">t</span>() <span class="sc">%&gt;%</span> <span class="fu">as_tibble</span>()</span>
+<span id="cb25-7"><a aria-label="7"></a><span class="fu">ggplot</span>(b, <span class="fu">aes</span>(x, <span class="st">`</span><span class="at">x:z</span><span class="st">`</span>)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb25-8"><a aria-label="8"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"b1 from each study"</span>, <span class="at">y =</span> <span class="st">"b3 from each study"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="5-interact_files/figure-revealjs/unnamed-chunk-17-1.png" width="960"></p>
+<p><img data-src="5-interact_files/figure-revealjs/unnamed-chunk-18-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -621,20 +656,26 @@ Support    3 118 8.73 3.28   8.52 0.02 17.34 17.32  0.18     0.19 0.30</code></p
 </ul>
 <p><strong>Centering</strong> (subtracting the mean) moves 0 to somewhere useful. It’s a linear transformation, so the correlations between your variables don’t change.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>stress.data <span class="ot">&lt;-</span> stress.data <span class="sc">%&gt;%</span></span>
-<span id="cb32-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">Anxiety.c =</span> Anxiety <span class="sc">-</span> <span class="fu">mean</span>(Anxiety),</span>
-<span id="cb32-3"><a aria-label="3"></a>         <span class="at">Support.c =</span> Support <span class="sc">-</span> <span class="fu">mean</span>(Support))</span>
-<span id="cb32-4"><a aria-label="4"></a>cmodel <span class="ot">&lt;-</span> <span class="fu">lm</span>(Stress <span class="sc">~</span> Anxiety.c <span class="sc">*</span> Support.c, <span class="at">data =</span> stress.data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>stress.data <span class="ot">&lt;-</span> stress.data <span class="sc">%&gt;%</span></span>
+<span id="cb26-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">Anxiety.c =</span> Anxiety <span class="sc">-</span> <span class="fu">mean</span>(Anxiety),</span>
+<span id="cb26-3"><a aria-label="3"></a>         <span class="at">Support.c =</span> Support <span class="sc">-</span> <span class="fu">mean</span>(Support))</span>
+<span id="cb26-4"><a aria-label="4"></a>cmodel <span class="ot">&lt;-</span> <span class="fu">lm</span>(Stress <span class="sc">~</span> Anxiety.c <span class="sc">*</span> Support.c, <span class="at">data =</span> stress.data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>Predict before looking: which of the four coefficients will change?</p>
 </section>
 <section id="what-changed-what-stayed-the-same" class="slide level2 smaller">
 <h2>What changed? What stayed the same?</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a><span class="fu">tibble</span>(<span class="at">term =</span> <span class="fu">c</span>(<span class="st">"b0"</span>, <span class="st">"b1 Anxiety"</span>, <span class="st">"b2 Support"</span>, <span class="st">"b3 interaction"</span>),</span>
-<span id="cb33-2"><a aria-label="2"></a>       <span class="at">raw =</span> <span class="fu">coef</span>(imodel), <span class="at">raw_p =</span> <span class="fu">tidy</span>(imodel)<span class="sc">$</span>p.value,</span>
-<span id="cb33-3"><a aria-label="3"></a>       <span class="at">centered =</span> <span class="fu">coef</span>(cmodel), <span class="at">centered_p =</span> <span class="fu">tidy</span>(cmodel)<span class="sc">$</span>p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb33-4"><a aria-label="4"></a>         <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="fu">tibble</span>(<span class="at">term =</span> <span class="fu">c</span>(<span class="st">"b0"</span>, <span class="st">"b1 Anxiety"</span>, <span class="st">"b2 Support"</span>, <span class="st">"b3 interaction"</span>),</span>
+<span id="cb27-2"><a aria-label="2"></a>       <span class="at">raw =</span> <span class="fu">coef</span>(imodel), <span class="at">raw_p =</span> <span class="fu">tidy</span>(imodel)<span class="sc">$</span>p.value,</span>
+<span id="cb27-3"><a aria-label="3"></a>       <span class="at">centered =</span> <span class="fu">coef</span>(cmodel), <span class="at">centered_p =</span> <span class="fu">tidy</span>(cmodel)<span class="sc">$</span>p.value) <span class="sc">%&gt;%</span></span>
+<span id="cb27-4"><a aria-label="4"></a>         <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 5
   term              raw raw_p centered centered_p
@@ -644,7 +685,13 @@ Support    3 118 8.73 3.28   8.52 0.02 17.34 17.32  0.18     0.19 0.30</code></p
 3 b2 Support      0.667 0        0.349      0    
 4 b3 interaction -0.042 0.002   -0.042      0.002</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a><span class="fu">all.equal</span>(<span class="fu">fitted</span>(imodel), <span class="fu">fitted</span>(cmodel))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Are the two models’ predictions the same?</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a><span class="fu">all.equal</span>(<span class="fu">fitted</span>(imodel), <span class="fu">fitted</span>(cmodel))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
@@ -653,14 +700,17 @@ Support    3 118 8.73 3.28   8.52 0.02 17.34 17.32  0.18     0.19 0.30</code></p
 </section>
 <section id="standardized-regression-equation" class="slide level2">
 <h2>Standardized regression equation</h2>
-<p>You must take the product of the Z-scores, not the Z-score of the products</p>
+<p>You must take the product of the Z-scores, not the Z-score of the products. Here are both:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>z <span class="ot">&lt;-</span> \(v) <span class="fu">as.numeric</span>(<span class="fu">scale</span>(v))</span>
-<span id="cb37-2"><a aria-label="2"></a>right <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">z</span>(Stress) <span class="sc">~</span> <span class="fu">z</span>(Anxiety) <span class="sc">*</span> <span class="fu">z</span>(Support), stress.data)</span>
-<span id="cb37-3"><a aria-label="3"></a>wrong <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">z</span>(Stress) <span class="sc">~</span> <span class="fu">z</span>(Anxiety) <span class="sc">+</span> <span class="fu">z</span>(Support) <span class="sc">+</span> <span class="fu">z</span>(Anxiety <span class="sc">*</span> Support),</span>
-<span id="cb37-4"><a aria-label="4"></a>            stress.data)</span>
-<span id="cb37-5"><a aria-label="5"></a><span class="fu">rbind</span>(<span class="at">right =</span> <span class="fu">coef</span>(right), <span class="at">wrong =</span> <span class="fu">coef</span>(wrong)) <span class="sc">%&gt;%</span></span>
-<span id="cb37-6"><a aria-label="6"></a>  <span class="st">`</span><span class="at">colnames&lt;-</span><span class="st">`</span>(<span class="fu">c</span>(<span class="st">"b0"</span>, <span class="st">"Anxiety"</span>, <span class="st">"Support"</span>, <span class="st">"AxS"</span>)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>z <span class="ot">&lt;-</span> \(v) <span class="fu">as.numeric</span>(<span class="fu">scale</span>(v))</span>
+<span id="cb31-2"><a aria-label="2"></a>right <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">z</span>(Stress) <span class="sc">~</span> <span class="fu">z</span>(Anxiety) <span class="sc">*</span> <span class="fu">z</span>(Support), stress.data)</span>
+<span id="cb31-3"><a aria-label="3"></a>wrong <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">z</span>(Stress) <span class="sc">~</span> <span class="fu">z</span>(Anxiety) <span class="sc">+</span> <span class="fu">z</span>(Support) <span class="sc">+</span> <span class="fu">z</span>(Anxiety <span class="sc">*</span> Support),</span>
+<span id="cb31-4"><a aria-label="4"></a>            stress.data)</span>
+<span id="cb31-5"><a aria-label="5"></a><span class="fu">rbind</span>(<span class="at">right =</span> <span class="fu">coef</span>(right), <span class="at">wrong =</span> <span class="fu">coef</span>(wrong)) <span class="sc">%&gt;%</span></span>
+<span id="cb31-6"><a aria-label="6"></a>  <span class="st">`</span><span class="at">colnames&lt;-</span><span class="st">`</span>(<span class="fu">c</span>(<span class="st">"b0"</span>, <span class="st">"Anxiety"</span>, <span class="st">"Support"</span>, <span class="st">"AxS"</span>)) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>        b0 Anxiety Support   AxS
 right -0.1    0.33    0.61 -0.18
