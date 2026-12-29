@@ -375,14 +375,14 @@
     "href": "multiple.html#where-we-are",
     "title": "More than one predictor",
     "section": "Where we are",
-    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat does the model say?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n2 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n3 ✓\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n4. Today\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nWarm-up. Towns with more ice cream sales have more drownings. Give an explanation that doesn’t involve ice cream being dangerous."
+    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4 ✓\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5. Today\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nWarm-up. Towns with more ice cream sales have more drownings. Give an explanation that doesn’t involve ice cream being dangerous."
   },
   {
     "objectID": "multiple.html#today-the-same-questions-one-new-idea",
     "href": "multiple.html#today-the-same-questions-one-new-idea",
     "title": "More than one predictor",
     "section": "Today: the same questions, one new idea",
-    "text": "Today: the same questions, one new idea\n\n\n\n\n\n\n\nQuestion\nWhat’s new with several predictors\n\n\n\n\nWhat does the model say?\neach slope is “holding the others constant”\n\n\nWhere do the numbers come from?\nstill least squares, now with a plane instead of a line\n\n\nHow far off are we?\n\\(R^2\\) always goes up, so we need an adjusted one\n\n\nHow sure are we?\npredictors that overlap make us less sure\n\n\nNew: which model do we want?\ncompare models\n\n\n\nBy the end you can say what a slope means in a model with several predictors, and why it changed when you added one."
+    "text": "Today: the same questions, one new idea\n\n\n\n\n\n\n\nQuestion\nWhat’s new with several predictors\n\n\n\n\nHow do I interpret the model?\neach slope is “holding the others constant”\n\n\nWhere do the numbers come from?\nstill least squares, now with a plane instead of a line\n\n\nHow far off are we?\n\\(R^2\\) always goes up, so we need an adjusted one\n\n\nHow sure are we?\npredictors that overlap make us less sure\n\n\nNew: which model do we want?\ncompare models\n\n\n\nBy the end you can say what a slope means in a model with several predictors, and why it changed when you added one."
   },
   {
     "objectID": "multiple.html#part-1-what-does-holding-constant-mean",
@@ -592,7 +592,7 @@
     "href": "multiple.html#all-the-questions-one-printout",
     "title": "More than one predictor",
     "section": "All the questions, one printout",
-    "text": "All the questions, one printout\n\nnhanes &lt;- read.csv(\"nhanes_small.csv\")\nsummary(lm(Weight ~ Age + Poverty, data = nhanes))\n\n\nCall:\nlm(formula = Weight ~ Age + Poverty, data = nhanes)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-47.54 -19.90   0.82  16.96  65.53 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  58.8926     7.0353   8.371 8.69e-13 ***\nAge           0.3537     0.1310   2.699  0.00835 ** \nPoverty      -0.3501     1.5890  -0.220  0.82612    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.93 on 87 degrees of freedom\n  (10 observations deleted due to missingness)\nMultiple R-squared:  0.07949,   Adjusted R-squared:  0.05833 \nF-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724\n\n\nWhat does it say? All three coefficients, in sentences (kilograms). How far off? What would sigma have to be for you to call it good? How sure? Which slopes are clearly not zero?"
+    "text": "All the questions, one printout\n\nnhanes &lt;- read.csv(\"nhanes_small.csv\")\nsummary(lm(Weight ~ Age + Poverty, data = nhanes))\n\n\nCall:\nlm(formula = Weight ~ Age + Poverty, data = nhanes)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-47.54 -19.90   0.82  16.96  65.53 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  58.8926     7.0353   8.371 8.69e-13 ***\nAge           0.3537     0.1310   2.699  0.00835 ** \nPoverty      -0.3501     1.5890  -0.220  0.82612    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.93 on 87 degrees of freedom\n  (10 observations deleted due to missingness)\nMultiple R-squared:  0.07949,   Adjusted R-squared:  0.05833 \nF-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724\n\n\nHow do I interpret it? All three coefficients, in sentences (kilograms). How far off? What would sigma have to be for you to call it good? How sure? Which slopes are clearly not zero?"
   },
   {
     "objectID": "multiple.html#can-you",
@@ -634,7 +634,7 @@
     "href": "lectures.html",
     "title": "Lectures",
     "section": "",
-    "text": "Every lecture answers one question. Dates are in the syllabus.\n\nGLM basics\nThe most important unit. Everything later asks these same questions of a bigger model. Keep GLM basics on one page open while you work.\n\nWhat are models?: What is a model, and how will we learn about them?\nOne model, many tests: What does the model say?\nFinding the best line: Where do the numbers come from?\nHow good is the model?: How far off are we, and how sure are we?\nMore than one predictor: What does “holding constant” mean?\n\n\n\nInteractions\n\nInteractions: What if the slope depends on something else?\nInteractions II: groups, curves, and factorial designs: What does “it depends” look like?\nReview: Can you tell what world the data came from?\n\n\n\nInference\n\np-values: What does p &lt; .05 tell you?\nFalse positives, power, and replication: Why don’t studies replicate?\nResampling: bootstrapping and permutation: What if you don’t have a formula?\n\n\n\nBigger models\n\nLogistic regression: What if Y is yes or no?\nStructural equation modeling: What if you can’t measure the thing you care about?\nMultilevel models: What if observations come in bunches?\nBayes: What if we could say how likely each answer is?\nMachine learning: Will it work on people it has never met?"
+    "text": "Every lecture answers one question. Dates are in the syllabus.\n\nGLM basics\nThe most important unit. Everything later asks these same questions of a bigger model. Keep GLM basics on one page open while you work.\n\nWhat are models?: What is a model, and how will we learn about them?\nOne model, many tests: How do I interpret the model?\nFinding the best line: Where do the numbers come from?\nHow good is the model?: How far off are we, and how sure are we?\nMore than one predictor: What does “holding constant” mean?\n\n\n\nInteractions\n\nInteractions: What if the slope depends on something else?\nInteractions II: groups, curves, and factorial designs: What does “it depends” look like?\nReview: Can you tell what world the data came from?\n\n\n\nInference\n\np-values: What does p &lt; .05 tell you?\nFalse positives, power, and replication: Why don’t studies replicate?\nResampling: bootstrapping and permutation: What if you don’t have a formula?\n\n\n\nBigger models\n\nLogistic regression: What if Y is yes or no?\nStructural equation modeling: What if you can’t measure the thing you care about?\nMultilevel models: What if observations come in bunches?\nBayes: What if we could say how likely each answer is?\nMachine learning: Will it work on people it has never met?"
   },
   {
     "objectID": "hw-04-5.html",
@@ -676,14 +676,14 @@
     "href": "basics-guide.html",
     "title": "GLM basics on one page",
     "section": "",
-    "text": "The question\nWhere to look\nLecture\n\n\n\n\nWhat does the model say?\nEstimate\nOne model, many tests\n\n\nWhere do the numbers come from?\nleast squares, residuals\nFinding the best line\n\n\nHow far off are we?\nsigma, \\(R^2\\)\nHow good is the model?\n\n\nHow sure are we?\nstandard error, confidence interval, t, p, F\nHow good is the model?\n\n\nWhat if there’s more than one predictor?\nmore rows, “holding the others constant”\nMore than one predictor"
+    "text": "The question\nWhere to look\nLecture\n\n\n\n\nWhat are models?\n\\(Y = b_0 + b_1X + e\\)\nWhat are models?\n\n\nHow do I interpret the model?\nEstimate\nOne model, many tests\n\n\nWhere do the numbers come from?\nleast squares, residuals\nFinding the best line\n\n\nHow far off are we?\nsigma, \\(R^2\\)\nHow good is the model?\n\n\nHow sure are we?\nstandard error, confidence interval, t, p, F\nHow good is the model?\n\n\nWhat if there’s more than one predictor?\nmore rows, “holding the others constant”\nMore than one predictor"
   },
   {
     "objectID": "basics-guide.html#the-questions",
     "href": "basics-guide.html#the-questions",
     "title": "GLM basics on one page",
     "section": "",
-    "text": "The question\nWhere to look\nLecture\n\n\n\n\nWhat does the model say?\nEstimate\nOne model, many tests\n\n\nWhere do the numbers come from?\nleast squares, residuals\nFinding the best line\n\n\nHow far off are we?\nsigma, \\(R^2\\)\nHow good is the model?\n\n\nHow sure are we?\nstandard error, confidence interval, t, p, F\nHow good is the model?\n\n\nWhat if there’s more than one predictor?\nmore rows, “holding the others constant”\nMore than one predictor"
+    "text": "The question\nWhere to look\nLecture\n\n\n\n\nWhat are models?\n\\(Y = b_0 + b_1X + e\\)\nWhat are models?\n\n\nHow do I interpret the model?\nEstimate\nOne model, many tests\n\n\nWhere do the numbers come from?\nleast squares, residuals\nFinding the best line\n\n\nHow far off are we?\nsigma, \\(R^2\\)\nHow good is the model?\n\n\nHow sure are we?\nstandard error, confidence interval, t, p, F\nHow good is the model?\n\n\nWhat if there’s more than one predictor?\nmore rows, “holding the others constant”\nMore than one predictor"
   },
   {
     "objectID": "basics-guide.html#the-two-sentences",
@@ -2279,7 +2279,7 @@
     "href": "2-Basics.html#today",
     "title": "One model, many tests",
     "section": "Today",
-    "text": "Today\nThe question: what does the model say?\n\nA model is a recipe for making data\nGroups are Xs too\nTurning numbers into sentences\n\nBy the end you can look at \\(b_0\\) and \\(b_1\\) from any one-predictor model and say what each one means, in words your roommate would understand."
+    "text": "Today\n\nA model is a recipe for making data\nGroups are Xs too\nTurning numbers into sentences\n\nBy the end you can look at \\(b_0\\) and \\(b_1\\) from any one-predictor model and say what each one means, in words your roommate would understand."
   },
   {
     "objectID": "2-Basics.html#part-1-a-model-is-a-recipe",
@@ -2496,7 +2496,7 @@
     "href": "2-Basics.html#the-whole-printout-and-when-youll-understand-it",
     "title": "One model, many tests",
     "section": "The whole printout, and when you’ll understand it",
-    "text": "The whole printout, and when you’ll understand it\n\n\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  14.1385     5.7599   2.455   0.0159 *  \nsleep         5.8314     0.7996   7.293  7.9e-11 ***\n\nResidual standard error: 10.21 on 98 degrees of freedom\nMultiple R-squared:  0.3518,    Adjusted R-squared:  0.3452 \nF-statistic: 53.19 on 1 and 98 DF,  p-value: 7.905e-11\n\n\n\n\n\n\nOn the printout\nQuestion\n\n\n\n\nEstimate\ntoday\n\n\nhow lm found it\n2\n\n\nResidual standard error\n3\n\n\nR-squared\n3\n\n\nStd. Error, t value, p\n3\n\n\nF-statistic\n3\n\n\nmore rows under sleep\n4\n\n\n\n\nUntil question 3, two things you know from intro stats will do: \\(R^2\\) is the share of the differences in Y that go with X (eta squared), and p is the same p as in the t-test."
+    "text": "The whole printout, and when you’ll understand it\n\n\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  14.1385     5.7599   2.455   0.0159 *  \nsleep         5.8314     0.7996   7.293  7.9e-11 ***\n\nResidual standard error: 10.21 on 98 degrees of freedom\nMultiple R-squared:  0.3518,    Adjusted R-squared:  0.3452 \nF-statistic: 53.19 on 1 and 98 DF,  p-value: 7.905e-11\n\n\n\n\n\n\nOn the printout\nQuestion\n\n\n\n\nEstimate\ntoday\n\n\nhow lm found it\n2\n\n\nResidual standard error\n3\n\n\nR-squared\n3\n\n\nStd. Error, t value, p\n3\n\n\nF-statistic\n3\n\n\nmore rows under sleep\n4\n\n\n\n\nUntil question 4, two things you know from intro stats will do: \\(R^2\\) is the share of the differences in Y that go with X (eta squared), and p is the same p as in the t-test."
   },
   {
     "objectID": "2-Basics.html#asking-an-lm-object-directly",
@@ -2545,14 +2545,14 @@
     "href": "3-Basics.html#where-we-are",
     "title": "Finding the best line",
     "section": "Where we are",
-    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat does the model say?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n2. Today\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n3\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n4\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nWarm-up. \\(\\widehat{\\text{mood}} = 20 + 5 \\times \\text{sleep}\\). Say what the 20 and the 5 mean. Someone slept 6 hours and has a mood of 45. What is their residual?\n\n20: predicted mood with no sleep. 5: each extra hour goes with 5 more points. Prediction = 50, so the residual is 45 - 50 = -5."
+    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3. Today\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nWarm-up. \\(\\widehat{\\text{mood}} = 20 + 5 \\times \\text{sleep}\\). Say what the 20 and the 5 mean. Someone slept 6 hours and has a mood of 45. What is their residual?\n\n20: predicted mood with no sleep. 5: each extra hour goes with 5 more points. Prediction = 50, so the residual is 45 - 50 = -5."
   },
   {
     "objectID": "3-Basics.html#today",
     "href": "3-Basics.html#today",
     "title": "Finding the best line",
     "section": "Today",
-    "text": "Today\nThe question: how does lm() pick \\(b_0\\) and \\(b_1\\)?\n\nWhat makes a line “best”?\nThe shortcut formula\nA famous example\nWhat’s left over: residuals\n\nBy the end you can explain least squares without a formula, and say what a residual is and isn’t related to."
+    "text": "Today\n\nWhat makes a line “best”?\nThe shortcut formula\nA famous example\nWhat’s left over: residuals\n\nBy the end you can explain least squares without a formula, and say what a residual is and isn’t related to."
   },
   {
     "objectID": "3-Basics.html#what-is-regression-and-why-is-it-useful",
@@ -2832,14 +2832,14 @@
     "href": "4-Basics.html#where-we-are",
     "title": "How good is the model?",
     "section": "Where we are",
-    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat does the model say?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n2 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n3. Today\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n4\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nWarm-up. lm() gives you the best line for your data. Name two reasons you still might not trust it.\n\nThe points could be far from the line (how far off). A new sample could give a different line (how sure). Those are different problems, and they have different numbers."
+    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4. Today\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nWarm-up. lm() gives you the best line for your data. Name two reasons you still might not trust it.\n\nThe points could be far from the line (how far off). A new sample could give a different line (how sure). Those are different problems, and they have different numbers."
   },
   {
     "objectID": "4-Basics.html#today",
     "href": "4-Basics.html#today",
     "title": "How good is the model?",
     "section": "Today",
-    "text": "Today\nThe question: how good is the model? It splits in two, plus a payoff.\n\n\n\n\n\n\n\n\n\nPart\nQuestion\nIt’s about\nLook at\n\n\n\n\n1\nHow far off are we?\npeople around the line\nsigma, \\(R^2\\)\n\n\n2\nHow sure are we?\nthe line itself\nSE, confidence interval, t, F\n\n\n3\nWhat will the next person do?\nboth at once\nprediction band\n\n\n\nBy the end you can read every line of summary(lm()), and say which part of the question each number answers."
+    "text": "Today\nThis splits in two, plus a payoff.\n\n\n\n\n\n\n\n\n\nPart\nQuestion\nIt’s about\nLook at\n\n\n\n\n1\nHow far off are we?\npeople around the line\nsigma, \\(R^2\\)\n\n\n2\nHow sure are we?\nthe line itself\nSE, confidence interval, t, F\n\n\n3\nWhat will the next person do?\nboth at once\nprediction band\n\n\n\nBy the end you can read every line of summary(lm()), and say which part of the question each number answers."
   },
   {
     "objectID": "4-Basics.html#part-1-how-far-off-are-we",
@@ -3140,7 +3140,7 @@
     "href": "4-Basics.html#the-printout-decoded",
     "title": "How good is the model?",
     "section": "The printout, decoded",
-    "text": "The printout, decoded\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 23.94153    2.81088   8.517   &lt;2e-16 ***\nparent       0.64629    0.04114  15.711   &lt;2e-16 ***\n\nResidual standard error: 2.239 on 926 degrees of freedom\nMultiple R-squared:  0.2105,    Adjusted R-squared:  0.2096 \nF-statistic: 246.8 on 1 and 926 DF,  p-value: &lt; 2.2e-16\n\n\n\n\n\nNumber\nPart of the question\n\n\n\n\nEstimate\nWhat does the model say? (question 1)\n\n\nResidual standard error, R-squared\nHow far off are we?\n\n\nStd. Error, t value, p\nHow sure are we about this slope?\n\n\nF-statistic\nIs the whole model better than no model?"
+    "text": "The printout, decoded\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 23.94153    2.81088   8.517   &lt;2e-16 ***\nparent       0.64629    0.04114  15.711   &lt;2e-16 ***\n\nResidual standard error: 2.239 on 926 degrees of freedom\nMultiple R-squared:  0.2105,    Adjusted R-squared:  0.2096 \nF-statistic: 246.8 on 1 and 926 DF,  p-value: &lt; 2.2e-16\n\n\n\n\n\nNumber\nPart of the question\n\n\n\n\nEstimate\nHow do I interpret the model? (question 2)\n\n\nResidual standard error, R-squared\nHow far off are we?\n\n\nStd. Error, t value, p\nHow sure are we about this slope?\n\n\nF-statistic\nIs the whole model better than no model?"
   },
   {
     "objectID": "4-Basics.html#can-you",
@@ -4100,5 +4100,19 @@
     "title": "What are models?",
     "section": "To understand models we will simulate",
     "text": "To understand models we will simulate\n\nBuild it. Pick the truth and make data from it\nFit it. See whether the model finds what we put in\nRepeat it. Do it 1,000 times to see how much the answer bounces around\nBreak it. Violate an assumption and watch what goes wrong\n\nIf you can simulate it, you understand it."
+  },
+  {
+    "objectID": "2-Basics.html#five-questions",
+    "href": "2-Basics.html#five-questions",
+    "title": "One model, many tests",
+    "section": "Five questions",
+    "text": "Five questions\nEverything later in this course (interactions, multilevel models, logistic regression, Bayes) asks these same questions of a bigger model.\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2. Today\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nIf you get lost this month, come back to this table and ask which question we’re on."
+  },
+  {
+    "objectID": "multiple.html#the-basics-on-one-slide",
+    "href": "multiple.html#the-basics-on-one-slide",
+    "title": "More than one predictor",
+    "section": "The basics on one slide",
+    "text": "The basics on one slide\n\n\n\n\n\n\n\n\nThe question\nNumber\nSay it like this\n\n\n\n\nHow do I interpret it?\n\\(b_0\\), \\(b_1\\)\n“One more … goes with … more, holding … constant”\n\n\nWhere do they come from?\nleast squares\n“The line (or plane) with the smallest squared misses”\n\n\nHow far off?\nsigma, \\(R^2\\)\n“Typically off by …”, “explains …% of the variance”\n\n\nHow sure?\nSE, CI, t, p\n“If we did it again, the slope would move by about …”\n\n\nBetter than another model?\nF\n“Adding … improves the model”\n\n\n\nThe full guide"
   }
 ]

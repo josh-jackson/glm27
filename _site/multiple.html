@@ -200,7 +200,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">More than one predictor</h1>
-  <p class="subtitle">GLM basics 4: What does ‘holding constant’ mean?</p>
+  <p class="subtitle">GLM basics 5: What does ‘holding constant’ mean?</p>
 
 <div class="quarto-title-authors">
 </div>
@@ -224,21 +224,26 @@
 <tbody>
 <tr class="odd">
 <td>1 ✓</td>
-<td>What does the model say?</td>
-<td>Turn <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span> into a sentence</td>
+<td>What are models?</td>
+<td>A line, plus everything we left out</td>
 </tr>
 <tr class="even">
 <td>2 ✓</td>
-<td>Where do the numbers come from?</td>
-<td>The best line has the smallest squared misses</td>
+<td>How do I interpret the model?</td>
+<td>Turn <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span> into a sentence</td>
 </tr>
 <tr class="odd">
 <td>3 ✓</td>
+<td>Where do the numbers come from?</td>
+<td>The best line has the smallest squared misses</td>
+</tr>
+<tr class="even">
+<td>4 ✓</td>
 <td>How good is the model?</td>
 <td>How far off are we, and how sure are we?</td>
 </tr>
-<tr class="even">
-<td><strong>4. Today</strong></td>
+<tr class="odd">
+<td><strong>5. Today</strong></td>
 <td><strong>What if there’s more than one predictor?</strong></td>
 <td><strong>“Holding the others constant”</strong></td>
 </tr>
@@ -261,7 +266,7 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td>What does the model say?</td>
+<td>How do I interpret the model?</td>
 <td>each slope is “holding the others constant”</td>
 </tr>
 <tr class="even">
@@ -887,7 +892,7 @@ Multiple R-squared:  0.07949,   Adjusted R-squared:  0.05833
 F-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724</code></pre>
 </div>
 </div>
-<p><strong>What does it say?</strong> All three coefficients, in sentences (kilograms). <strong>How far off?</strong> What would sigma have to be for you to call it good? <strong>How sure?</strong> Which slopes are clearly not zero?</p>
+<p><strong>How do I interpret it?</strong> All three coefficients, in sentences (kilograms). <strong>How far off?</strong> What would sigma have to be for you to call it good? <strong>How sure?</strong> Which slopes are clearly not zero?</p>
 </section>
 <section id="can-you" class="slide level2 smaller">
 <h2>Can you…</h2>
@@ -947,8 +952,8 @@ F-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724</code></pre>
 </tbody>
 </table>
 </section>
-<section id="the-four-basics-on-one-slide" class="slide level2 smaller">
-<h2>The four basics on one slide</h2>
+<section id="the-basics-on-one-slide" class="slide level2 smaller">
+<h2>The basics on one slide</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 30%">
@@ -964,7 +969,7 @@ F-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>What does it say?</td>
+<td>How do I interpret it?</td>
 <td><span class="math inline">\(b_0\)</span>, <span class="math inline">\(b_1\)</span></td>
 <td>“One more … goes with … more, holding … constant”</td>
 </tr>

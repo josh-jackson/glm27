@@ -23,7 +23,8 @@ mood  <- 20 + 5 * sleep + rnorm(100, mean = 0, sd = 10)
 
 | The question | Where to look | Lecture |
 |:---|:---|:---|
-| What does the model say? | `Estimate` | [One model, many tests](2-Basics.qmd) |
+| What are models? | $Y = b_0 + b_1X + e$ | [What are models?](1-intro.qmd) |
+| How do I interpret the model? | `Estimate` | [One model, many tests](2-Basics.qmd) |
 | Where do the numbers come from? | least squares, residuals | [Finding the best line](3-Basics.qmd) |
 | How far off are we? | sigma, $R^2$ | [How good is the model?](4-Basics.qmd) |
 | How sure are we? | standard error, confidence interval, *t*, *p*, *F* | [How good is the model?](4-Basics.qmd) |

@@ -1,6 +1,6 @@
 ---
 title: "More than one predictor"
-subtitle: "GLM basics 4: What does 'holding constant' mean?"
+subtitle: "GLM basics 5: What does 'holding constant' mean?"
 format:
   revealjs:
     slide-number: true
@@ -25,10 +25,11 @@ theme_set(theme_bw(base_size = 20))
 
 | | The question | The big idea |
 |---|---|---|
-| 1 ✓ | What does the model say? | Turn $b_0$ and $b_1$ into a sentence |
-| 2 ✓ | Where do the numbers come from? | The best line has the smallest squared misses |
-| 3 ✓ | How good is the model? | How far off are we, and how sure are we? |
-| **4. Today** | **What if there's more than one predictor?** | **"Holding the others constant"** |
+| 1 ✓ | What are models? | A line, plus everything we left out |
+| 2 ✓ | How do I interpret the model? | Turn $b_0$ and $b_1$ into a sentence |
+| 3 ✓ | Where do the numbers come from? | The best line has the smallest squared misses |
+| 4 ✓ | How good is the model? | How far off are we, and how sure are we? |
+| **5. Today** | **What if there's more than one predictor?** | **"Holding the others constant"** |
 
 : {tbl-colwidths="[12,42,46]"}
 
@@ -38,7 +39,7 @@ theme_set(theme_bw(base_size = 20))
 
 | Question | What's new with several predictors |
 |---|---|
-| What does the model say? | each slope is "holding the others constant" |
+| How do I interpret the model? | each slope is "holding the others constant" |
 | Where do the numbers come from? | still least squares, now with a plane instead of a line |
 | How far off are we? | $R^2$ always goes up, so we need an adjusted one |
 | How sure are we? | predictors that overlap make us less sure |
@@ -399,7 +400,7 @@ nhanes <- read.csv("nhanes_small.csv")
 summary(lm(Weight ~ Age + Poverty, data = nhanes))
 ```
 
-**What does it say?** All three coefficients, in sentences (kilograms). **How far off?** What would sigma have to be for you to call it good? **How sure?** Which slopes are clearly not zero?
+**How do I interpret it?** All three coefficients, in sentences (kilograms). **How far off?** What would sigma have to be for you to call it good? **How sure?** Which slopes are clearly not zero?
 
 ## Can you... {.smaller}
 
@@ -429,11 +430,11 @@ summary(lm(Weight ~ Age + Poverty, data = nhanes))
 | VIF | how much that overlap inflates a slope's variance |
 | Hierarchical regression | adding predictors in steps, and testing what each step adds |
 
-## The four basics on one slide {.smaller}
+## The basics on one slide {.smaller}
 
 | The question | Number | Say it like this |
 |---|---|---|
-| What does it say? | $b_0$, $b_1$ | "One more ... goes with ... more, holding ... constant" |
+| How do I interpret it? | $b_0$, $b_1$ | "One more ... goes with ... more, holding ... constant" |
 | Where do they come from? | least squares | "The line (or plane) with the smallest squared misses" |
 | How far off? | sigma, $R^2$ | "Typically off by ...", "explains ...% of the variance" |
 | How sure? | SE, CI, *t*, *p* | "If we did it again, the slope would move by about ..." |

@@ -11,7 +11,7 @@ The most important unit. Everything later asks these same questions of a bigger 
 
 1.  [What are models?](1-intro.qmd): What is a model, and how will we learn about them?
 
-2.  [One model, many tests](2-Basics.qmd): What does the model say?
+2.  [One model, many tests](2-Basics.qmd): How do I interpret the model?
 
 3.  [Finding the best line](3-Basics.qmd): Where do the numbers come from?
 

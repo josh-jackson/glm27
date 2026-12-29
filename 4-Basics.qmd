@@ -1,6 +1,6 @@
 ---
 title: "How good is the model?"
-subtitle: "GLM basics 3: How far off are we, and how sure are we?"
+subtitle: "GLM basics 4: How far off are we, and how sure are we?"
 format:
   revealjs:
     slide-number: true
@@ -27,10 +27,11 @@ fit.1 <- lm(child ~ parent, data = galton.data)
 
 | | The question | The big idea |
 |---|---|---|
-| 1 ✓ | What does the model say? | Turn $b_0$ and $b_1$ into a sentence |
-| 2 ✓ | Where do the numbers come from? | The best line has the smallest squared misses |
-| **3. Today** | **How good is the model?** | **How far off are we, and how sure are we?** |
-| 4 | What if there's more than one predictor? | "Holding the others constant" |
+| 1 ✓ | What are models? | A line, plus everything we left out |
+| 2 ✓ | How do I interpret the model? | Turn $b_0$ and $b_1$ into a sentence |
+| 3 ✓ | Where do the numbers come from? | The best line has the smallest squared misses |
+| **4. Today** | **How good is the model?** | **How far off are we, and how sure are we?** |
+| 5 | What if there's more than one predictor? | "Holding the others constant" |
 
 : {tbl-colwidths="[12,42,46]"}
 
@@ -42,7 +43,7 @@ The points could be far from the line (**how far off**). A new sample could give
 
 ## Today {.smaller}
 
-**The question: how good is the model?** It splits in two, plus a payoff.
+This splits in two, plus a payoff.
 
 | Part | Question | It's about | Look at |
 |---|---|---|---|
@@ -639,7 +640,7 @@ cat(o[!grepl("^---|^Signif", o)], sep = "\n")
 
 | Number | Part of the question |
 |---|---|
-| `Estimate` | What does the model say? (question 1) |
+| `Estimate` | How do I interpret the model? (question 2) |
 | `Residual standard error`, `R-squared` | How far off are we? |
 | `Std. Error`, `t value`, *p* | How sure are we about this slope? |
 | `F-statistic` | Is the whole model better than no model? |

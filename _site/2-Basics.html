@@ -200,14 +200,14 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">One model, many tests</h1>
-  <p class="subtitle">GLM basics 1: What does the model say?</p>
+  <p class="subtitle">GLM basics 2: How do I interpret the model?</p>
 
 <div class="quarto-title-authors">
 </div>
 
 </section>
-<section id="four-questions" class="slide level2 smaller">
-<h2>Four questions</h2>
+<section id="five-questions" class="slide level2 smaller">
+<h2>Five questions</h2>
 <p>Everything later in this course (interactions, multilevel models, logistic regression, Bayes) asks these same questions of a bigger model.</p>
 <table class="caption-top">
 <colgroup>
@@ -224,22 +224,27 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>1. Today</strong></td>
-<td><strong>What does the model say?</strong></td>
-<td><strong>Turn <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span> into a sentence</strong></td>
+<td>1 ✓</td>
+<td>What are models?</td>
+<td>A line, plus everything we left out</td>
 </tr>
 <tr class="even">
-<td>2</td>
-<td>Where do the numbers come from?</td>
-<td>The best line has the smallest squared misses</td>
+<td><strong>2. Today</strong></td>
+<td><strong>How do I interpret the model?</strong></td>
+<td><strong>Turn <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span> into a sentence</strong></td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td>How good is the model?</td>
-<td>How far off are we, and how sure are we?</td>
+<td>Where do the numbers come from?</td>
+<td>The best line has the smallest squared misses</td>
 </tr>
 <tr class="even">
 <td>4</td>
+<td>How good is the model?</td>
+<td>How far off are we, and how sure are we?</td>
+</tr>
+<tr class="odd">
+<td>5</td>
 <td>What if there’s more than one predictor?</td>
 <td>“Holding the others constant”</td>
 </tr>
@@ -249,7 +254,6 @@
 </section>
 <section id="today" class="slide level2 scrollable">
 <h2>Today</h2>
-<p><strong>The question: what does the model say?</strong></p>
 <ol type="1">
 <li>A model is a recipe for making data</li>
 <li>Groups are Xs too</li>
@@ -970,7 +974,7 @@ F-statistic: 53.19 on 1 and 98 DF,  p-value: 7.905e-11</code></pre>
 </tbody>
 </table>
 </div></div>
-<p>Until question 3, two things you know from intro stats will do: <span class="math inline">\(R^2\)</span> is the share of the differences in Y that go with X (eta squared), and <em>p</em> is the same <em>p</em> as in the <em>t</em>-test.</p>
+<p>Until question 4, two things you know from intro stats will do: <span class="math inline">\(R^2\)</span> is the share of the differences in Y that go with X (eta squared), and <em>p</em> is the same <em>p</em> as in the <em>t</em>-test.</p>
 </section>
 <section id="asking-an-lm-object-directly" class="slide level2 smaller">
 <h2>Asking an <code>lm</code> object directly</h2>

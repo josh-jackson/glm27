@@ -1,6 +1,6 @@
 ---
 title: "One model, many tests"
-subtitle: "GLM basics 1: What does the model say?"
+subtitle: "GLM basics 2: How do I interpret the model?"
 format:
   revealjs:
     slide-number: true
@@ -14,7 +14,7 @@ execute:
 editor: source
 ---
 
-## Four questions {.smaller}
+## Five questions {.smaller}
 
 ```{r}
 #| include: false
@@ -27,18 +27,17 @@ Everything later in this course (interactions, multilevel models, logistic regre
 
 | | The question | The big idea |
 |---|---|---|
-| **1. Today** | **What does the model say?** | **Turn $b_0$ and $b_1$ into a sentence** |
-| 2 | Where do the numbers come from? | The best line has the smallest squared misses |
-| 3 | How good is the model? | How far off are we, and how sure are we? |
-| 4 | What if there's more than one predictor? | "Holding the others constant" |
+| 1 ✓ | What are models? | A line, plus everything we left out |
+| **2. Today** | **How do I interpret the model?** | **Turn $b_0$ and $b_1$ into a sentence** |
+| 3 | Where do the numbers come from? | The best line has the smallest squared misses |
+| 4 | How good is the model? | How far off are we, and how sure are we? |
+| 5 | What if there's more than one predictor? | "Holding the others constant" |
 
 : {tbl-colwidths="[12,42,46]"}
 
 If you get lost this month, come back to this table and ask which question we're on.
 
 ## Today
-
-**The question: what does the model say?**
 
 1.  A model is a recipe for making data
 2.  Groups are Xs too
@@ -459,7 +458,7 @@ cat(o[9:length(o)][!grepl("^---|^Signif", o[9:length(o)])], sep = "\n")
 :::
 ::::
 
-Until question 3, two things you know from intro stats will do: $R^2$ is the share of the differences in Y that go with X (eta squared), and *p* is the same *p* as in the *t*-test.
+Until question 4, two things you know from intro stats will do: $R^2$ is the share of the differences in Y that go with X (eta squared), and *p* is the same *p* as in the *t*-test.
 
 ## Asking an `lm` object directly {.smaller}
 

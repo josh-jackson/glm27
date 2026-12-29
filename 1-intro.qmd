@@ -1,6 +1,6 @@
 ---
 title: "What are models?"
-subtitle: "GLM basics 0: How will we learn about them?"
+subtitle: "GLM basics 1: How will we learn about them?"
 format:
   revealjs:
     slide-number: true

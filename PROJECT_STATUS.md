@@ -6,7 +6,7 @@ Read this first; update it after each completed task. Planning notes are in the 
 
 ## Where things stand
 - Every lecture deck rewritten around simulations (Dec 28): build a world, fit it, repeat it, break it. Real-data examples kept.
-- Reorganized (Dec 28): the lectures page is grouped into units, and every deck opens with one question and ends with a summary. GLM basics is four scaffolded decks (`2-Basics`, `3-Basics`, `4-Basics`, `multiple`) plus a guide page (`basics-guide.qmd`). Order after basics: interactions (now with polynomials and three-way), review, p-values, `power.qmd` (false positives, power, replication), resampling, logistic, SEM, multilevel, Bayes, machine learning. The Bayes deck no longer repeats itself. Multilevel output has "how to read" slides.
+- Reorganized (Dec 28): the lectures page is grouped into units, and every deck opens with one question and ends with a summary. GLM basics is five decks, one question each (`1-intro`, `2-Basics`, `3-Basics`, `4-Basics`, `multiple`) plus a guide page (`basics-guide.qmd`). Order after basics: interactions (now with polynomials and three-way), review, p-values, `power.qmd` (false positives, power, replication), resampling, logistic, SEM, multilevel, Bayes, machine learning. The Bayes deck no longer repeats itself. Multilevel output has "how to read" slides.
 - `pvalues.qmd` and `8-sem.qmd` were rebuilt from the old PDFs.
 - Homework: checked against the new decks (Dec 28); four fixes. The assigned models run on the data files.
 - Homework 6 to 9 renumbered to match: 6 logistic, 7 SEM, 8 MLM, 9 Bayes and ML (file names unchanged).
@@ -18,7 +18,7 @@ Read this first; update it after each completed task. Planning notes are in the 
 3. Homework: rename files to match their numbers, add 2027 due dates.
 
 ## Session log
-- 2026-12-29: started the slide-by-slide review. `1-intro`: subtitle added so it matches the other basics decks (GLM basics 0), repeated question removed from "Today", simulation slide retitled, "Where we're going" slide removed.
+- 2026-12-29: started the slide-by-slide review. `1-intro`: subtitle added so it matches the other basics decks (GLM basics 1), repeated question removed from "Today", simulation slide retitled, "Where we're going" slide removed. Basics renumbered as five questions in all five decks and the guide; deck 2 now asks "How do I interpret the model?"; repeated question removed from the "Today" slides.
 - 2026-12-28: 7 classes of basics, no check-in/guest/catch-up/wrap-up days, 3 days each for Bayes and ML. Compared every deck with its 2026 original and put back what the rewrites had dropped (mostly in the four basics decks). Published Dec 28.
 - 2026-12-28: schedule rebuilt on past pace (6 classes of basics, 4 of interactions with review); diagnostics and causal models taken out of the course. Published Dec 28.
 - 2026-12-28: lectures reorganized; GLM basics rebuilt with scaffolding; syllabus, homework page and quiz order updated. Published with the PI's OK.
