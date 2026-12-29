@@ -2545,7 +2545,7 @@
     "href": "3-Basics.html#where-we-are",
     "title": "Where do the numbers come from?",
     "section": "Where we are",
-    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a line\n\n\n3. Today\nWhere do the numbers come from?\nThe best line has the smallest squared error\n\n\n4\nHow good is the model?\nHow far off are our predictions?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nWarm-up. \\(\\widehat{\\text{mood}} = 20 + 5 \\times \\text{sleep}\\). Say what the 20 and the 5 mean. Someone slept 6 hours and has a mood of 45. What is their residual?\n\n20: predicted mood with no sleep. 5: each extra hour goes with 5 more points. Prediction = 50, so the residual is 45 - 50 = -5."
+    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a line\n\n\n3. Today\nWhere do the numbers come from?\nThe best line has the smallest squared error\n\n\n4\nHow good is the model?\nHow far off are our predictions?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”"
   },
   {
     "objectID": "3-Basics.html#today",
@@ -2601,28 +2601,28 @@
     "href": "3-Basics.html#score-a-line",
     "title": "Where do the numbers come from?",
     "section": "Score a line",
-    "text": "Score a line\nA good line leaves small residuals. Square them, add them up.\n\n\nShow the code\nssr &lt;- function(b0, b1) sum((d$mood - (b0 + b1 * d$extra))^2)\n\nc(my_guess  = ssr(b0 = 60, b1 = -3),\n  the_truth = ssr(b0 = 55, b1 = 5)) %&gt;% round()\n\n\n my_guess the_truth \n     2974       618 \n\n\n\nShow the code\ndraw &lt;- function(b0, b1) base + geom_abline(intercept = b0, slope = b1, colour = \"blue\", linewidth = 1) +\n  geom_segment(aes(xend = extra, yend = b0 + b1 * extra), colour = \"red\") + ggtitle(paste(\"Sum of squares =\", round(ssr(b0, b1))))\ndraw(60, -3); draw(55, 5)"
+    "text": "Score a line\nA good line leaves small residuals. Square them, add them up.\n\n\nShow the code\nssr &lt;- function(b0, b1) sum((d$mood - (b0 + b1 * d$sleep))^2)\n\nc(my_guess  = ssr(b0 = 81, b1 = -3),\n  the_truth = ssr(b0 = 20, b1 = 5)) %&gt;% round()\n\n\n my_guess the_truth \n     2974       618 \n\n\n\nShow the code\nbase &lt;- ggplot(d, aes(sleep, mood)) + geom_point(size = 3)\ndraw &lt;- function(b0, b1) base + geom_abline(intercept = b0, slope = b1, colour = \"blue\", linewidth = 1) +\n  geom_segment(aes(xend = sleep, yend = b0 + b1 * sleep), colour = \"red\") + ggtitle(paste(\"Sum of squares =\", round(ssr(b0, b1))))\ndraw(81, -3); draw(20, 5)"
   },
   {
     "objectID": "3-Basics.html#one-residual-at-a-time",
     "href": "3-Basics.html#one-residual-at-a-time",
     "title": "Where do the numbers come from?",
     "section": "One residual at a time",
-    "text": "One residual at a time\nFilled circles are people. Open circles are our guesses for them: always on the line, at that person’s X. The red lines are the residuals.\n\n\nShow the code\naugment(lm(mood ~ extra, d)) %&gt;% ggplot(aes(extra, mood)) + geom_smooth(method = lm, se = FALSE) +\n  geom_segment(aes(xend = extra, yend = .fitted), colour = \"red\") + geom_point(size = 3) +\n  geom_point(aes(y = .fitted), shape = 1, size = 4)\n\n\n\n\n\n\n\n\n\nFind the person our model does worst with. What is their residual, roughly?"
+    "text": "One residual at a time\nTen people from the sleep world. Filled circles are people. Open circles are our guesses for them: always on the line, at that person’s X. The red lines are the residuals.\n\n\nShow the code\nset.seed(11)\nsleep &lt;- round(rnorm(10, 7, 1.2), 1)\nmood  &lt;- 20 + 5 * sleep + rnorm(10, 0, 10)   # truth: b0 = 20, b1 = 5\nd     &lt;- tibble(sleep, mood)\n\naugment(lm(mood ~ sleep, d)) %&gt;% ggplot(aes(sleep, mood)) + geom_smooth(method = lm, se = FALSE) +\n  geom_segment(aes(xend = sleep, yend = .fitted), colour = \"red\") + geom_point(size = 3) +\n  geom_point(aes(y = .fitted), shape = 1, size = 4)\n\n\n\n\n\n\n\n\n\nFind the person our model does worst with. What is their residual, roughly?"
   },
   {
     "objectID": "3-Basics.html#why-square-them",
     "href": "3-Basics.html#why-square-them",
     "title": "Where do the numbers come from?",
     "section": "Why square them?",
-    "text": "Why square them?\nCouldn’t we just add up the residuals?\n\n\nShow the code\nflat &lt;- lm(mood ~ 1, d); best_line &lt;- lm(mood ~ extra, d)\nround(c(flat = sum(resid(flat)), best = sum(resid(best_line))), 10)\n\n\nflat best \n   0    0 \n\n\n\nPeople above the line cancel out people below it. A flat line and the best line both add up to 0, so the plain sum can’t tell them apart.\nSquaring makes every miss count, and big misses count a lot"
+    "text": "Why square them?\nCouldn’t we just add up the residuals?\n\n\nShow the code\nflat &lt;- lm(mood ~ 1, d); best_line &lt;- lm(mood ~ sleep, d)\nround(c(flat = sum(resid(flat)), best = sum(resid(best_line))), 10)\n\n\nflat best \n   0    0 \n\n\n\nPeople above the line cancel out people below it. A flat line and the best line both add up to 0, so the plain sum can’t tell them apart.\nSquaring makes every miss count, and big misses count a lot"
   },
   {
     "objectID": "3-Basics.html#try-every-line",
     "href": "3-Basics.html#try-every-line",
     "title": "Where do the numbers come from?",
     "section": "Try every line",
-    "text": "Try every line\nYou could try many different coefficients until you find the smallest sum of squared residuals. So let’s do it.\n\n\nShow the code\nguesses &lt;- expand_grid(b0 = seq(35, 75, .5), b1 = seq(-10, 20, .5)) %&gt;%\n  mutate(ss = map2_dbl(b0, b1, ssr))\nguesses %&gt;% slice_min(ss)\n\n\n# A tibble: 1 × 3\n     b0    b1    ss\n  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1  50.5   6.5  370.\n\n\n\n\nShow the code\ncoef(lm(mood ~ extra, data = d))\n\n\n(Intercept)       extra \n  50.719114    6.465882 \n\n\nThat is ordinary least squares (OLS): \\(\\min\\sum(Y_{i}-\\widehat{Y}_i)^{2}\\)"
+    "text": "Try every line\nYou could try many different coefficients until you find the smallest sum of squared residuals. So let’s do it.\n\n\nShow the code\nguesses &lt;- expand_grid(b0 = seq(-40, 60, .5), b1 = seq(-1, 13, .02)) %&gt;%\n  mutate(ss = map2_dbl(b0, b1, ssr))\nguesses %&gt;% slice_min(ss)\n\n\n# A tibble: 1 × 3\n     b0    b1    ss\n  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1   5.5  6.46  370.\n\n\n\n\nShow the code\ncoef(lm(mood ~ sleep, data = d))\n\n\n(Intercept)       sleep \n   5.457941    6.465882 \n\n\nThat is ordinary least squares (OLS): \\(\\min\\sum(Y_{i}-\\widehat{Y}_i)^{2}\\)"
   },
   {
     "objectID": "3-Basics.html#the-same-thing-in-symbols",
@@ -2636,21 +2636,21 @@
     "href": "3-Basics.html#the-valley",
     "title": "Where do the numbers come from?",
     "section": "The valley",
-    "text": "The valley\n\n\nShow the code\nbest &lt;- slice_min(guesses, ss)\nggplot(guesses, aes(b0, b1, z = ss)) + geom_contour_filled(bins = 14, show.legend = FALSE) +\n  geom_point(data = best, colour = \"white\", size = 4) +\n  annotate(\"point\", x = 55, y = 5, colour = \"red\", size = 4) +\n  labs(x = \"Intercept\", y = \"Slope\")\n\n\n\n\n\n\n\n\n\nEvery spot on this map is a line. White = the bottom of the valley (OLS). Red = the truth. Why aren’t they the same?"
+    "text": "The valley\n\n\nShow the code\nbest &lt;- slice_min(guesses, ss)\nggplot(guesses, aes(b0, b1, z = ss)) + \n  geom_contour_filled(breaks = best$ss + c(-1, 25, 100, 250, 500, 1000, 2000, 4000, 8000, 16000, Inf), show.legend = FALSE) +\n  geom_point(data = best, colour = \"white\", size = 4) +\n  annotate(\"point\", x = 20, y = 5, colour = \"red\", size = 4) +\n  labs(x = \"Intercept\", y = \"Slope\")\n\n\n\n\n\n\n\n\n\nEvery spot on this map is a line. White = the bottom of the valley (OLS). Red = the truth. Why aren’t they the same?"
   },
   {
     "objectID": "3-Basics.html#why-cant-the-truth-win",
     "href": "3-Basics.html#why-cant-the-truth-win",
     "title": "Where do the numbers come from?",
     "section": "Why can’t the truth win?",
-    "text": "Why can’t the truth win?\n\nlm() finds the best line for these ten people\nThe true line has a bigger sum of squares in this sample than the OLS line does. It always will (or tie).\nWith more people, the two get closer\n\n\n\nShow the code\nset.seed(1)\nfar_off &lt;- function(n) { extra &lt;- rnorm(n, 0, 1.2)\n  mood &lt;- 55 + 5 * extra + rnorm(n, 0, 10)\n  abs(coef(lm(mood ~ extra))[2] - 5) }\nsapply(c(10, 100, 1000, 10000), \\(n) mean(replicate(200, far_off(n)))) %&gt;%\n  round(2)\n\n\n[1] 2.64 0.68 0.20 0.06\n\n\nAverage miss (in mood points per hour) with 10, 100, 1,000, and 10,000 people"
+    "text": "Why can’t the truth win?\n\nlm() finds the best line for these ten people\nThe true line has a bigger sum of squares in this sample than the OLS line does. It always will (or tie).\nWith more people, the two get closer\n\n\n\nShow the code\nset.seed(1)\nfar_off &lt;- function(n) { sleep &lt;- rnorm(n, 7, 1.2)\n  mood &lt;- 20 + 5 * sleep + rnorm(n, 0, 10)\n  abs(coef(lm(mood ~ sleep))[2] - 5) }\nsapply(c(10, 100, 1000, 10000), \\(n) mean(replicate(200, far_off(n)))) %&gt;%\n  round(2)\n\n\n[1] 2.64 0.68 0.20 0.06\n\n\nAverage miss (in mood points per hour) with 10, 100, 1,000, and 10,000 people"
   },
   {
     "objectID": "3-Basics.html#check-yourself",
     "href": "3-Basics.html#check-yourself",
     "title": "Where do the numbers come from?",
     "section": "Check yourself",
-    "text": "Check yourself\n\nIn one sentence with no symbols, what does least squares do?\nI found a line with a smaller sum of squared residuals than lm() did, for the same data and model. What do you say?\n\n\nAnswers. (1) It picks the line whose squared misses add up to the smallest total. (2) Check your math. lm() is already at the bottom of the valley."
+    "text": "Check yourself\n\nIn one sentence with no symbols, what does least squares do?\nI found a line with a smaller sum of squared residuals than lm() did, for the same data and model. What do you say?\n\n\nAnswers. (1) It picks the line whose squared errors add up to the smallest total. (2) Check your math. lm() is already at the bottom of the valley."
   },
   {
     "objectID": "3-Basics.html#part-2-the-shortcut",
@@ -2664,14 +2664,14 @@
     "href": "3-Basics.html#the-shortcut-formula",
     "title": "Where do the numbers come from?",
     "section": "The shortcut formula",
-    "text": "The shortcut formula\nNobody tries every line. There are simple calculations that land at the bottom of the valley every time.\n\\[\\large b_{1} = \\frac{cov_{XY}}{s_{x}^{2}} = r_{xy} \\frac{s_{y}}{s_{x}} \\qquad\\qquad b_0 = \\bar{Y} - b_1\\bar{X}\\]\n\n\nShow the code\n(b1 &lt;- cor(d$extra, d$mood) * sd(d$mood) / sd(d$extra))\n\n\n[1] 6.465882\n\n\nShow the code\n(b0 &lt;- mean(d$mood) - b1 * mean(d$extra))\n\n\n[1] 50.71911\n\n\nIn words: the slope is the correlation, put into the units of Y per X. And the line always passes through both means, ( \\(\\bar{X}\\), \\(\\bar{Y}\\) )."
+    "text": "The shortcut formula\nNobody tries every line. There are simple calculations that land at the bottom of the valley every time.\n\\[\\large b_{1} = \\frac{cov_{XY}}{s_{x}^{2}} = r_{xy} \\frac{s_{y}}{s_{x}} \\qquad\\qquad b_0 = \\bar{Y} - b_1\\bar{X}\\]\n\n\nShow the code\nb1 &lt;- cor(d$sleep, d$mood) * sd(d$mood) / sd(d$sleep)\nb0 &lt;- mean(d$mood) - b1 * mean(d$sleep)\nc(b0 = b0, b1 = b1)\n\n\n      b0       b1 \n5.457941 6.465882"
   },
   {
     "objectID": "3-Basics.html#slope-and-correlation",
     "href": "3-Basics.html#slope-and-correlation",
     "title": "Where do the numbers come from?",
     "section": "Slope and correlation",
-    "text": "Slope and correlation\n\\[r_{xy} = \\frac{cov_{XY}}{s_xs_y} \\qquad\\qquad b_{1} = r_{xy} \\frac{s_{y}}{s_{x}} \\qquad\\qquad r_{xy} = b_1\\frac{s_x}{s_y}\\]\nYou can always get from one to the other if you know the SDs.\n\n\nShow the code\nc(cov_way = cov(d$extra, d$mood) / var(d$extra), cor_way = b1,\n  r = cor(d$extra, d$mood), r_from_b = b1 * sd(d$extra) / sd(d$mood)) %&gt;% round(3)\n\n\n cov_way  cor_way        r r_from_b \n   6.466    6.466    0.774    0.774 \n\n\nIf the slope is 0, what is the correlation? If the correlation is .5, what is the slope?"
+    "text": "Slope and correlation\n\\[r_{xy} = \\frac{cov_{XY}}{s_xs_y} \\qquad\\qquad b_{1} = r_{xy} \\frac{s_{y}}{s_{x}} \\qquad\\qquad r_{xy} = b_1\\frac{s_x}{s_y}\\]\nYou can always get from one to the other if you know the SDs.\n\n\nShow the code\nc(cov_way = cov(d$sleep, d$mood) / var(d$sleep), cor_way = b1,\n  r = cor(d$sleep, d$mood), r_from_b = b1 * sd(d$sleep) / sd(d$mood)) %&gt;% round(3)\n\n\n cov_way  cor_way        r r_from_b \n   6.466    6.466    0.774    0.774 \n\n\nIf the slope is 0, what is the correlation? If the correlation is .5, what is the slope?"
   },
   {
     "objectID": "3-Basics.html#where-does-the-intercept-come-from",
@@ -2692,7 +2692,7 @@
     "href": "3-Basics.html#standardized-regression",
     "title": "Where do the numbers come from?",
     "section": "Standardized regression",
-    "text": "Standardized regression\nSo we could get rid of units altogether: turn Y and X into z-scores, so both have an SD of 1\n\\[b_{1} = r_{xy} \\frac{s_{y}}{s_{x}} \\quad\\rightarrow\\quad b_{1}^* = r_{xy}\\]\n\n\nShow the code\nz &lt;- d %&gt;% mutate(across(everything(), \\(v) as.numeric(scale(v))))\nround(coef(lm(mood ~ extra, data = z)), 3)\n\n\n(Intercept)       extra \n      0.000       0.774 \n\n\nShow the code\ncor(d$extra, d$mood)\n\n\n[1] 0.773589\n\n\n\nThe slope interpretation still works. “One unit” is now one SD: a one SD increase in X goes with a \\(b_{1}^*\\) SD change in Y\nEqual to the correlation coefficient when we have only one predictor in our model\nWhere did the intercept go? (What does zero mean now?)"
+    "text": "Standardized regression\nSo we could get rid of units altogether: turn Y and X into z-scores, so both have an SD of 1\n\\[b_{1} = r_{xy} \\frac{s_{y}}{s_{x}} \\quad\\rightarrow\\quad b_{1}^* = r_{xy}\\]\n\n\nShow the code\nz &lt;- d %&gt;% mutate(across(everything(), \\(v) as.numeric(scale(v))))\nround(coef(lm(mood ~ sleep, data = z)), 3)\n\n\n(Intercept)       sleep \n      0.000       0.774 \n\n\nShow the code\ncor(d$sleep, d$mood)\n\n\n[1] 0.773589\n\n\n\nThe slope interpretation still works. “One unit” is now one SD: a one SD increase in X goes with a \\(b_{1}^*\\) SD change in Y\nEqual to the correlation coefficient when we have only one predictor in our model\nWhere did the intercept go? (What does zero mean now?)"
   },
   {
     "objectID": "3-Basics.html#the-standardized-equation",
@@ -2811,7 +2811,7 @@
     "href": "3-Basics.html#summary",
     "title": "Where do the numbers come from?",
     "section": "Summary",
-    "text": "Summary\n\nOLS picks the line with the smallest sum of squared residuals\nThe slope is the correlation in the units of Y per X, and the line goes through both means\nRegression to the mean needs nothing but noise\nResiduals are what’s left over: unrelated to X and \\(\\hat{Y}\\), by design\n\nNext time: the best line can still be a bad line. How good is it?"
+    "text": "Summary\n\nOLS picks the line with the smallest sum of squared residuals\nThe slope is the correlation in the units of Y per X, and the line goes through both means\nRegression to the mean: tall parents have tall children, but not as tall\nResiduals are what’s left over: unrelated to X and \\(\\hat{Y}\\), by design\n\nNext time: the best line can still be a bad line. How good is it?"
   },
   {
     "objectID": "3-Basics.html#words-from-today",
@@ -2825,7 +2825,7 @@
     "href": "3-Basics.html#your-turn",
     "title": "Where do the numbers come from?",
     "section": "Your turn",
-    "text": "Your turn\n\nAdd one wild person to the ten ( extra = 3, mood = 0 ). Refit. How much did the line move?\nWrite ssr() with absolute residuals instead of squared ones. Which version does the wild person move more? Why?"
+    "text": "Your turn\n\nAdd one wild person to the ten ( sleep = 10, mood = 0 ). Refit. How much did the line move?\nWrite ssr() with absolute residuals instead of squared ones. Which version does the wild person move more? Why?"
   },
   {
     "objectID": "4-Basics.html#where-we-are",

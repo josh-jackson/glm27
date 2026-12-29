@@ -33,12 +33,6 @@ theme_set(theme_bw(base_size = 20))
 
 : {tbl-colwidths="[12,42,46]"}
 
-**Warm-up.** $\widehat{\text{mood}} = 20 + 5 \times \text{sleep}$. Say what the 20 and the 5 mean. Someone slept 6 hours and has a mood of 45. What is their residual?
-
-::: fragment
-20: predicted mood with no sleep. 5: each extra hour goes with 5 more points. Prediction = 50, so the residual is 45 - 50 = -5.
-:::
-
 ## Today
 
 1.  What makes a line "best"?
@@ -47,20 +41,6 @@ theme_set(theme_bw(base_size = 20))
 4.  What's left over: residuals
 
 By the end you can explain least squares without a formula, and say what a residual is and isn't related to.
-
-## What is regression, and why is it useful? {.smaller}
-
-A general system for data analysis. It takes Xs of any kind (continuous, categorical, ordinal), several at once, and accounts for how they overlap. It gives you effect sizes **and** significance.
-
-| We use it to | For example |
-|---|---|
-| **Explain:** what influences an outcome? | Does this intervention change reaction time? Does self-esteem predict relationship quality? |
-| **Predict:** what will happen next? | Insurance premiums. Success in graduate school. |
-| **Adjust:** take out what we already know about | If everyone had the same SES, would abuse still be associated with criminal behavior? |
-
-: {tbl-colwidths="[38,62]"}
-
-Same `lm()` each time. The goal changes what you care about in the output.
 
 ## What is a regression equation?
 
@@ -96,65 +76,51 @@ $$Y_i = \hat{Y_i} + e_i \qquad\rightarrow\qquad e_i = Y_i - \hat{Y_i}$$
 
 Every score is the guess plus how far off the guess was.
 
-## Ten people from a world we know {.smaller}
+## One residual at a time {.smaller}
 
-The sleep world again, with one change: we count sleep from 7 hours. So `extra = 0` is a normal night, and 1 is an extra hour.
-
-```{r}
-set.seed(11)
-extra <- round(rnorm(10, 0, 1.2), 1)
-mood  <- 55 + 5 * extra + rnorm(10, 0, 10)   # truth: b0 = 55, b1 = 5
-d     <- tibble(extra, mood)
-```
+Ten people from the sleep world. Filled circles are people. Open circles are our guesses for them: always **on** the line, at that person's X. The red lines are the residuals.
 
 ```{r}
-#| fig-height: 2.6
 #| code-fold: true
-base <- ggplot(d, aes(extra, mood)) + geom_point(size = 3)
-base
+#| fig-height: 3.6
+set.seed(11)
+sleep <- round(rnorm(10, 7, 1.2), 1)
+mood  <- 20 + 5 * sleep + rnorm(10, 0, 10)   # truth: b0 = 20, b1 = 5
+d     <- tibble(sleep, mood)
+
+augment(lm(mood ~ sleep, d)) %>% ggplot(aes(sleep, mood)) + geom_smooth(method = lm, se = FALSE) +
+  geom_segment(aes(xend = sleep, yend = .fitted), colour = "red") + geom_point(size = 3) +
+  geom_point(aes(y = .fitted), shape = 1, size = 4)
 ```
 
-Why is the intercept now 55 instead of 20? Where would you draw the line? How would you defend it?
+Find the person our model does worst with. What is their residual, roughly?
 
 ## Score a line {.smaller}
 
 A good line leaves small residuals. Square them, add them up.
 
 ```{r}
-ssr <- function(b0, b1) sum((d$mood - (b0 + b1 * d$extra))^2)
+ssr <- function(b0, b1) sum((d$mood - (b0 + b1 * d$sleep))^2)
 
-c(my_guess  = ssr(b0 = 60, b1 = -3),
-  the_truth = ssr(b0 = 55, b1 = 5)) %>% round()
+c(my_guess  = ssr(b0 = 81, b1 = -3),
+  the_truth = ssr(b0 = 20, b1 = 5)) %>% round()
 ```
 
 ```{r}
 #| code-fold: true
 #| layout-ncol: 2
+base <- ggplot(d, aes(sleep, mood)) + geom_point(size = 3)
 draw <- function(b0, b1) base + geom_abline(intercept = b0, slope = b1, colour = "blue", linewidth = 1) +
-  geom_segment(aes(xend = extra, yend = b0 + b1 * extra), colour = "red") + ggtitle(paste("Sum of squares =", round(ssr(b0, b1))))
-draw(60, -3); draw(55, 5)
+  geom_segment(aes(xend = sleep, yend = b0 + b1 * sleep), colour = "red") + ggtitle(paste("Sum of squares =", round(ssr(b0, b1))))
+draw(81, -3); draw(20, 5)
 ```
-
-## One residual at a time {.smaller}
-
-Filled circles are people. Open circles are our guesses for them: always **on** the line, at that person's X. The red lines are the residuals.
-
-```{r}
-#| code-fold: true
-#| fig-height: 3.6
-augment(lm(mood ~ extra, d)) %>% ggplot(aes(extra, mood)) + geom_smooth(method = lm, se = FALSE) +
-  geom_segment(aes(xend = extra, yend = .fitted), colour = "red") + geom_point(size = 3) +
-  geom_point(aes(y = .fitted), shape = 1, size = 4)
-```
-
-Find the person our model does worst with. What is their residual, roughly?
 
 ## Why square them?
 
 Couldn't we just add up the residuals?
 
 ```{r}
-flat <- lm(mood ~ 1, d); best_line <- lm(mood ~ extra, d)
+flat <- lm(mood ~ 1, d); best_line <- lm(mood ~ sleep, d)
 round(c(flat = sum(resid(flat)), best = sum(resid(best_line))), 10)
 ```
 
@@ -166,13 +132,13 @@ round(c(flat = sum(resid(flat)), best = sum(resid(best_line))), 10)
 You could try many different coefficients until you find the smallest sum of squared residuals. So let's do it.
 
 ```{r}
-guesses <- expand_grid(b0 = seq(35, 75, .5), b1 = seq(-10, 20, .5)) %>%
+guesses <- expand_grid(b0 = seq(-40, 60, .5), b1 = seq(-1, 13, .02)) %>%
   mutate(ss = map2_dbl(b0, b1, ssr))
 guesses %>% slice_min(ss)
 ```
 
 ```{r}
-coef(lm(mood ~ extra, data = d))
+coef(lm(mood ~ sleep, data = d))
 ```
 
 That is **ordinary least squares (OLS)**: $\min\sum(Y_{i}-\widehat{Y}_i)^{2}$
@@ -197,9 +163,10 @@ Other estimation procedures are possible, and sometimes necessary. We'll meet ma
 #| fig-height: 3.7
 #| code-fold: true
 best <- slice_min(guesses, ss)
-ggplot(guesses, aes(b0, b1, z = ss)) + geom_contour_filled(bins = 14, show.legend = FALSE) +
+ggplot(guesses, aes(b0, b1, z = ss)) + 
+  geom_contour_filled(breaks = best$ss + c(-1, 25, 100, 250, 500, 1000, 2000, 4000, 8000, 16000, Inf), show.legend = FALSE) +
   geom_point(data = best, colour = "white", size = 4) +
-  annotate("point", x = 55, y = 5, colour = "red", size = 4) +
+  annotate("point", x = 20, y = 5, colour = "red", size = 4) +
   labs(x = "Intercept", y = "Slope")
 ```
 
@@ -213,9 +180,9 @@ Every spot on this map is a line. White = the bottom of the valley (OLS). Red = 
 
 ```{r}
 set.seed(1)
-far_off <- function(n) { extra <- rnorm(n, 0, 1.2)
-  mood <- 55 + 5 * extra + rnorm(n, 0, 10)
-  abs(coef(lm(mood ~ extra))[2] - 5) }
+far_off <- function(n) { sleep <- rnorm(n, 7, 1.2)
+  mood <- 20 + 5 * sleep + rnorm(n, 0, 10)
+  abs(coef(lm(mood ~ sleep))[2] - 5) }
 sapply(c(10, 100, 1000, 10000), \(n) mean(replicate(200, far_off(n)))) %>%
   round(2)
 ```
@@ -228,7 +195,7 @@ Average miss (in mood points per hour) with 10, 100, 1,000, and 10,000 people
 2.  I found a line with a smaller sum of squared residuals than `lm()` did, for the same data and model. What do you say?
 
 ::: fragment
-**Answers.** (1) It picks the line whose squared misses add up to the smallest total. (2) Check your math. `lm()` is already at the bottom of the valley.
+**Answers.** (1) It picks the line whose squared errors add up to the smallest total. (2) Check your math. `lm()` is already at the bottom of the valley.
 :::
 
 ## Part 2: The shortcut {.center}
@@ -240,11 +207,10 @@ Nobody tries every line. There are simple calculations that land at the bottom o
 $$\large b_{1} = \frac{cov_{XY}}{s_{x}^{2}} = r_{xy} \frac{s_{y}}{s_{x}} \qquad\qquad b_0 = \bar{Y} - b_1\bar{X}$$
 
 ```{r}
-(b1 <- cor(d$extra, d$mood) * sd(d$mood) / sd(d$extra))
-(b0 <- mean(d$mood) - b1 * mean(d$extra))
+b1 <- cor(d$sleep, d$mood) * sd(d$mood) / sd(d$sleep)
+b0 <- mean(d$mood) - b1 * mean(d$sleep)
+c(b0 = b0, b1 = b1)
 ```
-
-In words: the slope is the **correlation**, put into the **units** of Y per X. And the line always passes through both means, ( $\bar{X}$, $\bar{Y}$ ).
 
 ## Slope and correlation {.smaller}
 
@@ -253,8 +219,8 @@ $$r_{xy} = \frac{cov_{XY}}{s_xs_y} \qquad\qquad b_{1} = r_{xy} \frac{s_{y}}{s_{x
 You can always get from one to the other if you know the SDs.
 
 ```{r}
-c(cov_way = cov(d$extra, d$mood) / var(d$extra), cor_way = b1,
-  r = cor(d$extra, d$mood), r_from_b = b1 * sd(d$extra) / sd(d$mood)) %>% round(3)
+c(cov_way = cov(d$sleep, d$mood) / var(d$sleep), cor_way = b1,
+  r = cor(d$sleep, d$mood), r_from_b = b1 * sd(d$sleep) / sd(d$mood)) %>% round(3)
 ```
 
 If the slope is 0, what is the correlation? If the correlation is .5, what is the slope?
@@ -292,8 +258,8 @@ $$b_{1} = r_{xy} \frac{s_{y}}{s_{x}} \quad\rightarrow\quad b_{1}^* = r_{xy}$$
 
 ```{r}
 z <- d %>% mutate(across(everything(), \(v) as.numeric(scale(v))))
-round(coef(lm(mood ~ extra, data = z)), 3)
-cor(d$extra, d$mood)
+round(coef(lm(mood ~ sleep, data = z)), 3)
+cor(d$sleep, d$mood)
 ```
 
 -   The slope interpretation still works. "One unit" is now one SD: a one SD increase in X goes with a $b_{1}^*$ SD change in Y
@@ -358,23 +324,6 @@ ggplot(galton.data, aes(parent, child)) + geom_jitter(alpha = .3, width = .2, he
 ```
 
 Dashed line = child exactly as tall as parents. Tall parents have tall children, but not *as* tall. That's where the name "regression" comes from.
-
-## Do you need genes to explain that?
-
-Build a world with no biology. Two exams, both = ability + luck.
-
-```{r}
-set.seed(42)
-ability <- rnorm(5000, 70, 8)
-exam1   <- ability + rnorm(5000, 0, 8)
-exam2   <- ability + rnorm(5000, 0, 8)
-
-top <- exam1 > 90                       # the stars of exam 1
-c(exam1 = mean(exam1[top]), exam2 = mean(exam2[top]))
-```
-
--   Nobody got lazy. The stars of exam 1 were good **and** lucky; only the good part repeats.
--   What would you conclude if we had "treated" the *worst* students between the exams?
 
 ## Reversed
 
@@ -479,7 +428,7 @@ The residuals look perfectly clean, and the slope is wrong. Residuals can't warn
 
 -   OLS picks the line with the smallest sum of squared residuals
 -   The slope is the correlation in the units of Y per X, and the line goes through both means
--   Regression to the mean needs nothing but noise
+-   Regression to the mean: tall parents have tall children, but not *as* tall
 -   Residuals are what's left over: unrelated to X and $\hat{Y}$, by design
 
 **Next time:** the best line can still be a bad line. How good is it?
@@ -496,5 +445,5 @@ The residuals look perfectly clean, and the slope is wrong. Residuals can't warn
 
 ## Your turn
 
-1.  Add one wild person to the ten ( `extra = 3, mood = 0` ). Refit. How much did the line move?
+1.  Add one wild person to the ten ( `sleep = 10, mood = 0` ). Refit. How much did the line move?
 2.  Write `ssr()` with **absolute** residuals instead of squared ones. Which version does the wild person move more? Why?
