@@ -1,11 +1,11 @@
 ---
 title: "Interactions II"
-subtitle: "Groups, curves, and factorial designs"
 format:
   revealjs:
     slide-number: true
     auto-stretch: false
     scrollable: true
+    code-fold: true
     code-summary: Show the code
 execute:
   echo: true
@@ -15,8 +15,6 @@ editor: source
 ---
 
 ## Today
-
-**The question: what does "it depends" look like with groups and curves?**
 
 1.  **Groups by a continuous X:** a different line for each group
 2.  **Curves:** when X interacts with itself
@@ -44,7 +42,11 @@ $$\hat{Y} = b_{0} + b_{1}D + b_2X$$
 
 $$\hat{Y} = b_{0} + b_{1}D + b_2X + b_3DX$$
 
-## Build it
+## Build it {.smaller}
+
+Two groups, and group 1 also has higher X. Being in group 1 really adds 2:
+
+$$Y = 2D + 1X + e$$
 
 ```{r}
 set.seed(225)
@@ -55,8 +57,15 @@ Y_add <- 2 * D + 1 * X + rnorm(n)       # truth: group adds 2
 Y_int <- 2 * D + 1 * X + 1 * D * X + rnorm(n)
 ```
 
+`Y ~ D`. Why isn't the slope of D 2?
+
 ```{r}
-round(coef(lm(Y_add ~ D)), 2)           # why isn't this 2?
+round(coef(lm(Y_add ~ D)), 2)
+```
+
+`Y ~ D + X`
+
+```{r}
 round(coef(lm(Y_add ~ D + X)), 2)
 ```
 
@@ -88,6 +97,8 @@ Where should we draw the segment to compare means?
 
 ## It depends on where you stand
 
+The group difference ($b_1$) when we move the zero of X:
+
 ```{r}
 slope_of_D <- function(at) coef(lm(Y_int ~ D * I(X - at)))[["D"]]
 tibble(zero_is_at = c(-1, 0, 1, 2)) %>%
@@ -111,12 +122,34 @@ truth <- tribble(~major,    ~at_3.3, ~slope,
 alumni <- truth %>% uncount(100) %>%
   mutate(gpa    = runif(n(), 2.6, 4),
          income = at_3.3 + slope * (gpa - 3.3) + rnorm(n(), 0, 15))   # thousands of dollars
-alumni %>% select(major, gpa, income) %>% slice_sample(n = 4)
 ```
 
-What would the plot of `truth` look like?
+:::: columns
+::: {.column width="50%"}
+The truth (income in thousands):
 
-## Fit it
+```{r}
+#| echo: false
+truth %>% rename(Major = major, `Income at 3.3` = at_3.3, `One more GPA point` = slope) %>% knitr::kable()
+```
+
+:::
+
+::: {.column width="50%"}
+Four of our 300 alumni:
+
+```{r}
+#| echo: false
+alumni %>% select(major, gpa, income) %>% slice_sample(n = 4) %>% knitr::kable(digits = 2)
+```
+:::
+::::
+
+What would the plot of the truth look like?
+
+## Fit it {.smaller}
+
+`income ~ gpa * major`
 
 ```{r}
 career.mod <- lm(income ~ gpa * major, data = alumni)
@@ -128,7 +161,9 @@ tidy(career.mod)
 -   Where is Econ?
 -   Find the three true slopes (30, 15, 50) in this table
 
-## Centering
+## Centering {.smaller}
+
+Same model, but now zero is a GPA of 3.3:
 
 ```{r}
 alumni <- alumni %>% mutate(gpa_c = gpa - 3.3)
@@ -168,6 +203,8 @@ $$
 $$
 
 ## Build a curve {.smaller}
+
+$$\text{performance} = 20 + 12\,\text{anxiety} - 1.2\,\text{anxiety}^2 + e \qquad \text{(peaks at anxiety = 5)}$$
 
 ```{r}
 set.seed(312)
@@ -224,11 +261,13 @@ ggplot(football, aes(talent, points)) + geom_point(alpha = .4) + geom_smooth(aes
 
 Swaab et al. (2014). [The too-much-talent effect.](https://doi.org/10.1177/0956797614537280) *Psychological Science, 25*(8), 1581-1591.
 
-## Interpretation
+## Interpretation {.smaller}
 
 -   $b_0$: predicted Y when X = 0
 -   $b_1$: the slope of the curve **right at** X = 0
 -   $b_2$: how fast the slope changes. The slope at any X is $b_1 + 2 b_2 X$
+
+The slope when talent is 10, 50, and 70, and the talent where the curve peaks:
 
 ```{r}
 b <- coef(mod2)
@@ -265,13 +304,14 @@ $$\hat{Y} = b_0 + b_1X + b_2(X \times X)$$
 
 ## A curve can fool you
 
-A true **diminishing returns** world. There is no peak, and nothing ever goes down.
+A true **diminishing returns** world. There is no peak, and nothing ever goes down: $Y = 10\log(X + 1) + e$. Fit a quadratic anyway:
 
 ```{r}
 set.seed(313)
 x <- runif(200, 0, 10); y <- 10 * log(x + 1) + rnorm(200, 0, 2)
 q <- lm(y ~ x + I(x^2)); b <- coef(q)
-c(p_quadratic = tidy(q)$p.value[3], "peak" = unname(-b[2] / (2 * b[3])))
+c(p_quadratic = format.pval(tidy(q)$p.value[3], eps = .001),
+  peak = round(unname(-b[2] / (2 * b[3])), 1)) %>% noquote()
 ```
 
 The quadratic term is wildly "significant." That doesn't mean Y turns around.
@@ -304,7 +344,9 @@ The interaction of two or more categorical variables in a general linear model i
 :::
 ::::
 
-## Build it: a factorial design is a table of means
+## Build it: a factorial design is a table of means {.smaller}
+
+The true mean time in each cell, with 20 people per cell (sigma = 120):
 
 ```{r}
 truth <- tribble(~Noise,           ~Slow, ~Medium, ~Fast,
@@ -319,6 +361,10 @@ Data <- truth %>%
   mutate(Time  = rnorm(n(), mean = mu, sd = 120),
          Speed = fct_relevel(Speed, "Slow", "Medium"),
          Noise = fct_relevel(Noise, "None"))
+```
+
+```{r}
+knitr::kable(truth)
 ```
 
 Before we analyze anything: is there an effect of speed? Of noise? Does one depend on the other?
@@ -382,16 +428,24 @@ Pick one row. Which means from the table do you add and subtract to get it?
 
 ## Follow-up comparisons {.smaller}
 
+::: panel-tabset
+### Noise, at a given speed
+
 ```{r}
 library(emmeans)
-# noise effect at a given speed
 emmeans(fit, pairwise ~ Noise | Speed, at = list(Speed = c("Slow", "Medium")))$contrasts
-emmeans(fit, pairwise ~ Speed)$contrasts              # marginal means
 ```
+
+### Speed, averaged over noise
+
+```{r}
+emmeans(fit, pairwise ~ Speed)$contrasts
+```
+:::
 
 ## Why adjust for all those comparisons?
 
-A world where all nine means are the **same**. Compare every pair, 500 times.
+A world where all nine means are the **same**. Compare every pair, 500 times. How often do we get at least one false "finding", with no adjustment and with Holm's?
 
 ```{r}
 #| cache: false
@@ -407,7 +461,9 @@ rowMeans(any_sig)  # share of studies with at least one false "finding"
 
 There are 36 pairs. `emmeans` adjusts for you (Tukey by default for pairs).
 
-## Effect sizes
+## Effect sizes {.smaller}
+
+The differences between speeds, in standard deviations (*d*):
 
 ```{r}
 em <- emmeans(fit, ~ Speed)
@@ -420,7 +476,7 @@ We built the slow and fast conditions `r round((600+590+585)/3 - (310+305+290)/3
 
 $$\hat{Y} = b_{0} + b_{1}X + b_{2}Z + b_{3}W + b_{4}XZ + b_{5}XW + b_{6}ZW + b_{7}XZW$$
 
-The *magnitude of one two-way interaction* depends on the levels of the third variable
+The *magnitude of one two-way interaction* depends on the levels of the third variable. Here is a world with one:
 
 ```{r}
 set.seed(314)

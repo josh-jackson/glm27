@@ -1124,7 +1124,7 @@
     "href": "6-interact.html#today",
     "title": "Interactions II",
     "section": "Today",
-    "text": "Today\nThe question: what does “it depends” look like with groups and curves?\n\nGroups by a continuous X: a different line for each group\nCurves: when X interacts with itself\nGroups by groups: factorial designs, a table of means\nThree-way interactions, and why to be careful\n\nOne idea all the way through: the effect of one thing depends on where you stand on another."
+    "text": "Today\n\nGroups by a continuous X: a different line for each group\nCurves: when X interacts with itself\nGroups by groups: factorial designs, a table of means\nThree-way interactions, and why to be careful\n\nOne idea all the way through: the effect of one thing depends on where you stand on another."
   },
   {
     "objectID": "6-interact.html#part-1-groups-by-a-continuous-x",
@@ -1145,7 +1145,7 @@
     "href": "6-interact.html#build-it",
     "title": "Interactions II",
     "section": "Build it",
-    "text": "Build it\n\nset.seed(225)\nn &lt;- 300\nD &lt;- rep(0:1, each = n / 2)\nX &lt;- rnorm(n) + D                       # group 1 also has higher X\nY_add &lt;- 2 * D + 1 * X + rnorm(n)       # truth: group adds 2\nY_int &lt;- 2 * D + 1 * X + 1 * D * X + rnorm(n)\n\n\nround(coef(lm(Y_add ~ D)), 2)           # why isn't this 2?\n\n(Intercept)           D \n      -0.05        3.10 \n\nround(coef(lm(Y_add ~ D + X)), 2)\n\n(Intercept)           D           X \n      -0.12        2.09        1.04"
+    "text": "Build it\nTwo groups, and group 1 also has higher X. Being in group 1 really adds 2:\n\\[Y = 2D + 1X + e\\]\n\n\nShow the code\nset.seed(225)\nn &lt;- 300\nD &lt;- rep(0:1, each = n / 2)\nX &lt;- rnorm(n) + D                       # group 1 also has higher X\nY_add &lt;- 2 * D + 1 * X + rnorm(n)       # truth: group adds 2\nY_int &lt;- 2 * D + 1 * X + 1 * D * X + rnorm(n)\n\n\nY ~ D. Why isn’t the slope of D 2?\n\n\nShow the code\nround(coef(lm(Y_add ~ D)), 2)\n\n\n(Intercept)           D \n      -0.05        3.10 \n\n\nY ~ D + X\n\n\nShow the code\nround(coef(lm(Y_add ~ D + X)), 2)\n\n\n(Intercept)           D           X \n      -0.12        2.09        1.04"
   },
   {
     "objectID": "6-interact.html#with-and-without-x",
@@ -1166,28 +1166,28 @@
     "href": "6-interact.html#it-depends-on-where-you-stand",
     "title": "Interactions II",
     "section": "It depends on where you stand",
-    "text": "It depends on where you stand\n\nslope_of_D &lt;- function(at) coef(lm(Y_int ~ D * I(X - at)))[[\"D\"]]\ntibble(zero_is_at = c(-1, 0, 1, 2)) %&gt;%\n  mutate(b1 = map_dbl(zero_is_at, slope_of_D), truth = 2 + zero_is_at)\n\n# A tibble: 4 × 3\n  zero_is_at    b1 truth\n       &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1         -1 0.821     1\n2          0 1.88      2\n3          1 2.94      3\n4          2 4.01      4\n\n\n\nWhere you draw the segment changes the difference in means. That’s why \\(b_1\\) can only be interpreted as the difference in means when X = 0."
+    "text": "It depends on where you stand\nThe group difference (\\(b_1\\)) when we move the zero of X:\n\n\nShow the code\nslope_of_D &lt;- function(at) coef(lm(Y_int ~ D * I(X - at)))[[\"D\"]]\ntibble(zero_is_at = c(-1, 0, 1, 2)) %&gt;%\n  mutate(b1 = map_dbl(zero_is_at, slope_of_D), truth = 2 + zero_is_at)\n\n\n# A tibble: 4 × 3\n  zero_is_at    b1 truth\n       &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1         -1 0.821     1\n2          0 1.88      2\n3          1 2.94      3\n4          2 4.01      4\n\n\n\nWhere you draw the segment changes the difference in means. That’s why \\(b_1\\) can only be interpreted as the difference in means when X = 0."
   },
   {
     "objectID": "6-interact.html#example-am-i-in-the-wrong-profession",
     "href": "6-interact.html#example-am-i-in-the-wrong-profession",
     "title": "Interactions II",
     "section": "Example: am I in the wrong profession?",
-    "text": "Example: am I in the wrong profession?\nWashU is interested in how GPA and choice of major affect career success. We make the alumni, so we know the answer.\n\nset.seed(2252)\ntruth &lt;- tribble(~major,    ~at_3.3, ~slope,\n                 \"Econ\",        100,     30,\n                 \"English\",      55,     15,\n                 \"Psych\",        60,     50)\nalumni &lt;- truth %&gt;% uncount(100) %&gt;%\n  mutate(gpa    = runif(n(), 2.6, 4),\n         income = at_3.3 + slope * (gpa - 3.3) + rnorm(n(), 0, 15))   # thousands of dollars\nalumni %&gt;% select(major, gpa, income) %&gt;% slice_sample(n = 4)\n\n# A tibble: 4 × 3\n  major     gpa income\n  &lt;chr&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1 Psych    2.81   39.4\n2 Econ     2.74   92.1\n3 Econ     3.08   72.9\n4 English  2.74   30.5\n\n\nWhat would the plot of truth look like?"
+    "text": "Example: am I in the wrong profession?\nWashU is interested in how GPA and choice of major affect career success. We make the alumni, so we know the answer.\n\n\nShow the code\nset.seed(2252)\ntruth &lt;- tribble(~major,    ~at_3.3, ~slope,\n                 \"Econ\",        100,     30,\n                 \"English\",      55,     15,\n                 \"Psych\",        60,     50)\nalumni &lt;- truth %&gt;% uncount(100) %&gt;%\n  mutate(gpa    = runif(n(), 2.6, 4),\n         income = at_3.3 + slope * (gpa - 3.3) + rnorm(n(), 0, 15))   # thousands of dollars\n\n\n\n\nThe truth (income in thousands):\n\n\n\n\n\nMajor\nIncome at 3.3\nOne more GPA point\n\n\n\n\nEcon\n100\n30\n\n\nEnglish\n55\n15\n\n\nPsych\n60\n50\n\n\n\n\n\n\nFour of our 300 alumni:\n\n\n\n\n\nmajor\ngpa\nincome\n\n\n\n\nPsych\n2.81\n39.41\n\n\nEcon\n2.74\n92.07\n\n\nEcon\n3.08\n72.90\n\n\nEnglish\n2.74\n30.52\n\n\n\n\n\n\nWhat would the plot of the truth look like?"
   },
   {
     "objectID": "6-interact.html#fit-it",
     "href": "6-interact.html#fit-it",
     "title": "Interactions II",
     "section": "Fit it",
-    "text": "Fit it\n\ncareer.mod &lt;- lm(income ~ gpa * major, data = alumni)\ntidy(career.mod)\n\n# A tibble: 6 × 5\n  term             estimate std.error statistic  p.value\n  &lt;chr&gt;               &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 (Intercept)         19.7      12.0      1.64  1.02e- 1\n2 gpa                 24.1       3.67     6.57  2.26e-10\n3 majorEnglish        -7.06     17.5     -0.404 6.86e- 1\n4 majorPsych        -139.       17.6     -7.88  6.34e-14\n5 gpa:majorEnglish   -11.6       5.33    -2.18  3.04e- 2\n6 gpa:majorPsych      29.9       5.38     5.56  6.10e- 8\n\n\n\nWrite out the regression equation\nInterpret each term\nWhere is Econ?\nFind the three true slopes (30, 15, 50) in this table"
+    "text": "Fit it\nincome ~ gpa * major\n\n\nShow the code\ncareer.mod &lt;- lm(income ~ gpa * major, data = alumni)\ntidy(career.mod)\n\n\n# A tibble: 6 × 5\n  term             estimate std.error statistic  p.value\n  &lt;chr&gt;               &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 (Intercept)         19.7      12.0      1.64  1.02e- 1\n2 gpa                 24.1       3.67     6.57  2.26e-10\n3 majorEnglish        -7.06     17.5     -0.404 6.86e- 1\n4 majorPsych        -139.       17.6     -7.88  6.34e-14\n5 gpa:majorEnglish   -11.6       5.33    -2.18  3.04e- 2\n6 gpa:majorPsych      29.9       5.38     5.56  6.10e- 8\n\n\n\nWrite out the regression equation\nInterpret each term\nWhere is Econ?\nFind the three true slopes (30, 15, 50) in this table"
   },
   {
     "objectID": "6-interact.html#centering",
     "href": "6-interact.html#centering",
     "title": "Interactions II",
     "section": "Centering",
-    "text": "Centering\n\nalumni &lt;- alumni %&gt;% mutate(gpa_c = gpa - 3.3)\ncareer.mod_c &lt;- lm(income ~ gpa_c * major, data = alumni)\ntidy(career.mod_c) %&gt;% select(term, estimate) %&gt;%\n  mutate(truth = c(100, 30, 55 - 100, 60 - 100, 15 - 30, 50 - 30))\n\n# A tibble: 6 × 3\n  term               estimate truth\n  &lt;chr&gt;                 &lt;dbl&gt; &lt;dbl&gt;\n1 (Intercept)            99.3   100\n2 gpa_c                  24.1    30\n3 majorEnglish          -45.3   -45\n4 majorPsych            -40.0   -40\n5 gpa_c:majorEnglish    -11.6   -15\n6 gpa_c:majorPsych       29.9    20\n\n\nNow every number is one we chose. Which ones changed from the last slide, and why?"
+    "text": "Centering\nSame model, but now zero is a GPA of 3.3:\n\n\nShow the code\nalumni &lt;- alumni %&gt;% mutate(gpa_c = gpa - 3.3)\ncareer.mod_c &lt;- lm(income ~ gpa_c * major, data = alumni)\ntidy(career.mod_c) %&gt;% select(term, estimate) %&gt;%\n  mutate(truth = c(100, 30, 55 - 100, 60 - 100, 15 - 30, 50 - 30))\n\n\n# A tibble: 6 × 3\n  term               estimate truth\n  &lt;chr&gt;                 &lt;dbl&gt; &lt;dbl&gt;\n1 (Intercept)            99.3   100\n2 gpa_c                  24.1    30\n3 majorEnglish          -45.3   -45\n4 majorPsych            -40.0   -40\n5 gpa_c:majorEnglish    -11.6   -15\n6 gpa_c:majorPsych       29.9    20\n\n\nNow every number is one we chose. Which ones changed from the last slide, and why?"
   },
   {
     "objectID": "6-interact.html#plot-it",
@@ -1215,7 +1215,7 @@
     "href": "6-interact.html#build-a-curve",
     "title": "Interactions II",
     "section": "Build a curve",
-    "text": "Build a curve\n\nset.seed(312)\nanxiety     &lt;- runif(150, 0, 10)\n# peaks at 5\nperformance &lt;- 20 + 12 * anxiety - 1.2 * anxiety^2 + rnorm(150, 0, 6)\nline  &lt;- lm(performance ~ anxiety)\ncurve &lt;- lm(performance ~ anxiety + I(anxiety^2))\nc(R2_line = summary(line)$r.squared,\n  R2_curve = summary(curve)$r.squared) %&gt;% round(2)\n\n R2_line R2_curve \n    0.01     0.63 \n\n\n\n\nShow the code\ntibble(anxiety, performance, `Fitted line` = fitted(line), `Fitted curve` = fitted(curve)) %&gt;% pivot_longer(starts_with(\"Fitted\")) %&gt;%\n  mutate(name = fct_rev(name)) %&gt;%\n  ggplot(aes(anxiety, performance)) + geom_point(alpha = .4) + geom_line(aes(y = value), colour = \"red\", linewidth = 1.5) + facet_wrap(~name)\n\n\n\n\n\n\n\n\n\nThe line says anxiety doesn’t matter"
+    "text": "Build a curve\n\\[\\text{performance} = 20 + 12\\,\\text{anxiety} - 1.2\\,\\text{anxiety}^2 + e \\qquad \\text{(peaks at anxiety = 5)}\\]\n\n\nShow the code\nset.seed(312)\nanxiety     &lt;- runif(150, 0, 10)\n# peaks at 5\nperformance &lt;- 20 + 12 * anxiety - 1.2 * anxiety^2 + rnorm(150, 0, 6)\nline  &lt;- lm(performance ~ anxiety)\ncurve &lt;- lm(performance ~ anxiety + I(anxiety^2))\nc(R2_line = summary(line)$r.squared,\n  R2_curve = summary(curve)$r.squared) %&gt;% round(2)\n\n\n R2_line R2_curve \n    0.01     0.63 \n\n\n\n\nShow the code\ntibble(anxiety, performance, `Fitted line` = fitted(line), `Fitted curve` = fitted(curve)) %&gt;% pivot_longer(starts_with(\"Fitted\")) %&gt;%\n  mutate(name = fct_rev(name)) %&gt;%\n  ggplot(aes(anxiety, performance)) + geom_point(alpha = .4) + geom_line(aes(y = value), colour = \"red\", linewidth = 1.5) + facet_wrap(~name)\n\n\n\n\n\n\n\n\n\nThe line says anxiety doesn’t matter"
   },
   {
     "objectID": "6-interact.html#check-your-residuals",
@@ -1229,7 +1229,7 @@
     "href": "6-interact.html#can-a-team-have-too-much-talent",
     "title": "Interactions II",
     "section": "Can a team have too much talent?",
-    "text": "Can a team have too much talent?\n208 national football teams. Talent = % of players with contracts at elite clubs. Performance = points earned in World Cup qualification.\n\nfootball &lt;- read.csv(\"swaab.csv\")\nmod2 &lt;- lm(points ~ talent + I(talent^2), data = football)\ntidy(mod2)\n\n# A tibble: 3 × 5\n  term        estimate std.error statistic  p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 (Intercept)  305.      17.6        17.3  5.22e-42\n2 talent        54.9      5.47       10.0  1.53e-19\n3 I(talent^2)   -0.570    0.0750     -7.60 1.01e-12"
+    "text": "Can a team have too much talent?\n208 national football teams. Talent = % of players with contracts at elite clubs. Performance = points earned in World Cup qualification.\n\n\nShow the code\nfootball &lt;- read.csv(\"swaab.csv\")\nmod2 &lt;- lm(points ~ talent + I(talent^2), data = football)\ntidy(mod2)\n\n\n# A tibble: 3 × 5\n  term        estimate std.error statistic  p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 (Intercept)  305.      17.6        17.3  5.22e-42\n2 talent        54.9      5.47       10.0  1.53e-19\n3 I(talent^2)   -0.570    0.0750     -7.60 1.01e-12"
   },
   {
     "objectID": "6-interact.html#talent-and-points",
@@ -1243,7 +1243,7 @@
     "href": "6-interact.html#interpretation",
     "title": "Interactions II",
     "section": "Interpretation",
-    "text": "Interpretation\n\n\\(b_0\\): predicted Y when X = 0\n\\(b_1\\): the slope of the curve right at X = 0\n\\(b_2\\): how fast the slope changes. The slope at any X is \\(b_1 + 2 b_2 X\\)\n\n\nb &lt;- coef(mod2)\nslope_at &lt;- function(x) unname(b[2] + 2 * b[3] * x)\nc(at_10 = slope_at(10), at_50 = slope_at(50), at_70 = slope_at(70),\n  peak = unname(-b[2] / (2 * b[3])))\n\n    at_10     at_50     at_70      peak \n 43.49348  -2.12408 -24.93286  48.13749 \n\n\nHow many teams are past the peak? Would you bet on “too much talent”?"
+    "text": "Interpretation\n\n\\(b_0\\): predicted Y when X = 0\n\\(b_1\\): the slope of the curve right at X = 0\n\\(b_2\\): how fast the slope changes. The slope at any X is \\(b_1 + 2 b_2 X\\)\n\nThe slope when talent is 10, 50, and 70, and the talent where the curve peaks:\n\n\nShow the code\nb &lt;- coef(mod2)\nslope_at &lt;- function(x) unname(b[2] + 2 * b[3] * x)\nc(at_10 = slope_at(10), at_50 = slope_at(50), at_70 = slope_at(70),\n  peak = unname(-b[2] / (2 * b[3])))\n\n\n    at_10     at_50     at_70      peak \n 43.49348  -2.12408 -24.93286  48.13749 \n\n\nHow many teams are past the peak? Would you bet on “too much talent”?"
   },
   {
     "objectID": "6-interact.html#the-slope-is-a-tangent-line",
@@ -1264,7 +1264,7 @@
     "href": "6-interact.html#a-curve-can-fool-you",
     "title": "Interactions II",
     "section": "A curve can fool you",
-    "text": "A curve can fool you\nA true diminishing returns world. There is no peak, and nothing ever goes down.\n\nset.seed(313)\nx &lt;- runif(200, 0, 10); y &lt;- 10 * log(x + 1) + rnorm(200, 0, 2)\nq &lt;- lm(y ~ x + I(x^2)); b &lt;- coef(q)\nc(p_quadratic = tidy(q)$p.value[3], \"peak\" = unname(-b[2] / (2 * b[3])))\n\n p_quadratic         peak \n3.587189e-22 1.018509e+01 \n\n\nThe quadratic term is wildly “significant.” That doesn’t mean Y turns around.\nA polynomial term should mostly be dictated by theory. If you don’t have a good reason for thinking there will be a change in direction, then a polynomial is not right for you."
+    "text": "A curve can fool you\nA true diminishing returns world. There is no peak, and nothing ever goes down: \\(Y = 10\\log(X + 1) + e\\). Fit a quadratic anyway:\n\n\nShow the code\nset.seed(313)\nx &lt;- runif(200, 0, 10); y &lt;- 10 * log(x + 1) + rnorm(200, 0, 2)\nq &lt;- lm(y ~ x + I(x^2)); b &lt;- coef(q)\nc(p_quadratic = format.pval(tidy(q)$p.value[3], eps = .001),\n  peak = round(unname(-b[2] / (2 * b[3])), 1)) %&gt;% noquote()\n\n\np_quadratic        peak \n    &lt; 0.001        10.2 \n\n\nThe quadratic term is wildly “significant.” That doesn’t mean Y turns around.\nA polynomial term should mostly be dictated by theory. If you don’t have a good reason for thinking there will be a change in direction, then a polynomial is not right for you."
   },
   {
     "objectID": "6-interact.html#part-3-groups-by-groups",
@@ -1292,7 +1292,7 @@
     "href": "6-interact.html#build-it-a-factorial-design-is-a-table-of-means",
     "title": "Interactions II",
     "section": "Build it: a factorial design is a table of means",
-    "text": "Build it: a factorial design is a table of means\n\ntruth &lt;- tribble(~Noise,           ~Slow, ~Medium, ~Fast,\n                 \"None\",             600,     550,   310,\n                 \"Controllable\",     590,     450,   305,\n                 \"Uncontrollable\",   585,     300,   290)\n\nset.seed(23)\nData &lt;- truth %&gt;%\n  pivot_longer(-Noise, names_to = \"Speed\", values_to = \"mu\") %&gt;%\n  uncount(20) %&gt;%                                    # 20 people per cell\n  mutate(Time  = rnorm(n(), mean = mu, sd = 120),\n         Speed = fct_relevel(Speed, \"Slow\", \"Medium\"),\n         Noise = fct_relevel(Noise, \"None\"))\n\nBefore we analyze anything: is there an effect of speed? Of noise? Does one depend on the other?"
+    "text": "Build it: a factorial design is a table of means\nThe true mean time in each cell, with 20 people per cell (sigma = 120):\n\n\nShow the code\ntruth &lt;- tribble(~Noise,           ~Slow, ~Medium, ~Fast,\n                 \"None\",             600,     550,   310,\n                 \"Controllable\",     590,     450,   305,\n                 \"Uncontrollable\",   585,     300,   290)\n\nset.seed(23)\nData &lt;- truth %&gt;%\n  pivot_longer(-Noise, names_to = \"Speed\", values_to = \"mu\") %&gt;%\n  uncount(20) %&gt;%                                    # 20 people per cell\n  mutate(Time  = rnorm(n(), mean = mu, sd = 120),\n         Speed = fct_relevel(Speed, \"Slow\", \"Medium\"),\n         Noise = fct_relevel(Noise, \"None\"))\n\n\n\n\nShow the code\nknitr::kable(truth)\n\n\n\n\n\nNoise\nSlow\nMedium\nFast\n\n\n\n\nNone\n600\n550\n310\n\n\nControllable\n590\n450\n305\n\n\nUncontrollable\n585\n300\n290\n\n\n\n\n\nBefore we analyze anything: is there an effect of speed? Of noise? Does one depend on the other?"
   },
   {
     "objectID": "6-interact.html#what-wed-see",
@@ -1313,14 +1313,14 @@
     "href": "6-interact.html#test-it",
     "title": "Interactions II",
     "section": "Test it",
-    "text": "Test it\n\nfit &lt;- lm(Time ~ Speed * Noise, data = Data)\nanova(fit)\n\nAnalysis of Variance Table\n\nResponse: Time\n             Df  Sum Sq Mean Sq  F value    Pr(&gt;F)    \nSpeed         2 2724550 1362275 106.2269 &lt; 2.2e-16 ***\nNoise         2  377545  188773  14.7200 1.263e-06 ***\nSpeed:Noise   4  435260  108815   8.4851 2.869e-06 ***\nResiduals   171 2192939   12824                       \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nThis only tells us that systematic differences among the means are present; follow-up comparisons are necessary to determine the nature of the differences"
+    "text": "Test it\n\n\nShow the code\nfit &lt;- lm(Time ~ Speed * Noise, data = Data)\nanova(fit)\n\n\nAnalysis of Variance Table\n\nResponse: Time\n             Df  Sum Sq Mean Sq  F value    Pr(&gt;F)    \nSpeed         2 2724550 1362275 106.2269 &lt; 2.2e-16 ***\nNoise         2  377545  188773  14.7200 1.263e-06 ***\nSpeed:Noise   4  435260  108815   8.4851 2.869e-06 ***\nResiduals   171 2192939   12824                       \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nThis only tells us that systematic differences among the means are present; follow-up comparisons are necessary to determine the nature of the differences"
   },
   {
     "objectID": "6-interact.html#the-linear-model-way",
     "href": "6-interact.html#the-linear-model-way",
     "title": "Interactions II",
     "section": "The linear model way",
-    "text": "The linear model way\n\ntidy(fit) %&gt;% mutate(across(where(is.numeric), \\(x) round(x, 3)))\n\n# A tibble: 9 × 5\n  term                            estimate std.error statistic p.value\n  &lt;chr&gt;                              &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;\n1 (Intercept)                        631.       25.3    24.9     0    \n2 SpeedMedium                        -94.1      35.8    -2.63    0.009\n3 SpeedFast                         -311.       35.8    -8.69    0    \n4 NoiseControllable                  -65.4      35.8    -1.83    0.069\n5 NoiseUncontrollable                -26.4      35.8    -0.738   0.461\n6 SpeedMedium:NoiseControllable       21.5      50.6     0.424   0.672\n7 SpeedFast:NoiseControllable         55.6      50.6     1.10    0.274\n8 SpeedMedium:NoiseUncontrollable   -228.       50.6    -4.50    0    \n9 SpeedFast:NoiseUncontrollable      -24.8      50.6    -0.49    0.624\n\n\nPick one row. Which means from the table do you add and subtract to get it?"
+    "text": "The linear model way\n\n\nShow the code\ntidy(fit) %&gt;% mutate(across(where(is.numeric), \\(x) round(x, 3)))\n\n\n# A tibble: 9 × 5\n  term                            estimate std.error statistic p.value\n  &lt;chr&gt;                              &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;\n1 (Intercept)                        631.       25.3    24.9     0    \n2 SpeedMedium                        -94.1      35.8    -2.63    0.009\n3 SpeedFast                         -311.       35.8    -8.69    0    \n4 NoiseControllable                  -65.4      35.8    -1.83    0.069\n5 NoiseUncontrollable                -26.4      35.8    -0.738   0.461\n6 SpeedMedium:NoiseControllable       21.5      50.6     0.424   0.672\n7 SpeedFast:NoiseControllable         55.6      50.6     1.10    0.274\n8 SpeedMedium:NoiseUncontrollable   -228.       50.6    -4.50    0    \n9 SpeedFast:NoiseUncontrollable      -24.8      50.6    -0.49    0.624\n\n\nPick one row. Which means from the table do you add and subtract to get it?"
   },
   {
     "objectID": "6-interact.html#same-idea-two-vocabularies",
@@ -1334,28 +1334,28 @@
     "href": "6-interact.html#follow-up-comparisons",
     "title": "Interactions II",
     "section": "Follow-up comparisons",
-    "text": "Follow-up comparisons\n\nlibrary(emmeans)\n# noise effect at a given speed\nemmeans(fit, pairwise ~ Noise | Speed, at = list(Speed = c(\"Slow\", \"Medium\")))$contrasts\n\nSpeed = Slow:\n contrast                      estimate   SE  df t.ratio p.value\n None - Controllable               65.4 35.8 171   1.827  0.1638\n None - Uncontrollable             26.4 35.8 171   0.738  0.7410\n Controllable - Uncontrollable    -39.0 35.8 171  -1.089  0.5223\n\nSpeed = Medium:\n contrast                      estimate   SE  df t.ratio p.value\n None - Controllable               44.0 35.8 171   1.227  0.4387\n None - Uncontrollable            254.4 35.8 171   7.105 &lt;0.0001\n Controllable - Uncontrollable    210.5 35.8 171   5.878 &lt;0.0001\n\nP value adjustment: tukey method for comparing a family of 3 estimates \n\nemmeans(fit, pairwise ~ Speed)$contrasts              # marginal means\n\n contrast      estimate   SE  df t.ratio p.value\n Slow - Medium      163 20.7 171   7.878 &lt;0.0001\n Slow - Fast        301 20.7 171  14.559 &lt;0.0001\n Medium - Fast      138 20.7 171   6.681 &lt;0.0001\n\nResults are averaged over the levels of: Noise \nP value adjustment: tukey method for comparing a family of 3 estimates"
+    "text": "Follow-up comparisons\n\nNoise, at a given speedSpeed, averaged over noise\n\n\n\n\nShow the code\nlibrary(emmeans)\nemmeans(fit, pairwise ~ Noise | Speed, at = list(Speed = c(\"Slow\", \"Medium\")))$contrasts\n\n\nSpeed = Slow:\n contrast                      estimate   SE  df t.ratio p.value\n None - Controllable               65.4 35.8 171   1.827  0.1638\n None - Uncontrollable             26.4 35.8 171   0.738  0.7410\n Controllable - Uncontrollable    -39.0 35.8 171  -1.089  0.5223\n\nSpeed = Medium:\n contrast                      estimate   SE  df t.ratio p.value\n None - Controllable               44.0 35.8 171   1.227  0.4387\n None - Uncontrollable            254.4 35.8 171   7.105 &lt;0.0001\n Controllable - Uncontrollable    210.5 35.8 171   5.878 &lt;0.0001\n\nP value adjustment: tukey method for comparing a family of 3 estimates \n\n\n\n\n\n\nShow the code\nemmeans(fit, pairwise ~ Speed)$contrasts\n\n\n contrast      estimate   SE  df t.ratio p.value\n Slow - Medium      163 20.7 171   7.878 &lt;0.0001\n Slow - Fast        301 20.7 171  14.559 &lt;0.0001\n Medium - Fast      138 20.7 171   6.681 &lt;0.0001\n\nResults are averaged over the levels of: Noise \nP value adjustment: tukey method for comparing a family of 3 estimates"
   },
   {
     "objectID": "6-interact.html#why-adjust-for-all-those-comparisons",
     "href": "6-interact.html#why-adjust-for-all-those-comparisons",
     "title": "Interactions II",
     "section": "Why adjust for all those comparisons?",
-    "text": "Why adjust for all those comparisons?\nA world where all nine means are the same. Compare every pair, 500 times.\n\nset.seed(36)\nany_sig &lt;- replicate(500, {\n  d &lt;- tibble(cell = gl(9, 20), y = rnorm(180))\n  p &lt;- as.vector(pairwise.t.test(d$y, d$cell,\n                                 p.adjust.method = \"none\")$p.value)\n  p &lt;- p[!is.na(p)]\n  c(none = min(p) &lt; .05, holm = min(p.adjust(p, \"holm\")) &lt; .05) })\nrowMeans(any_sig)  # share of studies with at least one false \"finding\"\n\n none  holm \n0.556 0.030 \n\n\nThere are 36 pairs. emmeans adjusts for you (Tukey by default for pairs)."
+    "text": "Why adjust for all those comparisons?\nA world where all nine means are the same. Compare every pair, 500 times. How often do we get at least one false “finding”, with no adjustment and with Holm’s?\n\n\nShow the code\nset.seed(36)\nany_sig &lt;- replicate(500, {\n  d &lt;- tibble(cell = gl(9, 20), y = rnorm(180))\n  p &lt;- as.vector(pairwise.t.test(d$y, d$cell,\n                                 p.adjust.method = \"none\")$p.value)\n  p &lt;- p[!is.na(p)]\n  c(none = min(p) &lt; .05, holm = min(p.adjust(p, \"holm\")) &lt; .05) })\nrowMeans(any_sig)  # share of studies with at least one false \"finding\"\n\n\n none  holm \n0.556 0.030 \n\n\nThere are 36 pairs. emmeans adjusts for you (Tukey by default for pairs)."
   },
   {
     "objectID": "6-interact.html#effect-sizes",
     "href": "6-interact.html#effect-sizes",
     "title": "Interactions II",
     "section": "Effect sizes",
-    "text": "Effect sizes\n\nem &lt;- emmeans(fit, ~ Speed)\neff_size(em, sigma = sigma(fit), edf = df.residual(fit))\n\n contrast      effect.size    SE  df lower.CL upper.CL\n Slow - Medium        1.44 0.198 171    1.047     1.83\n Slow - Fast          2.66 0.232 171    2.199     3.12\n Medium - Fast        1.22 0.194 171    0.837     1.60\n\nResults are averaged over the levels of: Noise \nsigma used for effect sizes: 113.2 \nConfidence level used: 0.95 \n\n\nWe built the slow and fast conditions 290 apart, with sigma = 120. What should d be?"
+    "text": "Effect sizes\nThe differences between speeds, in standard deviations (d):\n\n\nShow the code\nem &lt;- emmeans(fit, ~ Speed)\neff_size(em, sigma = sigma(fit), edf = df.residual(fit))\n\n\n contrast      effect.size    SE  df lower.CL upper.CL\n Slow - Medium        1.44 0.198 171    1.047     1.83\n Slow - Fast          2.66 0.232 171    2.199     3.12\n Medium - Fast        1.22 0.194 171    0.837     1.60\n\nResults are averaged over the levels of: Noise \nsigma used for effect sizes: 113.2 \nConfidence level used: 0.95 \n\n\nWe built the slow and fast conditions 290 apart, with sigma = 120. What should d be?"
   },
   {
     "objectID": "6-interact.html#three-way-interactions",
     "href": "6-interact.html#three-way-interactions",
     "title": "Interactions II",
     "section": "Three-way interactions",
-    "text": "Three-way interactions\n\\[\\hat{Y} = b_{0} + b_{1}X + b_{2}Z + b_{3}W + b_{4}XZ + b_{5}XW + b_{6}ZW + b_{7}XZW\\]\nThe magnitude of one two-way interaction depends on the levels of the third variable\n\nset.seed(314)\nd &lt;- tibble(bad_day = runif(400, 1, 5), talk = runif(400, 1, 5), group = rep(c(\"A\", \"B\"), 200),\n            stress = 10 + 2 * bad_day - ifelse(group == \"A\", .8, 0) * (bad_day - 3) * (talk - 3) +\n              rnorm(400, 0, 2))\n\n\n\nShow the code\nd %&gt;% mutate(Talk = ifelse(talk &gt; 3, \"Talks to a friend a lot\", \"Talks a little\")) %&gt;%\n  ggplot(aes(bad_day, stress, colour = Talk)) + geom_point(alpha = .2) + geom_smooth(method = lm, se = FALSE, linewidth = 1.5) + facet_wrap(~group, labeller = label_both) + labs(x = \"How bad was your day?\", colour = NULL)\n\n\n\n\n\n\n\n\n\nTalking helps after a bad day, but only in group A"
+    "text": "Three-way interactions\n\\[\\hat{Y} = b_{0} + b_{1}X + b_{2}Z + b_{3}W + b_{4}XZ + b_{5}XW + b_{6}ZW + b_{7}XZW\\]\nThe magnitude of one two-way interaction depends on the levels of the third variable. Here is a world with one:\n\n\nShow the code\nset.seed(314)\nd &lt;- tibble(bad_day = runif(400, 1, 5), talk = runif(400, 1, 5), group = rep(c(\"A\", \"B\"), 200),\n            stress = 10 + 2 * bad_day - ifelse(group == \"A\", .8, 0) * (bad_day - 3) * (talk - 3) +\n              rnorm(400, 0, 2))\n\n\n\n\nShow the code\nd %&gt;% mutate(Talk = ifelse(talk &gt; 3, \"Talks to a friend a lot\", \"Talks a little\")) %&gt;%\n  ggplot(aes(bad_day, stress, colour = Talk)) + geom_point(alpha = .2) + geom_smooth(method = lm, se = FALSE, linewidth = 1.5) + facet_wrap(~group, labeller = label_both) + labs(x = \"How bad was your day?\", colour = NULL)\n\n\n\n\n\n\n\n\n\nTalking helps after a bad day, but only in group A"
   },
   {
     "objectID": "6-interact.html#reading-a-three-way",
