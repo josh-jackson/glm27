@@ -27,9 +27,9 @@ fit.1 <- lm(child ~ parent, data = galton.data)
 | | The question | The big idea |
 |---|---|---|
 | 1 ✓ | What are models? | A line, plus everything we left out |
-| 2 ✓ | How do I interpret the model? | Turn $b_0$ and $b_1$ into a sentence |
-| 3 ✓ | Where do the numbers come from? | The best line has the smallest squared misses |
-| **4. Today** | **How good is the model?** | **How far off are we, and how sure are we?** |
+| 2 ✓ | How do I interpret the model? | Turn $b_0$ and $b_1$ into a line |
+| 3 ✓ | Where do the numbers come from? | The best line has the smallest squared error |
+| **4. Today** | **How good is the model?** | **How far off are our predictions?** |
 | 5 | What about more predictors? | "Holding the others constant" |
 
 : {tbl-colwidths="[12,42,46]"}

@@ -5,6 +5,7 @@ format:
     slide-number: true
     auto-stretch: false
     scrollable: true
+    code-fold: true
     code-summary: Show the code
 execute:
   echo: true
@@ -22,25 +23,21 @@ library(broom)
 theme_set(theme_bw(base_size = 20))
 ```
 
-Everything later in this course (interactions, multilevel models, logistic regression, Bayes) asks these same questions of a bigger model.
-
 | | The question | The big idea |
 |---|---|---|
 | 1 ✓ | What are models? | A line, plus everything we left out |
-| **2. Today** | **How do I interpret the model?** | **Turn $b_0$ and $b_1$ into a sentence** |
-| 3 | Where do the numbers come from? | The best line has the smallest squared misses |
-| 4 | How good is the model? | How far off are we, and how sure are we? |
+| **2. Today** | **How do I interpret the model?** | **Turn $b_0$ and $b_1$ into a line** |
+| 3 | Where do the numbers come from? | The best line has the smallest squared error |
+| 4 | How good is the model? | How far off are our predictions? |
 | 5 | What about more predictors? | "Holding the others constant" |
 
 : {tbl-colwidths="[12,42,46]"}
-
-If you get lost this month, come back to this table and ask which question we're on.
 
 ## Today
 
 1.  A model is a recipe for making data
 2.  Groups are Xs too
-3.  Turning numbers into sentences
+3.  Interpreting the coefficients
 
 By the end you can look at $b_0$ and $b_1$ from any one-predictor model and say what each one means, in words your roommate would understand.
 
@@ -65,8 +62,6 @@ $$Y = b_0 + b_{1}X + e$$
 
 ## A world you've already met {.smaller}
 
-The sleep and mood world from day 1. Same people, same truth.
-
 ```{r}
 library(tidyverse)
 library(broom)
@@ -87,21 +82,13 @@ ggplot(d.1, aes(sleep, mood)) + geom_point(size = 2) +
 
 ## The recipe, written two ways {#regression-equation .smaller}
 
-**Regression equation:** each person's score is a prediction plus their own error
+**Regression equation:** each person's score is the line plus their own error
 
 $$Y_i = b_{0} + b_{1}X_i +e_i$$
 
-**The same thing as a recipe for making data:** draw each person from a normal distribution around their prediction
+**The same thing as a recipe for making data:** draw each person from a normal distribution centered on the line
 
 $$Y_i \sim Normal(\mu_i, \sigma) \qquad \mu_i = b_0 + b_1X_i$$
-
-```{r}
-sleep_5 <- c(5, 6, 7, 8, 9)           # five people
-mu      <- 20 + 5 * sleep_5           # their predictions
-mu
-set.seed(9); mu + rnorm(5, 0, 10)     # prediction plus error
-set.seed(9); rnorm(5, mu, 10)         # draw from a normal around the prediction
-```
 
 ## Parts of the model
 
@@ -110,6 +97,26 @@ $$Y_i = b_{0} + b_{1}X_i + e_i \qquad\qquad \text{mood}_i = b_{0} + b_{1}\text{s
 -   Look for the little $i$. Each **person** has their own Y, their own X, and their own error.
 -   The **model** has only one $b_0$ and one $b_1$. These are the regression parameters.
 -   $b_0$ is the intercept. $b_1$ is the relationship between your model of the world and the DV: it *is* the line.
+
+## What's left over: residuals {.smaller}
+
+```{r}
+#| fig-height: 3.4
+fit.sleep <- lm(mood ~ sleep, data = d.1)
+one <- augment(fit.sleep) %>% slice_max(.resid, n = 1)     # one person, far from the line
+
+augment(fit.sleep) %>%
+  ggplot(aes(sleep, mood)) +
+  geom_segment(aes(xend = sleep, yend = .fitted), colour = "grey75") +
+  geom_point(size = 2, alpha = .5) +
+  geom_smooth(method = lm, se = FALSE) +
+  geom_segment(data = one, aes(xend = sleep, yend = .fitted), colour = "red", linewidth = 1.2) +
+  geom_point(data = one, colour = "red", size = 4)
+```
+
+-   The line gives each person a **predicted** score, $\hat{Y}_i$
+-   The **residual** is how far off that is: $Y_i - \hat{Y}_i$. It's our best look at $e_i$.
+-   The red person: actual mood `r round(one$mood)`, predicted `r round(one$.fitted)`. What is their residual?
 
 ## Check yourself
 
@@ -126,7 +133,11 @@ In the sleep world ( $\text{mood} = 20 + 5 \times \text{sleep} + e$ ):
 
 ## Build it: a categorical X
 
-Now X is a group: did you take a nap today? "Nap" isn't a number, so we give it one: 0 = no nap, 1 = nap.
+Now X is a group: did you take a nap today?
+
+Groups don't come with numbers, so we assign them: 0 = no nap, 1 = nap. This is called **dummy coding**.
+
+$$\text{mood}_i = 55 + 8 \times \text{nap}_i + e_i$$
 
 ```{r}
 set.seed(123)
@@ -143,7 +154,7 @@ Same recipe! What is the true mean of the nap group?
 ```{r}
 #| code-fold: true
 #| layout-ncol: 2
-#| fig-height: 5.2
+#| fig-height: 4.8
 ggplot(d.2, aes(factor(nap), mood)) + geom_violin(aes(fill = factor(nap)), alpha = .3, show.legend = FALSE) +
   geom_boxplot(width = .2) + geom_jitter(width = .1, alpha = .5) +
   labs(x = "Nap", title = "How we usually draw it")
@@ -158,9 +169,39 @@ What do these visualizations have in common?
 **LINES!** Most of what we do is represent relationships with lines (or planes, once we have 2 or more predictors).
 :::
 
-## Three tests, one model {.smaller}
+## Why 0 and 1? {.smaller}
 
-Click through the tabs. Which numbers show up more than once?
+The numbers are up to you. What if no nap = 20 and nap = 25?
+
+```{r}
+#| layout-ncol: 2
+#| fig-width: 5.5
+#| fig-height: 2.8
+d.2  <- d.2 %>% mutate(nap_silly = ifelse(nap == 0, 20, 25))
+b    <- coef(lm(mood ~ nap, data = d.2))
+b_silly <- coef(lm(mood ~ nap_silly, data = d.2))
+
+ggplot(d.2, aes(nap, mood)) + geom_point(size = 2, alpha = .4) +
+  geom_abline(intercept = b[1], slope = b[2], colour = "blue", linewidth = 1) +
+  annotate("point", x = 0, y = b[1], colour = "red", size = 5) +
+  scale_x_continuous(breaks = 0:1, limits = c(-.2, 1.2)) + ylim(15, 90) +
+  labs(x = "Nap", title = "0 and 1")
+
+ggplot(d.2, aes(nap_silly, mood)) + geom_point(size = 2, alpha = .4) +
+  geom_abline(intercept = b_silly[1], slope = b_silly[2], colour = "blue", linewidth = 1) +
+  annotate("point", x = 0, y = b_silly[1], colour = "red", size = 5) +
+  scale_x_continuous(breaks = c(0, 20, 25), limits = c(-1, 27)) + ylim(15, 90) +
+  labs(x = "Nap", title = "20 and 25")
+```
+
+| Coding | $b_0$ (red dot) | $b_1$ |
+|---|---|---|
+| 0 and 1 | `r round(b[1], 1)`: the no-nap mean | `r round(b[2], 1)`: the group difference |
+| 20 and 25 | `r round(b_silly[1], 1)`: nobody has a nap of 0 | `r round(b_silly[2], 1)`: a fifth of the difference |
+
+: {tbl-colwidths="[18,41,41]"}
+
+## Three tests, one model {.smaller}
 
 ::: panel-tabset
 ### t-test
@@ -188,23 +229,6 @@ summary(lm(mood ~ nap, data = d.2))
 -   Yet they print different information. The *t*-test shows group means, ANOVA shows sums of squares, regression shows the estimates.
 -   Which is most useful depends on your question. We focus on regression because it is the most flexible: *t*-tests and ANOVAs are narrower, special forms of it.
 
-## Is that a coincidence?
-
-Make 500 new datasets. Run a t-test and a regression on each.
-
-```{r}
-set.seed(1)
-one_study <- function() {
-  d <- tibble(nap = rep(0:1, 20), mood = 55 + 8 * nap + rnorm(40, 0, 10))
-  c(t_test     = t.test(mood ~ nap, data = d, var.equal = TRUE)$p.value,
-    regression = tidy(lm(mood ~ nap, data = d))$p.value[2])
-}
-sims <- as_tibble(t(replicate(500, one_study())))
-max(abs(sims$t_test - sims$regression))
-```
-
-The biggest difference between the two *p*-values, in 500 tries, is zero (give or take the computer's rounding). They are the same model!
-
 ## Different names, same thing {.smaller}
 
 Different terms for the same thing are one of the major stumbling blocks of stats. Keep this slide handy.
@@ -229,11 +253,9 @@ And *t*-test, ANOVA, and regression are all names for `lm()`. We use regression 
 **Answers.** (1) Y = anxiety, X = therapy, coded 0 and 1. (2) Give the groups numbers. A *t*-test is a regression with a 0/1 predictor.
 :::
 
-## Part 3: Turning numbers into sentences {.center}
+## Part 3: What do the numbers mean? {.center}
 
-## The two sentences
-
-These work for every model in this course, with small additions.
+## Interpreting the coefficients
 
 > **Intercept ( $b_0$ ):** "The predicted **Y** when **X** is **zero**."
 
@@ -271,32 +293,37 @@ d.2 %>% group_by(nap) %>% summarise(mean = mean(mood))
 2.  Intercept: the predicted mood for people who didn't nap. That's **their mean**.
 3.  Slope: nappers' predicted mood is `r round(coef(lm(mood ~ nap, d.2))[2], 1)` points higher. That's **the difference between the means**.
 
-Same two sentences. All that changed is what "zero" and "one unit" mean.
+Same two interpretations. All that changed is what "zero" and "one unit" mean.
 
 ## Your turn: real data {.smaller}
 
 Now nobody tells us the truth. Does treatment (`tx`: 0 = control, 1 = treatment) change people's traffic risk?
 
 ```{r}
+#| fig-height: 3.9
+#| fig-width: 9
 example.data <- read_csv("exampleData.csv") %>% na.omit()
-mod.1 <- lm(traffic.risk ~ tx, data = example.data)
-tidy(mod.1) %>% select(term, estimate)
-```
 
-```{r}
-#| code-fold: true
-#| fig-height: 2.0
 ggplot(example.data, aes(factor(tx), traffic.risk)) +
   geom_violin(aes(fill = factor(tx)), alpha = .3, show.legend = FALSE) +
   geom_boxplot(width = .2) + geom_jitter(width = .1, alpha = .3) +
   labs(x = "Treatment", y = "Traffic risk")
 ```
 
-Say both sentences to your neighbor. Then work out both group means without any code.
+```{=html}
+<details class="results"><summary>Show the results</summary>
+```
+
+```{r}
+mod.1 <- lm(traffic.risk ~ tx, data = example.data)
+tidy(mod.1) %>% select(term, estimate)
+```
+
+```{=html}
+</details>
+```
 
 ## Same data, three tests again {.smaller}
-
-Before you click: what will match?
 
 ::: panel-tabset
 ### t-test
@@ -324,23 +351,40 @@ anova(mod.1)
 ```
 :::
 
-## Did you get the means?
+## What are the predicted means? {.smaller}
+
+$$\hat{Y}_{i} = `r round(coef(mod.1)[1], 2)` - `r abs(round(coef(mod.1)[2], 2))` X_{i}$$
+
+-   What does the model predict for the control group ( $X = 0$ )?
+-   What does it predict for the treatment group ( $X = 1$ )?
+-   Are those the same as the sample means?
+
+```{=html}
+<details class="results"><summary>Show the sample means</summary>
+```
 
 ```{r}
 example.data %>% group_by(tx) %>% summarise(mean = mean(traffic.risk))
 ```
 
--   Control = the intercept
--   Treatment = the intercept **plus** the slope
+```{=html}
+</details>
+```
 
 ## A model is a prediction machine {.smaller}
 
-Plug a person's X into the equation:
-
 $$\hat{Y}_{i} = `r round(coef(mod.1)[1], 2)` - `r abs(round(coef(mod.1)[2], 2))` X_{i}$$
+
+```{=html}
+<details class="results"><summary>Show the results</summary>
+```
 
 ```{r}
 augment(mod.1) %>% select(traffic.risk, tx, .fitted, .resid) %>% head(4)
+```
+
+```{=html}
+</details>
 ```
 
 -   `.fitted` is the prediction, $\hat{Y}$
@@ -352,27 +396,38 @@ Pick one row and get `.resid` yourself. Next up: how `lm()` makes these small.
 
 Most data come with labels, not 0s and 1s. R makes the numbers for you.
 
-```{r}
-example.data <- example.data %>%
-  mutate(tx.r = factor(tx, levels = c(0, 1), labels = c("control", "treatment")))
-example.data %>% select(tx, tx.r, traffic.risk) %>% head(3)
+```{=html}
+<details class="results"><summary>Show the results</summary>
 ```
 
 ```{r}
+#| results: hold
+example.data <- example.data %>%
+  mutate(tx.r = factor(tx, levels = c(0, 1), labels = c("control", "treatment")))
+example.data %>% count(tx, tx.r)
+
 tidy(mod.1) %>% select(term, estimate, p.value)
 tidy(lm(traffic.risk ~ tx.r, data = example.data)) %>% select(term, estimate, p.value)
 ```
 
+```{=html}
+</details>
+```
+
 `tx.rtreatment`: treatment got the 1. The group missing from the printout is zero.
 
-## The numbers we pick for groups matter
+## Coding schemes {.smaller}
 
-"Nap" and "treatment" don't come with numbers. We chose 0 and 1. There are infinite ways to do it, and only a few meaningful ones:
+Any two numbers will work, even 20 and 25. Only a few make the coefficients easy to read:
 
--   **Dummy coding** (0, 1): the R default
--   **Effect coding** (-1, 1): common for factorial ANOVA designs
+| Scheme | Numbers | Who uses it |
+|---|---|---|
+| Ridiculous | 20, 25 | nobody |
+| **Dummy coding** | 0, 1 | the R default |
+| **Effect coding** | -1, 1 | common for factorial ANOVA designs |
+| **Contrast coding** | -.5, .5 | common once models get more complex |
 
-What will change if we switch? Use the two questions: what does **zero** mean now? What is **one unit**?
+What will change if we switch? What does **zero** mean now? What is **one unit**?
 
 ## Dummy vs. effect coding
 
@@ -387,7 +442,7 @@ coef(lm(y ~ dummy, d))
 coef(lm(y ~ effect, d))
 ```
 
-Use the two sentences to explain all four numbers
+Interpret all four numbers
 
 ## Dummy vs. effect coding: answers {.smaller}
 
@@ -408,8 +463,11 @@ tidy(mod.1) %>% select(term, estimate, std.error, p.value)       # dummy
 tidy(mod.1.eff) %>% select(term, estimate, std.error, p.value)   # effect
 ```
 
--   Both the intercept and the slope changed. Where did each new number come from?
--   The two rules never change: the intercept is the prediction when X is zero, and the slope is the predicted change for one unit of X
+Both the intercept and the slope changed. Where did each new number come from?
+
+::: notes
+The rules never change: the intercept is the prediction when X is zero, and the slope is the predicted change for one unit of X. Effect coding: zero is halfway between the groups, and one unit is half the difference.
+:::
 
 ## Contrast coding {.smaller}
 
@@ -420,20 +478,16 @@ example.data %>% mutate(tx.con = ifelse(tx == 0, -.5, .5)) %>%
   lm(traffic.risk ~ tx.con, data = .) %>% tidy() %>% select(term, estimate, p.value)
 ```
 
--   Zero is halfway between the groups (like effect coding), and one unit takes you from one group to the other (like dummy coding). You get both.
--   With more than 2 groups, one X isn't enough. Three groups need two Xs, four need three. Then these choices really start to matter.
+-   What does zero mean now? What is one unit?
+-   What if there were three groups? How many Xs would you need?
 
-## Same model, different numbers
+::: notes
+Zero is halfway between the groups (like effect coding), and one unit takes you from one group to the other (like dummy coding). You get both.
 
-```{r}
-fit.d <- lm(y ~ dummy, d); fit.e <- lm(y ~ effect, d)
-all.equal(fitted(fit.d), fitted(fit.e))
-```
+With more than 2 groups, one X isn't enough. Three groups need two Xs, four need three. Then these choices really start to matter.
+:::
 
--   Both make exactly the same predictions, because it is the same model. Only the meaning of the coefficients changes.
--   You can recreate any test you want regardless of coding scheme. As a result, we often leave the default coding in place.
-
-## The whole printout, and when you'll understand it {.smaller}
+## `summary()` {.smaller}
 
 :::: columns
 ::: {.column width="53%"}
@@ -448,22 +502,21 @@ cat(o[9:length(o)][!grepl("^---|^Signif", o[9:length(o)])], sep = "\n")
 | On the printout | Question |
 |---|---|
 | `Estimate` | **today** |
-| how `lm` found it | 2 |
-| `Residual standard error` | 3 |
-| `R-squared` | 3 |
-| `Std. Error`, `t value`, *p* | 3 |
-| `F-statistic` | 3 |
-| more rows under `sleep` | 4 |
+| how `lm` found it | 3 |
+| `Residual standard error` | 4 |
+| `R-squared` | 4 |
+| `Std. Error`, `t value`, *p* | 4 |
+| `F-statistic` | 4 |
+| more rows under `sleep` | 5 |
 :::
 ::::
-
-Until question 4, two things you know from intro stats will do: $R^2$ is the share of the differences in Y that go with X (eta squared), and *p* is the same *p* as in the *t*-test.
 
 ## Asking an `lm` object directly {.smaller}
 
 R makes all of this every time you run `lm()`. You can ask for one piece at a time:
 
 ```{r}
+#| code-fold: false
 coefficients(mod.1)                # b0 and b1
 head(fitted.values(mod.1), 4)      # predictions
 head(residuals(mod.1), 4)          # how far off
@@ -485,7 +538,7 @@ summary(mod.1)$sigma               # SD of the residuals
 
 A model predicts exam score from coffee: $\widehat{\text{exam}} = 70 + 2 \times \text{cups}$
 
-1.  Say both sentences
+1.  Interpret both coefficients
 2.  What do we predict for someone who drank 3 cups?
 3.  That person got a 71. What is their residual?
 
@@ -512,5 +565,5 @@ Make a world where a treatment **lowers** anxiety by 3 points from a mean of 20,
 
 1.  Write the recipe as an equation before you write any code
 2.  Simulate 40 people and fit the model. How close are you?
-3.  Say both sentences
+3.  Interpret both coefficients
 4.  Refit it with the groups coded -1 and 1. Predict the two numbers before you look.

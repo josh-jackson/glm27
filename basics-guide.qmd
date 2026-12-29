@@ -30,7 +30,7 @@ mood  <- 20 + 5 * sleep + rnorm(100, mean = 0, sd = 10)
 | [How good is the model?](4-Basics.qmd) How sure are we? | standard error, confidence interval, *t*, *p*, *F* |
 | [What about more predictors?](multiple.qmd) | more rows, "holding the others constant" |
 
-## The two sentences
+## Interpreting the coefficients
 
 Before you write anything, ask: **what does zero mean** for my X, and **what is one unit** of it?
 

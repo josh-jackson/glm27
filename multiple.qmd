@@ -25,9 +25,9 @@ theme_set(theme_bw(base_size = 20))
 | | The question | The big idea |
 |---|---|---|
 | 1 ✓ | What are models? | A line, plus everything we left out |
-| 2 ✓ | How do I interpret the model? | Turn $b_0$ and $b_1$ into a sentence |
-| 3 ✓ | Where do the numbers come from? | The best line has the smallest squared misses |
-| 4 ✓ | How good is the model? | How far off are we, and how sure are we? |
+| 2 ✓ | How do I interpret the model? | Turn $b_0$ and $b_1$ into a line |
+| 3 ✓ | Where do the numbers come from? | The best line has the smallest squared error |
+| 4 ✓ | How good is the model? | How far off are our predictions? |
 | **5. Today** | **What about more predictors?** | **"Holding the others constant"** |
 
 : {tbl-colwidths="[12,42,46]"}
@@ -52,7 +52,7 @@ By the end you can say what a slope means in a model with several predictors, an
 
 $$\large \hat{Y} = b_0 + b_1X_1 + b_2X_2 + \dots+b_kX_k$$
 
-The same two sentences, with small additions:
+The same two interpretations, with small additions:
 
 -   **Intercept:** the predicted Y when **all** the Xs are zero
 -   **Slope:** for a one unit change in $X_1$, there is a predicted change of $b_1$ in Y, ***holding the other predictors constant***
@@ -133,7 +133,7 @@ What happened to the Support slope? Why?
 summary(mr.model)
 ```
 
-Write the equation. Then say both slopes, including the last part of the sentence.
+Write the equation. Then interpret both slopes, including the "holding constant" part.
 
 ## Now the line is a plane
 
@@ -399,7 +399,7 @@ nhanes <- read.csv("nhanes_small.csv")
 summary(lm(Weight ~ Age + Poverty, data = nhanes))
 ```
 
-**How do I interpret it?** All three coefficients, in sentences (kilograms). **How far off?** What would sigma have to be for you to call it good? **How sure?** Which slopes are clearly not zero?
+**How do I interpret it?** All three coefficients, in words (kilograms). **How far off?** What would sigma have to be for you to call it good? **How sure?** Which slopes are clearly not zero?
 
 ## Can you... {.smaller}
 
@@ -434,7 +434,7 @@ summary(lm(Weight ~ Age + Poverty, data = nhanes))
 | The question | Number | Say it like this |
 |---|---|---|
 | How do I interpret it? | $b_0$, $b_1$ | "One more ... goes with ... more, holding ... constant" |
-| Where do they come from? | least squares | "The line (or plane) with the smallest squared misses" |
+| Where do they come from? | least squares | "The line (or plane) with the smallest squared error" |
 | How far off? | sigma, $R^2$ | "Typically off by ...", "explains ...% of the variance" |
 | How sure? | SE, CI, *t*, *p* | "If we did it again, the slope would move by about ..." |
 | Better than another model? | *F* | "Adding ... improves the model" |

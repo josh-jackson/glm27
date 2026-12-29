@@ -229,17 +229,17 @@
 <tr class="even">
 <td>2 ✓</td>
 <td>How do I interpret the model?</td>
-<td>Turn <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span> into a sentence</td>
+<td>Turn <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span> into a line</td>
 </tr>
 <tr class="odd">
 <td>3 ✓</td>
 <td>Where do the numbers come from?</td>
-<td>The best line has the smallest squared misses</td>
+<td>The best line has the smallest squared error</td>
 </tr>
 <tr class="even">
 <td>4 ✓</td>
 <td>How good is the model?</td>
-<td>How far off are we, and how sure are we?</td>
+<td>How far off are our predictions?</td>
 </tr>
 <tr class="odd">
 <td><strong>5. Today</strong></td>
@@ -294,7 +294,7 @@
 <section id="multiple-regression" class="slide level2">
 <h2>Multiple regression</h2>
 <p><span class="math display">\[\large \hat{Y} = b_0 + b_1X_1 + b_2X_2 + \dots+b_kX_k\]</span></p>
-<p>The same two sentences, with small additions:</p>
+<p>The same two interpretations, with small additions:</p>
 <ul>
 <li><strong>Intercept:</strong> the predicted Y when <strong>all</strong> the Xs are zero</li>
 <li><strong>Slope:</strong> for a one unit change in <span class="math inline">\(X_1\)</span>, there is a predicted change of <span class="math inline">\(b_1\)</span> in Y, <strong><em>holding the other predictors constant</em></strong></li>
@@ -424,7 +424,7 @@ Multiple R-squared:  0.3556,    Adjusted R-squared:  0.3444
 F-statistic: 31.73 on 2 and 115 DF,  p-value: 1.062e-11</code></pre>
 </div>
 </div>
-<p>Write the equation. Then say both slopes, including the last part of the sentence.</p>
+<p>Write the equation. Then interpret both slopes, including the “holding constant” part.</p>
 </section>
 <section id="now-the-line-is-a-plane" class="slide level2">
 <h2>Now the line is a plane</h2>
@@ -891,7 +891,7 @@ Multiple R-squared:  0.07949,   Adjusted R-squared:  0.05833
 F-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724</code></pre>
 </div>
 </div>
-<p><strong>How do I interpret it?</strong> All three coefficients, in sentences (kilograms). <strong>How far off?</strong> What would sigma have to be for you to call it good? <strong>How sure?</strong> Which slopes are clearly not zero?</p>
+<p><strong>How do I interpret it?</strong> All three coefficients, in words (kilograms). <strong>How far off?</strong> What would sigma have to be for you to call it good? <strong>How sure?</strong> Which slopes are clearly not zero?</p>
 </section>
 <section id="can-you" class="slide level2 smaller">
 <h2>Can you…</h2>
@@ -975,7 +975,7 @@ F-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724</code></pre>
 <tr class="even">
 <td>Where do they come from?</td>
 <td>least squares</td>
-<td>“The line (or plane) with the smallest squared misses”</td>
+<td>“The line (or plane) with the smallest squared error”</td>
 </tr>
 <tr class="odd">
 <td>How far off?</td>

@@ -39,7 +39,7 @@
     "href": "syllabus.html#schedule",
     "title": "Syllabus",
     "section": "Schedule",
-    "text": "Schedule\nThis is an approximate schedule. Topics and dates may shift, and we will tell you when they do. Readings are chapters in Regression and Other Stories unless noted, and are optional.\n\n\n\n\n\n\n\n\n\nDate\nTopic\nReading\nDue / in class\n\n\n\n\nWed Jan 20\nWhat are models?\n\nUngraded concept check\n\n\nMon Jan 25\nGLM basics: how do I interpret the model?\nCh. 6\n\n\n\nWed Jan 27\nGLM basics: turning numbers into sentences\nCh. 6\nR Refresher due\n\n\nMon Feb 1\nGLM basics: where do the numbers come from?\nCh. 7\nHW 2 due\n\n\nWed Feb 3\nGLM basics: how far off is the model?\nCh. 8\nQuiz 1\n\n\nMon Feb 8\nGLM basics: how sure are we?\n\nHW 3 due\n\n\nWed Feb 10\nGLM basics: what about more predictors?\nCh. 10\n\n\n\nMon Feb 15\nGLM basics: overlapping predictors, choosing a model\nCh. 10\n\n\n\nWed Feb 17\nInteractions\nCh. 10\nHW 4 due · Quiz 2\n\n\nMon Feb 22\nInteractions II: groups and curves\nCh. 10\nHW 4.5 due\n\n\nWed Feb 24\nInteractions II: factorial designs\n\n\n\n\nMon Mar 1\nReview\n\nHW 5 due\n\n\nWed Mar 3\np-values\nCh. 4\nQuiz 3\n\n\nMon Mar 8\nFalse positives, power, and replication\nCh. 16\nFactorial HW due\n\n\nWed Mar 10\nBootstrapping and permutation\nCh. 5\nQuiz 4\n\n\nMar 15, 17\nSpring break, no class\n\n\n\n\nMon Mar 22\nLogistic regression\nCh. 13\nResampling HW due\n\n\nWed Mar 24\nLogistic regression\nCh. 14\n\n\n\nMon Mar 29\nStructural equation models (SEM)\nKline (provided)\nHW 6 (logistic) due · Quiz 5\n\n\nWed Mar 31\nSEM in R\n\n\n\n\nMon Apr 5\nMultilevel models (MLM)\nCh. 22\nHW 7 (SEM) due · Quiz 6\n\n\nWed Apr 7\nMultilevel models\n\n\n\n\nMon Apr 12\nMultilevel models: reading output\n\n\n\n\nWed Apr 14\nBayes: how it works\nCh. 9\nHW 8 (MLM) due · Quiz 7\n\n\nMon Apr 19\nBayes: results as distributions\n\n\n\n\nWed Apr 21\nBayes: priors\n\n\n\n\nMon Apr 26\nMachine learning: prediction and overfitting\nYarkoni & Westfall (2017)\n\n\n\nWed Apr 28\nMachine learning: cross-validation\n\n\n\n\nMon May 3\nMachine learning: regularization\n\nHW 9 due · Quiz 8 · Ungraded concept check"
+    "text": "Schedule\nThis is an approximate schedule. Topics and dates may shift, and we will tell you when they do. Readings are chapters in Regression and Other Stories unless noted, and are optional.\n\n\n\n\n\n\n\n\n\nDate\nTopic\nReading\nDue / in class\n\n\n\n\nWed Jan 20\nWhat are models?\n\nUngraded concept check\n\n\nMon Jan 25\nGLM basics: how do I interpret the model?\nCh. 6\n\n\n\nWed Jan 27\nGLM basics: interpreting the coefficients\nCh. 6\nR Refresher due\n\n\nMon Feb 1\nGLM basics: where do the numbers come from?\nCh. 7\nHW 2 due\n\n\nWed Feb 3\nGLM basics: how far off is the model?\nCh. 8\nQuiz 1\n\n\nMon Feb 8\nGLM basics: how sure are we?\n\nHW 3 due\n\n\nWed Feb 10\nGLM basics: what about more predictors?\nCh. 10\n\n\n\nMon Feb 15\nGLM basics: overlapping predictors, choosing a model\nCh. 10\n\n\n\nWed Feb 17\nInteractions\nCh. 10\nHW 4 due · Quiz 2\n\n\nMon Feb 22\nInteractions II: groups and curves\nCh. 10\nHW 4.5 due\n\n\nWed Feb 24\nInteractions II: factorial designs\n\n\n\n\nMon Mar 1\nReview\n\nHW 5 due\n\n\nWed Mar 3\np-values\nCh. 4\nQuiz 3\n\n\nMon Mar 8\nFalse positives, power, and replication\nCh. 16\nFactorial HW due\n\n\nWed Mar 10\nBootstrapping and permutation\nCh. 5\nQuiz 4\n\n\nMar 15, 17\nSpring break, no class\n\n\n\n\nMon Mar 22\nLogistic regression\nCh. 13\nResampling HW due\n\n\nWed Mar 24\nLogistic regression\nCh. 14\n\n\n\nMon Mar 29\nStructural equation models (SEM)\nKline (provided)\nHW 6 (logistic) due · Quiz 5\n\n\nWed Mar 31\nSEM in R\n\n\n\n\nMon Apr 5\nMultilevel models (MLM)\nCh. 22\nHW 7 (SEM) due · Quiz 6\n\n\nWed Apr 7\nMultilevel models\n\n\n\n\nMon Apr 12\nMultilevel models: reading output\n\n\n\n\nWed Apr 14\nBayes: how it works\nCh. 9\nHW 8 (MLM) due · Quiz 7\n\n\nMon Apr 19\nBayes: results as distributions\n\n\n\n\nWed Apr 21\nBayes: priors\n\n\n\n\nMon Apr 26\nMachine learning: prediction and overfitting\nYarkoni & Westfall (2017)\n\n\n\nWed Apr 28\nMachine learning: cross-validation\n\n\n\n\nMon May 3\nMachine learning: regularization\n\nHW 9 due · Quiz 8 · Ungraded concept check"
   },
   {
     "objectID": "syllabus.html#policies-and-resources",
@@ -375,7 +375,7 @@
     "href": "multiple.html#where-we-are",
     "title": "What about more predictors?",
     "section": "Where we are",
-    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4 ✓\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5. Today\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nWarm-up. Towns with more ice cream sales have more drownings. Give an explanation that doesn’t involve ice cream being dangerous."
+    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a line\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared error\n\n\n4 ✓\nHow good is the model?\nHow far off are our predictions?\n\n\n5. Today\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nWarm-up. Towns with more ice cream sales have more drownings. Give an explanation that doesn’t involve ice cream being dangerous."
   },
   {
     "objectID": "multiple.html#today-the-same-questions-one-new-idea",
@@ -396,7 +396,7 @@
     "href": "multiple.html#multiple-regression",
     "title": "What about more predictors?",
     "section": "Multiple regression",
-    "text": "Multiple regression\n\\[\\large \\hat{Y} = b_0 + b_1X_1 + b_2X_2 + \\dots+b_kX_k\\]\nThe same two sentences, with small additions:\n\nIntercept: the predicted Y when all the Xs are zero\nSlope: for a one unit change in \\(X_1\\), there is a predicted change of \\(b_1\\) in Y, holding the other predictors constant\n\nWhat does “holding constant” do? Let’s build a world where we need it."
+    "text": "Multiple regression\n\\[\\large \\hat{Y} = b_0 + b_1X_1 + b_2X_2 + \\dots+b_kX_k\\]\nThe same two interpretations, with small additions:\n\nIntercept: the predicted Y when all the Xs are zero\nSlope: for a one unit change in \\(X_1\\), there is a predicted change of \\(b_1\\) in Y, holding the other predictors constant\n\nWhat does “holding constant” do? Let’s build a world where we need it."
   },
   {
     "objectID": "multiple.html#build-it-the-ice-cream-problem",
@@ -438,7 +438,7 @@
     "href": "multiple.html#the-whole-printout",
     "title": "What about more predictors?",
     "section": "The whole printout",
-    "text": "The whole printout\n\nsummary(mr.model)\n\n\nCall:\nlm(formula = Stress ~ Support + Anxiety, data = stress.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-4.1958 -0.8994 -0.1370  0.9990  3.6995 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -0.31587    0.85596  -0.369 0.712792    \nSupport      0.40618    0.05115   7.941 1.49e-12 ***\nAnxiety      0.25609    0.06740   3.799 0.000234 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 1.519 on 115 degrees of freedom\nMultiple R-squared:  0.3556,    Adjusted R-squared:  0.3444 \nF-statistic: 31.73 on 2 and 115 DF,  p-value: 1.062e-11\n\n\nWrite the equation. Then say both slopes, including the last part of the sentence."
+    "text": "The whole printout\n\nsummary(mr.model)\n\n\nCall:\nlm(formula = Stress ~ Support + Anxiety, data = stress.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-4.1958 -0.8994 -0.1370  0.9990  3.6995 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -0.31587    0.85596  -0.369 0.712792    \nSupport      0.40618    0.05115   7.941 1.49e-12 ***\nAnxiety      0.25609    0.06740   3.799 0.000234 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 1.519 on 115 degrees of freedom\nMultiple R-squared:  0.3556,    Adjusted R-squared:  0.3444 \nF-statistic: 31.73 on 2 and 115 DF,  p-value: 1.062e-11\n\n\nWrite the equation. Then interpret both slopes, including the “holding constant” part."
   },
   {
     "objectID": "multiple.html#now-the-line-is-a-plane",
@@ -592,7 +592,7 @@
     "href": "multiple.html#all-the-questions-one-printout",
     "title": "What about more predictors?",
     "section": "All the questions, one printout",
-    "text": "All the questions, one printout\n\nnhanes &lt;- read.csv(\"nhanes_small.csv\")\nsummary(lm(Weight ~ Age + Poverty, data = nhanes))\n\n\nCall:\nlm(formula = Weight ~ Age + Poverty, data = nhanes)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-47.54 -19.90   0.82  16.96  65.53 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  58.8926     7.0353   8.371 8.69e-13 ***\nAge           0.3537     0.1310   2.699  0.00835 ** \nPoverty      -0.3501     1.5890  -0.220  0.82612    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.93 on 87 degrees of freedom\n  (10 observations deleted due to missingness)\nMultiple R-squared:  0.07949,   Adjusted R-squared:  0.05833 \nF-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724\n\n\nHow do I interpret it? All three coefficients, in sentences (kilograms). How far off? What would sigma have to be for you to call it good? How sure? Which slopes are clearly not zero?"
+    "text": "All the questions, one printout\n\nnhanes &lt;- read.csv(\"nhanes_small.csv\")\nsummary(lm(Weight ~ Age + Poverty, data = nhanes))\n\n\nCall:\nlm(formula = Weight ~ Age + Poverty, data = nhanes)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-47.54 -19.90   0.82  16.96  65.53 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  58.8926     7.0353   8.371 8.69e-13 ***\nAge           0.3537     0.1310   2.699  0.00835 ** \nPoverty      -0.3501     1.5890  -0.220  0.82612    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.93 on 87 degrees of freedom\n  (10 observations deleted due to missingness)\nMultiple R-squared:  0.07949,   Adjusted R-squared:  0.05833 \nF-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724\n\n\nHow do I interpret it? All three coefficients, in words (kilograms). How far off? What would sigma have to be for you to call it good? How sure? Which slopes are clearly not zero?"
   },
   {
     "objectID": "multiple.html#can-you",
@@ -2279,7 +2279,7 @@
     "href": "2-Basics.html#today",
     "title": "How do I interpret the model?",
     "section": "Today",
-    "text": "Today\n\nA model is a recipe for making data\nGroups are Xs too\nTurning numbers into sentences\n\nBy the end you can look at \\(b_0\\) and \\(b_1\\) from any one-predictor model and say what each one means, in words your roommate would understand."
+    "text": "Today\n\nA model is a recipe for making data\nGroups are Xs too\nInterpreting the coefficients\n\nBy the end you can look at \\(b_0\\) and \\(b_1\\) from any one-predictor model and say what each one means, in words your roommate would understand."
   },
   {
     "objectID": "2-Basics.html#part-1-a-model-is-a-recipe",
@@ -2307,14 +2307,14 @@
     "href": "2-Basics.html#a-world-youve-already-met",
     "title": "How do I interpret the model?",
     "section": "A world you’ve already met",
-    "text": "A world you’ve already met\nThe sleep and mood world from day 1. Same people, same truth.\n\nlibrary(tidyverse)\nlibrary(broom)\nset.seed(3890)\n\nsleep &lt;- rnorm(100, mean = 7, sd = 1.2)\ne     &lt;- rnorm(100, mean = 0, sd = 10)\nmood  &lt;- 20 + 5 * sleep + e          # truth: b0 = 20, b1 = 5\nd.1   &lt;- tibble(sleep, mood)\n\n\n\nShow the code\nggplot(d.1, aes(sleep, mood)) + geom_point(size = 2) +\n  geom_smooth(method = lm, se = FALSE)"
+    "text": "A world you’ve already met\n\n\nShow the code\nlibrary(tidyverse)\nlibrary(broom)\nset.seed(3890)\n\nsleep &lt;- rnorm(100, mean = 7, sd = 1.2)\ne     &lt;- rnorm(100, mean = 0, sd = 10)\nmood  &lt;- 20 + 5 * sleep + e          # truth: b0 = 20, b1 = 5\nd.1   &lt;- tibble(sleep, mood)\n\n\n\n\nShow the code\nggplot(d.1, aes(sleep, mood)) + geom_point(size = 2) +\n  geom_smooth(method = lm, se = FALSE)"
   },
   {
     "objectID": "2-Basics.html#regression-equation",
     "href": "2-Basics.html#regression-equation",
     "title": "How do I interpret the model?",
     "section": "The recipe, written two ways",
-    "text": "The recipe, written two ways\nRegression equation: each person’s score is a prediction plus their own error\n\\[Y_i = b_{0} + b_{1}X_i +e_i\\]\nThe same thing as a recipe for making data: draw each person from a normal distribution around their prediction\n\\[Y_i \\sim Normal(\\mu_i, \\sigma) \\qquad \\mu_i = b_0 + b_1X_i\\]\n\nsleep_5 &lt;- c(5, 6, 7, 8, 9)           # five people\nmu      &lt;- 20 + 5 * sleep_5           # their predictions\nmu\n\n[1] 45 50 55 60 65\n\nset.seed(9); mu + rnorm(5, 0, 10)     # prediction plus error\n\n[1] 37.33204 41.83542 53.58465 57.22395 69.36307\n\nset.seed(9); rnorm(5, mu, 10)         # draw from a normal around the prediction\n\n[1] 37.33204 41.83542 53.58465 57.22395 69.36307"
+    "text": "The recipe, written two ways\nRegression equation: each person’s score is the line plus their own error\n\\[Y_i = b_{0} + b_{1}X_i +e_i\\]\nThe same thing as a recipe for making data: draw each person from a normal distribution centered on the line\n\\[Y_i \\sim Normal(\\mu_i, \\sigma) \\qquad \\mu_i = b_0 + b_1X_i\\]"
   },
   {
     "objectID": "2-Basics.html#parts-of-the-model",
@@ -2342,7 +2342,7 @@
     "href": "2-Basics.html#build-it-a-categorical-x",
     "title": "How do I interpret the model?",
     "section": "Build it: a categorical X",
-    "text": "Build it: a categorical X\nNow X is a group: did you take a nap today? “Nap” isn’t a number, so we give it one: 0 = no nap, 1 = nap.\n\nset.seed(123)\nnap  &lt;- rep(c(0, 1), times = 50)\ne    &lt;- rnorm(100, 0, 10)\nmood &lt;- 55 + 8 * nap + e       # truth: no-nap mean = 55, a nap adds 8\nd.2  &lt;- tibble(nap, mood)\n\nSame recipe! What is the true mean of the nap group?"
+    "text": "Build it: a categorical X\nNow X is a group: did you take a nap today?\nGroups don’t come with numbers, so we assign them: 0 = no nap, 1 = nap. This is called dummy coding.\n\\[\\text{mood}_i = 55 + 8 \\times \\text{nap}_i + e_i\\]\n\n\nShow the code\nset.seed(123)\nnap  &lt;- rep(c(0, 1), times = 50)\ne    &lt;- rnorm(100, 0, 10)\nmood &lt;- 55 + 8 * nap + e       # truth: no-nap mean = 55, a nap adds 8\nd.2  &lt;- tibble(nap, mood)\n\n\nSame recipe! What is the true mean of the nap group?"
   },
   {
     "objectID": "2-Basics.html#two-pictures-of-the-same-data",
@@ -2356,7 +2356,7 @@
     "href": "2-Basics.html#three-tests-one-model",
     "title": "How do I interpret the model?",
     "section": "Three tests, one model",
-    "text": "Three tests, one model\nClick through the tabs. Which numbers show up more than once?\n\nt-testANOVARegression\n\n\n\nt.test(mood ~ nap, var.equal = TRUE, data = d.2)\n\n\n    Two Sample t-test\n\ndata:  mood by nap\nt = -4.1419, df = 98, p-value = 7.308e-05\nalternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0\n95 percent confidence interval:\n -11.238643  -3.957736\nsample estimates:\nmean in group 0 mean in group 1 \n       56.10496        63.70315 \n\n\n\n\n\nsummary(aov(mood ~ nap, data = d.2))\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nnap          1   1443  1443.3   17.16 7.31e-05 ***\nResiduals   98   8245    84.1                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\nsummary(lm(mood ~ nap, data = d.2))\n\n\nCall:\nlm(formula = mood ~ nap, data = d.2)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-23.7948  -5.7986  -0.0856   5.9773  20.9864 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)   56.105      1.297  43.252  &lt; 2e-16 ***\nnap            7.598      1.834   4.142 7.31e-05 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 9.172 on 98 degrees of freedom\nMultiple R-squared:  0.149, Adjusted R-squared:  0.1403 \nF-statistic: 17.16 on 1 and 98 DF,  p-value: 7.308e-05"
+    "text": "Three tests, one model\n\nt-testANOVARegression\n\n\n\n\nShow the code\nt.test(mood ~ nap, var.equal = TRUE, data = d.2)\n\n\n\n    Two Sample t-test\n\ndata:  mood by nap\nt = -4.1419, df = 98, p-value = 7.308e-05\nalternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0\n95 percent confidence interval:\n -11.238643  -3.957736\nsample estimates:\nmean in group 0 mean in group 1 \n       56.10496        63.70315 \n\n\n\n\n\n\nShow the code\nsummary(aov(mood ~ nap, data = d.2))\n\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nnap          1   1443  1443.3   17.16 7.31e-05 ***\nResiduals   98   8245    84.1                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\n\nShow the code\nsummary(lm(mood ~ nap, data = d.2))\n\n\n\nCall:\nlm(formula = mood ~ nap, data = d.2)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-23.7948  -5.7986  -0.0856   5.9773  20.9864 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)   56.105      1.297  43.252  &lt; 2e-16 ***\nnap            7.598      1.834   4.142 7.31e-05 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 9.172 on 98 degrees of freedom\nMultiple R-squared:  0.149, Adjusted R-squared:  0.1403 \nF-statistic: 17.16 on 1 and 98 DF,  p-value: 7.308e-05"
   },
   {
     "objectID": "2-Basics.html#what-each-one-gives-you",
@@ -2405,28 +2405,28 @@
     "href": "2-Basics.html#worked-example-1-a-continuous-x",
     "title": "How do I interpret the model?",
     "section": "Worked example 1: a continuous X",
-    "text": "Worked example 1: a continuous X\n\ntidy(lm(mood ~ sleep, data = d.1)) %&gt;% select(term, estimate)\n\n# A tibble: 2 × 2\n  term        estimate\n  &lt;chr&gt;          &lt;dbl&gt;\n1 (Intercept)    14.1 \n2 sleep           5.83\n\n\n\nZero = no sleep at all. One unit = one hour.\nIntercept: the predicted mood for someone who slept 0 hours is 14.1\nSlope: for each extra hour of sleep, predicted mood is 5.8 points higher\n\nIs that intercept useful? Did anyone in our data sleep 0 hours?\n\nNot very. It’s where the line happens to hit zero. (The truth was 20 and 5. How did we do?)"
+    "text": "Worked example 1: a continuous X\n\n\nShow the code\ntidy(lm(mood ~ sleep, data = d.1)) %&gt;% select(term, estimate)\n\n\n# A tibble: 2 × 2\n  term        estimate\n  &lt;chr&gt;          &lt;dbl&gt;\n1 (Intercept)    14.1 \n2 sleep           5.83\n\n\n\nZero = no sleep at all. One unit = one hour.\nIntercept: the predicted mood for someone who slept 0 hours is 14.1\nSlope: for each extra hour of sleep, predicted mood is 5.8 points higher\n\nIs that intercept useful? Did anyone in our data sleep 0 hours?\n\nNot very. It’s where the line happens to hit zero. (The truth was 20 and 5. How did we do?)"
   },
   {
     "objectID": "2-Basics.html#worked-example-2-a-group-x",
     "href": "2-Basics.html#worked-example-2-a-group-x",
     "title": "How do I interpret the model?",
     "section": "Worked example 2: a group X",
-    "text": "Worked example 2: a group X\n\ntidy(lm(mood ~ nap, data = d.2)) %&gt;% select(term, estimate)\n\n# A tibble: 2 × 2\n  term        estimate\n  &lt;chr&gt;          &lt;dbl&gt;\n1 (Intercept)    56.1 \n2 nap             7.60\n\nd.2 %&gt;% group_by(nap) %&gt;% summarise(mean = mean(mood))\n\n# A tibble: 2 × 2\n    nap  mean\n  &lt;dbl&gt; &lt;dbl&gt;\n1     0  56.1\n2     1  63.7\n\n\n\nZero = the no-nap group. One unit = going from no nap to nap.\nIntercept: the predicted mood for people who didn’t nap. That’s their mean.\nSlope: nappers’ predicted mood is 7.6 points higher. That’s the difference between the means.\n\nSame two sentences. All that changed is what “zero” and “one unit” mean."
+    "text": "Worked example 2: a group X\n\n\nShow the code\ntidy(lm(mood ~ nap, data = d.2)) %&gt;% select(term, estimate)\n\n\n# A tibble: 2 × 2\n  term        estimate\n  &lt;chr&gt;          &lt;dbl&gt;\n1 (Intercept)    56.1 \n2 nap             7.60\n\n\nShow the code\nd.2 %&gt;% group_by(nap) %&gt;% summarise(mean = mean(mood))\n\n\n# A tibble: 2 × 2\n    nap  mean\n  &lt;dbl&gt; &lt;dbl&gt;\n1     0  56.1\n2     1  63.7\n\n\n\nZero = the no-nap group. One unit = going from no nap to nap.\nIntercept: the predicted mood for people who didn’t nap. That’s their mean.\nSlope: nappers’ predicted mood is 7.6 points higher. That’s the difference between the means.\n\nSame two interpretations. All that changed is what “zero” and “one unit” mean."
   },
   {
     "objectID": "2-Basics.html#your-turn-real-data",
     "href": "2-Basics.html#your-turn-real-data",
     "title": "How do I interpret the model?",
     "section": "Your turn: real data",
-    "text": "Your turn: real data\nNow nobody tells us the truth. Does treatment (tx: 0 = control, 1 = treatment) change people’s traffic risk?\n\nexample.data &lt;- read_csv(\"exampleData.csv\") %&gt;% na.omit()\nmod.1 &lt;- lm(traffic.risk ~ tx, data = example.data)\ntidy(mod.1) %&gt;% select(term, estimate)\n\n# A tibble: 2 × 2\n  term        estimate\n  &lt;chr&gt;          &lt;dbl&gt;\n1 (Intercept)    2.65 \n2 tx            -0.481\n\n\n\n\nShow the code\nggplot(example.data, aes(factor(tx), traffic.risk)) +\n  geom_violin(aes(fill = factor(tx)), alpha = .3, show.legend = FALSE) +\n  geom_boxplot(width = .2) + geom_jitter(width = .1, alpha = .3) +\n  labs(x = \"Treatment\", y = \"Traffic risk\")\n\n\n\n\n\n\n\n\n\nSay both sentences to your neighbor. Then work out both group means without any code."
+    "text": "Your turn: real data\nNow nobody tells us the truth. Does treatment (tx: 0 = control, 1 = treatment) change people’s traffic risk?\n\n\nShow the code\nexample.data &lt;- read_csv(\"exampleData.csv\") %&gt;% na.omit()\n\nggplot(example.data, aes(factor(tx), traffic.risk)) +\n  geom_violin(aes(fill = factor(tx)), alpha = .3, show.legend = FALSE) +\n  geom_boxplot(width = .2) + geom_jitter(width = .1, alpha = .3) +\n  labs(x = \"Treatment\", y = \"Traffic risk\")\n\n\n\n\n\n\n\n\n\nShow the results\n\n\nShow the code\nmod.1 &lt;- lm(traffic.risk ~ tx, data = example.data)\ntidy(mod.1) %&gt;% select(term, estimate)\n\n\n# A tibble: 2 × 2\n  term        estimate\n  &lt;chr&gt;          &lt;dbl&gt;\n1 (Intercept)    2.65 \n2 tx            -0.481"
   },
   {
     "objectID": "2-Basics.html#same-data-three-tests-again",
     "href": "2-Basics.html#same-data-three-tests-again",
     "title": "How do I interpret the model?",
     "section": "Same data, three tests again",
-    "text": "Same data, three tests again\nBefore you click: what will match?\n\nt-testANOVARegressionanova(lm)\n\n\n\nt.test(traffic.risk ~ tx, data = example.data, var.equal = TRUE)\n\n\n    Two Sample t-test\n\ndata:  traffic.risk by tx\nt = 4.9394, df = 268, p-value = 1.381e-06\nalternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0\n95 percent confidence interval:\n 0.2893360 0.6728755\nsample estimates:\nmean in group 0 mean in group 1 \n       2.650641        2.169535 \n\n\n\n\n\nsummary(aov(traffic.risk ~ tx, data = example.data))\n\n             Df Sum Sq Mean Sq F value   Pr(&gt;F)    \ntx            1   14.8  14.800    24.4 1.38e-06 ***\nResiduals   268  162.6   0.607                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\nsummary(mod.1)\n\n\nCall:\nlm(formula = traffic.risk ~ tx, data = example.data)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-1.65064 -0.59811 -0.02668  0.54475  2.54475 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  2.65064    0.07637  34.707  &lt; 2e-16 ***\ntx          -0.48111    0.09740  -4.939 1.38e-06 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 0.7789 on 268 degrees of freedom\nMultiple R-squared:  0.08344,   Adjusted R-squared:  0.08002 \nF-statistic:  24.4 on 1 and 268 DF,  p-value: 1.381e-06\n\n\n\n\n\nanova(mod.1)\n\nAnalysis of Variance Table\n\nResponse: traffic.risk\n           Df Sum Sq Mean Sq F value    Pr(&gt;F)    \ntx          1  14.80 14.7999  24.398 1.381e-06 ***\nResiduals 268 162.57  0.6066                      \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
+    "text": "Same data, three tests again\n\nt-testANOVARegressionanova(lm)\n\n\n\n\nShow the code\nt.test(traffic.risk ~ tx, data = example.data, var.equal = TRUE)\n\n\n\n    Two Sample t-test\n\ndata:  traffic.risk by tx\nt = 4.9394, df = 268, p-value = 1.381e-06\nalternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0\n95 percent confidence interval:\n 0.2893360 0.6728755\nsample estimates:\nmean in group 0 mean in group 1 \n       2.650641        2.169535 \n\n\n\n\n\n\nShow the code\nsummary(aov(traffic.risk ~ tx, data = example.data))\n\n\n             Df Sum Sq Mean Sq F value   Pr(&gt;F)    \ntx            1   14.8  14.800    24.4 1.38e-06 ***\nResiduals   268  162.6   0.607                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\n\nShow the code\nsummary(mod.1)\n\n\n\nCall:\nlm(formula = traffic.risk ~ tx, data = example.data)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-1.65064 -0.59811 -0.02668  0.54475  2.54475 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  2.65064    0.07637  34.707  &lt; 2e-16 ***\ntx          -0.48111    0.09740  -4.939 1.38e-06 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 0.7789 on 268 degrees of freedom\nMultiple R-squared:  0.08344,   Adjusted R-squared:  0.08002 \nF-statistic:  24.4 on 1 and 268 DF,  p-value: 1.381e-06\n\n\n\n\n\n\nShow the code\nanova(mod.1)\n\n\nAnalysis of Variance Table\n\nResponse: traffic.risk\n           Df Sum Sq Mean Sq F value    Pr(&gt;F)    \ntx          1  14.80 14.7999  24.398 1.381e-06 ***\nResiduals 268 162.57  0.6066                      \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
   },
   {
     "objectID": "2-Basics.html#did-you-get-the-means",
@@ -2440,14 +2440,14 @@
     "href": "2-Basics.html#a-model-is-a-prediction-machine",
     "title": "How do I interpret the model?",
     "section": "A model is a prediction machine",
-    "text": "A model is a prediction machine\nPlug a person’s X into the equation:\n\\[\\hat{Y}_{i} = 2.65 - 0.48 X_{i}\\]\n\naugment(mod.1) %&gt;% select(traffic.risk, tx, .fitted, .resid) %&gt;% head(4)\n\n# A tibble: 4 × 4\n  traffic.risk    tx .fitted .resid\n         &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1         1.86     1    2.17 -0.312\n2         1        1    2.17 -1.17 \n3         3.29     1    2.17  1.12 \n4         2        1    2.17 -0.170\n\n\n\n.fitted is the prediction, \\(\\hat{Y}\\)\n.resid is the residual: how far off we are for that person, \\(Y_{i} - \\hat{Y}_{i}\\)\n\nPick one row and get .resid yourself. Next up: how lm() makes these small."
+    "text": "A model is a prediction machine\n\\[\\hat{Y}_{i} = 2.65 - 0.48 X_{i}\\]\nShow the results\n\n\nShow the code\naugment(mod.1) %&gt;% select(traffic.risk, tx, .fitted, .resid) %&gt;% head(4)\n\n\n# A tibble: 4 × 4\n  traffic.risk    tx .fitted .resid\n         &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1         1.86     1    2.17 -0.312\n2         1        1    2.17 -1.17 \n3         3.29     1    2.17  1.12 \n4         2        1    2.17 -0.170\n\n\n\n\n.fitted is the prediction, \\(\\hat{Y}\\)\n.resid is the residual: how far off we are for that person, \\(Y_{i} - \\hat{Y}_{i}\\)\n\nPick one row and get .resid yourself. Next up: how lm() makes these small."
   },
   {
     "objectID": "2-Basics.html#what-if-the-groups-are-words",
     "href": "2-Basics.html#what-if-the-groups-are-words",
     "title": "How do I interpret the model?",
     "section": "What if the groups are words?",
-    "text": "What if the groups are words?\nMost data come with labels, not 0s and 1s. R makes the numbers for you.\n\nexample.data &lt;- example.data %&gt;%\n  mutate(tx.r = factor(tx, levels = c(0, 1), labels = c(\"control\", \"treatment\")))\nexample.data %&gt;% select(tx, tx.r, traffic.risk) %&gt;% head(3)\n\n# A tibble: 3 × 3\n     tx tx.r      traffic.risk\n  &lt;dbl&gt; &lt;fct&gt;            &lt;dbl&gt;\n1     1 treatment         1.86\n2     1 treatment         1   \n3     1 treatment         3.29\n\n\n\ntidy(mod.1) %&gt;% select(term, estimate, p.value)\n\n# A tibble: 2 × 3\n  term        estimate   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    2.65  3.80e-101\n2 tx            -0.481 1.38e-  6\n\ntidy(lm(traffic.risk ~ tx.r, data = example.data)) %&gt;% select(term, estimate, p.value)\n\n# A tibble: 2 × 3\n  term          estimate   p.value\n  &lt;chr&gt;            &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)      2.65  3.80e-101\n2 tx.rtreatment   -0.481 1.38e-  6\n\n\ntx.rtreatment: treatment got the 1. The group missing from the printout is zero."
+    "text": "What if the groups are words?\nMost data come with labels, not 0s and 1s. R makes the numbers for you.\nShow the results\n\n\nShow the code\nexample.data &lt;- example.data %&gt;%\n  mutate(tx.r = factor(tx, levels = c(0, 1), labels = c(\"control\", \"treatment\")))\nexample.data %&gt;% count(tx, tx.r)\n\ntidy(mod.1) %&gt;% select(term, estimate, p.value)\ntidy(lm(traffic.risk ~ tx.r, data = example.data)) %&gt;% select(term, estimate, p.value)\n\n\n# A tibble: 2 × 3\n     tx tx.r          n\n  &lt;dbl&gt; &lt;fct&gt;     &lt;int&gt;\n1     0 control     104\n2     1 treatment   166\n# A tibble: 2 × 3\n  term        estimate   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    2.65  3.80e-101\n2 tx            -0.481 1.38e-  6\n# A tibble: 2 × 3\n  term          estimate   p.value\n  &lt;chr&gt;            &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)      2.65  3.80e-101\n2 tx.rtreatment   -0.481 1.38e-  6\n\n\n\ntx.rtreatment: treatment got the 1. The group missing from the printout is zero."
   },
   {
     "objectID": "2-Basics.html#the-numbers-we-pick-for-groups-matter",
@@ -2461,7 +2461,7 @@
     "href": "2-Basics.html#dummy-vs.-effect-coding",
     "title": "How do I interpret the model?",
     "section": "Dummy vs. effect coding",
-    "text": "Dummy vs. effect coding\nWe know the truth here: control mean = 10, treatment mean = 14\n\nset.seed(2)\nd &lt;- tibble(dummy = rep(0:1, each = 500),\n            effect = ifelse(dummy == 0, -1, 1),\n            y = 10 + 4 * dummy + rnorm(1000, 0, 3))\ncoef(lm(y ~ dummy, d))\n\n(Intercept)       dummy \n  10.185077    4.001838 \n\ncoef(lm(y ~ effect, d))\n\n(Intercept)      effect \n  12.185996    2.000919 \n\n\nUse the two sentences to explain all four numbers"
+    "text": "Dummy vs. effect coding\nWe know the truth here: control mean = 10, treatment mean = 14\n\n\nShow the code\nset.seed(2)\nd &lt;- tibble(dummy = rep(0:1, each = 500),\n            effect = ifelse(dummy == 0, -1, 1),\n            y = 10 + 4 * dummy + rnorm(1000, 0, 3))\ncoef(lm(y ~ dummy, d))\n\n\n(Intercept)       dummy \n  10.185077    4.001838 \n\n\nShow the code\ncoef(lm(y ~ effect, d))\n\n\n(Intercept)      effect \n  12.185996    2.000919 \n\n\nInterpret all four numbers"
   },
   {
     "objectID": "2-Basics.html#dummy-vs.-effect-coding-answers",
@@ -2475,14 +2475,14 @@
     "href": "2-Basics.html#effect-coding-with-real-data",
     "title": "How do I interpret the model?",
     "section": "Effect coding with real data",
-    "text": "Effect coding with real data\n\nexample.data &lt;- example.data %&gt;% mutate(tx.effect = ifelse(tx == 0, -1, 1))\nmod.1.eff &lt;- lm(traffic.risk ~ tx.effect, data = example.data)\ntidy(mod.1) %&gt;% select(term, estimate, std.error, p.value)       # dummy\n\n# A tibble: 2 × 4\n  term        estimate std.error   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    2.65     0.0764 3.80e-101\n2 tx            -0.481    0.0974 1.38e-  6\n\ntidy(mod.1.eff) %&gt;% select(term, estimate, std.error, p.value)   # effect\n\n# A tibble: 2 × 4\n  term        estimate std.error   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    2.41     0.0487 8.15e-137\n2 tx.effect     -0.241    0.0487 1.38e-  6\n\n\n\nBoth the intercept and the slope changed. Where did each new number come from?\nThe two rules never change: the intercept is the prediction when X is zero, and the slope is the predicted change for one unit of X"
+    "text": "Effect coding with real data\n\n\nShow the code\nexample.data &lt;- example.data %&gt;% mutate(tx.effect = ifelse(tx == 0, -1, 1))\nmod.1.eff &lt;- lm(traffic.risk ~ tx.effect, data = example.data)\ntidy(mod.1) %&gt;% select(term, estimate, std.error, p.value)       # dummy\n\n\n# A tibble: 2 × 4\n  term        estimate std.error   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    2.65     0.0764 3.80e-101\n2 tx            -0.481    0.0974 1.38e-  6\n\n\nShow the code\ntidy(mod.1.eff) %&gt;% select(term, estimate, std.error, p.value)   # effect\n\n\n# A tibble: 2 × 4\n  term        estimate std.error   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    2.41     0.0487 8.15e-137\n2 tx.effect     -0.241    0.0487 1.38e-  6\n\n\nBoth the intercept and the slope changed. Where did each new number come from?\n\nThe rules never change: the intercept is the prediction when X is zero, and the slope is the predicted change for one unit of X. Effect coding: zero is halfway between the groups, and one unit is half the difference."
   },
   {
     "objectID": "2-Basics.html#contrast-coding",
     "href": "2-Basics.html#contrast-coding",
     "title": "How do I interpret the model?",
     "section": "Contrast coding",
-    "text": "Contrast coding\nAs our models get more complex, our coding schemes can too. What happens with -.5 and .5?\n\nexample.data %&gt;% mutate(tx.con = ifelse(tx == 0, -.5, .5)) %&gt;%\n  lm(traffic.risk ~ tx.con, data = .) %&gt;% tidy() %&gt;% select(term, estimate, p.value)\n\n# A tibble: 2 × 3\n  term        estimate   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    2.41  8.15e-137\n2 tx.con        -0.481 1.38e-  6\n\n\n\nZero is halfway between the groups (like effect coding), and one unit takes you from one group to the other (like dummy coding). You get both.\nWith more than 2 groups, one X isn’t enough. Three groups need two Xs, four need three. Then these choices really start to matter."
+    "text": "Contrast coding\nAs our models get more complex, our coding schemes can too. What happens with -.5 and .5?\n\n\nShow the code\nexample.data %&gt;% mutate(tx.con = ifelse(tx == 0, -.5, .5)) %&gt;%\n  lm(traffic.risk ~ tx.con, data = .) %&gt;% tidy() %&gt;% select(term, estimate, p.value)\n\n\n# A tibble: 2 × 3\n  term        estimate   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    2.41  8.15e-137\n2 tx.con        -0.481 1.38e-  6\n\n\n\nWhat does zero mean now? What is one unit?\nWhat if there were three groups? How many Xs would you need?\n\n\nZero is halfway between the groups (like effect coding), and one unit takes you from one group to the other (like dummy coding). You get both.\nWith more than 2 groups, one X isn’t enough. Three groups need two Xs, four need three. Then these choices really start to matter."
   },
   {
     "objectID": "2-Basics.html#same-model-different-numbers",
@@ -2517,35 +2517,35 @@
     "href": "2-Basics.html#check-yourself-2",
     "title": "How do I interpret the model?",
     "section": "Check yourself",
-    "text": "Check yourself\nA model predicts exam score from coffee: \\(\\widehat{\\text{exam}} = 70 + 2 \\times \\text{cups}\\)\n\nSay both sentences\nWhat do we predict for someone who drank 3 cups?\nThat person got a 71. What is their residual?\n\n\nAnswers. (1) People who drank no coffee are predicted to get a 70. For each extra cup, the predicted score is 2 points higher. (2) 76. (3) 71 - 76 = -5: they did 5 points worse than predicted."
+    "text": "Check yourself\nA model predicts exam score from coffee: \\(\\widehat{\\text{exam}} = 70 + 2 \\times \\text{cups}\\)\n\nInterpret both coefficients\nWhat do we predict for someone who drank 3 cups?\nThat person got a 71. What is their residual?\n\n\nAnswers. (1) People who drank no coffee are predicted to get a 70. For each extra cup, the predicted score is 2 points higher. (2) 76. (3) 71 - 76 = -5: they did 5 points worse than predicted."
   },
   {
     "objectID": "2-Basics.html#summary",
     "href": "2-Basics.html#summary",
     "title": "How do I interpret the model?",
-    "section": "Summary",
-    "text": "Summary"
+    "section": "summary()",
+    "text": "summary()\n\n\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  14.1385     5.7599   2.455   0.0159 *  \nsleep         5.8314     0.7996   7.293  7.9e-11 ***\n\nResidual standard error: 10.21 on 98 degrees of freedom\nMultiple R-squared:  0.3518,    Adjusted R-squared:  0.3452 \nF-statistic: 53.19 on 1 and 98 DF,  p-value: 7.905e-11\n\n\n\n\n\n\nOn the printout\nQuestion\n\n\n\n\nEstimate\ntoday\n\n\nhow lm found it\n3\n\n\nResidual standard error\n4\n\n\nR-squared\n4\n\n\nStd. Error, t value, p\n4\n\n\nF-statistic\n4\n\n\nmore rows under sleep\n5"
   },
   {
     "objectID": "2-Basics.html#summary-1",
     "href": "2-Basics.html#summary-1",
     "title": "How do I interpret the model?",
     "section": "Summary",
-    "text": "Summary\n\nt-tests and ANOVAs are part of the general linear model\n\\(b_0\\) is the prediction when X is zero. \\(b_1\\) is the predicted change for one unit of X.\nSo always ask: what does zero mean, and what is one unit?\nA model is a recipe for making data. If you can write the recipe, you can check whether lm() works.\n\nNext time: lm() handed us these numbers. How did it pick them?"
+    "text": "Summary"
   },
   {
     "objectID": "2-Basics.html#your-turn",
     "href": "2-Basics.html#your-turn",
     "title": "How do I interpret the model?",
     "section": "Your turn",
-    "text": "Your turn\nMake a world where a treatment lowers anxiety by 3 points from a mean of 20, with sigma = 6.\n\nWrite the recipe as an equation before you write any code\nSimulate 40 people and fit the model. How close are you?\nSay both sentences\nRefit it with the groups coded -1 and 1. Predict the two numbers before you look."
+    "text": "Your turn\nMake a world where a treatment lowers anxiety by 3 points from a mean of 20, with sigma = 6.\n\nWrite the recipe as an equation before you write any code\nSimulate 40 people and fit the model. How close are you?\nInterpret both coefficients\nRefit it with the groups coded -1 and 1. Predict the two numbers before you look."
   },
   {
     "objectID": "3-Basics.html#where-we-are",
     "href": "3-Basics.html#where-we-are",
     "title": "Where do the numbers come from?",
     "section": "Where we are",
-    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3. Today\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nWarm-up. \\(\\widehat{\\text{mood}} = 20 + 5 \\times \\text{sleep}\\). Say what the 20 and the 5 mean. Someone slept 6 hours and has a mood of 45. What is their residual?\n\n20: predicted mood with no sleep. 5: each extra hour goes with 5 more points. Prediction = 50, so the residual is 45 - 50 = -5."
+    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a line\n\n\n3. Today\nWhere do the numbers come from?\nThe best line has the smallest squared error\n\n\n4\nHow good is the model?\nHow far off are our predictions?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nWarm-up. \\(\\widehat{\\text{mood}} = 20 + 5 \\times \\text{sleep}\\). Say what the 20 and the 5 mean. Someone slept 6 hours and has a mood of 45. What is their residual?\n\n20: predicted mood with no sleep. 5: each extra hour goes with 5 more points. Prediction = 50, so the residual is 45 - 50 = -5."
   },
   {
     "objectID": "3-Basics.html#today",
@@ -2692,7 +2692,7 @@
     "href": "3-Basics.html#standardized-regression",
     "title": "Where do the numbers come from?",
     "section": "Standardized regression",
-    "text": "Standardized regression\nSo we could get rid of units altogether: turn Y and X into z-scores, so both have an SD of 1\n\\[b_{1} = r_{xy} \\frac{s_{y}}{s_{x}} \\quad\\rightarrow\\quad b_{1}^* = r_{xy}\\]\n\nz &lt;- d %&gt;% mutate(across(everything(), \\(v) as.numeric(scale(v))))\nround(coef(lm(mood ~ extra, data = z)), 3)\n\n(Intercept)       extra \n      0.000       0.774 \n\ncor(d$extra, d$mood)\n\n[1] 0.773589\n\n\n\nThe slope sentence still works. “One unit” is now one SD: a one SD increase in X goes with a \\(b_{1}^*\\) SD change in Y\nEqual to the correlation coefficient when we have only one predictor in our model\nWhere did the intercept go? (What does zero mean now?)"
+    "text": "Standardized regression\nSo we could get rid of units altogether: turn Y and X into z-scores, so both have an SD of 1\n\\[b_{1} = r_{xy} \\frac{s_{y}}{s_{x}} \\quad\\rightarrow\\quad b_{1}^* = r_{xy}\\]\n\nz &lt;- d %&gt;% mutate(across(everything(), \\(v) as.numeric(scale(v))))\nround(coef(lm(mood ~ extra, data = z)), 3)\n\n(Intercept)       extra \n      0.000       0.774 \n\ncor(d$extra, d$mood)\n\n[1] 0.773589\n\n\n\nThe slope interpretation still works. “One unit” is now one SD: a one SD increase in X goes with a \\(b_{1}^*\\) SD change in Y\nEqual to the correlation coefficient when we have only one predictor in our model\nWhere did the intercept go? (What does zero mean now?)"
   },
   {
     "objectID": "3-Basics.html#the-standardized-equation",
@@ -2832,7 +2832,7 @@
     "href": "4-Basics.html#where-we-are",
     "title": "How good is the model?",
     "section": "Where we are",
-    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4. Today\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nWarm-up. lm() gives you the best line for your data. Name two reasons you still might not trust it.\n\nThe points could be far from the line (how far off). A new sample could give a different line (how sure). Those are different problems, and they have different numbers."
+    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a line\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared error\n\n\n4. Today\nHow good is the model?\nHow far off are our predictions?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nWarm-up. lm() gives you the best line for your data. Name two reasons you still might not trust it.\n\nThe points could be far from the line (how far off). A new sample could give a different line (how sure). Those are different problems, and they have different numbers."
   },
   {
     "objectID": "4-Basics.html#today",
@@ -4106,13 +4106,69 @@
     "href": "2-Basics.html#five-questions",
     "title": "How do I interpret the model?",
     "section": "Five questions",
-    "text": "Five questions\nEverything later in this course (interactions, multilevel models, logistic regression, Bayes) asks these same questions of a bigger model.\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2. Today\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nIf you get lost this month, come back to this table and ask which question we’re on."
+    "text": "Five questions\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2. Today\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a line\n\n\n3\nWhere do the numbers come from?\nThe best line has the smallest squared error\n\n\n4\nHow good is the model?\nHow far off are our predictions?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”"
   },
   {
     "objectID": "multiple.html#the-basics-on-one-slide",
     "href": "multiple.html#the-basics-on-one-slide",
     "title": "What about more predictors?",
     "section": "The basics on one slide",
-    "text": "The basics on one slide\n\n\n\n\n\n\n\n\nThe question\nNumber\nSay it like this\n\n\n\n\nHow do I interpret it?\n\\(b_0\\), \\(b_1\\)\n“One more … goes with … more, holding … constant”\n\n\nWhere do they come from?\nleast squares\n“The line (or plane) with the smallest squared misses”\n\n\nHow far off?\nsigma, \\(R^2\\)\n“Typically off by …”, “explains …% of the variance”\n\n\nHow sure?\nSE, CI, t, p\n“If we did it again, the slope would move by about …”\n\n\nBetter than another model?\nF\n“Adding … improves the model”\n\n\n\nThe full guide"
+    "text": "The basics on one slide\n\n\n\n\n\n\n\n\nThe question\nNumber\nSay it like this\n\n\n\n\nHow do I interpret it?\n\\(b_0\\), \\(b_1\\)\n“One more … goes with … more, holding … constant”\n\n\nWhere do they come from?\nleast squares\n“The line (or plane) with the smallest squared error”\n\n\nHow far off?\nsigma, \\(R^2\\)\n“Typically off by …”, “explains …% of the variance”\n\n\nHow sure?\nSE, CI, t, p\n“If we did it again, the slope would move by about …”\n\n\nBetter than another model?\nF\n“Adding … improves the model”\n\n\n\nThe full guide"
+  },
+  {
+    "objectID": "2-Basics.html#whats-left-over-residuals",
+    "href": "2-Basics.html#whats-left-over-residuals",
+    "title": "How do I interpret the model?",
+    "section": "What’s left over: residuals",
+    "text": "What’s left over: residuals\n\n\nShow the code\nfit.sleep &lt;- lm(mood ~ sleep, data = d.1)\none &lt;- augment(fit.sleep) %&gt;% slice_max(.resid, n = 1)     # one person, far from the line\n\naugment(fit.sleep) %&gt;%\n  ggplot(aes(sleep, mood)) +\n  geom_segment(aes(xend = sleep, yend = .fitted), colour = \"grey75\") +\n  geom_point(size = 2, alpha = .5) +\n  geom_smooth(method = lm, se = FALSE) +\n  geom_segment(data = one, aes(xend = sleep, yend = .fitted), colour = \"red\", linewidth = 1.2) +\n  geom_point(data = one, colour = \"red\", size = 4)\n\n\n\n\n\n\n\n\n\n\nThe line gives each person a predicted score, \\(\\hat{Y}_i\\)\nThe residual is how far off that is: \\(Y_i - \\hat{Y}_i\\). It’s our best look at \\(e_i\\).\nThe red person: actual mood 67, predicted 46. What is their residual?"
+  },
+  {
+    "objectID": "2-Basics.html#why-0-and-1",
+    "href": "2-Basics.html#why-0-and-1",
+    "title": "How do I interpret the model?",
+    "section": "Why 0 and 1?",
+    "text": "Why 0 and 1?\nThe numbers are up to you. What if no nap = 20 and nap = 25?\n\nShow the code\nd.2  &lt;- d.2 %&gt;% mutate(nap_silly = ifelse(nap == 0, 20, 25))\nb    &lt;- coef(lm(mood ~ nap, data = d.2))\nb_silly &lt;- coef(lm(mood ~ nap_silly, data = d.2))\n\nggplot(d.2, aes(nap, mood)) + geom_point(size = 2, alpha = .4) +\n  geom_abline(intercept = b[1], slope = b[2], colour = \"blue\", linewidth = 1) +\n  annotate(\"point\", x = 0, y = b[1], colour = \"red\", size = 5) +\n  scale_x_continuous(breaks = 0:1, limits = c(-.2, 1.2)) + ylim(15, 90) +\n  labs(x = \"Nap\", title = \"0 and 1\")\nggplot(d.2, aes(nap_silly, mood)) + geom_point(size = 2, alpha = .4) +\n  geom_abline(intercept = b_silly[1], slope = b_silly[2], colour = \"blue\", linewidth = 1) +\n  annotate(\"point\", x = 0, y = b_silly[1], colour = \"red\", size = 5) +\n  scale_x_continuous(breaks = c(0, 20, 25), limits = c(-1, 27)) + ylim(15, 90) +\n  labs(x = \"Nap\", title = \"20 and 25\")\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCoding\n\\(b_0\\) (red dot)\n\\(b_1\\)\n\n\n\n\n0 and 1\n56.1: the no-nap mean\n7.6: the group difference\n\n\n20 and 25\n25.7: nobody has a nap of 0\n1.5: a fifth of the difference"
+  },
+  {
+    "objectID": "2-Basics.html#part-3-what-do-the-numbers-mean",
+    "href": "2-Basics.html#part-3-what-do-the-numbers-mean",
+    "title": "How do I interpret the model?",
+    "section": "Part 3: What do the numbers mean?",
+    "text": "Part 3: What do the numbers mean?"
+  },
+  {
+    "objectID": "2-Basics.html#interpreting-the-coefficients",
+    "href": "2-Basics.html#interpreting-the-coefficients",
+    "title": "How do I interpret the model?",
+    "section": "Interpreting the coefficients",
+    "text": "Interpreting the coefficients\n\nIntercept ( \\(b_0\\) ): “The predicted Y when X is zero.”\n\n\nSlope ( \\(b_1\\) ): “For a one unit change in X, there is a predicted change of \\(b_1\\) in Y.”\n\nTo fill in the bold parts, ask two things:\n\nWhat does zero mean for my X?\nWhat is one unit of my X?"
+  },
+  {
+    "objectID": "2-Basics.html#what-are-the-predicted-means",
+    "href": "2-Basics.html#what-are-the-predicted-means",
+    "title": "How do I interpret the model?",
+    "section": "What are the predicted means?",
+    "text": "What are the predicted means?\n\\[\\hat{Y}_{i} = 2.65 - 0.48 X_{i}\\]\n\nWhat does the model predict for the control group ( \\(X = 0\\) )?\nWhat does it predict for the treatment group ( \\(X = 1\\) )?\nAre those the same as the sample means?\n\nShow the sample means\n\n\nShow the code\nexample.data %&gt;% group_by(tx) %&gt;% summarise(mean = mean(traffic.risk))\n\n\n# A tibble: 2 × 2\n     tx  mean\n  &lt;dbl&gt; &lt;dbl&gt;\n1     0  2.65\n2     1  2.17"
+  },
+  {
+    "objectID": "2-Basics.html#coding-schemes",
+    "href": "2-Basics.html#coding-schemes",
+    "title": "How do I interpret the model?",
+    "section": "Coding schemes",
+    "text": "Coding schemes\nAny two numbers will work, even 20 and 25. Only a few make the coefficients easy to read:\n\n\n\nScheme\nNumbers\nWho uses it\n\n\n\n\nRidiculous\n20, 25\nnobody\n\n\nDummy coding\n0, 1\nthe R default\n\n\nEffect coding\n-1, 1\ncommon for factorial ANOVA designs\n\n\nContrast coding\n-.5, .5\ncommon once models get more complex\n\n\n\nWhat will change if we switch? What does zero mean now? What is one unit?"
+  },
+  {
+    "objectID": "2-Basics.html#summary-2",
+    "href": "2-Basics.html#summary-2",
+    "title": "How do I interpret the model?",
+    "section": "Summary",
+    "text": "Summary\n\nt-tests and ANOVAs are part of the general linear model\n\\(b_0\\) is the prediction when X is zero. \\(b_1\\) is the predicted change for one unit of X.\nSo always ask: what does zero mean, and what is one unit?\nA model is a recipe for making data. If you can write the recipe, you can check whether lm() works.\n\nNext time: lm() handed us these numbers. How did it pick them?"
+  },
+  {
+    "objectID": "basics-guide.html#interpreting-the-coefficients",
+    "href": "basics-guide.html#interpreting-the-coefficients",
+    "title": "GLM basics on one page",
+    "section": "Interpreting the coefficients",
+    "text": "Interpreting the coefficients\nBefore you write anything, ask: what does zero mean for my X, and what is one unit of it?\n\nIntercept: “The predicted Y when every X is zero is …”\nSlope: “For a one unit change in X, there is a predicted change of … in Y, holding the other predictors constant.”\n\n\n\n\n\n\n\n\n\n\nX is\nZero is\nOne unit is\nSo the slope is\n\n\n\n\nhours of sleep\nno sleep\none more hour\npoints per hour\n\n\nhours of sleep, centered\nthe average night\none more hour\npoints per hour (same as above)\n\n\na group, coded 0 and 1\nthe group coded 0\ngoing from one group to the other\nthe difference between the means\n\n\na group, coded -1 and 1\nhalfway between the groups\nfrom the middle to one group\nhalf the difference\n\n\na z-score\nthe average person\none SD\nY units per SD"
   }
 ]
