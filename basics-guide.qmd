@@ -21,14 +21,14 @@ mood  <- 20 + 5 * sleep + rnorm(100, mean = 0, sd = 10)
 
 ## The questions
 
-| The question | Where to look | Lecture |
-|:---|:---|:---|
-| What are models? | $Y = b_0 + b_1X + e$ | [What are models?](1-intro.qmd) |
-| How do I interpret the model? | `Estimate` | [One model, many tests](2-Basics.qmd) |
-| Where do the numbers come from? | least squares, residuals | [Finding the best line](3-Basics.qmd) |
-| How far off are we? | sigma, $R^2$ | [How good is the model?](4-Basics.qmd) |
-| How sure are we? | standard error, confidence interval, *t*, *p*, *F* | [How good is the model?](4-Basics.qmd) |
-| What if there's more than one predictor? | more rows, "holding the others constant" | [More than one predictor](multiple.qmd) |
+| The question | Where to look |
+|:---|:---|
+| [What are models?](1-intro.qmd) | $Y = b_0 + b_1X + e$ |
+| [How do I interpret the model?](2-Basics.qmd) | `Estimate` |
+| [Where do the numbers come from?](3-Basics.qmd) | least squares, residuals |
+| [How good is the model?](4-Basics.qmd) How far off are we? | sigma, $R^2$ |
+| [How good is the model?](4-Basics.qmd) How sure are we? | standard error, confidence interval, *t*, *p*, *F* |
+| [What about more predictors?](multiple.qmd) | more rows, "holding the others constant" |
 
 ## The two sentences
 

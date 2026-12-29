@@ -116,12 +116,12 @@ This is an *approximate* schedule. Topics and dates may shift, and we will tell 
 | Date | Topic | Reading | Due / in class |
 |:-----|:---------|:------|:----------|
 | Wed Jan 20 | What are models? | | Ungraded concept check |
-| Mon Jan 25 | GLM basics: one model, many tests | Ch. 6 | |
+| Mon Jan 25 | GLM basics: how do I interpret the model? | Ch. 6 | |
 | Wed Jan 27 | GLM basics: turning numbers into sentences | Ch. 6 | R Refresher due |
-| Mon Feb 1 | GLM basics: finding the best line | Ch. 7 | HW 2 due |
+| Mon Feb 1 | GLM basics: where do the numbers come from? | Ch. 7 | HW 2 due |
 | Wed Feb 3 | GLM basics: how far off is the model? | Ch. 8 | **Quiz 1** |
 | Mon Feb 8 | GLM basics: how sure are we? | | HW 3 due |
-| Wed Feb 10 | GLM basics: more than one predictor | Ch. 10 | |
+| Wed Feb 10 | GLM basics: what about more predictors? | Ch. 10 | |
 | Mon Feb 15 | GLM basics: overlapping predictors, choosing a model | Ch. 10 | |
 | Wed Feb 17 | Interactions | Ch. 10 | HW 4 due · **Quiz 2** |
 | Mon Feb 22 | Interactions II: groups and curves | Ch. 10 | HW 4.5 due |

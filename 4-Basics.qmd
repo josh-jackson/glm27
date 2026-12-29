@@ -1,6 +1,5 @@
 ---
 title: "How good is the model?"
-subtitle: "GLM basics 4: How far off are we, and how sure are we?"
 format:
   revealjs:
     slide-number: true
@@ -31,7 +30,7 @@ fit.1 <- lm(child ~ parent, data = galton.data)
 | 2 ✓ | How do I interpret the model? | Turn $b_0$ and $b_1$ into a sentence |
 | 3 ✓ | Where do the numbers come from? | The best line has the smallest squared misses |
 | **4. Today** | **How good is the model?** | **How far off are we, and how sure are we?** |
-| 5 | What if there's more than one predictor? | "Holding the others constant" |
+| 5 | What about more predictors? | "Holding the others constant" |
 
 : {tbl-colwidths="[12,42,46]"}
 

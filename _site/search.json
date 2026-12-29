@@ -39,7 +39,7 @@
     "href": "syllabus.html#schedule",
     "title": "Syllabus",
     "section": "Schedule",
-    "text": "Schedule\nThis is an approximate schedule. Topics and dates may shift, and we will tell you when they do. Readings are chapters in Regression and Other Stories unless noted, and are optional.\n\n\n\n\n\n\n\n\n\nDate\nTopic\nReading\nDue / in class\n\n\n\n\nWed Jan 20\nWhat are models?\n\nUngraded concept check\n\n\nMon Jan 25\nGLM basics: one model, many tests\nCh. 6\n\n\n\nWed Jan 27\nGLM basics: turning numbers into sentences\nCh. 6\nR Refresher due\n\n\nMon Feb 1\nGLM basics: finding the best line\nCh. 7\nHW 2 due\n\n\nWed Feb 3\nGLM basics: how far off is the model?\nCh. 8\nQuiz 1\n\n\nMon Feb 8\nGLM basics: how sure are we?\n\nHW 3 due\n\n\nWed Feb 10\nGLM basics: more than one predictor\nCh. 10\n\n\n\nMon Feb 15\nGLM basics: overlapping predictors, choosing a model\nCh. 10\n\n\n\nWed Feb 17\nInteractions\nCh. 10\nHW 4 due · Quiz 2\n\n\nMon Feb 22\nInteractions II: groups and curves\nCh. 10\nHW 4.5 due\n\n\nWed Feb 24\nInteractions II: factorial designs\n\n\n\n\nMon Mar 1\nReview\n\nHW 5 due\n\n\nWed Mar 3\np-values\nCh. 4\nQuiz 3\n\n\nMon Mar 8\nFalse positives, power, and replication\nCh. 16\nFactorial HW due\n\n\nWed Mar 10\nBootstrapping and permutation\nCh. 5\nQuiz 4\n\n\nMar 15, 17\nSpring break, no class\n\n\n\n\nMon Mar 22\nLogistic regression\nCh. 13\nResampling HW due\n\n\nWed Mar 24\nLogistic regression\nCh. 14\n\n\n\nMon Mar 29\nStructural equation models (SEM)\nKline (provided)\nHW 6 (logistic) due · Quiz 5\n\n\nWed Mar 31\nSEM in R\n\n\n\n\nMon Apr 5\nMultilevel models (MLM)\nCh. 22\nHW 7 (SEM) due · Quiz 6\n\n\nWed Apr 7\nMultilevel models\n\n\n\n\nMon Apr 12\nMultilevel models: reading output\n\n\n\n\nWed Apr 14\nBayes: how it works\nCh. 9\nHW 8 (MLM) due · Quiz 7\n\n\nMon Apr 19\nBayes: results as distributions\n\n\n\n\nWed Apr 21\nBayes: priors\n\n\n\n\nMon Apr 26\nMachine learning: prediction and overfitting\nYarkoni & Westfall (2017)\n\n\n\nWed Apr 28\nMachine learning: cross-validation\n\n\n\n\nMon May 3\nMachine learning: regularization\n\nHW 9 due · Quiz 8 · Ungraded concept check"
+    "text": "Schedule\nThis is an approximate schedule. Topics and dates may shift, and we will tell you when they do. Readings are chapters in Regression and Other Stories unless noted, and are optional.\n\n\n\n\n\n\n\n\n\nDate\nTopic\nReading\nDue / in class\n\n\n\n\nWed Jan 20\nWhat are models?\n\nUngraded concept check\n\n\nMon Jan 25\nGLM basics: how do I interpret the model?\nCh. 6\n\n\n\nWed Jan 27\nGLM basics: turning numbers into sentences\nCh. 6\nR Refresher due\n\n\nMon Feb 1\nGLM basics: where do the numbers come from?\nCh. 7\nHW 2 due\n\n\nWed Feb 3\nGLM basics: how far off is the model?\nCh. 8\nQuiz 1\n\n\nMon Feb 8\nGLM basics: how sure are we?\n\nHW 3 due\n\n\nWed Feb 10\nGLM basics: what about more predictors?\nCh. 10\n\n\n\nMon Feb 15\nGLM basics: overlapping predictors, choosing a model\nCh. 10\n\n\n\nWed Feb 17\nInteractions\nCh. 10\nHW 4 due · Quiz 2\n\n\nMon Feb 22\nInteractions II: groups and curves\nCh. 10\nHW 4.5 due\n\n\nWed Feb 24\nInteractions II: factorial designs\n\n\n\n\nMon Mar 1\nReview\n\nHW 5 due\n\n\nWed Mar 3\np-values\nCh. 4\nQuiz 3\n\n\nMon Mar 8\nFalse positives, power, and replication\nCh. 16\nFactorial HW due\n\n\nWed Mar 10\nBootstrapping and permutation\nCh. 5\nQuiz 4\n\n\nMar 15, 17\nSpring break, no class\n\n\n\n\nMon Mar 22\nLogistic regression\nCh. 13\nResampling HW due\n\n\nWed Mar 24\nLogistic regression\nCh. 14\n\n\n\nMon Mar 29\nStructural equation models (SEM)\nKline (provided)\nHW 6 (logistic) due · Quiz 5\n\n\nWed Mar 31\nSEM in R\n\n\n\n\nMon Apr 5\nMultilevel models (MLM)\nCh. 22\nHW 7 (SEM) due · Quiz 6\n\n\nWed Apr 7\nMultilevel models\n\n\n\n\nMon Apr 12\nMultilevel models: reading output\n\n\n\n\nWed Apr 14\nBayes: how it works\nCh. 9\nHW 8 (MLM) due · Quiz 7\n\n\nMon Apr 19\nBayes: results as distributions\n\n\n\n\nWed Apr 21\nBayes: priors\n\n\n\n\nMon Apr 26\nMachine learning: prediction and overfitting\nYarkoni & Westfall (2017)\n\n\n\nWed Apr 28\nMachine learning: cross-validation\n\n\n\n\nMon May 3\nMachine learning: regularization\n\nHW 9 due · Quiz 8 · Ungraded concept check"
   },
   {
     "objectID": "syllabus.html#policies-and-resources",
@@ -373,245 +373,245 @@
   {
     "objectID": "multiple.html#where-we-are",
     "href": "multiple.html#where-we-are",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Where we are",
-    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4 ✓\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5. Today\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nWarm-up. Towns with more ice cream sales have more drownings. Give an explanation that doesn’t involve ice cream being dangerous."
+    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4 ✓\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5. Today\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nWarm-up. Towns with more ice cream sales have more drownings. Give an explanation that doesn’t involve ice cream being dangerous."
   },
   {
     "objectID": "multiple.html#today-the-same-questions-one-new-idea",
     "href": "multiple.html#today-the-same-questions-one-new-idea",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Today: the same questions, one new idea",
     "text": "Today: the same questions, one new idea\n\n\n\n\n\n\n\nQuestion\nWhat’s new with several predictors\n\n\n\n\nHow do I interpret the model?\neach slope is “holding the others constant”\n\n\nWhere do the numbers come from?\nstill least squares, now with a plane instead of a line\n\n\nHow far off are we?\n\\(R^2\\) always goes up, so we need an adjusted one\n\n\nHow sure are we?\npredictors that overlap make us less sure\n\n\nNew: which model do we want?\ncompare models\n\n\n\nBy the end you can say what a slope means in a model with several predictors, and why it changed when you added one."
   },
   {
     "objectID": "multiple.html#part-1-what-does-holding-constant-mean",
     "href": "multiple.html#part-1-what-does-holding-constant-mean",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Part 1: What does “holding constant” mean?",
     "text": "Part 1: What does “holding constant” mean?"
   },
   {
     "objectID": "multiple.html#multiple-regression",
     "href": "multiple.html#multiple-regression",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Multiple regression",
     "text": "Multiple regression\n\\[\\large \\hat{Y} = b_0 + b_1X_1 + b_2X_2 + \\dots+b_kX_k\\]\nThe same two sentences, with small additions:\n\nIntercept: the predicted Y when all the Xs are zero\nSlope: for a one unit change in \\(X_1\\), there is a predicted change of \\(b_1\\) in Y, holding the other predictors constant\n\nWhat does “holding constant” do? Let’s build a world where we need it."
   },
   {
     "objectID": "multiple.html#build-it-the-ice-cream-problem",
     "href": "multiple.html#build-it-the-ice-cream-problem",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Build it: the ice cream problem",
     "text": "Build it: the ice cream problem\nHot days sell ice cream and send people into the water. Ice cream does nothing to drownings.\n\nset.seed(99)\nn         &lt;- 1000\nheat      &lt;- rnorm(n)\nice_cream &lt;- .7 * heat + rnorm(n, 0, .7)\ndrownings &lt;- .6 * heat + 0 * ice_cream + rnorm(n, 0, .8)     # the truth: 0\n\n\nround(coef(lm(drownings ~ ice_cream)), 2)\n\n(Intercept)   ice_cream \n      -0.02        0.45 \n\nround(coef(lm(drownings ~ ice_cream + heat)), 2)\n\n(Intercept)   ice_cream        heat \n       0.00        0.02        0.58 \n\n\nWith heat in the model, the ice cream slope goes to about 0: the truth we built in. Among days that are equally hot, ice cream tells us nothing."
   },
   {
     "objectID": "multiple.html#controlling-for",
     "href": "multiple.html#controlling-for",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "“Controlling for”",
     "text": "“Controlling for”\n\nTaken from @nickchk"
   },
   {
     "objectID": "multiple.html#do-it-by-hand",
     "href": "multiple.html#do-it-by-hand",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Do it by hand",
     "text": "Do it by hand\n\nCreate a measure of \\(X_1\\) that is independent of \\(X_2\\)\nCreate a measure of \\(Y\\) that is independent of \\(X_2\\)\nRelate the new measures\n\n\n# ice cream sales heat can't explain\nice_left   &lt;- resid(lm(ice_cream ~ heat))\ndrown_left &lt;- resid(lm(drownings ~ heat))  # drownings heat can't explain\n\ncoef(lm(drown_left ~ ice_left))[2]\n\n ice_left \n0.0198411 \n\ncoef(lm(drownings ~ ice_cream + heat))[2]\n\nice_cream \n0.0198411 \n\n\nIdentical. That is all “controlling for” means."
   },
   {
     "objectID": "multiple.html#partial-and-semi-partial-correlations",
     "href": "multiple.html#partial-and-semi-partial-correlations",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Partial and semi-partial correlations",
     "text": "Partial and semi-partial correlations\nWhat you just did has a name. Take \\(X_2\\) out of both, then correlate what’s left: a partial correlation. Take it out of X only: a semi-partial (or part) correlation.\n\nc(plain        = cor(ice_cream, drownings),\n  semi_partial = cor(ice_left, drownings),\n  partial      = cor(ice_left, drown_left)) %&gt;% round(2)\n\n       plain semi_partial      partial \n        0.45         0.01         0.02 \n\n\n\nA regression slope is a “partial” coefficient: it represents the part of \\(X_1\\) that the other predictors don’t have\nSquare the semi-partial, and you get how much \\(R^2\\) goes up when you add that predictor"
   },
   {
     "objectID": "multiple.html#real-data-stress",
     "href": "multiple.html#real-data-stress",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Real data: stress",
     "text": "Real data: stress\nIs anxiety related to stress? Does it matter whether we account for social support?\n\nstress.data &lt;- read.csv(\"stress.csv\")\nmr.model &lt;- lm(Stress ~ Support + Anxiety, data = stress.data)\ntidy(lm(Stress ~ Support, data = stress.data))\n\n# A tibble: 2 × 5\n  term        estimate std.error statistic       p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;         &lt;dbl&gt;\n1 (Intercept)    2.56     0.422       6.07 0.0000000166 \n2 Support        0.300    0.0453      6.63 0.00000000112\n\ntidy(mr.model)\n\n# A tibble: 3 × 5\n  term        estimate std.error statistic  p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 (Intercept)   -0.316    0.856     -0.369 7.13e- 1\n2 Support        0.406    0.0512     7.94  1.49e-12\n3 Anxiety        0.256    0.0674     3.80  2.34e- 4\n\n\nWhat happened to the Support slope? Why?"
   },
   {
     "objectID": "multiple.html#the-whole-printout",
     "href": "multiple.html#the-whole-printout",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "The whole printout",
     "text": "The whole printout\n\nsummary(mr.model)\n\n\nCall:\nlm(formula = Stress ~ Support + Anxiety, data = stress.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-4.1958 -0.8994 -0.1370  0.9990  3.6995 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -0.31587    0.85596  -0.369 0.712792    \nSupport      0.40618    0.05115   7.941 1.49e-12 ***\nAnxiety      0.25609    0.06740   3.799 0.000234 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 1.519 on 115 degrees of freedom\nMultiple R-squared:  0.3556,    Adjusted R-squared:  0.3444 \nF-statistic: 31.73 on 2 and 115 DF,  p-value: 1.062e-11\n\n\nWrite the equation. Then say both slopes, including the last part of the sentence."
   },
   {
     "objectID": "multiple.html#now-the-line-is-a-plane",
     "href": "multiple.html#now-the-line-is-a-plane",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Now the line is a plane",
     "text": "Now the line is a plane\n\n\nShow the code\nsheet &lt;- function(m, x, z, ...) {      # draw a fitted model as a surface\n  d &lt;- model.frame(m); a &lt;- seq(min(d[[x]]), max(d[[x]]), length.out = 20); b &lt;- seq(min(d[[z]]), max(d[[z]]), length.out = 20)\n  y &lt;- outer(a, b, \\(p, q) predict(m, setNames(data.frame(p, q), c(x, z))))\n  par(mar = c(1, 1, 0, 0)); persp(a, b, y, theta = 40, phi = 20, col = \"lightblue\", xlab = x, ylab = z, zlab = names(d)[1], ticktype = \"detailed\", ...)\n}\nsheet(mr.model, \"Support\", \"Anxiety\")\n\n\n\n\n\n\n\n\n\n\nIf a univariate regression is estimating the best-fit line, what is this estimating?"
   },
   {
     "objectID": "multiple.html#check-yourself",
     "href": "multiple.html#check-yourself",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Check yourself",
     "text": "Check yourself\n\\(\\widehat{\\text{income}} = 20 + 3 \\times \\text{education} + 1 \\times \\text{age}\\) (income in thousands, the rest in years)\n\nWhat does the 3 mean?\nDana and Lee are the same age. Dana has 4 more years of education. How do their predictions differ?\n\n\nAnswers. (1) Among people of the same age, each extra year of education goes with 3 thousand dollars more. (2) Dana’s is 12 thousand higher."
   },
   {
     "objectID": "multiple.html#part-2-how-good-is-the-bigger-model",
     "href": "multiple.html#part-2-how-good-is-the-bigger-model",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Part 2: How good is the bigger model?",
     "text": "Part 2: How good is the bigger model?"
   },
   {
     "objectID": "multiple.html#where-do-the-numbers-come-from",
     "href": "multiple.html#where-do-the-numbers-come-from",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Where do the numbers come from?",
     "text": "Where do the numbers come from?\nSame as before: OLS minimizes \\(\\sum (Y-\\hat{Y})^2\\)\n\\[b_{1}^* = \\frac{r_{Y1}-r_{Y2}r_{12}}{1-r_{12}^2} \\qquad b_{2}^* = \\frac{r_{Y2}-r_{Y1}r_{12}}{1-r_{12}^2} \\qquad b_{1} = b_{1}^*\\frac{s_{Y}}{s_{X1}}\\]\n\nr &lt;- cor(stress.data[c(\"Stress\", \"Support\", \"Anxiety\")])\nb_star &lt;- (r[\"Stress\", \"Support\"] - r[\"Stress\", \"Anxiety\"] * r[\"Support\", \"Anxiety\"]) /\n  (1 - r[\"Support\", \"Anxiety\"]^2)\nc(by_hand = b_star * sd(stress.data$Stress) / sd(stress.data$Support),\n  from_lm = coef(mr.model)[[\"Support\"]])\n\n  by_hand   from_lm \n0.4061785 0.4061785 \n\n\nIf \\(r_{12} = 0\\), what does \\(b_1^*\\) turn into?"
   },
   {
     "objectID": "multiple.html#back-and-forth-between-units",
     "href": "multiple.html#back-and-forth-between-units",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Back and forth between units",
     "text": "Back and forth between units\n\\[b_{1} = b_{1}^*\\frac{s_{Y}}{s_{X1}} \\qquad b_{1}^* = b_{1}\\frac{s_{X1}}{s_{Y}} \\qquad b_{0} = \\bar{Y} - b_{1}\\bar{X_{1}} - b_{2}\\bar{X_{2}}\\]\n\nstress.z &lt;- stress.data %&gt;% select(Stress, Support, Anxiety) %&gt;% scale() %&gt;% as.data.frame()\nrbind(original     = coef(mr.model),\n      standardized = coef(lm(Stress ~ Support + Anxiety, data = stress.z))) %&gt;% round(2)\n\n             (Intercept) Support Anxiety\noriginal           -0.32    0.41    0.26\nstandardized        0.00    0.71    0.34\n\n\n\nb &lt;- coef(mr.model); m &lt;- colMeans(stress.data[c(\"Stress\", \"Support\", \"Anxiety\")])\nm[[\"Stress\"]] - b[[\"Support\"]] * m[[\"Support\"]] - b[[\"Anxiety\"]] * m[[\"Anxiety\"]]     # the intercept\n\n[1] -0.315866\n\n\nCan you compare the two original slopes to say which predictor matters more? What about the standardized ones?"
   },
   {
     "objectID": "multiple.html#multiple-correlation-r",
     "href": "multiple.html#multiple-correlation-r",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Multiple correlation, R",
     "text": "Multiple correlation, R\n\n\\(\\hat{Y}\\) is a linear combination of Xs\n\\(r_{Y\\hat{Y}}\\) = multiple correlation = R\n\n\\[R^2 = {b_{1}^*r_{Y1} + b_{2}^*r_{Y2}}\\]"
   },
   {
     "objectID": "multiple.html#see-r",
     "href": "multiple.html#see-r",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "See R",
     "text": "See R\n\n\nShow the code\naugment(mr.model) %&gt;% ggplot(aes(Stress, .fitted)) + geom_point() + geom_smooth(method = \"lm\", se = FALSE) +\n  labs(x = \"Y (Stress)\", y = expression(hat(Y)))\n\n\n\n\n\n\n\n\n\n\nb_s &lt;- coef(lm(Stress ~ Support + Anxiety, data = stress.z))[-1]\nc(cor_squared = cor(stress.data$Stress, fitted(mr.model))^2,\n  formula     = sum(b_s * r[\"Stress\", c(\"Support\", \"Anxiety\")]),\n  from_lm     = summary(mr.model)$r.squared) %&gt;% round(3)\n\ncor_squared     formula     from_lm \n      0.356       0.356       0.356 \n\n\nHowever many predictors you have, they get combined into one guess per person."
   },
   {
     "objectID": "multiple.html#r2-always-goes-up",
     "href": "multiple.html#r2-always-goes-up",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "\\(R^2\\) always goes up",
     "text": "\\(R^2\\) always goes up\nStart with one real predictor. Then add junk: random numbers.\n\nset.seed(13)\nn &lt;- 60; x &lt;- rnorm(n); y &lt;- .5 * x + rnorm(n)\njunk &lt;- replicate(40, rnorm(n))\nr2 &lt;- map_dfr(0:40, \\(k) {\n  X &lt;- cbind(x, junk[, seq_len(k)])\n  glance(lm(y ~ X)) %&gt;%\n    transmute(k, `R-squared` = r.squared, Adjusted = adj.r.squared) })\n\n\n\nShow the code\nr2 %&gt;% pivot_longer(-k) %&gt;% ggplot(aes(k, value, colour = name)) + geom_line(linewidth = 1.2) +\n  labs(x = \"Number of junk predictors\", y = NULL, colour = NULL)"
   },
   {
     "objectID": "multiple.html#adjusted-r-squared",
     "href": "multiple.html#adjusted-r-squared",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Adjusted R-squared",
     "text": "Adjusted R-squared\n\\[R_{A}^2 = 1 - \\frac{SS_{res}/(n-p-1)}{SS_{total}/(n-1)} = 1 - (1 -R^2)\\frac{n-1}{n-p-1}\\]\n\nTakes into account the number of predictors in your model\nWith 40 junk predictors and 60 people, the regular \\(R^2\\) was .81. Would you have been impressed?"
   },
   {
     "objectID": "multiple.html#three-kinds-of-significance-tests",
     "href": "multiple.html#three-kinds-of-significance-tests",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Three kinds of significance tests",
     "text": "Three kinds of significance tests\n\n\n\n\n\n\n\n\nTest\nQuestion\nWhere\n\n\n\n\nOmnibus ( \\(R^2\\) )\nIs the whole model better than nothing?\nlast line of summary()\n\n\nEach coefficient\nIs this slope zero, holding the others constant? \\(H_0: \\beta_X = 0\\)\nrows of summary()\n\n\nIncrement to \\(R^2\\)\nDid adding these predictors help?\nanova(small, big)\n\n\n\nWith one predictor, all three were the same test. Now they can disagree."
   },
   {
     "objectID": "multiple.html#the-anova-table",
     "href": "multiple.html#the-anova-table",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "The ANOVA table",
     "text": "The ANOVA table\n\nanova(mr.model)\n\nAnalysis of Variance Table\n\nResponse: Stress\n           Df  Sum Sq Mean Sq F value    Pr(&gt;F)    \nSupport     1 113.151 113.151  49.028 1.807e-10 ***\nAnxiety     1  33.314  33.314  14.435 0.0002336 ***\nResiduals 115 265.407   2.308                      \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nOne row per predictor. Careful: anova() goes in order. Support goes first and gets everything it can; Anxiety gets credit only for what’s left. Switch them:\n\nanova(lm(Stress ~ Anxiety + Support, data = stress.data))\n\nAnalysis of Variance Table\n\nResponse: Stress\n           Df  Sum Sq Mean Sq F value   Pr(&gt;F)    \nAnxiety     1   0.946   0.946   0.410   0.5232    \nSupport     1 145.518 145.518  63.053 1.49e-12 ***\nResiduals 115 265.407   2.308                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nThe residual row doesn’t change. Why not?"
   },
   {
     "objectID": "multiple.html#part-3-what-if-the-predictors-overlap",
     "href": "multiple.html#part-3-what-if-the-predictors-overlap",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Part 3: What if the predictors overlap?",
     "text": "Part 3: What if the predictors overlap?"
   },
   {
     "objectID": "multiple.html#standard-errors-with-several-predictors",
     "href": "multiple.html#standard-errors-with-several-predictors",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Standard errors with several predictors",
     "text": "Standard errors with several predictors\n\\[se_{b} = \\frac{s_{Y}}{s_{X}}{\\sqrt{\\frac {1-R_{Y\\hat{Y}}^2}{n-p-1}}} \\sqrt{\\frac {1}{1-R_{i.jkl...p}^2}}\\]\nWhat do larger n, a larger \\(R^2\\), and more correlated predictors do?"
   },
   {
     "objectID": "multiple.html#see-it-correlated-predictors",
     "href": "multiple.html#see-it-correlated-predictors",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "See it: correlated predictors",
     "text": "See it: correlated predictors\nBoth slopes are really 1. Only the correlation between predictors changes.\n\nset.seed(17)\none_se &lt;- function(r12, n = 100) {\n  x1 &lt;- rnorm(n); x2 &lt;- r12 * x1 + sqrt(1 - r12^2) * rnorm(n)\n  coef(lm(x1 + x2 + rnorm(n, 0, 3) ~ x1 + x2))[2] }\nmap_dfr(c(0, .5, .8, .95), \\(r) { b &lt;- replicate(500, one_se(r))\n  tibble(r12 = r, mean_slope = mean(b), sd_of_slopes = sd(b)) }) %&gt;%\n    round(2)\n\n# A tibble: 4 × 3\n    r12 mean_slope sd_of_slopes\n  &lt;dbl&gt;      &lt;dbl&gt;        &lt;dbl&gt;\n1  0          0.98         0.31\n2  0.5        0.99         0.36\n3  0.8        0.97         0.5 \n4  0.95       0.97         1   \n\n\nOn average, still right. But any one study could be way off."
   },
   {
     "objectID": "multiple.html#multicollinearity",
     "href": "multiple.html#multicollinearity",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Multicollinearity",
     "text": "Multicollinearity\nThat’s the name for predictors that are highly related to each other. How much of \\(X_1\\) do the other predictors already know?\n\\[\\text{Tolerance} = 1-R^2_{12} \\qquad \\text{VIF} = \\frac{1}{\\text{Tolerance}}\\]\n\ncar::vif(mr.model)\n\n Support  Anxiety \n1.424792 1.424792 \n\n1 / (1 - cor(stress.data$Support, stress.data$Anxiety)^2)       # by hand\n\n[1] 1.424792\n\n\n\nVIF greater than 5 or 10 (depending on who you ask) indicates a problem\nIt can be hard to detect: X1 may not be strongly correlated with X2, X3, or X4, but the three together predict X1\nWhat to do: more people, fewer variables, or combine them into one better measure"
   },
   {
     "objectID": "multiple.html#check-yourself-1",
     "href": "multiple.html#check-yourself-1",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Check yourself",
     "text": "Check yourself\nYou predict happiness from income and from wealth, which correlate .9. Neither slope is significant, but the omnibus F is huge.\n\nHow can that be?\nDoes it mean money doesn’t matter?\n\n\nAnswers. (1) Each slope asks what one adds beyond the other, and there’s little left to add, so both standard errors are big. (2) No. Together they predict happiness well. The model just can’t tell which one deserves the credit."
   },
   {
     "objectID": "multiple.html#part-4-which-model-do-we-want",
     "href": "multiple.html#part-4-which-model-do-we-want",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Part 4: Which model do we want?",
     "text": "Part 4: Which model do we want?"
   },
   {
     "objectID": "multiple.html#which-variables-to-include",
     "href": "multiple.html#which-variables-to-include",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Which variables to include",
     "text": "Which variables to include\n\nYour goal should be to match the population model (theoretically)\nJunk variables don’t bias the other slopes, but they use up residual degrees of freedom and can increase standard errors\nLeaving out the wrong variable can bias them (ice cream!)\nSo can putting in the wrong one. If therapy works by improving sleep, controlling for sleep hides the effect of therapy."
   },
   {
     "objectID": "multiple.html#hierarchical-regression-model-comparison",
     "href": "multiple.html#hierarchical-regression-model-comparison",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Hierarchical regression / model comparison",
     "text": "Hierarchical regression / model comparison\n\nCalculate several models. Each predictor (or set) is assessed in terms of what it adds at the time it is entered\nOrder is dependent on an a priori hypothesis\n\n\nm.1 &lt;- lm(Stress ~ Support, data = stress.data)\nm.2 &lt;- lm(Stress ~ Support + Anxiety, data = stress.data)\nanova(m.1, m.2)\n\nAnalysis of Variance Table\n\nModel 1: Stress ~ Support\nModel 2: Stress ~ Support + Anxiety\n  Res.Df    RSS Df Sum of Sq      F    Pr(&gt;F)    \n1    116 298.72                                  \n2    115 265.41  1    33.314 14.435 0.0002336 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nc(R2_m1 = summary(m.1)$r.squared, R2_m2 = summary(m.2)$r.squared) %&gt;% round(3)\n\nR2_m1 R2_m2 \n0.275 0.356"
   },
   {
     "objectID": "multiple.html#look-inside-both-models",
     "href": "multiple.html#look-inside-both-models",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Look inside both models",
     "text": "Look inside both models\nThese are nested models: the small one is the big one with something left out.\n\nANOVA tablesSmall modelBig model\n\n\n\nanova(m.1)\n\nAnalysis of Variance Table\n\nResponse: Stress\n           Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nSupport     1 113.15 113.151  43.939 1.12e-09 ***\nResiduals 116 298.72   2.575                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nanova(m.2)\n\nAnalysis of Variance Table\n\nResponse: Stress\n           Df  Sum Sq Mean Sq F value    Pr(&gt;F)    \nSupport     1 113.151 113.151  49.028 1.807e-10 ***\nAnxiety     1  33.314  33.314  14.435 0.0002336 ***\nResiduals 115 265.407   2.308                      \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\nsummary(m.1)\n\n\nCall:\nlm(formula = Stress ~ Support, data = stress.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-3.8215 -1.2145 -0.1796  1.0806  3.4326 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  2.56046    0.42189   6.069 1.66e-08 ***\nSupport      0.30006    0.04527   6.629 1.12e-09 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 1.605 on 116 degrees of freedom\nMultiple R-squared:  0.2747,    Adjusted R-squared:  0.2685 \nF-statistic: 43.94 on 1 and 116 DF,  p-value: 1.12e-09\n\n\n\n\n\nsummary(m.2)\n\n\nCall:\nlm(formula = Stress ~ Support + Anxiety, data = stress.data)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-4.1958 -0.8994 -0.1370  0.9990  3.6995 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -0.31587    0.85596  -0.369 0.712792    \nSupport      0.40618    0.05115   7.941 1.49e-12 ***\nAnxiety      0.25609    0.06740   3.799 0.000234 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 1.519 on 115 degrees of freedom\nMultiple R-squared:  0.3556,    Adjusted R-squared:  0.3444 \nF-statistic: 31.73 on 2 and 115 DF,  p-value: 1.062e-11"
   },
   {
     "objectID": "multiple.html#r-square-change",
     "href": "multiple.html#r-square-change",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "R-square change",
     "text": "R-square change\n\\[F(p_{new}, N - 1 - p_{all}) = \\frac {R_{m.2}^2- R_{m.1}^2} {1-R_{m.2}^2} \\left(\\frac {N-1-p_{all}}{p_{new}}\\right)\\]\nYou can write it with \\(SS_{Residual}\\) too: how much did the leftover shrink? One new predictor: F for the change is the t for that predictor, squared.\n\nc(F_change = anova(m.1, m.2)$F[2], t_squared = tidy(m.2)$statistic[3]^2)\n\n F_change t_squared \n 14.43472  14.43472"
   },
   {
     "objectID": "multiple.html#all-the-questions-one-printout",
     "href": "multiple.html#all-the-questions-one-printout",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "All the questions, one printout",
     "text": "All the questions, one printout\n\nnhanes &lt;- read.csv(\"nhanes_small.csv\")\nsummary(lm(Weight ~ Age + Poverty, data = nhanes))\n\n\nCall:\nlm(formula = Weight ~ Age + Poverty, data = nhanes)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-47.54 -19.90   0.82  16.96  65.53 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  58.8926     7.0353   8.371 8.69e-13 ***\nAge           0.3537     0.1310   2.699  0.00835 ** \nPoverty      -0.3501     1.5890  -0.220  0.82612    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.93 on 87 degrees of freedom\n  (10 observations deleted due to missingness)\nMultiple R-squared:  0.07949,   Adjusted R-squared:  0.05833 \nF-statistic: 3.756 on 2 and 87 DF,  p-value: 0.02724\n\n\nHow do I interpret it? All three coefficients, in sentences (kilograms). How far off? What would sigma have to be for you to call it good? How sure? Which slopes are clearly not zero?"
   },
   {
     "objectID": "multiple.html#can-you",
     "href": "multiple.html#can-you",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Can you…",
     "text": "Can you…\n\nwrite out standardized and unstandardized regression equations?\ninterpret the coefficients of a multiple regression?\ndraw comparisons between ANOVA and regression?\ncalculate \\(R^2\\)?\nsay what happens to adjusted \\(R^2\\) when you add predictors that have nothing to do with Y?\nsay what happens to the slope of X, and its standard error, when you add covariates that are highly correlated with X?"
   },
   {
     "objectID": "multiple.html#summary",
     "href": "multiple.html#summary",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Summary",
     "text": "Summary\n\nEach slope is now “holding the others constant”: what that X adds beyond the rest\nYou can do it by hand: regress the others out of both, then relate what’s left\n\\(R^2\\) goes up even with junk. Overlapping predictors make standard errors bigger.\nTo choose between models, compare them. To choose variables, you need a theory.\n\nNext time: what if the slope of X depends on another predictor?"
   },
   {
     "objectID": "multiple.html#words-from-today",
     "href": "multiple.html#words-from-today",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Words from today",
     "text": "Words from today\n\n\n\n\n\n\n\nWord\nIn plain English\n\n\n\n\nPartial slope\nthe change in Y for one unit of X, comparing people who are the same on the other Xs\n\n\nAdjusted \\(R^2\\)\n\\(R^2\\) with a penalty for every predictor you add\n\n\nMulticollinearity\npredictors that overlap so much the model can’t separate them\n\n\nVIF\nhow much that overlap inflates a slope’s variance\n\n\nHierarchical regression\nadding predictors in steps, and testing what each step adds"
   },
@@ -625,7 +625,7 @@
   {
     "objectID": "multiple.html#your-turn",
     "href": "multiple.html#your-turn",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "Your turn",
     "text": "Your turn\nBuild the ice cream world again, but let ice cream really cause drownings with a slope of .3.\n\nWhat does the model without heat say? With heat?\nNow measure heat badly: use heat + rnorm(n) in the model instead. Does “controlling for heat” still work?"
   },
@@ -634,7 +634,7 @@
     "href": "lectures.html",
     "title": "Lectures",
     "section": "",
-    "text": "Every lecture answers one question. Dates are in the syllabus.\n\nGLM basics\nThe most important unit. Everything later asks these same questions of a bigger model. Keep GLM basics on one page open while you work.\n\nWhat are models?: What is a model, and how will we learn about them?\nOne model, many tests: How do I interpret the model?\nFinding the best line: Where do the numbers come from?\nHow good is the model?: How far off are we, and how sure are we?\nMore than one predictor: What does “holding constant” mean?\n\n\n\nInteractions\n\nInteractions: What if the slope depends on something else?\nInteractions II: groups, curves, and factorial designs: What does “it depends” look like?\nReview: Can you tell what world the data came from?\n\n\n\nInference\n\np-values: What does p &lt; .05 tell you?\nFalse positives, power, and replication: Why don’t studies replicate?\nResampling: bootstrapping and permutation: What if you don’t have a formula?\n\n\n\nBigger models\n\nLogistic regression: What if Y is yes or no?\nStructural equation modeling: What if you can’t measure the thing you care about?\nMultilevel models: What if observations come in bunches?\nBayes: What if we could say how likely each answer is?\nMachine learning: Will it work on people it has never met?"
+    "text": "Every lecture answers one question. Dates are in the syllabus.\n\nGLM basics\nThe most important unit. Everything later asks these same questions of a bigger model. Keep GLM basics on one page open while you work.\n\nWhat are models?\nHow do I interpret the model?\nWhere do the numbers come from?\nHow good is the model?\nWhat about more predictors?\n\n\n\nInteractions\n\nInteractions: What if the slope depends on something else?\nInteractions II: groups, curves, and factorial designs: What does “it depends” look like?\nReview: Can you tell what world the data came from?\n\n\n\nInference\n\np-values: What does p &lt; .05 tell you?\nFalse positives, power, and replication: Why don’t studies replicate?\nResampling: bootstrapping and permutation: What if you don’t have a formula?\n\n\n\nBigger models\n\nLogistic regression: What if Y is yes or no?\nStructural equation modeling: What if you can’t measure the thing you care about?\nMultilevel models: What if observations come in bunches?\nBayes: What if we could say how likely each answer is?\nMachine learning: Will it work on people it has never met?"
   },
   {
     "objectID": "hw-04-5.html",
@@ -676,14 +676,14 @@
     "href": "basics-guide.html",
     "title": "GLM basics on one page",
     "section": "",
-    "text": "The question\nWhere to look\nLecture\n\n\n\n\nWhat are models?\n\\(Y = b_0 + b_1X + e\\)\nWhat are models?\n\n\nHow do I interpret the model?\nEstimate\nOne model, many tests\n\n\nWhere do the numbers come from?\nleast squares, residuals\nFinding the best line\n\n\nHow far off are we?\nsigma, \\(R^2\\)\nHow good is the model?\n\n\nHow sure are we?\nstandard error, confidence interval, t, p, F\nHow good is the model?\n\n\nWhat if there’s more than one predictor?\nmore rows, “holding the others constant”\nMore than one predictor"
+    "text": "The question\nWhere to look\n\n\n\n\nWhat are models?\n\\(Y = b_0 + b_1X + e\\)\n\n\nHow do I interpret the model?\nEstimate\n\n\nWhere do the numbers come from?\nleast squares, residuals\n\n\nHow good is the model? How far off are we?\nsigma, \\(R^2\\)\n\n\nHow good is the model? How sure are we?\nstandard error, confidence interval, t, p, F\n\n\nWhat about more predictors?\nmore rows, “holding the others constant”"
   },
   {
     "objectID": "basics-guide.html#the-questions",
     "href": "basics-guide.html#the-questions",
     "title": "GLM basics on one page",
     "section": "",
-    "text": "The question\nWhere to look\nLecture\n\n\n\n\nWhat are models?\n\\(Y = b_0 + b_1X + e\\)\nWhat are models?\n\n\nHow do I interpret the model?\nEstimate\nOne model, many tests\n\n\nWhere do the numbers come from?\nleast squares, residuals\nFinding the best line\n\n\nHow far off are we?\nsigma, \\(R^2\\)\nHow good is the model?\n\n\nHow sure are we?\nstandard error, confidence interval, t, p, F\nHow good is the model?\n\n\nWhat if there’s more than one predictor?\nmore rows, “holding the others constant”\nMore than one predictor"
+    "text": "The question\nWhere to look\n\n\n\n\nWhat are models?\n\\(Y = b_0 + b_1X + e\\)\n\n\nHow do I interpret the model?\nEstimate\n\n\nWhere do the numbers come from?\nleast squares, residuals\n\n\nHow good is the model? How far off are we?\nsigma, \\(R^2\\)\n\n\nHow good is the model? How sure are we?\nstandard error, confidence interval, t, p, F\n\n\nWhat about more predictors?\nmore rows, “holding the others constant”"
   },
   {
     "objectID": "basics-guide.html#the-two-sentences",
@@ -1649,7 +1649,7 @@
     "href": "2-hw.html#question-1",
     "title": "Homework 2",
     "section": "Question 1",
-    "text": "Question 1\nRun a model to test the question:\n\nDo male and female penguins have different length flippers?\n\n\nYes or no, is the flipper length of male penguins significantly different from the flipper length of female penguins? How do you know?\nWhat is the (mean) flipper length for males and females, respectively?\nIs this a good model? How do you know?\nUsing the output, write the formal equation (see “The recipe, written two ways” in the One model, many tests slides if confused)\nInterpret the intercept and the regression coefficient\nIf you were back in your OG Psych Stats days, what would we call this statistical test?\nMake a figure to illustrate this relationship. In it, you should include a summary metric (e.g., the mean or median) as well as information about the distribution of data, the raw data, or both. Look at slides for inspiration!"
+    "text": "Question 1\nRun a model to test the question:\n\nDo male and female penguins have different length flippers?\n\n\nYes or no, is the flipper length of male penguins significantly different from the flipper length of female penguins? How do you know?\nWhat is the (mean) flipper length for males and females, respectively?\nIs this a good model? How do you know?\nUsing the output, write the formal equation (see “The recipe, written two ways” in the How do I interpret the model? slides if confused)\nInterpret the intercept and the regression coefficient\nIf you were back in your OG Psych Stats days, what would we call this statistical test?\nMake a figure to illustrate this relationship. In it, you should include a summary metric (e.g., the mean or median) as well as information about the distribution of data, the raw data, or both. Look at slides for inspiration!"
   },
   {
     "objectID": "2-hw.html#question-2",
@@ -2277,553 +2277,553 @@
   {
     "objectID": "2-Basics.html#today",
     "href": "2-Basics.html#today",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Today",
     "text": "Today\n\nA model is a recipe for making data\nGroups are Xs too\nTurning numbers into sentences\n\nBy the end you can look at \\(b_0\\) and \\(b_1\\) from any one-predictor model and say what each one means, in words your roommate would understand."
   },
   {
     "objectID": "2-Basics.html#part-1-a-model-is-a-recipe",
     "href": "2-Basics.html#part-1-a-model-is-a-recipe",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Part 1: A model is a recipe",
     "text": "Part 1: A model is a recipe"
   },
   {
     "objectID": "2-Basics.html#thinking-in-terms-of-models",
     "href": "2-Basics.html#thinking-in-terms-of-models",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Thinking in terms of models",
     "text": "Thinking in terms of models\n\nOur DV (henceforth Y) is what we are trying to understand\nWe hypothesize it has some relationship with our IV(s) (henceforth Xs), with what is left over described as error (e)\n\n\\[Y = b_0 + b_{1}X + e\\]\n\nModels imply our theory about how the data are generated (ie how the world works)\n“All models are wrong but some are useful” - George Box"
   },
   {
     "objectID": "2-Basics.html#the-general-linear-model-glm",
     "href": "2-Basics.html#the-general-linear-model-glm",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "The general linear model (GLM)",
     "text": "The general linear model (GLM)\n\nIt can be very simple, as in a treatment/control experiment, or very complex, as in trying to understand academic achievement\nThe majority of our models fall under this umbrella (often called regression models)\nModels translate our hypotheses into math\nWe use them to get information we want (means, standard errors) and to test hypotheses about how variables relate"
   },
   {
     "objectID": "2-Basics.html#a-world-youve-already-met",
     "href": "2-Basics.html#a-world-youve-already-met",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "A world you’ve already met",
     "text": "A world you’ve already met\nThe sleep and mood world from day 1. Same people, same truth.\n\nlibrary(tidyverse)\nlibrary(broom)\nset.seed(3890)\n\nsleep &lt;- rnorm(100, mean = 7, sd = 1.2)\ne     &lt;- rnorm(100, mean = 0, sd = 10)\nmood  &lt;- 20 + 5 * sleep + e          # truth: b0 = 20, b1 = 5\nd.1   &lt;- tibble(sleep, mood)\n\n\n\nShow the code\nggplot(d.1, aes(sleep, mood)) + geom_point(size = 2) +\n  geom_smooth(method = lm, se = FALSE)"
   },
   {
     "objectID": "2-Basics.html#regression-equation",
     "href": "2-Basics.html#regression-equation",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "The recipe, written two ways",
     "text": "The recipe, written two ways\nRegression equation: each person’s score is a prediction plus their own error\n\\[Y_i = b_{0} + b_{1}X_i +e_i\\]\nThe same thing as a recipe for making data: draw each person from a normal distribution around their prediction\n\\[Y_i \\sim Normal(\\mu_i, \\sigma) \\qquad \\mu_i = b_0 + b_1X_i\\]\n\nsleep_5 &lt;- c(5, 6, 7, 8, 9)           # five people\nmu      &lt;- 20 + 5 * sleep_5           # their predictions\nmu\n\n[1] 45 50 55 60 65\n\nset.seed(9); mu + rnorm(5, 0, 10)     # prediction plus error\n\n[1] 37.33204 41.83542 53.58465 57.22395 69.36307\n\nset.seed(9); rnorm(5, mu, 10)         # draw from a normal around the prediction\n\n[1] 37.33204 41.83542 53.58465 57.22395 69.36307"
   },
   {
     "objectID": "2-Basics.html#parts-of-the-model",
     "href": "2-Basics.html#parts-of-the-model",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Parts of the model",
     "text": "Parts of the model\n\\[Y_i = b_{0} + b_{1}X_i + e_i \\qquad\\qquad \\text{mood}_i = b_{0} + b_{1}\\text{sleep}_i + e_i\\]\n\nLook for the little \\(i\\). Each person has their own Y, their own X, and their own error.\nThe model has only one \\(b_0\\) and one \\(b_1\\). These are the regression parameters.\n\\(b_0\\) is the intercept. \\(b_1\\) is the relationship between your model of the world and the DV: it is the line."
   },
   {
     "objectID": "2-Basics.html#check-yourself",
     "href": "2-Basics.html#check-yourself",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Check yourself",
     "text": "Check yourself\nIn the sleep world ( \\(\\text{mood} = 20 + 5 \\times \\text{sleep} + e\\) ):\n\nWhat mood do we predict for someone who slept 8 hours?\nTwo people both slept 8 hours. Do they have the same prediction? The same mood?\n\n\nAnswers. (1) 20 + 5 × 8 = 60. (2) Same prediction, almost surely different moods. That difference is \\(e\\)."
   },
   {
     "objectID": "2-Basics.html#part-2-groups-are-xs-too",
     "href": "2-Basics.html#part-2-groups-are-xs-too",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Part 2: Groups are Xs too",
     "text": "Part 2: Groups are Xs too"
   },
   {
     "objectID": "2-Basics.html#build-it-a-categorical-x",
     "href": "2-Basics.html#build-it-a-categorical-x",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Build it: a categorical X",
     "text": "Build it: a categorical X\nNow X is a group: did you take a nap today? “Nap” isn’t a number, so we give it one: 0 = no nap, 1 = nap.\n\nset.seed(123)\nnap  &lt;- rep(c(0, 1), times = 50)\ne    &lt;- rnorm(100, 0, 10)\nmood &lt;- 55 + 8 * nap + e       # truth: no-nap mean = 55, a nap adds 8\nd.2  &lt;- tibble(nap, mood)\n\nSame recipe! What is the true mean of the nap group?"
   },
   {
     "objectID": "2-Basics.html#two-pictures-of-the-same-data",
     "href": "2-Basics.html#two-pictures-of-the-same-data",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Two pictures of the same data",
     "text": "Two pictures of the same data\n\nShow the code\nggplot(d.2, aes(factor(nap), mood)) + geom_violin(aes(fill = factor(nap)), alpha = .3, show.legend = FALSE) +\n  geom_boxplot(width = .2) + geom_jitter(width = .1, alpha = .5) +\n  labs(x = \"Nap\", title = \"How we usually draw it\")\nggplot(d.2, aes(nap, mood)) + geom_point(size = 2, alpha = .5) + geom_smooth(method = lm, se = FALSE) +\n  labs(x = \"Nap\", title = \"How the model sees it\")\n\n\n\n\n\n\n\n\n\n\n\nWhat do these visualizations have in common?\n\nLINES! Most of what we do is represent relationships with lines (or planes, once we have 2 or more predictors)."
   },
   {
     "objectID": "2-Basics.html#three-tests-one-model",
     "href": "2-Basics.html#three-tests-one-model",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Three tests, one model",
     "text": "Three tests, one model\nClick through the tabs. Which numbers show up more than once?\n\nt-testANOVARegression\n\n\n\nt.test(mood ~ nap, var.equal = TRUE, data = d.2)\n\n\n    Two Sample t-test\n\ndata:  mood by nap\nt = -4.1419, df = 98, p-value = 7.308e-05\nalternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0\n95 percent confidence interval:\n -11.238643  -3.957736\nsample estimates:\nmean in group 0 mean in group 1 \n       56.10496        63.70315 \n\n\n\n\n\nsummary(aov(mood ~ nap, data = d.2))\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nnap          1   1443  1443.3   17.16 7.31e-05 ***\nResiduals   98   8245    84.1                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\nsummary(lm(mood ~ nap, data = d.2))\n\n\nCall:\nlm(formula = mood ~ nap, data = d.2)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-23.7948  -5.7986  -0.0856   5.9773  20.9864 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)   56.105      1.297  43.252  &lt; 2e-16 ***\nnap            7.598      1.834   4.142 7.31e-05 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 9.172 on 98 degrees of freedom\nMultiple R-squared:  0.149, Adjusted R-squared:  0.1403 \nF-statistic: 17.16 on 1 and 98 DF,  p-value: 7.308e-05"
   },
   {
     "objectID": "2-Basics.html#what-each-one-gives-you",
     "href": "2-Basics.html#what-each-one-gives-you",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "What each one gives you",
     "text": "What each one gives you\n\nAll three are the same model: Y ~ X. The p-value is the same, and ANOVA and regression have the same sums of squares.\nYet they print different information. The t-test shows group means, ANOVA shows sums of squares, regression shows the estimates.\nWhich is most useful depends on your question. We focus on regression because it is the most flexible: t-tests and ANOVAs are narrower, special forms of it."
   },
   {
     "objectID": "2-Basics.html#is-that-a-coincidence",
     "href": "2-Basics.html#is-that-a-coincidence",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Is that a coincidence?",
     "text": "Is that a coincidence?\nMake 500 new datasets. Run a t-test and a regression on each.\n\nset.seed(1)\none_study &lt;- function() {\n  d &lt;- tibble(nap = rep(0:1, 20), mood = 55 + 8 * nap + rnorm(40, 0, 10))\n  c(t_test     = t.test(mood ~ nap, data = d, var.equal = TRUE)$p.value,\n    regression = tidy(lm(mood ~ nap, data = d))$p.value[2])\n}\nsims &lt;- as_tibble(t(replicate(500, one_study())))\nmax(abs(sims$t_test - sims$regression))\n\n[1] 2.109424e-15\n\n\nThe biggest difference between the two p-values, in 500 tries, is zero (give or take the computer’s rounding). They are the same model!"
   },
   {
     "objectID": "2-Basics.html#different-names-same-thing",
     "href": "2-Basics.html#different-names-same-thing",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Different names, same thing",
     "text": "Different names, same thing\nDifferent terms for the same thing are one of the major stumbling blocks of stats. Keep this slide handy.\n\n\n\nWe’ll say\nAlso called\n\n\n\n\nY\nDV, outcome, response, criterion\n\n\nX\nIV, predictor, explanatory variable\n\n\n\\(b_1\\)\nslope, regression coefficient, weight, \\(\\beta\\)\n\n\n\\(b_0\\)\nintercept, \\(\\beta_0\\)\n\n\n\\(e\\)\nerror; in real data, residual\n\n\n\\(\\hat{Y}\\) (“Y-hat”)\nprediction, fitted value\n\n\n\nAnd t-test, ANOVA, and regression are all names for lm(). We use regression because it is the most flexible."
   },
   {
     "objectID": "2-Basics.html#check-yourself-1",
     "href": "2-Basics.html#check-yourself-1",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Check yourself",
     "text": "Check yourself\n\nYou compare the anxiety of 30 people who got therapy with 30 who didn’t. What is Y? What is X? What numbers does X take?\nYour friend says, “I can’t use regression, I have groups.” What do you tell them?\n\n\nAnswers. (1) Y = anxiety, X = therapy, coded 0 and 1. (2) Give the groups numbers. A t-test is a regression with a 0/1 predictor."
   },
   {
     "objectID": "2-Basics.html#part-3-turning-numbers-into-sentences",
     "href": "2-Basics.html#part-3-turning-numbers-into-sentences",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Part 3: Turning numbers into sentences",
     "text": "Part 3: Turning numbers into sentences"
   },
   {
     "objectID": "2-Basics.html#the-two-sentences",
     "href": "2-Basics.html#the-two-sentences",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "The two sentences",
     "text": "The two sentences\nThese work for every model in this course, with small additions.\n\nIntercept ( \\(b_0\\) ): “The predicted Y when X is zero.”\n\n\nSlope ( \\(b_1\\) ): “For a one unit change in X, there is a predicted change of \\(b_1\\) in Y.”\n\nTo fill in the bold parts, ask two things:\n\nWhat does zero mean for my X?\nWhat is one unit of my X?"
   },
   {
     "objectID": "2-Basics.html#worked-example-1-a-continuous-x",
     "href": "2-Basics.html#worked-example-1-a-continuous-x",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Worked example 1: a continuous X",
     "text": "Worked example 1: a continuous X\n\ntidy(lm(mood ~ sleep, data = d.1)) %&gt;% select(term, estimate)\n\n# A tibble: 2 × 2\n  term        estimate\n  &lt;chr&gt;          &lt;dbl&gt;\n1 (Intercept)    14.1 \n2 sleep           5.83\n\n\n\nZero = no sleep at all. One unit = one hour.\nIntercept: the predicted mood for someone who slept 0 hours is 14.1\nSlope: for each extra hour of sleep, predicted mood is 5.8 points higher\n\nIs that intercept useful? Did anyone in our data sleep 0 hours?\n\nNot very. It’s where the line happens to hit zero. (The truth was 20 and 5. How did we do?)"
   },
   {
     "objectID": "2-Basics.html#worked-example-2-a-group-x",
     "href": "2-Basics.html#worked-example-2-a-group-x",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Worked example 2: a group X",
     "text": "Worked example 2: a group X\n\ntidy(lm(mood ~ nap, data = d.2)) %&gt;% select(term, estimate)\n\n# A tibble: 2 × 2\n  term        estimate\n  &lt;chr&gt;          &lt;dbl&gt;\n1 (Intercept)    56.1 \n2 nap             7.60\n\nd.2 %&gt;% group_by(nap) %&gt;% summarise(mean = mean(mood))\n\n# A tibble: 2 × 2\n    nap  mean\n  &lt;dbl&gt; &lt;dbl&gt;\n1     0  56.1\n2     1  63.7\n\n\n\nZero = the no-nap group. One unit = going from no nap to nap.\nIntercept: the predicted mood for people who didn’t nap. That’s their mean.\nSlope: nappers’ predicted mood is 7.6 points higher. That’s the difference between the means.\n\nSame two sentences. All that changed is what “zero” and “one unit” mean."
   },
   {
     "objectID": "2-Basics.html#your-turn-real-data",
     "href": "2-Basics.html#your-turn-real-data",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Your turn: real data",
     "text": "Your turn: real data\nNow nobody tells us the truth. Does treatment (tx: 0 = control, 1 = treatment) change people’s traffic risk?\n\nexample.data &lt;- read_csv(\"exampleData.csv\") %&gt;% na.omit()\nmod.1 &lt;- lm(traffic.risk ~ tx, data = example.data)\ntidy(mod.1) %&gt;% select(term, estimate)\n\n# A tibble: 2 × 2\n  term        estimate\n  &lt;chr&gt;          &lt;dbl&gt;\n1 (Intercept)    2.65 \n2 tx            -0.481\n\n\n\n\nShow the code\nggplot(example.data, aes(factor(tx), traffic.risk)) +\n  geom_violin(aes(fill = factor(tx)), alpha = .3, show.legend = FALSE) +\n  geom_boxplot(width = .2) + geom_jitter(width = .1, alpha = .3) +\n  labs(x = \"Treatment\", y = \"Traffic risk\")\n\n\n\n\n\n\n\n\n\nSay both sentences to your neighbor. Then work out both group means without any code."
   },
   {
     "objectID": "2-Basics.html#same-data-three-tests-again",
     "href": "2-Basics.html#same-data-three-tests-again",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Same data, three tests again",
     "text": "Same data, three tests again\nBefore you click: what will match?\n\nt-testANOVARegressionanova(lm)\n\n\n\nt.test(traffic.risk ~ tx, data = example.data, var.equal = TRUE)\n\n\n    Two Sample t-test\n\ndata:  traffic.risk by tx\nt = 4.9394, df = 268, p-value = 1.381e-06\nalternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0\n95 percent confidence interval:\n 0.2893360 0.6728755\nsample estimates:\nmean in group 0 mean in group 1 \n       2.650641        2.169535 \n\n\n\n\n\nsummary(aov(traffic.risk ~ tx, data = example.data))\n\n             Df Sum Sq Mean Sq F value   Pr(&gt;F)    \ntx            1   14.8  14.800    24.4 1.38e-06 ***\nResiduals   268  162.6   0.607                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\nsummary(mod.1)\n\n\nCall:\nlm(formula = traffic.risk ~ tx, data = example.data)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-1.65064 -0.59811 -0.02668  0.54475  2.54475 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  2.65064    0.07637  34.707  &lt; 2e-16 ***\ntx          -0.48111    0.09740  -4.939 1.38e-06 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 0.7789 on 268 degrees of freedom\nMultiple R-squared:  0.08344,   Adjusted R-squared:  0.08002 \nF-statistic:  24.4 on 1 and 268 DF,  p-value: 1.381e-06\n\n\n\n\n\nanova(mod.1)\n\nAnalysis of Variance Table\n\nResponse: traffic.risk\n           Df Sum Sq Mean Sq F value    Pr(&gt;F)    \ntx          1  14.80 14.7999  24.398 1.381e-06 ***\nResiduals 268 162.57  0.6066                      \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
   },
   {
     "objectID": "2-Basics.html#did-you-get-the-means",
     "href": "2-Basics.html#did-you-get-the-means",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Did you get the means?",
     "text": "Did you get the means?\n\nexample.data %&gt;% group_by(tx) %&gt;% summarise(mean = mean(traffic.risk))\n\n# A tibble: 2 × 2\n     tx  mean\n  &lt;dbl&gt; &lt;dbl&gt;\n1     0  2.65\n2     1  2.17\n\n\n\nControl = the intercept\nTreatment = the intercept plus the slope"
   },
   {
     "objectID": "2-Basics.html#a-model-is-a-prediction-machine",
     "href": "2-Basics.html#a-model-is-a-prediction-machine",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "A model is a prediction machine",
     "text": "A model is a prediction machine\nPlug a person’s X into the equation:\n\\[\\hat{Y}_{i} = 2.65 - 0.48 X_{i}\\]\n\naugment(mod.1) %&gt;% select(traffic.risk, tx, .fitted, .resid) %&gt;% head(4)\n\n# A tibble: 4 × 4\n  traffic.risk    tx .fitted .resid\n         &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1         1.86     1    2.17 -0.312\n2         1        1    2.17 -1.17 \n3         3.29     1    2.17  1.12 \n4         2        1    2.17 -0.170\n\n\n\n.fitted is the prediction, \\(\\hat{Y}\\)\n.resid is the residual: how far off we are for that person, \\(Y_{i} - \\hat{Y}_{i}\\)\n\nPick one row and get .resid yourself. Next up: how lm() makes these small."
   },
   {
     "objectID": "2-Basics.html#what-if-the-groups-are-words",
     "href": "2-Basics.html#what-if-the-groups-are-words",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "What if the groups are words?",
     "text": "What if the groups are words?\nMost data come with labels, not 0s and 1s. R makes the numbers for you.\n\nexample.data &lt;- example.data %&gt;%\n  mutate(tx.r = factor(tx, levels = c(0, 1), labels = c(\"control\", \"treatment\")))\nexample.data %&gt;% select(tx, tx.r, traffic.risk) %&gt;% head(3)\n\n# A tibble: 3 × 3\n     tx tx.r      traffic.risk\n  &lt;dbl&gt; &lt;fct&gt;            &lt;dbl&gt;\n1     1 treatment         1.86\n2     1 treatment         1   \n3     1 treatment         3.29\n\n\n\ntidy(mod.1) %&gt;% select(term, estimate, p.value)\n\n# A tibble: 2 × 3\n  term        estimate   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    2.65  3.80e-101\n2 tx            -0.481 1.38e-  6\n\ntidy(lm(traffic.risk ~ tx.r, data = example.data)) %&gt;% select(term, estimate, p.value)\n\n# A tibble: 2 × 3\n  term          estimate   p.value\n  &lt;chr&gt;            &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)      2.65  3.80e-101\n2 tx.rtreatment   -0.481 1.38e-  6\n\n\ntx.rtreatment: treatment got the 1. The group missing from the printout is zero."
   },
   {
     "objectID": "2-Basics.html#the-numbers-we-pick-for-groups-matter",
     "href": "2-Basics.html#the-numbers-we-pick-for-groups-matter",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "The numbers we pick for groups matter",
     "text": "The numbers we pick for groups matter\n“Nap” and “treatment” don’t come with numbers. We chose 0 and 1. There are infinite ways to do it, and only a few meaningful ones:\n\nDummy coding (0, 1): the R default\nEffect coding (-1, 1): common for factorial ANOVA designs\n\nWhat will change if we switch? Use the two questions: what does zero mean now? What is one unit?"
   },
   {
     "objectID": "2-Basics.html#dummy-vs.-effect-coding",
     "href": "2-Basics.html#dummy-vs.-effect-coding",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Dummy vs. effect coding",
     "text": "Dummy vs. effect coding\nWe know the truth here: control mean = 10, treatment mean = 14\n\nset.seed(2)\nd &lt;- tibble(dummy = rep(0:1, each = 500),\n            effect = ifelse(dummy == 0, -1, 1),\n            y = 10 + 4 * dummy + rnorm(1000, 0, 3))\ncoef(lm(y ~ dummy, d))\n\n(Intercept)       dummy \n  10.185077    4.001838 \n\ncoef(lm(y ~ effect, d))\n\n(Intercept)      effect \n  12.185996    2.000919 \n\n\nUse the two sentences to explain all four numbers"
   },
   {
     "objectID": "2-Basics.html#dummy-vs.-effect-coding-answers",
     "href": "2-Basics.html#dummy-vs.-effect-coding-answers",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Dummy vs. effect coding: answers",
     "text": "Dummy vs. effect coding: answers\n\n\n\n\n\n\n\n\n\nDummy (0, 1)\nEffect (-1, 1)\n\n\n\n\nZero is\nthe group coded 0\nhalfway between the groups\n\n\nIntercept\nmean of the group coded 0\n“grand mean,” the mean of the means\n\n\nSlope\ndifference between groups\ndistance from the grand mean to the group coded 1\n\n\nGood for\ncomparing to a specific group\ncomparing to an “average person”"
   },
   {
     "objectID": "2-Basics.html#effect-coding-with-real-data",
     "href": "2-Basics.html#effect-coding-with-real-data",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Effect coding with real data",
     "text": "Effect coding with real data\n\nexample.data &lt;- example.data %&gt;% mutate(tx.effect = ifelse(tx == 0, -1, 1))\nmod.1.eff &lt;- lm(traffic.risk ~ tx.effect, data = example.data)\ntidy(mod.1) %&gt;% select(term, estimate, std.error, p.value)       # dummy\n\n# A tibble: 2 × 4\n  term        estimate std.error   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    2.65     0.0764 3.80e-101\n2 tx            -0.481    0.0974 1.38e-  6\n\ntidy(mod.1.eff) %&gt;% select(term, estimate, std.error, p.value)   # effect\n\n# A tibble: 2 × 4\n  term        estimate std.error   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    2.41     0.0487 8.15e-137\n2 tx.effect     -0.241    0.0487 1.38e-  6\n\n\n\nBoth the intercept and the slope changed. Where did each new number come from?\nThe two rules never change: the intercept is the prediction when X is zero, and the slope is the predicted change for one unit of X"
   },
   {
     "objectID": "2-Basics.html#contrast-coding",
     "href": "2-Basics.html#contrast-coding",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Contrast coding",
     "text": "Contrast coding\nAs our models get more complex, our coding schemes can too. What happens with -.5 and .5?\n\nexample.data %&gt;% mutate(tx.con = ifelse(tx == 0, -.5, .5)) %&gt;%\n  lm(traffic.risk ~ tx.con, data = .) %&gt;% tidy() %&gt;% select(term, estimate, p.value)\n\n# A tibble: 2 × 3\n  term        estimate   p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)    2.41  8.15e-137\n2 tx.con        -0.481 1.38e-  6\n\n\n\nZero is halfway between the groups (like effect coding), and one unit takes you from one group to the other (like dummy coding). You get both.\nWith more than 2 groups, one X isn’t enough. Three groups need two Xs, four need three. Then these choices really start to matter."
   },
   {
     "objectID": "2-Basics.html#same-model-different-numbers",
     "href": "2-Basics.html#same-model-different-numbers",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Same model, different numbers",
     "text": "Same model, different numbers\n\nfit.d &lt;- lm(y ~ dummy, d); fit.e &lt;- lm(y ~ effect, d)\nall.equal(fitted(fit.d), fitted(fit.e))\n\n[1] TRUE\n\n\n\nBoth make exactly the same predictions, because it is the same model. Only the meaning of the coefficients changes.\nYou can recreate any test you want regardless of coding scheme. As a result, we often leave the default coding in place."
   },
   {
     "objectID": "2-Basics.html#the-whole-printout-and-when-youll-understand-it",
     "href": "2-Basics.html#the-whole-printout-and-when-youll-understand-it",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "The whole printout, and when you’ll understand it",
     "text": "The whole printout, and when you’ll understand it\n\n\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  14.1385     5.7599   2.455   0.0159 *  \nsleep         5.8314     0.7996   7.293  7.9e-11 ***\n\nResidual standard error: 10.21 on 98 degrees of freedom\nMultiple R-squared:  0.3518,    Adjusted R-squared:  0.3452 \nF-statistic: 53.19 on 1 and 98 DF,  p-value: 7.905e-11\n\n\n\n\n\n\nOn the printout\nQuestion\n\n\n\n\nEstimate\ntoday\n\n\nhow lm found it\n2\n\n\nResidual standard error\n3\n\n\nR-squared\n3\n\n\nStd. Error, t value, p\n3\n\n\nF-statistic\n3\n\n\nmore rows under sleep\n4\n\n\n\n\nUntil question 4, two things you know from intro stats will do: \\(R^2\\) is the share of the differences in Y that go with X (eta squared), and p is the same p as in the t-test."
   },
   {
     "objectID": "2-Basics.html#asking-an-lm-object-directly",
     "href": "2-Basics.html#asking-an-lm-object-directly",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Asking an lm object directly",
     "text": "Asking an lm object directly\nR makes all of this every time you run lm(). You can ask for one piece at a time:\n\ncoefficients(mod.1)                # b0 and b1\n\n(Intercept)          tx \n  2.6506410  -0.4811057 \n\nhead(fitted.values(mod.1), 4)      # predictions\n\n       1        2        3        4 \n2.169535 2.169535 2.169535 2.169535 \n\nhead(residuals(mod.1), 4)          # how far off\n\n         1          2          3          4 \n-0.3123924 -1.1695353  1.1161790 -0.1695353 \n\nsummary(mod.1)$r.squared           # R-squared\n\n[1] 0.08344007\n\nsummary(mod.1)$sigma               # SD of the residuals\n\n[1] 0.7788522"
   },
   {
     "objectID": "2-Basics.html#getting-things-out-of-lm-objects",
     "href": "2-Basics.html#getting-things-out-of-lm-objects",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Getting things out of lm objects",
     "text": "Getting things out of lm objects\nlm objects are lists, which are awkward to work with. The broom package turns them into data frames.\n\n\n\nFunction\nGives you\nOne row per\n\n\n\n\ntidy()\nestimates, SEs, p-values\ncoefficient\n\n\nglance()\n\\(R^2\\), sigma, F\nmodel\n\n\naugment()\npredictions, residuals\nperson"
   },
   {
     "objectID": "2-Basics.html#check-yourself-2",
     "href": "2-Basics.html#check-yourself-2",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Check yourself",
     "text": "Check yourself\nA model predicts exam score from coffee: \\(\\widehat{\\text{exam}} = 70 + 2 \\times \\text{cups}\\)\n\nSay both sentences\nWhat do we predict for someone who drank 3 cups?\nThat person got a 71. What is their residual?\n\n\nAnswers. (1) People who drank no coffee are predicted to get a 70. For each extra cup, the predicted score is 2 points higher. (2) 76. (3) 71 - 76 = -5: they did 5 points worse than predicted."
   },
   {
     "objectID": "2-Basics.html#summary",
     "href": "2-Basics.html#summary",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Summary",
     "text": "Summary"
   },
   {
     "objectID": "2-Basics.html#summary-1",
     "href": "2-Basics.html#summary-1",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Summary",
     "text": "Summary\n\nt-tests and ANOVAs are part of the general linear model\n\\(b_0\\) is the prediction when X is zero. \\(b_1\\) is the predicted change for one unit of X.\nSo always ask: what does zero mean, and what is one unit?\nA model is a recipe for making data. If you can write the recipe, you can check whether lm() works.\n\nNext time: lm() handed us these numbers. How did it pick them?"
   },
   {
     "objectID": "2-Basics.html#your-turn",
     "href": "2-Basics.html#your-turn",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Your turn",
     "text": "Your turn\nMake a world where a treatment lowers anxiety by 3 points from a mean of 20, with sigma = 6.\n\nWrite the recipe as an equation before you write any code\nSimulate 40 people and fit the model. How close are you?\nSay both sentences\nRefit it with the groups coded -1 and 1. Predict the two numbers before you look."
   },
   {
     "objectID": "3-Basics.html#where-we-are",
     "href": "3-Basics.html#where-we-are",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Where we are",
-    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3. Today\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nWarm-up. \\(\\widehat{\\text{mood}} = 20 + 5 \\times \\text{sleep}\\). Say what the 20 and the 5 mean. Someone slept 6 hours and has a mood of 45. What is their residual?\n\n20: predicted mood with no sleep. 5: each extra hour goes with 5 more points. Prediction = 50, so the residual is 45 - 50 = -5."
+    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3. Today\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nWarm-up. \\(\\widehat{\\text{mood}} = 20 + 5 \\times \\text{sleep}\\). Say what the 20 and the 5 mean. Someone slept 6 hours and has a mood of 45. What is their residual?\n\n20: predicted mood with no sleep. 5: each extra hour goes with 5 more points. Prediction = 50, so the residual is 45 - 50 = -5."
   },
   {
     "objectID": "3-Basics.html#today",
     "href": "3-Basics.html#today",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Today",
     "text": "Today\n\nWhat makes a line “best”?\nThe shortcut formula\nA famous example\nWhat’s left over: residuals\n\nBy the end you can explain least squares without a formula, and say what a residual is and isn’t related to."
   },
   {
     "objectID": "3-Basics.html#what-is-regression-and-why-is-it-useful",
     "href": "3-Basics.html#what-is-regression-and-why-is-it-useful",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "What is regression, and why is it useful?",
     "text": "What is regression, and why is it useful?\nA general system for data analysis. It takes Xs of any kind (continuous, categorical, ordinal), several at once, and accounts for how they overlap. It gives you effect sizes and significance.\n\n\n\n\n\n\n\nWe use it to\nFor example\n\n\n\n\nExplain: what influences an outcome?\nDoes this intervention change reaction time? Does self-esteem predict relationship quality?\n\n\nPredict: what will happen next?\nInsurance premiums. Success in graduate school.\n\n\nAdjust: take out what we already know about\nIf everyone had the same SES, would abuse still be associated with criminal behavior?\n\n\n\nSame lm() each time. The goal changes what you care about in the output."
   },
   {
     "objectID": "3-Basics.html#what-is-a-regression-equation",
     "href": "3-Basics.html#what-is-a-regression-equation",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "What is a regression equation?",
     "text": "What is a regression equation?\n\nA functional relationship between Y and X\nIdeally it’s like a physical law: \\(E = mc^2\\). Plug in the mass, get the energy, every time.\nIn psychology it’s never that good. That’s why there’s an \\(e\\).\n\nHow do we uncover the relationship?"
   },
   {
     "objectID": "3-Basics.html#part-1-what-makes-a-line-best",
     "href": "3-Basics.html#part-1-what-makes-a-line-best",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Part 1: What makes a line “best”?",
     "text": "Part 1: What makes a line “best”?"
   },
   {
     "objectID": "3-Basics.html#the-line-is-a-set-of-guesses",
     "href": "3-Basics.html#the-line-is-a-set-of-guesses",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "The line is a set of guesses",
     "text": "The line is a set of guesses\n\nFor every value of X, the line gives our best guess of the average Y\nThat is true whether X is a group or a continuous variable\n\n\\[Y = b_{0} + b_{1}X +e \\qquad\\qquad \\widehat{Y} = b_{0} + b_{1}X\\]\n\n\\(\\widehat{Y}\\) is the prediction, so it has no error in it\nThe difference between the observed and predicted score is the residual ( \\(e_i = Y_i - \\hat{Y}_i\\) )\n\nBut how do we come up with the line in the first place?"
   },
   {
     "objectID": "3-Basics.html#what-is-error",
     "href": "3-Basics.html#what-is-error",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "What is error?",
     "text": "What is error?\n\\[Y = b_{0} + b_{1}X +e\\]\n\\[\\hat{Y} = b_{0} + b_{1}X\\]\nPut the second into the first:\n\\[Y_i = \\hat{Y_i} + e_i \\qquad\\rightarrow\\qquad e_i = Y_i - \\hat{Y_i}\\]\nEvery score is the guess plus how far off the guess was."
   },
   {
     "objectID": "3-Basics.html#ten-people-from-a-world-we-know",
     "href": "3-Basics.html#ten-people-from-a-world-we-know",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Ten people from a world we know",
     "text": "Ten people from a world we know\nThe sleep world again, with one change: we count sleep from 7 hours. So extra = 0 is a normal night, and 1 is an extra hour.\n\nset.seed(11)\nextra &lt;- round(rnorm(10, 0, 1.2), 1)\nmood  &lt;- 55 + 5 * extra + rnorm(10, 0, 10)   # truth: b0 = 55, b1 = 5\nd     &lt;- tibble(extra, mood)\n\n\n\nShow the code\nbase &lt;- ggplot(d, aes(extra, mood)) + geom_point(size = 3)\nbase\n\n\n\n\n\n\n\n\n\nWhy is the intercept now 55 instead of 20? Where would you draw the line? How would you defend it?"
   },
   {
     "objectID": "3-Basics.html#score-a-line",
     "href": "3-Basics.html#score-a-line",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Score a line",
     "text": "Score a line\nA good line leaves small residuals. Square them, add them up.\n\nssr &lt;- function(b0, b1) sum((d$mood - (b0 + b1 * d$extra))^2)\n\nssr(b0 = 60, b1 = -3)   # my guess\n\n[1] 2973.807\n\nssr(b0 = 55, b1 = 5)    # the truth\n\n[1] 618.0304\n\n\n\nShow the code\ndraw &lt;- function(b0, b1) base + geom_abline(intercept = b0, slope = b1, colour = \"blue\", linewidth = 1) +\n  geom_segment(aes(xend = extra, yend = b0 + b1 * extra), colour = \"red\") + ggtitle(paste(\"Sum of squares =\", round(ssr(b0, b1))))\ndraw(60, -3); draw(55, 5)"
   },
   {
     "objectID": "3-Basics.html#one-residual-at-a-time",
     "href": "3-Basics.html#one-residual-at-a-time",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "One residual at a time",
     "text": "One residual at a time\nFilled circles are people. Open circles are our guesses for them: always on the line, at that person’s X. The red lines are the residuals.\n\n\nShow the code\naugment(lm(mood ~ extra, d)) %&gt;% ggplot(aes(extra, mood)) + geom_smooth(method = lm, se = FALSE) +\n  geom_segment(aes(xend = extra, yend = .fitted), colour = \"red\") + geom_point(size = 3) +\n  geom_point(aes(y = .fitted), shape = 1, size = 4)\n\n\n\n\n\n\n\n\n\nFind the person our model does worst with. What is their residual, roughly?"
   },
   {
     "objectID": "3-Basics.html#why-square-them",
     "href": "3-Basics.html#why-square-them",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Why square them?",
     "text": "Why square them?\nCouldn’t we just add up the residuals?\n\nflat &lt;- lm(mood ~ 1, d); best_line &lt;- lm(mood ~ extra, d)\nround(c(flat = sum(resid(flat)), best = sum(resid(best_line))), 10)\n\nflat best \n   0    0 \n\n\n\nPeople above the line cancel out people below it. A flat line and the best line both add up to 0, so the plain sum can’t tell them apart.\nSquaring makes every miss count, and big misses count a lot"
   },
   {
     "objectID": "3-Basics.html#try-every-line",
     "href": "3-Basics.html#try-every-line",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Try every line",
     "text": "Try every line\nYou could try many different coefficients until you find the smallest sum of squared residuals. So let’s do it.\n\nguesses &lt;- expand_grid(b0 = seq(35, 75, .5), b1 = seq(-10, 20, .5)) %&gt;%\n  mutate(ss = map2_dbl(b0, b1, ssr))\nguesses %&gt;% slice_min(ss)\n\n# A tibble: 1 × 3\n     b0    b1    ss\n  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1  50.5   6.5  370.\n\n\n\ncoef(lm(mood ~ extra, data = d))\n\n(Intercept)       extra \n  50.719114    6.465882 \n\n\nThat is ordinary least squares (OLS): \\(\\min\\sum(Y_{i}-\\widehat{Y}_i)^{2}\\)"
   },
   {
     "objectID": "3-Basics.html#the-same-thing-in-symbols",
     "href": "3-Basics.html#the-same-thing-in-symbols",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "The same thing in symbols",
     "text": "The same thing in symbols\nThe line that yields the smallest sum of squared deviations:\n\\[\\Sigma(Y_i - \\hat{Y_i})^2\\]\n\\[= \\Sigma(Y_i - (b_0+b_{1}X_i))^2\\]\n\\[= \\Sigma(e_i)^2\\]\nY and X are our data, so they can’t move. The only things we get to change are \\(b_0\\) and \\(b_1\\).\nOther estimation procedures are possible, and sometimes necessary. We’ll meet maximum likelihood and Bayes later."
   },
   {
     "objectID": "3-Basics.html#the-valley",
     "href": "3-Basics.html#the-valley",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "The valley",
     "text": "The valley\n\n\nShow the code\nbest &lt;- slice_min(guesses, ss)\nggplot(guesses, aes(b0, b1, z = ss)) + geom_contour_filled(bins = 14, show.legend = FALSE) +\n  geom_point(data = best, colour = \"white\", size = 4) +\n  annotate(\"point\", x = 55, y = 5, colour = \"red\", size = 4) +\n  labs(x = \"Intercept\", y = \"Slope\")\n\n\n\n\n\n\n\n\n\nEvery spot on this map is a line. White = the bottom of the valley (OLS). Red = the truth. Why aren’t they the same?"
   },
   {
     "objectID": "3-Basics.html#why-cant-the-truth-win",
     "href": "3-Basics.html#why-cant-the-truth-win",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Why can’t the truth win?",
     "text": "Why can’t the truth win?\n\nlm() finds the best line for these ten people\nThe true line has a bigger sum of squares in this sample than the OLS line does. It always will (or tie).\nWith more people, the two get closer\n\n\nset.seed(1)\nfar_off &lt;- function(n) { extra &lt;- rnorm(n, 0, 1.2)\n  mood &lt;- 55 + 5 * extra + rnorm(n, 0, 10)\n  abs(coef(lm(mood ~ extra))[2] - 5) }\nsapply(c(10, 100, 1000, 10000), \\(n) mean(replicate(200, far_off(n)))) %&gt;%\n  round(2)\n\n[1] 2.64 0.68 0.20 0.06\n\n\nAverage miss (in mood points per hour) with 10, 100, 1,000, and 10,000 people"
   },
   {
     "objectID": "3-Basics.html#check-yourself",
     "href": "3-Basics.html#check-yourself",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Check yourself",
     "text": "Check yourself\n\nIn one sentence with no symbols, what does least squares do?\nI found a line with a smaller sum of squared residuals than lm() did, for the same data and model. What do you say?\n\n\nAnswers. (1) It picks the line whose squared misses add up to the smallest total. (2) Check your math. lm() is already at the bottom of the valley."
   },
   {
     "objectID": "3-Basics.html#part-2-the-shortcut",
     "href": "3-Basics.html#part-2-the-shortcut",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Part 2: The shortcut",
     "text": "Part 2: The shortcut"
   },
   {
     "objectID": "3-Basics.html#the-shortcut-formula",
     "href": "3-Basics.html#the-shortcut-formula",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "The shortcut formula",
     "text": "The shortcut formula\nNobody tries every line. There are simple calculations that land at the bottom of the valley every time.\n\\[\\large b_{1} = \\frac{cov_{XY}}{s_{x}^{2}} = r_{xy} \\frac{s_{y}}{s_{x}} \\qquad\\qquad b_0 = \\bar{Y} - b_1\\bar{X}\\]\n\n(b1 &lt;- cor(d$extra, d$mood) * sd(d$mood) / sd(d$extra))\n\n[1] 6.465882\n\n(b0 &lt;- mean(d$mood) - b1 * mean(d$extra))\n\n[1] 50.71911\n\n\nIn words: the slope is the correlation, put into the units of Y per X. And the line always passes through both means, ( \\(\\bar{X}\\), \\(\\bar{Y}\\) )."
   },
   {
     "objectID": "3-Basics.html#slope-and-correlation",
     "href": "3-Basics.html#slope-and-correlation",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Slope and correlation",
     "text": "Slope and correlation\n\\[r_{xy} = \\frac{cov_{XY}}{s_xs_y} \\qquad\\qquad b_{1} = r_{xy} \\frac{s_{y}}{s_{x}} \\qquad\\qquad r_{xy} = b_1\\frac{s_x}{s_y}\\]\nYou can always get from one to the other if you know the SDs.\n\nc(cov_way = cov(d$extra, d$mood) / var(d$extra), cor_way = b1,\n  r = cor(d$extra, d$mood), r_from_b = b1 * sd(d$extra) / sd(d$mood)) %&gt;% round(3)\n\n cov_way  cor_way        r r_from_b \n   6.466    6.466    0.774    0.774 \n\n\nIf the slope is 0, what is the correlation? If the correlation is .5, what is the slope?"
   },
   {
     "objectID": "3-Basics.html#where-does-the-intercept-come-from",
     "href": "3-Basics.html#where-does-the-intercept-come-from",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Where does the intercept come from?",
     "text": "Where does the intercept come from?\nRewrite the equation using the means:\n\\[\\hat{Y} = \\bar{Y} + r_{xy} \\frac{s_{y}}{s_{x}}(X-\\bar{X})\\]\nStart from the mean of Y. Move up or down depending on how far X is from its mean.\n\nWhen \\(X = \\bar{X}\\), the last part is zero and \\(\\hat{Y} = \\bar{Y}\\). That’s why the line must go through both means, in every regression.\nWhen \\(r = 0\\), the last part is always zero, so our guess for everyone is \\(\\bar{Y}\\)\nThe intercept adjusts for the difference in means between X and Y. It’s where the line crosses at X = 0."
   },
   {
     "objectID": "3-Basics.html#change-the-units-and-see",
     "href": "3-Basics.html#change-the-units-and-see",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Change the units and see",
     "text": "Change the units and see\nWhat happens to \\(b_1\\), and to \\(r\\), if I measure X in different units?\n\nset.seed(8)\nhours &lt;- rnorm(200, 7, 1); mood &lt;- 20 + 5 * hours + rnorm(200, 0, 10)\nminutes &lt;- hours * 60\nc(b_hours = coef(lm(mood ~ hours))[[2]],\n  b_minutes = coef(lm(mood ~ minutes))[[2]],\n  r_hours = cor(mood, hours), r_minutes = cor(mood, minutes)) %&gt;% round(3)\n\n  b_hours b_minutes   r_hours r_minutes \n    4.981     0.083     0.480     0.480"
   },
   {
     "objectID": "3-Basics.html#standardized-regression",
     "href": "3-Basics.html#standardized-regression",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Standardized regression",
     "text": "Standardized regression\nSo we could get rid of units altogether: turn Y and X into z-scores, so both have an SD of 1\n\\[b_{1} = r_{xy} \\frac{s_{y}}{s_{x}} \\quad\\rightarrow\\quad b_{1}^* = r_{xy}\\]\n\nz &lt;- d %&gt;% mutate(across(everything(), \\(v) as.numeric(scale(v))))\nround(coef(lm(mood ~ extra, data = z)), 3)\n\n(Intercept)       extra \n      0.000       0.774 \n\ncor(d$extra, d$mood)\n\n[1] 0.773589\n\n\n\nThe slope sentence still works. “One unit” is now one SD: a one SD increase in X goes with a \\(b_{1}^*\\) SD change in Y\nEqual to the correlation coefficient when we have only one predictor in our model\nWhere did the intercept go? (What does zero mean now?)"
   },
   {
     "objectID": "3-Basics.html#the-standardized-equation",
     "href": "3-Basics.html#the-standardized-equation",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "The standardized equation",
     "text": "The standardized equation\n\\[Y = b_{1}^*X+e \\qquad\\qquad b_{1}^* = b_{1}\\frac{s_x}{s_y}\\]\n\nNo intercept: when \\(X = 0\\), \\(\\hat{Y} = 0\\). Someone average on X is predicted to be average on Y.\n\\(b_1^*\\) and \\(r\\) are the same number only with one predictor. With two or more, they come apart."
   },
   {
     "objectID": "3-Basics.html#check-yourself-1",
     "href": "3-Basics.html#check-yourself-1",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Check yourself",
     "text": "Check yourself\nHeight in inches predicts weight in pounds, and the slope is 4. We switch height to feet (12 inches).\n\nWhat is the new slope?\nWhat happens to the correlation?\n\n\nAnswers. (1) 48. One unit is now 12 inches, so 12 times the change. (2) Nothing. It has no units."
   },
   {
     "objectID": "3-Basics.html#part-3-a-famous-example",
     "href": "3-Basics.html#part-3-a-famous-example",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Part 3: A famous example",
     "text": "Part 3: A famous example"
   },
   {
     "objectID": "3-Basics.html#real-data-galtons-families",
     "href": "3-Basics.html#real-data-galtons-families",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Real data: Galton’s families",
     "text": "Real data: Galton’s families\n\ngalton.data &lt;- psychTools::galton\npsych::describe(galton.data, fast = TRUE)\n\n       vars   n  mean   sd median  min  max range  skew kurtosis   se\nparent    1 928 68.31 1.79   68.5 64.0 73.0     9 -0.04     0.05 0.06\nchild     2 928 68.09 2.52   68.2 61.7 73.7    12 -0.09    -0.35 0.08\n\nfit.1 &lt;- lm(child ~ parent, data = galton.data)\ntidy(fit.1)\n\n# A tibble: 2 × 5\n  term        estimate std.error statistic  p.value\n  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 (Intercept)   23.9      2.81        8.52 6.54e-17\n2 parent         0.646    0.0411     15.7  1.73e-49\n\n\nWhat do you predict for a child whose parents average 72 inches? Is that taller or shorter than the parents?"
   },
   {
     "objectID": "3-Basics.html#galton-by-hand",
     "href": "3-Basics.html#galton-by-hand",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Galton by hand",
     "text": "Galton by hand\n\nr        &lt;- cor(galton.data$parent, galton.data$child)\nm_parent &lt;- mean(galton.data$parent); m_child &lt;- mean(galton.data$child)\ns_parent &lt;- sd(galton.data$parent);   s_child &lt;- sd(galton.data$child)\n(b1 &lt;- r * (s_child / s_parent))\n\n[1] 0.6462906\n\n(b0 &lt;- m_child - b1 * m_parent)\n\n[1] 23.94153\n\n\n\n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 23.94153    2.81088   8.517   &lt;2e-16 ***\nparent       0.64629    0.04114  15.711   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 2.239 on 926 degrees of freedom\nMultiple R-squared:  0.2105,    Adjusted R-squared:  0.2096 \nF-statistic: 246.8 on 1 and 926 DF,  p-value: &lt; 2.2e-16\n\n\nFind both of your numbers in the printout."
   },
   {
     "objectID": "3-Basics.html#regression-to-the-mean",
     "href": "3-Basics.html#regression-to-the-mean",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Regression to the mean",
     "text": "Regression to the mean\n\n\nShow the code\nggplot(galton.data, aes(parent, child)) + geom_jitter(alpha = .3, width = .2, height = .2) +\n  geom_smooth(method = lm, se = FALSE, linewidth = 1.5) + geom_abline(linetype = 2) + coord_equal()\n\n\n\n\n\n\n\n\n\nDashed line = child exactly as tall as parents. Tall parents have tall children, but not as tall. That’s where the name “regression” comes from."
   },
   {
     "objectID": "3-Basics.html#do-you-need-genes-to-explain-that",
     "href": "3-Basics.html#do-you-need-genes-to-explain-that",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Do you need genes to explain that?",
     "text": "Do you need genes to explain that?\nBuild a world with no biology. Two exams, both = ability + luck.\n\nset.seed(42)\nability &lt;- rnorm(5000, 70, 8)\nexam1   &lt;- ability + rnorm(5000, 0, 8)\nexam2   &lt;- ability + rnorm(5000, 0, 8)\n\ntop &lt;- exam1 &gt; 90                       # the stars of exam 1\nc(exam1 = mean(exam1[top]), exam2 = mean(exam2[top]))\n\n   exam1    exam2 \n94.66113 81.57358 \n\n\n\nNobody got lazy. The stars of exam 1 were good and lucky; only the good part repeats.\nWhat would you conclude if we had “treated” the worst students between the exams?"
   },
   {
     "objectID": "3-Basics.html#reversed",
     "href": "3-Basics.html#reversed",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Reversed",
     "text": "Reversed\nHow will this change if we regress parent height onto child height?\n\ncoef(lm(child ~ parent, data = galton.data))      # child on parent\n\n(Intercept)      parent \n 23.9415302   0.6462906 \n\nb1_rev &lt;- r * (s_parent / s_child)                # parent on child, by hand\nc(b0 = m_parent - b1_rev * m_child, b1 = b1_rev)\n\n        b0         b1 \n46.1353499  0.3256475 \n\ncoef(lm(parent ~ child, data = galton.data))\n\n(Intercept)       child \n 46.1353499   0.3256475 \n\n\nNeither slope is 1 divided by the other. The two lines answer different questions."
   },
   {
     "objectID": "3-Basics.html#part-4-whats-left-over",
     "href": "3-Basics.html#part-4-whats-left-over",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Part 4: What’s left over",
     "text": "Part 4: What’s left over"
   },
   {
     "objectID": "3-Basics.html#residuals",
     "href": "3-Basics.html#residuals",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Residuals",
     "text": "Residuals\n\nmodel_info &lt;- augment(fit.1)\nhead(model_info %&gt;% select(child, parent, .fitted, .resid), 3)\n\n# A tibble: 3 × 4\n  child parent .fitted .resid\n  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1  61.7   70.5    69.5  -7.81\n2  61.7   68.5    68.2  -6.51\n3  61.7   65.5    66.3  -4.57\n\nround(c(mean = mean(model_info$.resid), sd = sd(model_info$.resid)), 3)\n\n mean    sd \n0.000 2.237 \n\n\n\nWhat is left over in Y that is not explained by our model\nThe average is 0, just like the average deviation from the mean is 0\nSigma ( \\(\\sigma\\) ) is the SD of residuals: how much is left over in Y that we cannot explain by our model"
   },
   {
     "objectID": "3-Basics.html#what-are-residuals-related-to",
     "href": "3-Basics.html#what-are-residuals-related-to",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "What are residuals related to?",
     "text": "What are residuals related to?\nBefore we look, guess: is \\(e\\) correlated with X? With \\(\\hat{Y}\\)? With Y?\n\n\nShow the code\nmodel_info %&gt;% select(X = parent, `Y-hat` = .fitted, Y = child, e = .resid) %&gt;%\n  pivot_longer(-e) %&gt;% mutate(name = fct_relevel(name, \"X\", \"Y-hat\")) %&gt;%\n  ggplot(aes(value, e)) + geom_point(alpha = .2) + geom_smooth(method = lm, se = FALSE) +\n  facet_wrap(~name, scales = \"free_x\")"
   },
   {
     "objectID": "3-Basics.html#and-the-predictions",
     "href": "3-Basics.html#and-the-predictions",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "And the predictions?",
     "text": "And the predictions?\n\n\nShow the code\nmodel_info %&gt;% select(X = parent, Y = child, `Y-hat` = .fitted) %&gt;% pivot_longer(-`Y-hat`) %&gt;%\n  ggplot(aes(value, `Y-hat`)) + geom_point(alpha = .2) + geom_smooth(method = lm, se = FALSE) +\n  facet_wrap(~name, scales = \"free_x\")\n\n\n\n\n\n\n\n\n\n\nX and \\(\\hat{Y}\\): a perfect line. The prediction is just X, stretched and moved.\nY and \\(\\hat{Y}\\): related, but not perfectly. How closely is how good our model is. That’s next time."
   },
   {
     "objectID": "3-Basics.html#all-four-side-by-side",
     "href": "3-Basics.html#all-four-side-by-side",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "All four, side by side",
     "text": "All four, side by side\n\n\nShow the code\nmodel_info %&gt;% select(Y = child, X = parent, `Y-hat` = .fitted, e = .resid) %&gt;% pivot_longer(everything()) %&gt;%\n  ggplot(aes(value)) + geom_histogram(bins = 25, fill = \"grey60\") + facet_wrap(~name, scales = \"free\", nrow = 1)\n\n\n\n\n\n\n\n\n\nY is more spread out than \\(\\hat{Y}\\). Where did the rest of the spread go?"
   },
   {
     "objectID": "3-Basics.html#why",
     "href": "3-Basics.html#why",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Why?",
     "text": "Why?\n\n\\(X\\) and \\(\\hat{Y}\\) represent the same information ( \\(|r_{\\hat{Y},X}| = 1\\) ). We use our model ( \\(X\\) ) to make a prediction ( \\(\\hat{Y}\\) ).\nOLS takes everything it can out of \\(Y\\) using \\(X\\). If the residuals still went up with \\(X\\), a steeper line would have done better.\nY is related to \\(e\\) (unless the fit is perfect), because \\(e\\) is part of Y"
   },
   {
     "objectID": "3-Basics.html#the-residuals-vs.-the-real-errors",
     "href": "3-Basics.html#the-residuals-vs.-the-real-errors",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "The residuals vs. the real errors",
     "text": "The residuals vs. the real errors\nWe know the true errors in a simulated world. Does OLS always make its residuals unrelated to X, even when the truth isn’t?\n\nset.seed(6)\nx &lt;- rnorm(1000)\ne &lt;- .8 * x + rnorm(1000)          # in this world, error IS related to X\ny &lt;- 1 + 2 * x + e                 # true slope = 2\nfit &lt;- lm(y ~ x)\n\nc(true_errors = cor(x, e), residuals = cor(x, resid(fit))) %&gt;% round(2)\n\ntrue_errors   residuals \n       0.62        0.00 \n\ncoef(fit)[2]\n\n       x \n2.786046 \n\n\nThe residuals look perfectly clean, and the slope is wrong. Residuals can’t warn you about what your model left out. You need a theory for that."
   },
   {
     "objectID": "3-Basics.html#check-yourself-2",
     "href": "3-Basics.html#check-yourself-2",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Check yourself",
     "text": "Check yourself\n\nA model has residuals that average 3. What do you know?\nYou plot residuals against X and see no trend at all. Does that prove the model is right?\n\n\nAnswers. (1) It isn’t the least squares line: those residuals always average 0. (2) No. OLS makes them unrelated to X no matter what."
   },
   {
     "objectID": "3-Basics.html#summary",
     "href": "3-Basics.html#summary",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Summary",
     "text": "Summary\n\nOLS picks the line with the smallest sum of squared residuals\nThe slope is the correlation in the units of Y per X, and the line goes through both means\nRegression to the mean needs nothing but noise\nResiduals are what’s left over: unrelated to X and \\(\\hat{Y}\\), by design\n\nNext time: the best line can still be a bad line. How good is it?"
   },
   {
     "objectID": "3-Basics.html#words-from-today",
     "href": "3-Basics.html#words-from-today",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Words from today",
     "text": "Words from today\n\n\n\n\n\n\n\nWord\nIn plain English\n\n\n\n\nResidual\nhow far off the model is for one person\n\n\nOrdinary least squares (OLS)\nthe rule: smallest total of squared residuals\n\n\nStandardized slope ( \\(b_1^*\\) )\nthe slope when both variables are in SDs\n\n\nRegression to the mean\nextreme scores are usually followed by less extreme ones\n\n\nSigma ( \\(\\sigma\\) )\nthe typical size of a residual (much more next time)"
   },
   {
     "objectID": "3-Basics.html#your-turn",
     "href": "3-Basics.html#your-turn",
-    "title": "Finding the best line",
+    "title": "Where do the numbers come from?",
     "section": "Your turn",
     "text": "Your turn\n\nAdd one wild person to the ten ( extra = 3, mood = 0 ). Refit. How much did the line move?\nWrite ssr() with absolute residuals instead of squared ones. Which version does the wild person move more? Why?"
   },
@@ -2832,7 +2832,7 @@
     "href": "4-Basics.html#where-we-are",
     "title": "How good is the model?",
     "section": "Where we are",
-    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4. Today\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nWarm-up. lm() gives you the best line for your data. Name two reasons you still might not trust it.\n\nThe points could be far from the line (how far off). A new sample could give a different line (how sure). Those are different problems, and they have different numbers."
+    "text": "Where we are\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2 ✓\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3 ✓\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4. Today\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nWarm-up. lm() gives you the best line for your data. Name two reasons you still might not trust it.\n\nThe points could be far from the line (how far off). A new sample could give a different line (how sure). Those are different problems, and they have different numbers."
   },
   {
     "objectID": "4-Basics.html#today",
@@ -4104,14 +4104,14 @@
   {
     "objectID": "2-Basics.html#five-questions",
     "href": "2-Basics.html#five-questions",
-    "title": "One model, many tests",
+    "title": "How do I interpret the model?",
     "section": "Five questions",
-    "text": "Five questions\nEverything later in this course (interactions, multilevel models, logistic regression, Bayes) asks these same questions of a bigger model.\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2. Today\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5\nWhat if there’s more than one predictor?\n“Holding the others constant”\n\n\n\nIf you get lost this month, come back to this table and ask which question we’re on."
+    "text": "Five questions\nEverything later in this course (interactions, multilevel models, logistic regression, Bayes) asks these same questions of a bigger model.\n\n\n\n\n\n\n\n\n\nThe question\nThe big idea\n\n\n\n\n1 ✓\nWhat are models?\nA line, plus everything we left out\n\n\n2. Today\nHow do I interpret the model?\nTurn \\(b_0\\) and \\(b_1\\) into a sentence\n\n\n3\nWhere do the numbers come from?\nThe best line has the smallest squared misses\n\n\n4\nHow good is the model?\nHow far off are we, and how sure are we?\n\n\n5\nWhat about more predictors?\n“Holding the others constant”\n\n\n\nIf you get lost this month, come back to this table and ask which question we’re on."
   },
   {
     "objectID": "multiple.html#the-basics-on-one-slide",
     "href": "multiple.html#the-basics-on-one-slide",
-    "title": "More than one predictor",
+    "title": "What about more predictors?",
     "section": "The basics on one slide",
     "text": "The basics on one slide\n\n\n\n\n\n\n\n\nThe question\nNumber\nSay it like this\n\n\n\n\nHow do I interpret it?\n\\(b_0\\), \\(b_1\\)\n“One more … goes with … more, holding … constant”\n\n\nWhere do they come from?\nleast squares\n“The line (or plane) with the smallest squared misses”\n\n\nHow far off?\nsigma, \\(R^2\\)\n“Typically off by …”, “explains …% of the variance”\n\n\nHow sure?\nSE, CI, t, p\n“If we did it again, the slope would move by about …”\n\n\nBetter than another model?\nF\n“Adding … improves the model”\n\n\n\nThe full guide"
   }
